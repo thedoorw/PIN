@@ -1,21 +1,21 @@
 "use strict";
 
-// PIN UI Master v002. Flat independent-panels design draft:
-// no Google authorization, network data writes, or private notes.
+// PIN UI Master v003. Public-only, browser-operable design draft.
+// Private document states are simulated; there is no Google OAuth or API call.
 const state = {
   scene: "body",
   activePane: "left",
-  views: { left: "research", right: "collection" },
+  mode: "spread",
+  docState: "signed-out",
+  views: { left: "collection", right: "research" },
 };
 
 const sceneNames = ["cover", "body", "back"];
-const viewNames = ["research", "dialogue", "timeline", "collection"];
-const viewLabels = {
-  research: ["研究摘錄", "自由輯錄 / FIELD NOTES"],
-  dialogue: ["對話紀錄", "我說 / 你詮釋"],
-  timeline: ["創作大事記", "PROCESS / CHRONICLE"],
-  collection: ["視覺收藏", "IMAGE / FORM / IDEA"],
+const paneViews = {
+  left: ["collection", "work", "recipe"],
+  right: ["research", "dialogue", "timeline"],
 };
+const docStates = ["signed-out", "ready", "denied"];
 
 function openScene(name) {
   if (!sceneNames.includes(name)) return;
@@ -33,24 +33,45 @@ function openScene(name) {
       else button.removeAttribute("aria-current");
     }
   }
-  document.title = "PIN — " + ({ cover: "封面", body: "雙視窗", back: "封底" })[name] + " / UI Master v002";
+  document.querySelector(".scene-return").hidden = name === "body";
+  document.title = "PIN — " + ({ cover: "封面", body: "雙頁", back: "封底" })[name] + " / UI Master v003";
 }
 
 function chooseView(pane, name) {
-  if (!(pane in state.views) || !viewNames.includes(name)) return;
+  if (!Object.hasOwn(paneViews, pane) || !paneViews[pane].includes(name)) return;
   const source = document.getElementById("view-" + name);
   const target = document.getElementById(pane + "-content");
   if (!source || !target) return;
 
   state.views[pane] = name;
   target.replaceChildren(source.content.cloneNode(true));
-  document.getElementById(pane + "-page-label").textContent = viewLabels[name][0];
-  document.querySelector(".page-" + pane + " .page-label-line > span").textContent = viewLabels[name][1];
   for (const button of document.querySelectorAll('[data-pane="' + pane + '"][data-view]')) {
     button.setAttribute("aria-pressed", String(button.dataset.view === name));
   }
   // Only this page moves to its newly selected content; the other page is untouched.
   document.getElementById(pane + "-scroll").scrollTop = 0;
+  if (pane === "right" && name === "research") chooseDocumentState(state.docState);
+}
+
+function chooseDocumentState(name) {
+  if (!docStates.includes(name)) return;
+  state.docState = name;
+  const target = document.getElementById("doc-state-content");
+  const source = document.getElementById("doc-state-" + name);
+  if (!target || !source) return;
+  target.replaceChildren(source.content.cloneNode(true));
+  for (const button of document.querySelectorAll("[data-doc-state]")) {
+    button.setAttribute("aria-pressed", String(button.dataset.docState === name));
+  }
+}
+
+function chooseMode(mode) {
+  if (mode !== "spread" && mode !== "focus") return;
+  state.mode = mode;
+  document.getElementById("notebook").dataset.mode = mode;
+  for (const button of document.querySelectorAll("button[data-mode]")) {
+    button.setAttribute("aria-pressed", String(button.dataset.mode === mode));
+  }
 }
 
 function chooseActivePane(pane) {
@@ -59,7 +80,6 @@ function chooseActivePane(pane) {
   document.getElementById("notebook").dataset.activePane = pane;
   for (const button of document.querySelectorAll("[data-show-pane]")) {
     const selected = button.dataset.showPane === pane;
-    button.classList.toggle("is-selected", selected);
     button.setAttribute("aria-pressed", String(selected));
   }
 }
@@ -71,13 +91,20 @@ document.addEventListener("click", (event) => {
   const viewButton = event.target.closest("button[data-pane][data-view]");
   if (viewButton) return chooseView(viewButton.dataset.pane, viewButton.dataset.view);
 
+  const modeButton = event.target.closest("button[data-mode]");
+  if (modeButton) return chooseMode(modeButton.dataset.mode);
+
   const paneButton = event.target.closest("button[data-show-pane]");
   if (paneButton) return chooseActivePane(paneButton.dataset.showPane);
+
+  const docButton = event.target.closest("button[data-doc-state]");
+  if (docButton) return chooseDocumentState(docButton.dataset.docState);
 });
 
 document.getElementById("print-spread").addEventListener("click", () => window.print());
 
-chooseView("left", "research");
-chooseView("right", "collection");
+chooseView("left", "collection");
+chooseView("right", "research");
 chooseActivePane("left");
+chooseMode("spread");
 openScene("body");
