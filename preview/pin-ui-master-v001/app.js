@@ -1,7 +1,12 @@
 "use strict";
 
-// PIN UI Master v003. Public-only, browser-operable design draft.
+// PIN UI Master v004. Public-only, browser-operable design draft.
 // Private document states are simulated; there is no Google OAuth or API call.
+const parameters = new URLSearchParams(window.location.search);
+const editorialGrid = parameters.get("grid") === "12" ? "12" : "10";
+document.documentElement.dataset.editorialGrid = editorialGrid;
+document.documentElement.dataset.showGuides = parameters.get("guides") === "1" ? "true" : "false";
+
 const state = {
   scene: "body",
   activePane: "left",
@@ -34,7 +39,7 @@ function openScene(name) {
     }
   }
   document.querySelector(".scene-return").hidden = name === "body";
-  document.title = "PIN — " + ({ cover: "封面", body: "雙頁", back: "封底" })[name] + " / UI Master v003";
+  document.title = "PIN — " + ({ cover: "封面", body: "雙頁", back: "封底" })[name] + " / UI Master v004";
 }
 
 function chooseView(pane, name) {
@@ -45,6 +50,16 @@ function chooseView(pane, name) {
 
   state.views[pane] = name;
   target.replaceChildren(source.content.cloneNode(true));
+  if (document.documentElement.dataset.showGuides === "true") {
+    const host = target.querySelector(".folio-content");
+    if (host) {
+      const guides = document.createElement("div");
+      guides.className = "grid-guides";
+      guides.setAttribute("aria-hidden", "true");
+      for (let index = 0; index < Number(editorialGrid) / 2; index++) guides.append(document.createElement("span"));
+      host.prepend(guides);
+    }
+  }
   for (const button of document.querySelectorAll('[data-pane="' + pane + '"][data-view]')) {
     button.setAttribute("aria-pressed", String(button.dataset.view === name));
   }
