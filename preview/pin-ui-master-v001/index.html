@@ -3,58 +3,66 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#eeeae4">
-  <meta name="description" content="PIN UI Master v002 — 以 Panels 為參考的極簡獨立雙視窗草稿。">
-  <title>PIN — Independent Panels / UI Master v002</title>
+  <meta name="theme-color" content="#e9e6e0">
+  <meta name="description" content="PIN UI Master v003 — 觀看世界／回應世界；以雙頁雜誌編排融合角點文字導覽的互動草稿。">
+  <title>PIN — Two Pages / UI Master v003</title>
   <link rel="stylesheet" href="./styles.css">
   <script src="./app.js" defer></script>
 </head>
 <body>
   <div class="app-frame">
-    <header class="global-header">
-      <button type="button" class="brand" data-scene="body" aria-label="PIN，回到雙視窗">PIN</button>
-      <span class="global-subtitle">A living notebook</span>
-      <nav class="scene-nav" aria-label="手札場景">
-        <button type="button" data-scene="cover">封面</button>
-        <button type="button" data-scene="body" aria-current="page">內頁</button>
-        <button type="button" data-scene="back">封底</button>
-      </nav>
-      <span class="master-id">UI STUDY / 002</span>
-    </header>
-
     <main id="main-content">
       <section class="scene notebook-scene is-active" id="scene-body" aria-label="獨立雙視窗">
-        <div class="notebook" id="notebook" data-active-pane="left">
+        <div class="notebook" id="notebook" data-active-pane="left" data-mode="spread">
           <section class="page page-left" aria-label="左視窗">
             <header class="page-header">
-              <div class="page-label-line"><strong id="left-page-label">研究摘錄</strong><span>自由輯錄 / FIELD NOTES</span></div>
-              <div class="view-tabs" role="group" aria-label="左側內容">
-                <button type="button" data-pane="left" data-view="research" aria-pressed="true">研究</button>
-                <button type="button" data-pane="left" data-view="dialogue" aria-pressed="false">對話</button>
-                <button type="button" data-pane="left" data-view="timeline" aria-pressed="false">年表</button>
-                <button type="button" data-pane="left" data-view="collection" aria-pressed="false">收藏</button>
-              </div>
+              <nav class="corner-nav" aria-label="左頁圖像分類">
+                <span class="corner-heading">SEE</span>
+                <button type="button" data-pane="left" data-view="collection" aria-pressed="true">收藏</button>
+                <button type="button" data-pane="left" data-view="work" aria-pressed="false">創作</button>
+                <button type="button" data-pane="left" data-view="recipe" aria-pressed="false">RECIPE</button>
+              </nav>
             </header>
             <div class="page-scroll" id="left-scroll" tabindex="0" aria-label="左視窗獨立捲動區">
               <div class="page-content" id="left-content"></div>
             </div>
-            <footer class="page-footer"><span>01 / LEFT PANEL</span><span>SCROLL & CHANGE INDEPENDENTLY</span></footer>
+            <footer class="page-footer"><span>PIN / 觀看世界</span><span>01</span></footer>
           </section>
           <section class="page page-right" aria-label="右視窗">
             <header class="page-header">
-              <div class="page-label-line"><strong id="right-page-label">視覺收藏</strong><span>IMAGE / FORM / IDEA</span></div>
-              <div class="view-tabs" role="group" aria-label="右側內容">
-                <button type="button" data-pane="right" data-view="research" aria-pressed="false">研究</button>
+              <nav class="corner-nav" aria-label="右頁文字分類">
+                <button type="button" data-pane="right" data-view="research" aria-pressed="true">研究文件</button>
                 <button type="button" data-pane="right" data-view="dialogue" aria-pressed="false">對話</button>
                 <button type="button" data-pane="right" data-view="timeline" aria-pressed="false">年表</button>
-                <button type="button" data-pane="right" data-view="collection" aria-pressed="true">收藏</button>
-              </div>
+                <span class="corner-heading">THINK</span>
+              </nav>
             </header>
             <div class="page-scroll" id="right-scroll" tabindex="0" aria-label="右視窗獨立捲動區">
               <div class="page-content" id="right-content"></div>
             </div>
-            <footer class="page-footer"><span>02 / RIGHT PANEL</span><span>COLLECT · THINK · MAKE</span></footer>
+            <footer class="page-footer"><span>02</span><span>回應世界 / PIN</span></footer>
           </section>
+        </div>
+        <div class="spine-top" aria-label="雙頁或單頁檢視">
+          <div class="spread-modes" role="group" aria-label="檢視模式">
+            <button type="button" data-mode="spread" aria-pressed="true">雙頁</button>
+            <span aria-hidden="true">/</span>
+            <button type="button" data-mode="focus" aria-pressed="false">單頁</button>
+          </div>
+          <div class="pane-choice" role="group" aria-label="選擇書頁">
+            <button type="button" data-show-pane="left" aria-pressed="true">01 左頁</button>
+            <span aria-hidden="true">·</span>
+            <button type="button" data-show-pane="right" aria-pressed="false">02 右頁</button>
+          </div>
+        </div>
+        <div class="spine-bottom">
+          <nav class="scene-nav" aria-label="手札場景">
+            <button type="button" data-scene="cover">封面</button>
+            <button type="button" data-scene="body" aria-current="page">雙頁手札</button>
+            <button type="button" data-scene="back">封底</button>
+          </nav>
+          <span aria-hidden="true">/</span>
+          <button type="button" id="print-spread" title="列印首組雙頁示意；非完整出版排版">A4 列印示意</button>
         </div>
       </section>
 
@@ -81,34 +89,58 @@
       </section>
     </main>
 
-    <footer class="global-footer">
-      <span>PIN — CREATIVE NOTEBOOK</span>
-      <div class="mobile-pane-picker" role="group" aria-label="小螢幕左右視窗切換">
-        <button type="button" class="is-selected" data-show-pane="left" aria-pressed="true">左側</button>
-        <button type="button" data-show-pane="right" aria-pressed="false">右側</button>
-      </div>
-      <div class="footer-actions"><span>INDEPENDENT PANELS / DESIGN DRAFT</span><button type="button" id="print-spread">列印 A4</button></div>
-    </footer>
+    <div class="scene-return" aria-label="返回雙頁" hidden>
+      <button type="button" data-scene="body">返回手札 / OPEN NOTEBOOK</button>
+    </div>
   </div>
 
   <template id="view-research">
-    <div class="folio-content">
-      <p class="content-kicker"><span>OBSERVATION / 001</span><span>REFERENCE STUDY</span></p>
-      <h3 class="content-title">讓靈感<br>慢慢成形<span class="title-dot">.</span></h3>
-      <p class="content-lead">一種靠近生活的紀錄方式：看見的圖像、讀過的文章、忽然浮現的念頭，都能找到位置。</p>
-      <div class="illustration-block" role="img" aria-label="以 CSS 幾何造形示意的圖片收藏位置">
-        <div class="illustration-circle"></div>
-        <div class="illustration-shape"></div>
-        <span class="illustration-tag">VISUAL PLACEHOLDER / 01</span>
+    <div class="folio-content document-content">
+      <p class="content-kicker"><span>THE PRIVATE SHELF / 001</span><span>GOOGLE DOCUMENTS · FUTURE</span></p>
+      <h3 class="doc-title">寫下來的，<br><em>慢慢成為書。</em></h3>
+      <p class="doc-intro">思想、對話、研究與時間，在這一頁組成自己的文字風景。</p>
+      <div class="document-frame">
+        <div class="document-topline"><span>PIN / RESEARCH DOCUMENT</span><span>02 — TEXT</span></div>
+        <div class="doc-state-controls" role="group" aria-label="Google 文件三種介面示意狀態">
+          <span>介面示意</span>
+          <button type="button" data-doc-state="signed-out" aria-pressed="true">未登入</button>
+          <button type="button" data-doc-state="ready" aria-pressed="false">授權後</button>
+          <button type="button" data-doc-state="denied" aria-pressed="false">無權限</button>
+        </div>
+        <div id="doc-state-content" role="status" aria-live="polite"></div>
       </div>
-      <div class="content-caption"><span>01 — FRAME</span><span>IMAGE / REFERENCE / NOTE</span></div>
-      <div class="research-grid">
-        <div><span>01 / SEE</span><strong>眼見</strong><p>先保存感受到的秩序、色彩與細節。</p></div>
-        <div><span>02 / THINK</span><strong>所想</strong><p>留下自己的判斷，而不急著替它定義。</p></div>
-        <div><span>03 / MAKE</span><strong>創作</strong><p>讓片段彼此相遇，逐漸形成一件作品。</p></div>
-      </div>
-      <blockquote class="content-quote">“好的紀錄方式，應該讓人更願意觀察。”<small>示意排版文字 / NON-ARCHIVAL</small></blockquote>
-      <div class="note-rules" aria-hidden="true"><span>NOTES</span><i></i><i></i><i></i></div>
+      <div class="doc-footnote"><span>PRIVATE BY DESIGN</span><span>NO OAUTH / NO DATA FETCH IN THIS DRAFT</span></div>
+      <div class="note-rules" aria-hidden="true"><span>NOTES</span><i></i><i></i></div>
+    </div>
+  </template>
+
+  <template id="doc-state-signed-out">
+    <div class="doc-access">
+      <span class="doc-symbol" aria-hidden="true">○</span>
+      <p class="doc-access-kicker">ACCOUNT REQUIRED / 01</p>
+      <h4>這份手札<br>只有您能閱讀。</h4>
+      <p>未登入 Google 帳號時，私人文件不載入，也不顯示摘要或標題。</p>
+      <small>UI 草稿：此處不會啟動登入</small>
+    </div>
+  </template>
+  <template id="doc-state-ready">
+    <article class="doc-paper">
+      <p class="doc-access-kicker">ACCESS GRANTED / DEMO ONLY</p>
+      <p class="doc-date">PRIVATE RESEARCH / SAMPLE</p>
+      <h4>一段正在<br>生長的想法</h4>
+      <p>在研究與創作之間，留下一處不需要立刻整理的空間。文字將以 PIN 自己的排版呈現，而非嵌入 Google 文件的原有工具列。</p>
+      <p>這裡只是樣本文字，不是您的真實檔案，也沒有發出任何 Google API 要求。</p>
+      <blockquote>「左邊是觀看世界，右邊是回應世界。」</blockquote>
+      <p class="doc-date">PIN / SAMPLE PAGE — NOT ARCHIVED</p>
+    </article>
+  </template>
+  <template id="doc-state-denied">
+    <div class="doc-access">
+      <span class="doc-symbol" aria-hidden="true">×</span>
+      <p class="doc-access-kicker">ACCESS RESTRICTED / 03</p>
+      <h4>此頁目前<br>無法閱讀。</h4>
+      <p>帳號未獲得來源文件權限時，PIN 只顯示安全提示，不外洩文件內容。</p>
+      <small>UI 草稿：沒有真正檢查帳號權限</small>
     </div>
   </template>
 
@@ -148,6 +180,41 @@
         <article class="timeline-item"><div class="timeline-index"><span>03</span><i></i></div><div><small>STAGE / MAKE</small><h4>第一次真正做出來</h4><p>不把草稿當成果，讓瀏覽器裡出現可操作的作品。</p><span class="timeline-foot">DRAFT → PROTOTYPE</span></div></article>
         <article class="timeline-item"><div class="timeline-index"><span>04</span><i></i></div><div><small>STAGE / REVIEW</small><h4>回頭看自己的方法</h4><p>留住成功的做法，也坦然記錄失敗與調整。</p><span class="timeline-foot">EVIDENCE → NEXT</span></div></article>
       </div>
+    </div>
+  </template>
+
+  <template id="view-work">
+    <div class="folio-content visual-content">
+      <p class="content-kicker"><span>STUDIO / 002</span><span>INK · ORIGINAL WORK</span></p>
+      <h3 class="visual-title">創作<br>也值得被收藏。</h3>
+      <figure class="featured-visual">
+        <div class="work-art" role="img" aria-label="以 CSS 幾何圖形示意 INK 作品位置">
+          <span class="work-ring"></span><span class="work-axis"></span><span class="work-center"></span>
+        </div>
+        <figcaption><span>01 / NATIVE ARTWORK</span><span>INK · 作品佔位</span></figcaption>
+      </figure>
+      <div class="visual-copy"><span>MAKE / REVISIT</span><p>創作不是附在研究之後的成果，而是與觀察並行的另一種思考。</p></div>
+      <div class="note-rules" aria-hidden="true"><span>STUDIO NOTES</span><i></i><i></i></div>
+    </div>
+  </template>
+
+  <template id="view-recipe">
+    <div class="folio-content visual-content">
+      <p class="content-kicker"><span>PROCESS / 003</span><span>INK · RECIPE LIBRARY</span></p>
+      <h3 class="visual-title">一張作品的<br>形成方法。</h3>
+      <div class="recipe-layout">
+        <div class="recipe-diagram" role="img" aria-label="CSS 線條與幾何圖示意 Recipe 生成流程">
+          <div class="recipe-orbit"><span></span><i></i></div>
+          <div class="recipe-baseline"></div>
+        </div>
+        <div class="recipe-list">
+          <div><span>01</span><p>LOOK / 觀察</p></div>
+          <div><span>02</span><p>MAP / 幾何</p></div>
+          <div><span>03</span><p>MAKE / 生成</p></div>
+        </div>
+      </div>
+      <p class="recipe-note">這些線條僅為版型示意；正式版可在此連結 INK Native 作品、Recipe 與研究證據。</p>
+      <div class="note-rules" aria-hidden="true"><span>METHOD INDEX</span><i></i><i></i></div>
     </div>
   </template>
 
