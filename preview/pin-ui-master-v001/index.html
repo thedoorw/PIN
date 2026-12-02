@@ -4,18 +4,21 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#e9e6e0">
-  <meta name="description" content="PIN UI Master v004 — 觀看世界／回應世界；以雙頁雜誌編排融合角點文字導覽的互動草稿。">
-  <title>PIN — Two Pages / UI Master v004</title>
+  <meta name="description" content="PIN UI Master v005 — 觀看世界／回應世界；以雙頁雜誌編排融合角點文字導覽的互動草稿。">
+  <title>PIN — Two Pages / UI Master v005</title>
   <link rel="stylesheet" href="./styles.css">
+  <link rel="stylesheet" href="./editorial-v005.css">
   <script src="./app.js" defer></script>
 </head>
 <body>
   <div class="app-frame">
     <main id="main-content">
       <section class="scene notebook-scene is-active" id="scene-body" aria-label="獨立雙視窗">
+        <h1 class="sr-only">PIN 雙頁手札</h1>
         <div class="notebook" id="notebook" data-active-pane="left" data-mode="spread">
           <section class="page page-left" aria-label="左視窗">
             <header class="page-header">
+              <h2 class="sr-only">觀看世界</h2>
               <nav class="corner-nav" aria-label="左頁圖像分類">
                 <span class="corner-heading">SEE</span>
                 <button type="button" data-pane="left" data-view="collection" aria-pressed="true">收藏</button>
@@ -30,6 +33,7 @@
           </section>
           <section class="page page-right" aria-label="右視窗">
             <header class="page-header">
+              <h2 class="sr-only">回應世界</h2>
               <nav class="corner-nav" aria-label="右頁文字分類">
                 <button type="button" data-pane="right" data-view="research" aria-pressed="true">研究文件</button>
                 <button type="button" data-pane="right" data-view="dialogue" aria-pressed="false">對話</button>

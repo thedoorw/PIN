@@ -1,10 +1,12 @@
 "use strict";
 
-// PIN UI Master v004. Public-only, browser-operable design draft.
+// PIN UI Master v005. Public-only, browser-operable design draft.
 // Private document states are simulated; there is no Google OAuth or API call.
 const parameters = new URLSearchParams(window.location.search);
-const editorialGrid = parameters.get("grid") === "12" ? "12" : "10";
+const editorialGrid = parameters.get("grid") === "10" ? "10" : "12";
 document.documentElement.dataset.editorialGrid = editorialGrid;
+document.documentElement.dataset.composition = parameters.get("composition") === "index" ? "index" : "plate";
+document.documentElement.dataset.study = parameters.get("study") === "1" ? "1" : "0";
 document.documentElement.dataset.showGuides = parameters.get("guides") === "1" ? "true" : "false";
 
 const state = {
@@ -39,7 +41,7 @@ function openScene(name) {
     }
   }
   document.querySelector(".scene-return").hidden = name === "body";
-  document.title = "PIN — " + ({ cover: "封面", body: "雙頁", back: "封底" })[name] + " / UI Master v004";
+  document.title = "PIN — " + ({ cover: "封面", body: "雙頁", back: "封底" })[name] + " / UI Master v005";
 }
 
 function chooseView(pane, name) {
@@ -101,7 +103,14 @@ function chooseActivePane(pane) {
 
 document.addEventListener("click", (event) => {
   const sceneButton = event.target.closest("button[data-scene]");
-  if (sceneButton) return openScene(sceneButton.dataset.scene);
+  if (sceneButton) {
+    openScene(sceneButton.dataset.scene);
+    const next = sceneButton.dataset.scene === "body"
+      ? document.querySelector('.scene-nav [data-scene="body"]')
+      : document.querySelector(".scene-return button");
+    next?.focus();
+    return;
+  }
 
   const viewButton = event.target.closest("button[data-pane][data-view]");
   if (viewButton) return chooseView(viewButton.dataset.pane, viewButton.dataset.view);

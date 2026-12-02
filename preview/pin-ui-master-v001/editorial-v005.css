@@ -1,0 +1,169 @@
+/* PIN v005 — edition study. A = plate, B = index. Both use the same data and tracks.
+   Candidate dimensions are PIN decisions, not measurements of the reference sites. */
+:root {
+  --ink: #242b27;
+  --muted: #505a53;
+  --hairline: #aeb5ac;
+  --left: #e7e9e4;
+  --right: #f2f0eb;
+  --accent: #865338;
+  --folio-baseline: 24px;
+  --folio-gutter: clamp(10px, 1.05vw, 16px);
+  --pin-serif: "Noto Serif TC", "Noto Serif CJK TC", "Songti TC", PMingLiU, Georgia, serif;
+  --pin-sans: Arial, "Noto Sans TC", "Noto Sans CJK TC", "Microsoft JhengHei", sans-serif;
+  font-family: var(--pin-sans);
+}
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
+button { touch-action: manipulation; }
+button:focus-visible, .page-scroll:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+@media screen {
+  .notebook-scene { --top-zone: 72px; --bottom-zone: 52px; }
+  .page { --folio-edge: clamp(20px, 2.4vw, 40px); display: grid; grid-template-rows: var(--top-zone) minmax(0, 1fr) var(--bottom-zone); }
+  .page-header { position: relative; display: flex; flex-direction: row; align-items: flex-start; padding: 16px var(--folio-edge) 0; pointer-events: auto; }
+  .page-right .page-header { justify-content: flex-end; }
+  .corner-nav { align-items: center; gap: clamp(8px, 1.2vw, 20px); flex-wrap: wrap; }
+  .corner-heading { font: 600 12px/16px var(--pin-sans); margin: 0; letter-spacing: .025em; }
+  .corner-nav button, .spread-modes button, .pane-choice button, .spine-bottom button, .scene-return button { font: 500 12px/16px var(--pin-sans); color: var(--muted); min-height: 28px; padding: 4px 0; letter-spacing: 0; }
+  .corner-nav button { border-bottom: 1px solid transparent; }
+  .corner-nav button[aria-pressed="true"] { color: var(--ink); border-bottom-color: var(--ink); }
+  .page-scroll { height: auto; min-height: 0; scrollbar-width: none; }
+  .page-footer, .page-right .page-footer { position: relative; height: auto; min-height: 0; align-items: center; padding: 0 var(--folio-edge); background: transparent; border-top: 1px solid var(--hairline); color: var(--muted); font-size: 11px; line-height: 16px; gap: 12px; }
+  .page-left .page-footer { justify-content: flex-start; }
+  .page-right .page-footer { justify-content: flex-end; }
+  .page-footer span { white-space: nowrap; }
+  .spine-top { top: 12px; min-width: 0; padding: 0 10px; gap: 0; border: 0; background: transparent; }
+  .spread-modes, .pane-choice { gap: 12px; line-height: 16px; }
+  .pane-choice button, .spine-bottom button { font-size: 11px; }
+  .spine-bottom { bottom: 9px; padding: 0; gap: 10px; background: transparent; max-width: none; }
+  .scene-nav { gap: 12px; }
+  .spine-bottom button:hover, .spine-bottom button[aria-current="page"] { color: var(--ink); }
+  .folio-content { --folio-top: 12px; padding: var(--folio-top) var(--folio-edge) 32px; row-gap: 12px; }
+  .folio-content > .content-kicker { padding-top: 8px; font-size: 11px; line-height: 16px; letter-spacing: .035em; color: var(--muted); gap: 8px; }
+  .folio-content.folio-content > :is(.content-title,.doc-title,.visual-title) { margin: 0; min-height: 0; font: 400 clamp(22px, 1.8vw, 30px)/1.4 var(--pin-serif); letter-spacing: -.025em; text-wrap: balance; }
+  .folio-content.folio-content > :is(.content-title,.doc-title,.visual-title) br { display: none; }
+  .doc-title em, .title-dot { color: inherit; }
+  .folio-content > :is(.content-lead,.doc-intro) { grid-column: 1/-1; max-width: min(100%, 34ic); min-height: 0; font-size: 15px; line-height: 24px; margin: 0; color: var(--muted); }
+  .collection-content, .document-content, .dialogue-content, .timeline-content { grid-template-rows: auto auto minmax(48px, auto); }
+  .collection-grid, .document-frame, .recipe-layout, .featured-visual { margin: 4px 0 0; }
+  .collection-grid { row-gap: 16px; }
+  .collection-art { aspect-ratio: 2.05; }
+  .collection-b .collection-art, .collection-c .collection-art { aspect-ratio: 1.42; }
+  .collection-b { grid-column: 1 / span 3; }
+  .collection-c { grid-column: 4 / -1; }
+  .art-c { font-size: clamp(48px, 6vw, 100px); }
+  .collection-figure figcaption, .featured-visual figcaption { margin: 0; padding: 8px 0 0; font-size: 11px; line-height: 16px; gap: 6px; letter-spacing: 0; color: var(--muted); flex-wrap: wrap; }
+  .collection-endnote, .visual-copy { margin: 4px 0 0; padding-top: 12px; }
+  .collection-endnote p, .recipe-note, .visual-copy p, .conversation-footer p { font: 400 15px/24px var(--pin-sans); max-width: min(100%, 34ic); margin: 8px 0 0; color: var(--muted); }
+  .document-topline { padding: 8px 0; color: var(--muted); line-height: 16px; font-size: 11px; letter-spacing: .025em; }
+  .doc-state-controls { padding: 8px 0 0; gap: 10px; }
+  .doc-state-controls span { color: var(--muted); font-size: 11px; }
+  .doc-state-controls button { min-height: 28px; padding: 4px 0; color: var(--muted); }
+  .doc-access, .doc-paper { padding: 16px 0 20px; max-width: 100%; }
+  .doc-symbol { width: 24px; height: 24px; }
+  .doc-access-kicker, .doc-date { color: var(--muted); font-size: 11px; line-height: 16px; letter-spacing: .035em; margin: 12px 0 0; }
+  .doc-access h4, .doc-paper h4 { font: 400 22px/32px var(--pin-serif); margin: 12px 0 8px; letter-spacing: -.02em; }
+  .doc-access h4 br, .doc-paper h4 br { display: none; }
+  .doc-access p:not(.doc-access-kicker), .doc-paper p:not(.doc-access-kicker):not(.doc-date) { max-width: min(100%, 34ic); font: 400 16px/24px var(--pin-sans); margin: 8px 0; color: var(--ink); overflow-wrap: anywhere; }
+  .doc-access small, .voice-card small, .doc-footnote { color: var(--muted); font-size: 11px; line-height: 16px; }
+  .doc-paper blockquote { font: 400 18px/28px var(--pin-serif); margin: 20px 0; padding-left: 12px; }
+  .doc-paper .doc-date { margin-top: 16px; }
+  .doc-footnote { margin: 0; gap: 10px; letter-spacing: .015em; overflow-wrap: anywhere; }
+  .note-rules, .document-content .note-rules, .visual-content .note-rules { margin: 12px 0 0; }
+  .note-rules i { height: 24px; }
+  .recipe-layout { border-top: 0; }
+  .recipe-diagram { min-height: 220px; aspect-ratio: 1.18; }
+  .recipe-list > div { padding: 12px 0; gap: 8px; }
+  .recipe-list p { font-size: 14px; line-height: 24px; overflow-wrap: anywhere; }
+  .work-art { aspect-ratio: 1.9; }
+  .work-ring { border-width: clamp(18px, 3.8vw, 52px); }
+  .voice-card { margin: 0; padding: 12px 0; }
+  .voice-card p { font: 400 16px/28px var(--pin-serif); margin: 12px 0; max-width: min(100%, 34ic); overflow-wrap: anywhere; }
+  .voice-top { flex-wrap: wrap; gap: 8px; color: var(--muted); font-size: 11px; line-height: 16px; }
+  .conversation-connector { padding: 0; color: var(--muted); }
+  .conversation-footer { margin: 0; padding-top: 12px; }
+  .timeline-warning { margin: 0; font-size: 11px; line-height: 16px; letter-spacing: .02em; }
+  .timeline-item { grid-template-columns: 32px minmax(0,1fr); gap: 12px; padding: 12px 0; }
+  .timeline-item h4 { font: 400 20px/28px var(--pin-serif); margin: 8px 0; }
+  .timeline-item p { font-size: 15px; line-height: 24px; margin: 8px 0; }
+  .grid-guides { inset: var(--folio-top) var(--folio-edge) 0; }
+  .grid-guides span { background: repeating-linear-gradient(to bottom, rgba(42,95,117,.18) 0 1px, rgba(42,95,117,.035) 1px var(--folio-baseline)); }
+  .quiet-index { left: var(--folio-edge, 32px); }
+  .quiet-bottom h1 { font-size: clamp(80px, 9vw, 130px); }
+  .quiet-bottom h2 { font: 400 clamp(32px, 4vw, 64px)/1.35 var(--pin-serif); }
+  .quiet-art { box-shadow: none; }
+  .scene-return { bottom: 12px; padding: 4px 12px; }
+  .notebook[data-mode="focus"] .folio-content { max-width: 900px; }
+}
+/* B: genuinely different composition: an image index, not a column-count switch.
+   At wide viewports the main plate shares one row group with two stacked plates;
+   the facing text retreats one track. Reading order and content remain unchanged. */
+@media screen and (min-width: 1051px) {
+  html[data-composition="index"] .collection-a { grid-column: 1 / -3; grid-row: 1 / span 2; display: flex; flex-direction: column; }
+  html[data-composition="index"] .collection-a .collection-art { aspect-ratio: auto; flex: 1; }
+  html[data-composition="index"] .collection-b { grid-column: -3 / -1; grid-row: 1; }
+  html[data-composition="index"] .collection-c { grid-column: -3 / -1; grid-row: 2; }
+  html[data-composition="index"] .collection-b .collection-art, html[data-composition="index"] .collection-c .collection-art { aspect-ratio: 1.55; }
+  html[data-composition="index"] .document-content > :is(.document-frame,.doc-footnote,.note-rules) { grid-column: 2 / -1; }
+  html[data-composition="index"] .dialogue-content > :is(.voice-card,.conversation-connector,.conversation-footer,.note-rules), html[data-composition="index"] .timeline-content > .timeline-list { grid-column: 2 / -1; }
+}
+@media screen and (max-width: 760px) {
+  .notebook-scene { --top-zone: 96px; --bottom-zone: 76px; }
+  .page { --folio-edge: 20px; }
+  .page-header { padding: 44px var(--folio-edge) 0; }
+  .corner-nav { gap: 10px; max-width: none; }
+  .corner-nav button, .pane-choice button, .scene-nav button { min-height: 40px; min-width: 36px; }
+  .corner-nav button { font-size: 13px; }
+  .spine-top { top: 0; }
+  .pane-choice button { font-size: 12px; padding: 0 8px; white-space: nowrap; }
+  .spine-bottom { bottom: 31px; gap: 8px; }
+  .spine-bottom #print-spread, .spine-bottom > span { display: none; }
+  .page-footer, .page-right .page-footer { align-items: flex-end; padding-bottom: 8px; }
+  .folio-content { --folio-top: 8px; row-gap: 12px; }
+  .folio-content.folio-content > :is(.content-title,.doc-title,.visual-title) { font-size: 22px; line-height: 32px; }
+  .doc-state-controls { gap: 8px; }
+  .doc-state-controls button { min-height: 36px; }
+  .doc-state-controls span { width: auto; flex-basis: 100%; }
+  .doc-footnote { display: flex; flex-wrap: wrap; }
+  .doc-footnote span:last-child { text-align: left; }
+  .recipe-diagram, .recipe-list, html[data-editorial-grid="12"] .recipe-diagram, html[data-editorial-grid="12"] .recipe-list { grid-column: 1/-1; }
+  .recipe-diagram { min-height: 180px; aspect-ratio: 1.8; }
+}
+@media screen and (max-width: 420px) {
+  .folio-content > .content-kicker { font-size: 10px; }
+  .content-kicker span { overflow-wrap: anywhere; }
+  .collection-b, .collection-c { grid-column: 1/-1; }
+  .collection-b .collection-art, .collection-c .collection-art { aspect-ratio: 1.85; }
+  .doc-footnote { display: block; }
+  .doc-footnote span { display: block; }
+}
+/* Study mode: same layout; neutralize only colors/illustrations, no invented grid. */
+@media screen {
+  html[data-study="1"] { --left: #f5f5f5; --right: #fff; --ink: #151515; --muted: #444; --hairline: #999; }
+  html[data-study="1"] :is(.collection-art,.work-art,.recipe-diagram,.quiet-art) { filter: grayscale(1); }
+}
+/* Print is an A4 landscape first-spread sample, NOT a paginated book or A4 portrait leaf. */
+@media print {
+  #scene-body { display: block !important; }
+  #notebook { display: grid !important; grid-template-columns: repeat(2, 148.5mm) !important; }
+  .page-scroll { flex: 0 0 196mm; height: 196mm; }
+  .folio-content { min-height: 0; padding: 9mm 8mm 8mm !important; --folio-gutter: 2.5mm; }
+  .folio-content.folio-content > :is(.content-title,.doc-title,.visual-title) { min-height: 0; margin: 3mm 0 2mm; font: 400 15pt/1.4 var(--pin-serif); }
+  .folio-content.folio-content > :is(.content-title,.doc-title,.visual-title) br { display: none; }
+  .folio-content > :is(.content-lead,.doc-intro) { min-height: 0; max-width: 100%; font-size: 10pt; line-height: 1.5; }
+  .collection-grid { margin-top: 4mm !important; row-gap: 3mm; }
+  .collection-art { aspect-ratio: 2.15; }
+  .collection-b .collection-art, .collection-c .collection-art { aspect-ratio: 1.7; }
+  .collection-figure figcaption { font-size: 7pt; padding-top: 1mm; }
+  .art-c { font-size: 45pt; }
+  .document-frame { margin-top: 4mm !important; }
+  .doc-access,.doc-paper { padding: 4mm 0; }
+  .doc-access h4,.doc-paper h4 { font: 400 14pt/1.4 var(--pin-serif); margin: 3mm 0; }
+  .doc-access h4 br,.doc-paper h4 br { display: none; }
+  .doc-access p:not(.doc-access-kicker),.doc-paper p:not(.doc-access-kicker):not(.doc-date) { font-size: 10pt; line-height: 1.5; }
+  .page-footer { height: 10mm; min-height: 10mm; }
+  .folio-content { padding-bottom: 3mm !important; }
+  .collection-content .note-rules { display: none; }
+  .note-rules, .document-content .note-rules, .visual-content .note-rules { margin-top: 5mm; }
+  .collection-endnote { margin-top: 4mm; padding-top: 2mm; }
+  .collection-endnote p { font-size: 8pt; margin: 2mm 0; }
+}
