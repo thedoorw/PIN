@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PIN — GL 01</title>
+<style>
+:root{--left:#e7e9e4;--right:#f2f0eb;--ink:#242b27;--muted:#626b64;--type:20px;--line:24px;--pitch:31.2px;--index:12px;--index-width:22.8px;--index-gap:4.5px;--top:16px;--bottom:16px;--side:16px;--foot-side:20px;--icon:25px;--row-top:56px}
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden}body{color:var(--ink);font-family:Arial,"Noto Sans TC","Microsoft JhengHei",sans-serif;font-size:var(--type);line-height:var(--line);font-weight:600}button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:pointer}button:focus-visible{outline:1px solid currentColor;outline-offset:3px}.spread{position:fixed;inset:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.leaf:first-child{background:var(--left)}.leaf:last-child{background:var(--right)}.anchor{position:fixed;z-index:1}.film{top:var(--top);left:var(--side);width:80px;text-align:left}.photo{top:var(--top);right:var(--side);width:80px;text-align:right}.grid{top:var(--top);left:50%;transform:translateX(-50%);width:var(--icon);height:var(--icon);display:grid;grid-template-columns:repeat(2,1fr);grid-template-rows:repeat(2,1fr);gap:4px}.grid i{border:1px solid currentColor}.menu{position:fixed;top:var(--row-top);max-width:calc(50vw - 32px);max-height:calc(100dvh - var(--row-top) - 60px);overflow:auto;scrollbar-width:none;list-style:none;margin:0;padding:0}.menu::-webkit-scrollbar{display:none}.menu[hidden]{display:none}.menu-left{left:var(--side)}.menu-right{right:var(--side)}.menu li{height:var(--pitch);display:flex;align-items:flex-start;gap:var(--index-gap);line-height:var(--line);min-width:0}.menu-right li{flex-direction:row-reverse;text-align:right}.number{flex:0 0 var(--index-width);font:400 var(--index)/var(--line) ui-monospace,Consolas,monospace;letter-spacing:.04em;color:var(--muted)}.label{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:inherit;color:var(--muted)}.label[aria-pressed=true]{color:var(--ink);text-decoration:underline;text-decoration-color:#397c40;text-underline-offset:3px}.more{color:var(--muted)}.footer{bottom:var(--bottom);line-height:var(--type)}.info{left:var(--foot-side)}.contact{right:var(--foot-side)}
+@media(max-width:600px){:root{--type:18px;--line:21.6px;--pitch:27.48px;--index:10.8px;--index-width:20.52px;--index-gap:4.04px;--icon:22.5px;--row-top:53.59px}.menu{max-width:calc(50vw - 26px)}.grid{gap:3.5px}}
+</style>
+</head>
+<body>
+<main class="spread" aria-label="Fixed two-page composition"><section class="leaf" aria-label="Left page"></section><section class="leaf" aria-label="Right page"></section></main>
+<button class="anchor film" aria-controls="left-menu" aria-expanded="true">Film</button>
+<button class="anchor grid" aria-label="Show or hide both menus" aria-expanded="true"><i></i><i></i><i></i><i></i></button>
+<button class="anchor photo" aria-controls="right-menu" aria-expanded="true">Photo</button>
+<ol class="menu menu-left" id="left-menu"></ol>
+<ol class="menu menu-right" id="right-menu"></ol>
+<span class="anchor footer info">Info</span><span class="anchor footer contact">name@example.com</span>
+<script>
+const groups=[['left-menu',['Visual collection — study','Image and form','Study','Film notes','Objects and spaces','Color and light','Selected visual notes','Sequence and composition','Field notes'],2],['right-menu',['Recent','Visual collection / studies','Edit 1','Edit 2','Selected notes','Archive'],0]];
+for(const [id,titles,active] of groups){const menu=document.getElementById(id);titles.forEach((title,i)=>{const row=document.createElement('li'),n=document.createElement('span'),b=document.createElement('button');n.className='number';n.textContent=String(i+1).padStart(2,'0');b.className='label';b.textContent=title;b.setAttribute('aria-pressed',String(i===active));b.addEventListener('click',()=>{menu.querySelectorAll('.label').forEach(x=>x.setAttribute('aria-pressed',String(x===b)))});row.append(n,b);menu.append(row)});const more=document.createElement('li');more.className='more';more.textContent='…';menu.append(more)}
+const left=document.getElementById('left-menu'),right=document.getElementById('right-menu'),film=document.querySelector('.film'),photo=document.querySelector('.photo'),grid=document.querySelector('.grid');function update(){film.setAttribute('aria-expanded',String(!left.hidden));photo.setAttribute('aria-expanded',String(!right.hidden));grid.setAttribute('aria-expanded',String(!left.hidden&&!right.hidden))}film.onclick=()=>{left.hidden=!left.hidden;update()};photo.onclick=()=>{right.hidden=!right.hidden;update()};grid.onclick=()=>{const hide=!left.hidden&&!right.hidden;left.hidden=right.hidden=hide;update()};
+</script>
+</body>
+</html>
