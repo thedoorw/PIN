@@ -173,6 +173,22 @@ const oldMenu08=menu;menu=function(){oldMenu08();const q=$('#menuR'),f=el('div',
 function syncIndex08(){const active=mode!=='master';document.body.classList.toggle('blog-mode',active);panel.hidden=!active;panel.classList.toggle('index08',mode==='index');extra.hidden=!active;panel.style.zoom=a4.R.paper.style.zoom;if(mode==='index'){panel.style.width='707.368421px';panel.style.height='1000.421053px';$('#labelR').textContent='';link.textContent='';link.href='#think-index';link.onclick=e=>e.preventDefault();paintIndex()}else{panel.style.height='';const side=+$('#side').value||0,top=+$('#top').value||0,bottom=+$('#bottom').value||0;panel.style.width=(640-32*side)+'px';panel.style.paddingTop=(20.210526+16*top)+'px';panel.style.paddingBottom=(20.210526+16*bottom)+'px';if(active){$('#labelR').textContent='';link.textContent='返回索引';link.href='#think-index';link.onclick=e=>{e.preventDefault();switchMode('index',indexScroll)}}else link.onclick=null}for(const id of ['padSave','padLoad','padPNG','padPrint'])$('#'+id).setAttribute('aria-disabled',String(active))}
 syncBlog=function(){syncIndex08();menu();updateNav()};
 const oldSwitch08=switchMode;switchMode=function(v,scroll){oldSwitch08(v,scroll);if(v==='index')paintIndex()};
+// PAD 12: controlled comparison of three index endings.
+document.title='PIN / Layout Pad — A4 12';
+let ending12='line';
+const styles12=el('style');styles12.textContent=`
+.index08 .index-row{grid-template-columns:96px minmax(0,1fr) 16px;column-gap:16px}
+.index08 .index-title{font-size:18.236842px;font-weight:500;line-height:24px}
+.index08 .index-summary{text-align:justify;text-align-last:left;text-justify:inter-character}
+.index08 .index-date{align-self:end;line-height:16px;transform:translateY(1px)}
+.index08 .index-end{position:relative;width:16px;height:96px;display:block;pointer-events:none;color:#7f8980}
+.index08 .index-end::after{content:'';position:absolute;right:0;bottom:2px;background:currentColor}
+.index08[data-ending=line] .index-end::after{width:16px;height:1px}
+.index08[data-ending=square] .index-end::after{width:8px;height:8px;background:var(--end-color,#7f8980)}
+.index08[data-ending=vertical] .index-end::after{width:1px;height:48px}
+`;document.head.append(styles12);
+const paintBefore12=paintIndex;paintIndex=function(){paintBefore12();panel.dataset.ending=ending12;for(const row of panel.querySelectorAll('.index-row')){const end=el('span','index-end');end.setAttribute('aria-hidden','true');end.style.setProperty('--end-color',row.querySelector('.index-thumb').style.background);row.append(end)}};
+const menuBefore12=menu;menu=function(){menuBefore12();const q=$('#menuR'),first=q.firstElementChild;for(const [id,label] of [['line','A  細橫線'],['square','B  小色塊'],['vertical','C  垂直線']]){const b=btn(label,()=>{const scroll=mode==='index'?a4.R.sc.scrollTop:indexScroll;ending12=id;close();switchMode('index',scroll)});b.setAttribute('aria-pressed',String(mode==='index'&&ending12===id));q.insertBefore(b,first)}first.remove()};
 switchMode('index',0);
 })();
 </script>
