@@ -241,6 +241,26 @@ const style15=document.createElement('style');style15.textContent="/* PAD15: han
 // PAD16: remove rejected initials; align the frame labels.
 document.title='PIN / Layout Pad — A4 16';
 const style16=document.createElement('style');style16.textContent=".frame.l{text-align:left}.frame.r{text-align:right}.index08 .index-title{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.index08 .index-row:hover .index-title,.index08 .index-row:focus-visible .index-title{text-decoration:underline;text-underline-offset:3px}";document.head.append(style16);
+// PAD17: selected text-only treatment after local A/B/C comparison.
+document.title='PIN / Layout Pad — A4 17';
+const style17=document.createElement('style');style17.textContent=`
+.index08 .index-title{font-weight:500;letter-spacing:.015em}
+.index08 .index-copy{grid-template-rows:32px 48px 16px}
+.index08 .index-date{display:flex;align-items:baseline;gap:12px;font:400 12.157895px/16px Arial,'Microsoft JhengHei',sans-serif;color:#626b64;transform:none;letter-spacing:0}
+.index08 .index-day{font:500 13.25px/16px Arial,sans-serif;font-variant-numeric:tabular-nums;letter-spacing:.025em;flex:none;color:#505a53}
+.index08 .index-topic{color:#727b72;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.index08 .index-topic::before{content:'·';margin-right:12px;color:#727b72}
+`;document.head.append(style17);
+function typography17(panel){
+ for(const row of panel.querySelectorAll('.index-row')){
+  const title=row.querySelector('.index-title'),date=row.querySelector('.index-date');
+  if(!title||!date)continue;
+  if(!date.querySelector('.index-day')){
+   const [day,...rest]=date.textContent.split('/'),d=document.createElement('span'),c=document.createElement('span');d.className='index-day';d.textContent=day.trim();c.className='index-topic';c.textContent=rest.join('/').trim();date.replaceChildren(d,c);
+  }
+ }
+}
+const paintBefore17=paintIndex;paintIndex=function(){paintBefore17();typography17(panel)};
 switchMode('index',0);
 })();
 </script>
