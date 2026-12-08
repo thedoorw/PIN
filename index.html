@@ -201,6 +201,43 @@ const styles13=el('style');styles13.textContent=`/* PAD 13: drafting grammar —
 .index08[data-ending=vertical] .index-end::before{content:'';position:absolute;right:0;top:0;width:8px;height:96px;box-sizing:border-box;border-top:1px solid currentColor;border-bottom:1px solid currentColor}
 `;document.head.append(styles13);
 const paintBefore13=paintIndex;paintIndex=function(){paintBefore13();for(const [i,row] of Array.from(panel.querySelectorAll('.index-row')).entries()){row.style.setProperty('--index-row-width',row.style.width);row.querySelector('.index-end').append(el('span','index-number',String(indexPage*capacity()+i+1).padStart(2,'0')))}};
+
+document.title='PIN / Layout Pad — A4 14';
+const css14=`
+.index08[data-ending=line] .index-row{width:var(--row14)!important;grid-template-columns:96px minmax(0,1fr);column-gap:16px}
+.index08 .index-title{display:flex;align-items:baseline;gap:8px}
+.index08 .index-title-text{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.index08 .index-initial{flex:none;width:16px;font:400 13px/24px ui-monospace,Consolas,monospace;color:#737c74;text-align:left;text-decoration:none}
+.index08 .index-date{color:#798078}
+.index08[data-ending=line] .index-end{position:absolute;width:32px;height:96px;color:#a3aba1;pointer-events:none;overflow:visible}
+.index08[data-ending=line] .index-end::after{bottom:0;width:32px;height:1px;background:currentColor}
+.index08[data-ending=line] .index-number{font:400 11px/16px ui-monospace,Consolas,monospace;color:#737c74;letter-spacing:.04em;bottom:4px}
+.index08 .index-row:hover .index-title,.index08 .index-row:focus-visible .index-title{text-decoration:none}
+.index08 .index-row:hover .index-title-text,.index08 .index-row:focus-visible .index-title-text{text-decoration:underline;text-underline-offset:3px}
+.index08 .index-row:hover .index-initial,.index08 .index-row:focus-visible .index-initial,.index08 .index-row:hover+.index-end,.index08 .index-row:focus-visible+.index-end,.index08 .index-row:hover+.index-end .index-number,.index08 .index-row:focus-visible+.index-end .index-number{color:var(--ink)}
+`;
+const style14=document.createElement('style');style14.textContent=css14;document.head.append(style14);
+const initials14={'日記':'D','設計筆記':'N','研究':'R','對話':'C'};
+function polish14(panel,frame){
+ const sheet=panel.querySelector('.index-sheet');if(!sheet)return;
+ const sr=sheet.getBoundingClientRect(),zoom=sr.width/640;if(!zoom)return;
+ const edge=(frame.getBoundingClientRect().right-sr.left)/zoom;
+ for(const row of sheet.querySelectorAll('.index-row')){
+  const end=row.querySelector('.index-end');if(!end)continue;
+  const left=parseFloat(getComputedStyle(row).left),base=parseFloat(row.style.getPropertyValue('--index-row-width'))||parseFloat(row.style.width)||608;
+  const markerLeft=edge-32;
+  const width=Math.min(base-16,markerLeft-16-left);
+  row.style.setProperty('--row14',Math.max(112,width)+'px');
+  end.style.left=markerLeft+'px';end.style.top=row.style.top;row.after(end);end.setAttribute('aria-hidden','true');
+  const title=row.querySelector('.index-title'),category=row.querySelector('.index-date').textContent.split('/').pop().trim(),content=title.textContent;
+  const initial=document.createElement('span');initial.className='index-initial';initial.textContent=initials14[category]||'·';initial.setAttribute('aria-hidden','true');
+  const text=document.createElement('span');text.className='index-title-text';text.textContent=content;title.replaceChildren(initial,text);
+ }
+}
+ending12='line';
+menu=menuBefore12;
+const paintBefore14=paintIndex;
+paintIndex=function(){paintBefore14();polish14(panel,$('[data-menu=R]'))};
 switchMode('index',0);
 })();
 </script>
