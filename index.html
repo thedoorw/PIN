@@ -264,6 +264,9 @@ const paintBefore17=paintIndex;paintIndex=function(){paintBefore17();typography1
 // PAD18: USER review typography refinements.
 document.title='PIN / Layout Pad — A4 18';
 const style18=document.createElement('style');style18.textContent="/* PAD18: grid-based bullet, split metadata, compact independent datum. */\n.index08 .index-copy{position:relative}\n.index08 .index-copy::before{content:'';position:absolute;left:-10px;top:10px;width:4px;height:4px;border-radius:50%;background:var(--ink);pointer-events:none}\n.index08 .index-title{letter-spacing:0}\n.index08 .index-date{display:flex;justify-content:space-between;align-items:baseline;gap:16px;transform:translateY(-1px);color:#4f7169}\n.index08 .index-topic{order:-1;color:#4f7169;font:400 12.157895px/16px Arial,'Microsoft JhengHei',sans-serif}\n.index08 .index-topic::before{content:none;margin:0}\n.index08 .index-day{margin-left:auto;text-align:right;font:400 11px/16px ui-monospace,Consolas,monospace;font-variant-numeric:tabular-nums;letter-spacing:.04em;color:#4f7169}\n.index08[data-ending=line] .index-end::after{width:16px}\n.index08[data-ending=line] .index-number{bottom:1px;font-variant-numeric:tabular-nums}\n";document.head.append(style18);
+// PAD19: USER requested text-grid inset and lower metadata alignment.
+document.title='PIN / Layout Pad — A4 19';
+const style19=document.createElement('style');style19.textContent="/* PAD19: inset bullet on the first text cell; metadata baselines at image bottom. */\n.index08 .index-copy::before{left:6px}\n.index08 .index-title{padding-left:16px}\n.index08 .index-row{overflow:visible}\n.index08 .index-date{transform:translateY(5px);overflow:visible}\n.index08[data-ending=line] .index-number{bottom:-5px}\n.index08[data-ending=line] .index-end::after{bottom:-2px}\n";document.head.append(style19);
 switchMode('index',0);
 })();
 </script>
