@@ -198,7 +198,7 @@ const styles13=el('style');styles13.textContent=`/* PAD 13: drafting grammar —
 .index08 .index-number{display:none;position:absolute;right:0;bottom:5px;font:400 12.157895px/16px Arial,sans-serif;font-variant-numeric:tabular-nums;letter-spacing:.02em;color:var(--muted);white-space:nowrap}
 .index08[data-ending=line] .index-number{display:block}
 .index08[data-ending=vertical] .index-end::after{width:1px;height:96px;right:0;bottom:0}
-.index08[data-ending=vertical] .index-end::before{content:'';position:absolute;right:0;top:0;width:8px;height:96px;background:linear-gradient(currentColor,currentColor) top right/8px 1px no-repeat,linear-gradient(currentColor,currentColor) bottom right/8px 1px no-repeat}
+.index08[data-ending=vertical] .index-end::before{content:'';position:absolute;right:0;top:0;width:8px;height:96px;box-sizing:border-box;border-top:1px solid currentColor;border-bottom:1px solid currentColor}
 `;document.head.append(styles13);
 const paintBefore13=paintIndex;paintIndex=function(){paintBefore13();for(const [i,row] of Array.from(panel.querySelectorAll('.index-row')).entries()){row.style.setProperty('--index-row-width',row.style.width);row.querySelector('.index-end').append(el('span','index-number',String(indexPage*capacity()+i+1).padStart(2,'0')))}};
 switchMode('index',0);
