@@ -268,9 +268,19 @@ const style18=document.createElement('style');style18.textContent="/* PAD18: gri
 document.title='PIN / Layout Pad — A4 19';
 const style19=document.createElement('style');style19.textContent="/* PAD19: inset bullet on the first text cell; metadata baselines at image bottom. */\n.index08 .index-copy::before{left:6px}\n.index08 .index-title{padding-left:16px}\n.index08 .index-row{overflow:visible}\n.index08 .index-date{transform:translateY(5px);overflow:visible}\n.index08[data-ending=line] .index-number{bottom:-5px}\n.index08[data-ending=line] .index-end::after{bottom:-2px}\n";document.head.append(style19);
 // PAD20: optical alignment and index footer.
-document.title='PIN / Layout Pad — A4 20';
+document.title='PIN / Layout Pad — A4 21';
 const style20=document.createElement('style');style20.textContent="/* PAD20: optical baseline correction and balanced footer. */\n.index08 .index-date{transform:translateY(2px)}\n.index08[data-ending=line] .index-number{bottom:-2px}\n.index08[data-ending=line] .index-end::after{bottom:0}\n";document.head.append(style20);
 switchMode('index',0);
 })();
 </script>
-</body></html>
+<style>
+.index08 .index-row{height:94px}
+.index08 .index-copy{height:94px;grid-template-rows:24px 54px 16px}
+.index08 .index-title{font-size:16.578947px;line-height:22px;align-self:start}
+.index08 .index-summary{height:48px;align-self:start}
+.index08 .index-date{transform:none;align-self:start;height:16px}
+.index08 .index-thumb{width:88px;height:88px;margin-top:3px}
+.index08 .index-copy::before{left:6px;top:6px}
+.index08[data-ending=line] .index-end{height:91px}
+.index08[data-ending=line] .index-number{bottom:-3px}
+</style></body></html>
