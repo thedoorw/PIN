@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; connect-src 'none'; font-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'"><title>LAB — Research Notebook / Draft 02</title>
+<style>
+*{box-sizing:border-box}html{color-scheme:light}body{margin:0;background:#e7e5df;color:#282a27;font:14px/1.6 system-ui,sans-serif}button,input,select,textarea{font:inherit;color:inherit}button,select{background:#f7f5ed;border:1px solid #b9b8af;padding:7px 11px;cursor:pointer;border-radius:2px}button:hover,button[aria-current=true]{background:#deded3}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid #577c77;outline-offset:2px}button:disabled{opacity:.4;cursor:default}a{color:inherit;text-underline-offset:3px}header{height:auto;min-height:60px;display:flex;align-items:center;gap:16px;padding:10px max(16px,calc((100vw - 1200px)/2));flex-wrap:wrap}header strong{letter-spacing:.14em;font-size:22px}header small{color:#73736c;white-space:nowrap}nav{display:flex;gap:4px;flex-wrap:wrap;margin-left:auto}nav button{font-size:12px}main{max-width:1200px;margin:0 auto;padding:0 12px 14px}.spread{display:grid;grid-template-columns:1fr 1fr;gap:8px}.spread[hidden]{display:none}.page{position:relative;min-width:0;min-height:min(780px,calc(100vh - 112px));background:#fbfaf5;box-shadow:0 2px 9px #24261e13;padding:32px 32px 48px;border:1px solid #cfcec4}.page::before{content:attr(data-leaf);display:block;font-size:10px;color:#77796e;letter-spacing:.16em;border-bottom:1px solid #aead9e;padding-bottom:8px;margin-bottom:20px}.page::after{content:attr(data-num);position:absolute;bottom:15px;right:32px;font-size:11px;color:#77796e}h1,h2,h3,p{margin:0 0 12px}h1{font-size:38px;line-height:1.08;font-weight:500;letter-spacing:-.055em}h2{font-size:24px;font-weight:500;line-height:1.2}h3{font-size:11px;letter-spacing:.12em;color:#66685e}p{max-width:65ch}.muted,small{color:#67695f}.rule{border-top:1px solid #c7c8bc;padding-top:12px;margin-top:16px}.catalog{display:grid;grid-template-columns:92px 1fr;gap:10px;border-bottom:1px solid #dddcd2;padding:8px 0}.catalog h3{margin:2px 0}.catalog div{display:flex;flex-wrap:wrap;gap:4px 12px}.catalog a,.catalog span{font-size:12px}.contents button{width:100%;text-align:left;border-width:0 0 1px;background:transparent;padding:12px 0}.contents button:hover{background:#eeeee5}details{border-bottom:1px solid #d7d6cc;padding:8px 0}summary{cursor:pointer;overflow-wrap:anywhere}code{font-size:10px;overflow-wrap:anywhere}.tool{margin-top:16px}label{display:block;margin:10px 0}input[type=range]{display:block;width:100%;accent-color:#536e68}input[type=color]{margin-left:12px;vertical-align:middle}input[type=file]{max-width:100%}.actions{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}.canvas{display:grid;place-items:center;background:#e7e5db;min-height:240px;padding:16px;overflow:hidden}.canvas svg,.canvas img{display:block;max-width:100%;width:auto;height:auto;max-height:min(57vh,500px);object-fit:contain;background:#fff;box-shadow:0 1px 5px #0002}.canvas img{image-rendering:auto}#preview svg{aspect-ratio:1123/1587}#generated svg{width:min(100%,340px);height:auto;max-height:min(57vh,500px)}.scene-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.scene-grid figure{margin:0;min-width:0}.scene-grid svg,.scene-grid img{width:100%;height:auto;background:#eee}.scene-grid figcaption{font-size:11px}.tag{font-size:10px;letter-spacing:.12em;color:#63726a}.cols{display:grid;grid-template-columns:1fr 1fr;gap:12px}.sample{display:block;max-width:100%;width:160px;max-height:230px;object-fit:contain;background:#fff}.fine{font-size:12px;color:#67695f}footer{display:flex;align-items:center;justify-content:space-between;margin:8px 0}dialog{width:min(800px,92vw);border:1px solid #aaa;background:#fbfaf5;max-height:85vh}dialog pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:11px;max-height:65vh;overflow:auto}dialog::backdrop{background:#2228}@media(max-width:740px){header{gap:8px;padding:10px 12px}header small{display:none}nav{margin-left:0;width:100%}.spread{grid-template-columns:1fr}.page{min-height:0;padding:24px 22px 48px}.canvas svg,.canvas img{max-height:65vh}.catalog{grid-template-columns:70px 1fr}.page::after{right:22px}.cols{grid-template-columns:1fr}.scene-grid{gap:4px}}@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
+</style></head><body>
+<header><strong>LAB</strong><small>Research notebook · Draft 02</small><nav aria-label="章節"></nav></header><main>
+<section class="spread" data-title="01 INDEX">
+<article class="page" data-leaf="INDEX / 研究筆記" data-num="01"><h1>Design<br>Research<br>Notebook.</h1><p class="muted">可操作的研究筆記。固定網格的方向保留，頁面依研究需求組合；這是獨立草稿，不替換原 LAB。</p><div class="contents"><button data-go="1">02　收藏與原碼</button><button data-go="2">03　場景構成 · 三種候選</button><button data-go="3">04　圖像幾何化 · 三種算法</button><button data-go="4">05　比較與研究紀錄</button></div><p class="rule fine">#7 既有資料、PR #17／#18 的固定原件；正式採用與公開發布未核准。</p></article>
+<article class="page" data-leaf="RESEARCH / 研究入口" data-num="02"><h2>研究資產</h2><p>27 個抽樣工具、14 組四分樹實驗、12 類技術初驗、21 種 POS 構成。</p><div id="coverGallery" class="scene-grid"></div><p class="rule"><a href="https://github.com/thedoorw/WEB-Design-Lab/issues/7" target="_blank" rel="noopener">#7 研究總案</a>　<a href="https://github.com/thedoorw/WEB-Design-Lab/pull/17" target="_blank" rel="noopener">PR #17</a>　<a href="https://github.com/thedoorw/WEB-Design-Lab/pull/18" target="_blank" rel="noopener">PR #18</a></p><p class="fine">封面圖為原 CORE 候選實際渲染，不是新創作。</p></article></section>
+<section class="spread" data-title="02 LIBRARY" hidden><article class="page" data-leaf="WEBSITE / 工具收藏" data-num="03"><h2>27 個研究入口</h2><p class="fine">歷史抽樣索引，不宣稱逐站實測；只在使用者點擊時開啟網站。各入口依既有研究紀錄。</p><section class="catalog"><h3>POSTER</h3><div><a href="https://morph.ogeny.app/new-typography/" target="_blank" rel="noopener noreferrer">Morphogeny</a><a href="https://aikizi.com/lab/poster-engine" target="_blank" rel="noopener noreferrer">Poster Engine</a><a href="https://poster-lab.romeroloconte.com/" target="_blank" rel="noopener noreferrer">Poster Lab</a><a href="https://atomtypelab.com/all-presets/" target="_blank" rel="noopener noreferrer">ATOM</a><a href="https://www.studiorotto.com/tools/" target="_blank" rel="noopener noreferrer">Studio Rotto</a></div></section><section class="catalog"><h3>GEOMETRY</h3><div><a href="https://www.fffuel.co/qqquad/" target="_blank" rel="noopener noreferrer">qqquad</a><a href="https://haikei.app/generators/" target="_blank" rel="noopener noreferrer">Haikei</a><a href="https://github.com/evoluteur/islamic-patterns" target="_blank" rel="noopener noreferrer">Islamic Patterns</a><a href="https://antlii.work/flake-tool" target="_blank" rel="noopener noreferrer">FLAKE</a><a href="https://www.moduly.art/en" target="_blank" rel="noopener noreferrer">Moduly</a></div></section><section class="catalog"><h3>PROCEDURAL</h3><div><a href="https://github.com/Jossifresben/flowshape" target="_blank" rel="noopener noreferrer">Flowshape</a><a href="https://graphite.rs/" target="_blank" rel="noopener noreferrer">Graphite</a><a href="https://nodebox.live/tutorial" target="_blank" rel="noopener noreferrer">NodeBox Live</a><a href="https://andrewandrade.ca/tech-edu-resources/design-fabrication/laser-cutting/index.html" target="_blank" rel="noopener noreferrer">Veccy</a><a href="https://p5js.org/" target="_blank" rel="noopener noreferrer">p5.js</a></div></section><section class="catalog"><h3>BRAND</h3><div><a href="https://tools.mockhaus.design/" target="_blank" rel="noopener noreferrer">Formwork</a><a href="https://iconicity.cc/" target="_blank" rel="noopener noreferrer">Iconicity</a><a href="https://node36.app/" target="_blank" rel="noopener noreferrer">NODE36</a></div></section><section class="catalog"><h3>LOGO</h3><div><a href="https://nitinmonga.in/tools/grid-logo-maker/" target="_blank" rel="noopener noreferrer">Grid Logo Maker</a><a href="https://creatorstoolbox.com/products/logolattice" target="_blank" rel="noopener noreferrer">Logo Lattice</a><a href="https://jdenticon.com/" target="_blank" rel="noopener noreferrer">Jdenticon</a></div></section><section class="catalog"><h3>PIXEL</h3><div><a href="https://github.com/RamyWafaa/pixel-lab" target="_blank" rel="noopener noreferrer">Pixel Lab</a><a href="https://www.samcodes.co.uk/project/geometrize-haxe-web/" target="_blank" rel="noopener noreferrer">Geometrize</a><a href="https://ondras.github.io/primitive.js/" target="_blank" rel="noopener noreferrer">Primitive.js</a></div></section><section class="catalog"><h3>FAVICON</h3><div><a href="https://juliusbrussee.github.io/logo-designer/" target="_blank" rel="noopener noreferrer">Logo Designer</a><a href="https://www.fluxcade.com/apps/block-designer" target="_blank" rel="noopener noreferrer">Block Designer</a><a href="https://pxicons.com/" target="_blank" rel="noopener noreferrer">pxicons</a></div></section><p class="fine"><a href="https://github.com/thedoorw/WEB-Design-Lab/issues/7#issuecomment-7511632912" target="_blank" rel="noopener">第一批原紀錄</a> · <a href="https://github.com/thedoorw/WEB-Design-Lab/issues/7#issuecomment-7577047147" target="_blank" rel="noopener">第二批原紀錄</a></p></article>
+<article class="page" data-leaf="SOURCE / 模組原件" data-num="04"><h2>原始碼與能力</h2><p>三個場景候選與三種圖像幾何算法，共用既有 CORE、SceneDocument 與匯出。</p><details><summary>core.js</summary><p>原件 blob <code>11c7643e72aa76ec81d51a151f9d7a269e5ec507</code></p><a href="https://github.com/thedoorw/WEB-Design-Lab/blob/3d9cb0ca2784c661d92495bba84ea3b132818506/research/case-studies/poster-engine-core/core.js" target="_blank" rel="noopener">固定原碼</a><button class="codeBtn" data-source="0">查看嵌入原碼</button></details><details><summary>19-vase-polygon-tone.js</summary><p>原件 blob <code>740a9fc3330451a7d854e6ab4a1fbf55c7d8651f</code></p><a href="https://github.com/thedoorw/WEB-Design-Lab/blob/3d9cb0ca2784c661d92495bba84ea3b132818506/research/case-studies/poster-engine-core/modules/19-vase-polygon-tone.js" target="_blank" rel="noopener">固定原碼</a><button class="codeBtn" data-source="1">查看嵌入原碼</button></details><details><summary>pos-lab-scene-data.js</summary><p>原件 blob <code>6cf46df98f3b7bcae8f86fdb70cb533394e5bdfb</code></p><a href="https://github.com/thedoorw/WEB-Design-Lab/blob/72438ce60c18364beb6ab224605aa38c09ae8af0/research/case-studies/pos-module-audit-20261210/pos-lab-scene-data.js" target="_blank" rel="noopener">固定原碼</a><button class="codeBtn" data-source="2">查看嵌入原碼</button></details><details><summary>pos-lab-template.js</summary><p>原件 blob <code>dd09fd098de31ebc4dbdf008c934c0de94b2e15f</code></p><a href="https://github.com/thedoorw/WEB-Design-Lab/blob/72438ce60c18364beb6ab224605aa38c09ae8af0/research/case-studies/pos-module-audit-20261210/pos-lab-template.js" target="_blank" rel="noopener">固定原碼</a><button class="codeBtn" data-source="3">查看嵌入原碼</button></details><details><summary>app.js</summary><p>原件 blob <code>c90134d8ce6ae868bcfb9df4f85ca72ca232af4b</code></p><a href="https://github.com/thedoorw/WEB-Design-Lab/blob/3d9cb0ca2784c661d92495bba84ea3b132818506/research/case-studies/poster-engine-core/app.js" target="_blank" rel="noopener">固定原碼</a><button class="codeBtn" data-source="4">查看嵌入原碼</button></details><details><summary>composition-core.mjs</summary><p>原件 blob <code>c3b6866e854b79261364ead7546f75299f968548</code></p><a href="https://github.com/thedoorw/WEB-Design-Lab/blob/72438ce60c18364beb6ab224605aa38c09ae8af0/research/case-studies/pos-module-audit-20261210/composition-core.mjs" target="_blank" rel="noopener">固定原碼</a><button class="codeBtn" data-source="5">查看嵌入原碼</button></details><p class="rule"><a href="https://github.com/thedoorw/WEB-Design-Lab/tree/main/research/case-studies/pos-geometrization-r3" target="_blank" rel="noopener">R3 四套開源原件</a><br><a href="https://github.com/thedoorw/WEB-Design-Lab/blob/main/research/case-studies/pos-module-audit-20261210/REVIEW.md" target="_blank" rel="noopener">12 類初驗報告</a></p><p class="fine">R3 及其餘初驗工具尚未接入此頁。研究候選授權狀態依原紀錄。</p></article></section>
+<section class="spread" data-title="03 SCENE" hidden><article class="page" data-leaf="EXPERIMENT / 場景參數" data-num="05"><h2>固定場景 · 構成</h2><p>沿用原 POS CORE/1 的候選模板。T14 四分樹、花瓶平衡與粗獷版，調整畫面中的位置、大小及底色。</p><label>模板 <select id="template"></select></label><label>預設 <select id="preset"></select></label><div id="fields"></div><div id="caps"></div><div class="actions"><button id="reset">重設</button><button id="svgOut">SVG</button><button id="pngOut">PNG</button><button id="recipeOut">Recipe</button><button id="recipeIn">匯入 Recipe</button><input id="recipeFile" type="file" accept=".json,application/json" hidden></div><p id="status" role="status" class="fine"></p><p class="rule fine">花瓶原始圖像：<a href="https://commons.wikimedia.org/wiki/File:Vase_MET_186648.jpg" target="_blank" rel="noopener">MET CC0 原件</a>。這裡操作已提取的固定場景，非即時重新做前景辨識。</p></article><article class="page" data-leaf="RESULT / 即時畫面" data-num="06"><h2>場景結果</h2><div class="canvas" id="preview"></div></article></section>
+<section class="spread" data-title="04 GEOMETRY" hidden><article class="page" data-leaf="EXPERIMENT / 圖像重構" data-num="07"><h2>圖像 → 幾何</h2><p>原 PR #17 composition-core。可試本機圖片；預設素材為花瓶候選 SVG 的離線點陣化，不是原始照片。</p><div class="cols"><div><img id="inputPreview" class="sample" alt="本次輸入素材"><label>本機圖像 <input id="photo" type="file" accept="image/png,image/jpeg,image/webp"></label><button id="fixture">恢復內建素材</button></div><div><label>算法 <select id="mode"><option value="primitive">基本形重構</option><option value="silhouette">輪廓行段</option><option value="pixel">像素格塊</option></select></label><label>形狀數 <output id="countVal">40</output><input id="count" type="range" min="5" max="80" value="40"></label><label>格塊尺寸 <output id="cellVal">8</output><input id="cell" type="range" min="2" max="18" value="8"></label><label>seed <input id="seed" type="number" min="0" max="999999" value="42"></label><button id="run">執行</button></div></div><p class="fine" id="gStatus" role="status">準備素材</p><p class="rule fine">最大工作尺寸 144px；本機圖片的 alpha 為遮罩，未接 OpenCV 前景選取。執行時不外傳。形狀數與格塊各依算法生效。</p></article><article class="page" data-leaf="RESULT / 新運算成果" data-num="08"><h2>即時重構</h2><div class="canvas" id="generated"></div><div class="actions"><button id="gSvg" disabled>SVG</button><button id="gPng" disabled>PNG</button><button id="gRecipe" disabled>參數＋素材 JSON</button></div><p class="fine">獨立候選操作層；JSON 保存參數與實際輸入像素供研究重跑，未接正式 Recipe 匯入。</p></article></section>
+<section class="spread" data-title="05 COMPARE" hidden><article class="page" data-leaf="COMPARE / 實驗對照" data-num="09"><h2>同場景 · 不同構成</h2><div id="comparison" class="scene-grid"></div><p class="rule">既有 T14、平衡、粗獷三件候選原預設。</p><p class="fine">右兩件為同一灰階物件。輪廓色階的運算尚未做成可即時修改的瀏覽器算法。</p></article><article class="page" data-leaf="NOTE / 研究紀錄" data-num="10"><h2>研究與限制</h2><p>模組負責能力；模板負責呈現；頁面負責研究內容。雙頁容器不限定功能。此次實驗使用原 PR #17／#18 的程式及固定場景，不合併 PR。</p><p class="rule"><a href="https://github.com/thedoorw/WEB-Design-Lab/issues/7#issuecomment-7616055566" target="_blank" rel="noopener">實物幾何化七階段總計畫</a><br><a href="https://github.com/thedoorw/WEB-Design-Lab/issues/7#issuecomment-7617916589" target="_blank" rel="noopener">花瓶研究過程與反例</a><br><a href="https://raw.githack.com/thedoorw/PIN/89ececb0c8db8a65f00aac8edd79772953e559c5/preview/poster-engine-core/gallery/index.html" target="_blank" rel="noopener">POS 21 TYPE 作品總覽</a></p><p class="fine">未接入：12 類完整工具、局部鎖、彩色及多物件美感驗收、完整母網格量測、跨瀏覽器、正式 POS 回歸。此頁僅研究用。</p></article></section>
+<footer><button id="prev" aria-label="上一組雙頁">←</button><span id="folio"></span><button id="next" aria-label="下一組雙頁">→</button></footer></main>
+<dialog id="codeDialog"><button id="closeCode">關閉</button><pre id="codeText"></pre></dialog>
+<script>// POSTER CORE/1 — registry, validation, shared SVG and recipe/export contract.
+'use strict';
+const CORE=(()=>{
+const W=1123,H=1587,FONT='Inter Display, Arial, sans-serif',NS='http://www.w3.org/2000/svg';
+const ctx=document.createElement('canvas').getContext('2d');
+function create(tag,attrs,parent){const e=document.createElementNS(NS,tag);Object.entries(attrs).forEach(([k,v])=>e.setAttribute(k,v));if(parent)parent.append(e);return e;}
+function linesFor(text,w,size,weight,tracking){ctx.font=weight+' '+size+'px '+FONT;ctx.letterSpacing=(tracking*size/1000)+'px';const lines=[];for(const p of text.split('\n')){let line='';for(const word of p.split(/ +/)){const next=line?line+' '+word:word;if(line&&ctx.measureText(next).width>w){lines.push(line);line=word;}else line=next;}lines.push(line);}return lines;}
+function type(parent,text,x,y,w,h,desired,weight,tracking,lh,color){let size=desired,lines;for(;size>=6;size-=1){lines=linesFor(text,w,size,weight,tracking);if(lines.length*size*lh<=h+1&&lines.every(t=>ctx.measureText(t).width<=w+1))break;}size=Math.max(6,size);lines=linesFor(text,w,size,weight,tracking);const m=ctx.measureText('Mg'),a=m.fontBoundingBoxAscent??size*.8,d=m.fontBoundingBoxDescent??size*.2,baseline=(size*lh-a-d)/2+a;const t=create('text',{'font-family':FONT,'font-size':size,'font-weight':weight,'letter-spacing':tracking*size/1000,fill:color,'data-requested-size':desired},parent);lines.forEach((line,i)=>{create('tspan',{x,y:y+baseline+i*size*lh},t).textContent=line;});return size;}
+
+const templates=new Map(),capabilities=new Map(),fieldTypes=new Map(),services=new Map();
+function registerField(kind,handler){if(fieldTypes.has(kind)||['text','number','color'].includes(kind)||typeof handler.validate!=='function'||typeof handler.mount!=='function')throw Error('field registration');fieldTypes.set(kind,Object.freeze(handler));}
+function registerService(id,value){if(services.has(id))throw Error('service registration');services.set(id,value);}
+function service(id){if(!services.has(id))throw Error('unknown service');return services.get(id);}
+const field={text:(label,max)=>({label,kind:'text',max}),number:(label,min,max,step)=>({label,kind:'number',min,max,step}),color:label=>({label,kind:'color'}),custom:(kind,label,options={})=>({kind,label,...options})};
+function validate(t,p){if(!p||typeof p!=='object'||Array.isArray(p))throw Error('parameters');if(Object.keys(p).length!==Object.keys(t.fields).length)throw Error('parameter count');const result={};for(const [k,f] of Object.entries(t.fields)){const v=p[k];if(f.kind==='text'){if(typeof v!=='string'||v.length>f.max)throw Error(k);}else if(f.kind==='color'){if(typeof v!=='string'||!/^#[0-9a-f]{6}$/i.test(v))throw Error(k);}else if(fieldTypes.has(f.kind)){result[k]=fieldTypes.get(f.kind).validate(v,f);continue;}else if(!Number.isFinite(v)||v<f.min||v>f.max||Math.abs((v-f.min)/f.step-Math.round((v-f.min)/f.step))>1e-8)throw Error(k);result[k]=v;}return result;}
+function register(t){if(!t.id||templates.has(t.id)||typeof t.render!=='function')throw Error('template registration');t.defaults=validate(t,t.defaults);templates.set(t.id,Object.freeze(t));}
+function registerCapability(c){if(!c.id||capabilities.has(c.id)||typeof c.mount!=='function')throw Error('capability registration');capabilities.set(c.id,Object.freeze(c));}
+function get(id){const t=templates.get(id);if(!t)throw Error('unknown template');return t;}
+function recipe(id,p){return {schema:'POSTER-RECIPE/1',template:id,parameters:validate(get(id),p)};}
+function parse(s){if(s.length>3000000)throw Error('Recipe too large');const r=JSON.parse(s);if(r.schema!=='POSTER-RECIPE/1')throw Error('schema');return recipe(r.template,r.parameters);}
+async function verify(r){for(const [k,f] of Object.entries(get(r.template).fields)){const h=fieldTypes.get(f.kind);if(h?.verify)await h.verify(r.parameters[k],f);}return r;}
+function canvas(p){const s=create('svg',{xmlns:NS,viewBox:'0 0 1123 1587',width:W,height:H,style:'overflow:hidden'});create('rect',{width:W,height:H,fill:p.paper},s);return s;}
+function svg(r){return new XMLSerializer().serializeToString(get(r.template).render(validate(get(r.template),r.parameters)));}
+function save(blob,name){const u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),1000);}
+async function png(s){const u=URL.createObjectURL(new Blob([s],{type:'image/svg+xml;charset=utf-8'}));try{const im=new Image();im.src=u;await im.decode();const c=document.createElement('canvas');c.width=im.naturalWidth;c.height=im.naturalHeight;if(c.width<1||c.height<1||c.width*c.height>4000000)throw Error('PNG dimensions');c.getContext('2d').drawImage(im,0,0);const b=await new Promise(resolve=>c.toBlob(resolve,'image/png'));if(!b)throw Error('PNG');return b;}finally{URL.revokeObjectURL(u);}}
+return Object.freeze({W,H,NS,FONT,field,create,type,canvas,register,registerCapability,registerField,registerService,service,fieldType:k=>fieldTypes.get(k),verify,get,list:()=>[...templates.values()],capabilities:()=>[...capabilities.values()],recipe,parse,svg,save,png});})();
+</script>
+<script>// POS LAB geometry candidate: MET 46.140.656 CC0 vase photograph.
+// Source: https://commons.wikimedia.org/wiki/File:Vase_MET_186648.jpg
+// 500px source SHA-256: 1f00bf7d585a6d651b2dc17eaa169b6dce87523194411aeaf9f700a65e016077
+// Geometry derived from corrected mask, 192x288; candidate pending visual adoption.
+const LAB_VASE_SCENES = {"balanced":{"width":192,"height":288,"maskPaths":["M67,12L60,17L58,26L60,81L65,107L76,132L75,137L82,146L88,161L89,187L83,214L90,227L90,233L84,240L71,247L69,253L62,259L58,259L55,264L60,271L68,275L85,279L113,279L136,272L139,261L132,258L123,246L113,242L105,231L112,212L105,188L105,158L115,138L113,135L122,113L126,94L127,21L121,11L116,12L110,22L99,11L90,11L78,21L72,13Z"],"shapes":[{"kind":"rect","x":0,"y":0,"w":192,"h":288,"rgb":[179,179,179]},{"kind":"path","d":"M71,14L62,18L64,26L62,31L64,33L67,22L71,30L76,23Z","rgb":[136,136,136]},{"kind":"path","d":"M89,12L81,20L75,51L81,66L83,63L82,41L86,41L93,49L90,59L97,53L96,61L92,65L86,66L87,69L93,69L95,63L98,64L97,70L93,73L93,80L100,96L98,110L94,112L92,110L93,104L84,96L88,94L80,72L75,70L73,77L69,73L68,51L70,48L61,43L59,49L62,68L60,78L64,102L68,107L71,121L80,136L89,168L95,176L95,180L90,183L88,199L83,208L83,213L91,227L91,234L76,245L70,253L57,260L56,265L63,272L79,277L112,278L132,273L138,266L138,262L128,256L120,245L111,241L104,231L110,207L105,194L101,157L105,154L104,149L112,141L111,135L122,108L123,100L114,109L110,109L109,106L113,104L112,100L116,100L123,84L126,69L126,44L121,39L115,46L112,42L111,30L113,28L117,35L122,24L125,28L125,18L117,12L109,22L97,12Z","rgb":[136,136,136]},{"kind":"path","d":"M97,257L100,248L104,256L109,254L115,256L107,260L99,260Z","rgb":[136,136,136]},{"kind":"path","d":"M93,237L97,236L99,239L95,242Z","rgb":[136,136,136]},{"kind":"path","d":"M103,205L104,209L101,207Z","rgb":[136,136,136]},{"kind":"path","d":"M95,198L100,202L101,208L99,210L94,206Z","rgb":[136,136,136]},{"kind":"path","d":"M87,135L90,137L88,140L85,138Z","rgb":[136,136,136]},{"kind":"path","d":"M90,137L93,134L103,136L101,140L95,141Z","rgb":[136,136,136]},{"kind":"path","d":"M116,48L125,54L125,58L119,66L111,71L109,69L113,60L113,51Z","rgb":[136,136,136]},{"kind":"path","d":"M100,21L109,33L107,39L104,39L100,34L93,34L93,26Z","rgb":[136,136,136]},{"kind":"path","d":"M97,16L98,18L93,24L91,19L93,16Z","rgb":[136,136,136]},{"kind":"path","d":"M85,207L84,213L95,229L93,233L98,235L101,241L94,243L87,239L75,248L71,257L69,254L60,260L58,265L61,269L83,277L115,277L134,271L137,262L124,255L122,258L99,262L96,259L97,247L102,246L106,254L108,247L112,252L119,247L104,236L102,229L104,218L109,211L97,213L94,209Z","rgb":[96,96,96]},{"kind":"path","d":"M76,72L82,88L85,89Z","rgb":[96,96,96]},{"kind":"path","d":"M63,48L64,61L66,62L66,50Z","rgb":[96,96,96]},{"kind":"path","d":"M120,41L120,45L125,47Z","rgb":[96,96,96]},{"kind":"path","d":"M110,33L108,40L104,40L99,35L90,40L90,43L99,50L99,68L94,78L101,95L100,113L103,121L99,120L95,125L90,123L93,116L87,111L88,103L76,90L66,68L64,67L64,74L61,75L65,101L68,100L67,91L70,87L72,119L81,136L88,163L97,178L91,184L90,194L97,193L101,199L104,197L102,162L96,152L103,154L104,151L98,145L107,146L111,141L109,135L121,108L121,103L116,109L110,110L106,105L106,95L112,97L109,93L118,86L118,81L122,78L125,68L125,60L120,67L112,72L107,70L112,58Z","rgb":[96,96,96]},{"kind":"path","d":"M84,136L89,134L88,128L90,127L96,134L102,134L104,139L88,142Z","rgb":[96,96,96]},{"kind":"path","d":"M116,74L114,81L111,82L109,78Z","rgb":[96,96,96]},{"kind":"path","d":"M71,16L72,28L75,21Z","rgb":[96,96,96]},{"kind":"path","d":"M119,13L115,14L110,22L104,21L109,31L113,26L116,30L119,29L121,22Z","rgb":[96,96,96]},{"kind":"path","d":"M95,13L89,13L84,17L81,26L82,39L86,33L91,33L89,19Z","rgb":[96,96,96]},{"kind":"path","d":"M60,266L63,270L68,270L71,273L91,277L96,275L98,270L102,276L107,276L109,272L113,276L119,275L123,269L125,272L132,271L137,264L129,258L126,258L125,261L98,263L90,249L95,245L87,242L76,250L75,256L67,266L63,263L68,256L63,258Z","rgb":[48,48,48]},{"kind":"path","d":"M84,266L87,268L85,271L82,268Z","rgb":[48,48,48]},{"kind":"path","d":"M99,233L102,236L102,233Z","rgb":[48,48,48]},{"kind":"path","d":"M85,210L85,213L91,217L93,224L98,222L102,224L102,221L98,221L92,216L93,212Z","rgb":[48,48,48]},{"kind":"path","d":"M83,140L89,163L99,180L92,186L91,191L96,186L102,191L102,173L96,167L101,163L92,149L94,146L97,148L97,146L92,142L87,143Z","rgb":[48,48,48]},{"kind":"path","d":"M97,130L106,136L105,140L111,139L106,135L111,131Z","rgb":[48,48,48]},{"kind":"path","d":"M81,100L81,111L85,125L88,115Z","rgb":[48,48,48]},{"kind":"path","d":"M68,77L73,89L75,119L79,132L83,135L77,113L73,83Z","rgb":[48,48,48]},{"kind":"path","d":"M124,64L115,71L122,71Z","rgb":[48,48,48]},{"kind":"path","d":"M98,36L97,42L101,42L107,47L105,51L100,51L100,68L97,75L98,87L102,94L101,112L106,120L111,121L117,115L119,108L110,111L105,107L102,84L105,83L111,90L117,85L118,77L113,83L107,80L109,74L105,81L100,78L102,68L110,62L111,47Z","rgb":[48,48,48]},{"kind":"path","d":"M105,23L109,29L112,23Z","rgb":[48,48,48]},{"kind":"path","d":"M89,15L84,20L83,30L89,26Z","rgb":[48,48,48]},{"kind":"path","d":"M116,14L114,24L118,28L120,15Z","rgb":[48,48,48]}]},"bold":{"width":192,"height":288,"maskPaths":["M67,12L58,26L60,81L75,137L88,161L89,187L83,214L90,233L55,264L68,275L113,279L136,272L139,265L105,231L112,212L105,188L105,158L126,94L127,21L121,11L110,22L99,11L90,11L78,21Z"],"shapes":[{"kind":"rect","x":0,"y":0,"w":192,"h":288,"rgb":[179,179,179]},{"kind":"path","d":"M75,71L81,89L87,93L80,73Z","rgb":[96,96,96]},{"kind":"path","d":"M120,40L116,47L125,52L126,45Z","rgb":[96,96,96]},{"kind":"path","d":"M69,15L73,29L76,22Z","rgb":[96,96,96]},{"kind":"path","d":"M90,12L82,19L76,52L82,63L80,42L89,35L88,43L94,50L91,57L98,53L93,79L100,94L99,109L93,113L68,72L65,46L60,45L64,101L96,179L90,184L89,198L95,195L106,209L98,211L93,203L86,203L83,212L92,233L56,263L71,275L117,277L133,272L138,263L105,235L103,228L110,210L99,156L105,154L103,148L112,140L122,100L112,110L108,106L116,97L111,93L122,84L126,57L112,71L109,68L114,48L111,29L117,33L125,20L120,13L110,22L99,16L96,24L101,20L109,32L104,39L92,35L90,19L97,13Z","rgb":[96,96,96]},{"kind":"path","d":"M97,259L100,247L104,255L118,255Z","rgb":[96,96,96]},{"kind":"path","d":"M94,235L99,237L96,242Z","rgb":[96,96,96]},{"kind":"path","d":"M85,136L100,134L103,139L88,141Z","rgb":[96,96,96]},{"kind":"path","d":"M59,264L64,271L85,277L117,276L133,271L137,265L127,257L99,263L93,253L99,244L89,241L75,250L67,265L68,255Z","rgb":[48,48,48]},{"kind":"path","d":"M98,232L104,240L103,232Z","rgb":[48,48,48]},{"kind":"path","d":"M84,210L94,226L103,224L94,211Z","rgb":[48,48,48]},{"kind":"path","d":"M66,74L75,121L98,178L90,191L97,187L102,197L102,164L93,149L103,152L96,143L83,138L89,116Z","rgb":[48,48,48]},{"kind":"path","d":"M125,62L114,71L122,72Z","rgb":[48,48,48]},{"kind":"path","d":"M97,36L91,42L102,44L96,76L100,111L106,122L102,129L93,128L105,136L100,142L107,145L112,131L107,122L117,116L120,106L113,111L106,107L104,86L114,89L120,76L112,83L109,73L101,78L111,60L111,46Z","rgb":[48,48,48]},{"kind":"path","d":"M119,14L113,22L105,22L108,29L113,25L118,29Z","rgb":[48,48,48]},{"kind":"path","d":"M91,14L85,17L82,32L89,27Z","rgb":[48,48,48]}]}};
+// Candidate adapter loaded after POS CORE and before templates. No UI changes.
+(()=>{
+  'use strict';
+  function mount(scene, parent, box, mask) {
+    if (!scene || !Number.isInteger(scene.width) || !Number.isInteger(scene.height) || scene.width < 1 || scene.height < 1 || !Array.isArray(scene.shapes)) throw Error('scene');
+    if (!box || [box.x,box.y,box.width,box.height].some(v=>!Number.isFinite(v)) || box.width <= 0 || box.height <= 0) throw Error('box');
+    if (mask && mask.length !== scene.width * scene.height) throw Error('mask');
+    if(mask && scene.maskPaths)throw Error('ambiguous mask');
+    const {create}=CORE, sx=box.width/scene.width, sy=box.height/scene.height;
+    const root=parent.ownerSVGElement||parent, serial=(mount.ids.get(root)||0)+1;
+    mount.ids.set(root,serial);
+    const group=create('g',{transform:`translate(${box.x} ${box.y}) scale(${sx} ${sy})`},parent);
+    let target=group;
+    if(scene.maskPaths){
+      if(!Array.isArray(scene.maskPaths)||!scene.maskPaths.length)throw Error('maskPaths');
+      const defs=create('defs',{},group),id='pos-scene-clip-'+serial,clip=create('clipPath',{id},defs);
+      for(const d of scene.maskPaths){
+        if(typeof d!=='string'||d.length>10000||!/^[MLZmlz0-9.,\s-]+$/.test(d))throw Error('mask path');
+        create('path',{d},clip);
+      }
+      target=create('g',{'clip-path':`url(#${id})`},group);
+    }
+    if(mask){
+      const defs=create('defs',{},group), id='pos-scene-mask-'+serial, m=create('mask',{id,maskUnits:'userSpaceOnUse'},defs);
+      create('rect',{width:scene.width,height:scene.height,fill:'black'},m);
+      for(let y=0;y<scene.height;y++)for(let x=0;x<scene.width;){
+        if(!mask[y*scene.width+x]){x++;continue;}
+        let end=x+1;while(end<scene.width&&mask[y*scene.width+end])end++;
+        create('rect',{x,y,width:end-x,height:1,fill:'white'},m);x=end;
+      }
+      target=create('g',{mask:`url(#${id})`},group);
+    }
+    for(const shape of scene.shapes){
+      if(!shape || !['rect','circle','triangle','path'].includes(shape.kind) || !Array.isArray(shape.rgb) || shape.rgb.length!==3 || shape.rgb.some(v=>!Number.isInteger(v)||v<0||v>255))throw Error('shape');
+      const fill=`rgb(${shape.rgb.join(' ')})`;
+      if(shape.kind==='rect'){
+        if([shape.x,shape.y,shape.w,shape.h].some(v=>!Number.isFinite(v))||shape.w<=0||shape.h<=0)throw Error('rect');
+        create('rect',{x:shape.x,y:shape.y,width:shape.w,height:shape.h,fill},target);
+      }else if(shape.kind==='circle'){
+        if([shape.x,shape.y,shape.r].some(v=>!Number.isFinite(v))||shape.r<=0)throw Error('circle');
+        create('circle',{cx:shape.x,cy:shape.y,r:shape.r,fill},target);
+      }else if(shape.kind==='path'){
+        if(typeof shape.d!=='string'||shape.d.length>10000||!/^\s*[MLAZmlaz0-9.,\s-]+\s*$/.test(shape.d))throw Error('path');
+        create('path',{d:shape.d,fill,'fill-rule':'evenodd'},target);
+      }else{
+        if(!Array.isArray(shape.points)||shape.points.length!==3||shape.points.some(p=>!Array.isArray(p)||p.length!==2||p.some(v=>!Number.isFinite(v))))throw Error('triangle');
+        create('polygon',{points:shape.points.map(p=>p.join(',')).join(' '),fill},target);
+      }
+    }
+    return group;
+  }
+  mount.ids=new WeakMap();
+  CORE.registerService('geometric-scene',Object.freeze({mount}));
+})();
+// LAB candidate: corrected vase as editable SVG paths in the POS template registry.
+(()=>{
+  const f=CORE.field;
+  for(const style of ['balanced','bold']){
+    const scene=LAB_VASE_SCENES[style];
+    CORE.register({id:`lab-vase-${style}`,name:`LAB Vase / ${style}`,defaults:{paper:'#f5f5f5',x:285,y:110,width:550},
+      fields:{paper:f.color('底色'),x:f.number('水平位置',0,500,5),y:f.number('垂直位置',0,400,5),width:f.number('圖形寬度',300,850,10)},
+      render(p){
+        const svg=CORE.canvas(p);
+        CORE.service('geometric-scene').mount(scene,svg,{x:p.x,y:p.y,width:p.width,height:p.width*scene.height/scene.width});
+        return svg;
+      }
+    });
+  }
+})();
+</script>
+<script>const LAB_T14_SCENE={"width":40,"height":60,"shapes":[{"kind":"circle","x":10,"y":10,"r":9.75,"rgb":[36,63,73]},{"kind":"path","d":"M 30.25 9.75 L 39.75 9.75 L 39.75 0.25 Z","rgb":[214,91,69]},{"kind":"path","d":"M 20.25 9.75 L 29.75 9.75 L 29.75 0.25 Z","rgb":[214,91,69]},{"kind":"path","d":"M 25.25 14.75 L 29.75 14.75 L 29.75 10.25 Z","rgb":[233,182,74]},{"kind":"path","d":"M 20.25 14.75 A 4.5 4.5 0 0 1 24.75 10.25 L 24.75 14.75 Z","rgb":[233,182,74]},{"kind":"rect","x":20.25,"y":15.25,"w":4.5,"h":4.5,"rgb":[233,182,74]},{"kind":"circle","x":35,"y":15,"r":4.75,"rgb":[214,91,69]},{"kind":"path","d":"M 15.25 24.75 A 4.5 4.5 0 0 1 19.75 20.25 L 19.75 24.75 Z","rgb":[233,182,74]},{"kind":"path","d":"M 10.25 24.75 A 4.5 4.5 0 0 1 14.75 20.25 L 14.75 24.75 Z","rgb":[233,182,74]},{"kind":"path","d":"M 15.25 29.75 L 19.75 29.75 L 19.75 25.25 Z","rgb":[233,182,74]},{"kind":"path","d":"M 0.25 29.75 L 9.75 29.75 L 9.75 20.25 Z","rgb":[214,91,69]},{"kind":"rect","x":0.25,"y":30.25,"w":9.5,"h":9.5,"rgb":[214,91,69]},{"kind":"rect","x":35.25,"y":20.25,"w":4.5,"h":4.5,"rgb":[233,182,74]},{"kind":"path","d":"M 30.25 24.75 L 34.75 24.75 L 34.75 20.25 Z","rgb":[233,182,74]},{"kind":"path","d":"M 30.25 29.75 L 34.75 29.75 L 34.75 25.25 Z","rgb":[233,182,74]},{"kind":"path","d":"M 25.25 24.75 L 29.75 24.75 L 29.75 20.25 Z","rgb":[233,182,74]},{"kind":"path","d":"M 20.25 24.75 L 24.75 24.75 L 24.75 20.25 Z","rgb":[233,182,74]},{"kind":"rect","x":20.25,"y":25.25,"w":4.5,"h":4.5,"rgb":[233,182,74]},{"kind":"path","d":"M 25.25 29.75 L 29.75 29.75 L 29.75 25.25 Z","rgb":[233,182,74]},{"kind":"path","d":"M 20.25 39.75 A 9.5 9.5 0 0 1 29.75 30.25 L 29.75 39.75 Z","rgb":[214,91,69]},{"kind":"circle","x":35,"y":35,"r":4.75,"rgb":[214,91,69]},{"kind":"path","d":"M 0.25 59.75 L 19.75 59.75 L 19.75 40.25 Z","rgb":[36,63,73]},{"kind":"path","d":"M 30.25 49.75 A 9.5 9.5 0 0 1 39.75 40.25 L 39.75 49.75 Z","rgb":[214,91,69]},{"kind":"circle","x":25,"y":45,"r":4.75,"rgb":[214,91,69]},{"kind":"circle","x":25,"y":55,"r":4.75,"rgb":[214,91,69]},{"kind":"circle","x":35,"y":55,"r":4.75,"rgb":[214,91,69]}]};
+</script>
+<script>// Isolated POS CORE integration candidate: LAB T14 scene as editable poster geometry.
+(()=>{
+  const f=CORE.field;
+  const defaults={paper:'#f4eee2',x:90,y:60,width:940};
+  CORE.register({id:'lab-geometry-candidate',name:'LAB Geometry / T14',defaults,
+    fields:{paper:f.color('底色'),x:f.number('水平位置',0,250,10),y:f.number('垂直位置',0,300,10),width:f.number('圖形寬度',400,1000,10)},
+    render(p){
+      const svg=CORE.canvas(p);
+      CORE.service('geometric-scene').mount(LAB_T14_SCENE,svg,{x:p.x,y:p.y,width:p.width,height:p.width*LAB_T14_SCENE.height/LAB_T14_SCENE.width});
+      return svg;
+    }
+  });
+})();
+</script>
+<script>// Generic UI; no template-specific branch. New modules register before mount.
+(()=>{const $=id=>document.getElementById(id);let current,epoch=0;const status=t=>$('status').textContent=t;function render(){current=CORE.recipe(current.template,current.parameters);$('preview').innerHTML=CORE.svg(current);const a=$('preview').firstElementChild,w=Number(a.getAttribute('width')),h=Number(a.getAttribute('height'));$('preview').style.setProperty('--aspect',w/h);status((current.parameters.format??'A3')+' · '+w+' × '+h+' · '+CORE.get(current.template).name);}function apply(r){const rev=++epoch;current=CORE.recipe(r.template,r.parameters);$('template').value=r.template;const t=CORE.get(r.template);const presets=t.presets??[t.defaults];$('preset').replaceChildren(new Option('目前參數','custom'));presets.forEach((p,i)=>$('preset').add(new Option(i===0?'模板預設':'變體 '+i,String(i))));const match=presets.findIndex(p=>JSON.stringify(p)===JSON.stringify(r.parameters));$('preset').value=match<0?'custom':String(match);$('fields').replaceChildren();for(const [k,f] of Object.entries(t.fields)){const label=document.createElement('label');label.textContent=f.label;const ext=CORE.fieldType(f.kind);if(ext){label.append(ext.mount({id:k,value:r.parameters[k],field:f,status:t=>{if(rev===epoch)status(t);},change:v=>{if(rev!==epoch)return;apply(CORE.recipe(current.template,{...current.parameters,[k]:v}));}}));$('fields').append(label);continue;}const el=document.createElement(f.kind==='text'?'textarea':'input');el.id=k;if(f.kind==='text'){el.rows=2;el.maxLength=f.max;}else if(f.kind==='color')el.type='color';else{el.type='range';el.min=f.min;el.max=f.max;el.step=f.step;}el.value=r.parameters[k];el.oninput=()=>{current.parameters[k]=f.kind==='number'?Number(el.value):el.value;$('preset').value='custom';render();};label.append(el);$('fields').append(label);}render();}
+for(const t of CORE.list()){$('template').add(new Option(t.name,t.id));}$('template').onchange=()=>{const t=CORE.get($('template').value);apply(CORE.recipe(t.id,t.defaults));};$('preset').onchange=()=>{const t=CORE.get(current.template),i=$('preset').value;if(i!=='custom')apply(CORE.recipe(t.id,(t.presets??[t.defaults])[Number(i)]));};$('reset').onclick=()=>{const t=CORE.get(current.template);apply(CORE.recipe(t.id,t.defaults));};$('svgOut').onclick=()=>CORE.save(new Blob([CORE.svg(current)],{type:'image/svg+xml'}),current.template+'.svg');$('recipeOut').onclick=()=>CORE.save(new Blob([JSON.stringify(current,null,2)],{type:'application/json'}),current.template+'.json');$('recipeIn').onclick=()=>$('recipeFile').click();$('recipeFile').onchange=async()=>{const f=$('recipeFile').files[0];try{if(!f)return;if(f.size>3000000)throw Error('Recipe too large');const r=await CORE.verify(CORE.parse(await f.text()));apply(r);status('Recipe 已載入');}catch(e){status('Recipe 載入失敗：'+e.message);}finally{$('recipeFile').value='';}};$('pngOut').onclick=async()=>{const b=$('pngOut');b.disabled=true;try{const s=CORE.svg(current),name=current.template+'.png';CORE.save(await CORE.png(s),name);status('PNG 已產生');}catch(e){status('PNG 輸出失敗：'+e.message);}finally{b.disabled=false;}};
+const api={current:()=>structuredClone(current),patch:p=>apply(CORE.recipe(current.template,{...current.parameters,...p})),status};for(const c of CORE.capabilities()){const host=document.createElement('div');host.className='cap';$('caps').append(host);c.mount(api,host);}const t=CORE.list()[0];apply(CORE.recipe(t.id,t.defaults));})();
+</script>
+<script>
+(()=>{const q=s=>document.querySelector(s),pages=[...document.querySelectorAll('.spread')],nav=q('nav');let active=0;function go(i){active=Math.max(0,Math.min(pages.length-1,i));pages.forEach((p,j)=>p.hidden=j!==active);[...nav.children].forEach((b,j)=>b.setAttribute('aria-current',String(j===active)));q('#folio').textContent=String(active*2+1).padStart(2,'0')+' / '+String(active*2+2).padStart(2,'0')+' — '+pages.length*2;q('#prev').disabled=active===0;q('#next').disabled=active===pages.length-1;window.scrollTo(0,0)}pages.forEach((p,i)=>{const b=document.createElement('button');b.textContent=p.dataset.title;b.onclick=()=>go(i);nav.append(b)});document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>go(+b.dataset.go));q('#prev').onclick=()=>go(active-1);q('#next').onclick=()=>go(active+1);go(0);
+for(const id of ['coverGallery','comparison']){const h=q('#'+id);for(const t of CORE.list()){const f=document.createElement('figure'),img=document.createElement('img'),c=document.createElement('figcaption');img.alt=t.name;img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(CORE.svg(CORE.recipe(t.id,t.defaults)));c.textContent=t.name;f.append(img,c);h.append(f)}}
+q('#template').value='lab-geometry-candidate';q('#template').dispatchEvent(new Event('change'));document.querySelectorAll('.codeBtn').forEach(b=>b.onclick=()=>{const sourceEls=[...document.querySelectorAll('script')],i=+b.dataset.source;q('#codeText').textContent=i===5?sourceEls[sourceEls.length-1].textContent.split('/* LAB PAGE ADAPTER */')[0]:sourceEls[i].textContent;q('#codeDialog').showModal()});q('#closeCode').onclick=()=>q('#codeDialog').close();})();
+</script>
+<script type="module">
+// POS/LAB candidate: image-driven composition without UI dependencies.
+// Research candidate; repository owner decides distribution license before release.
+export const manifest = Object.freeze({ id: 'composition-core', version: '0.1.1', license: 'unassigned', modes: ['primitive', 'silhouette', 'pixel'], input: 'RGBA8', output: 'SceneDocument+SVG', supportsMask: true, supportsSeed: true });
+
+function validate(o) {
+  const { rgba, width: w, height: h, mask } = o;
+  if (!Number.isInteger(w) || !Number.isInteger(h) || w < 1 || h < 1 || w * h > 4_000_000) throw Error('Invalid dimensions');
+  if (!rgba || rgba.length !== w * h * 4 || (mask && mask.length !== w * h)) throw Error('Invalid buffers');
+  if (!['primitive', 'silhouette', 'pixel'].includes(o.mode)) throw Error('Invalid mode');
+  if (!Number.isInteger(o.cellSize ?? 8) || (o.cellSize ?? 8) < 1) throw Error('Invalid cellSize');
+  if (!Number.isInteger(o.count ?? 40) || (o.count ?? 40) < 1 || (o.count ?? 40) > 1000) throw Error('Invalid count');
+  if (!Number.isInteger(o.seed ?? 1)) throw Error('Invalid seed');
+  if (!Number.isFinite(o.minShapeScale ?? 0.08) || !Number.isFinite(o.maxShapeScale ?? 0.53) || (o.minShapeScale ?? 0.08) <= 0 || (o.maxShapeScale ?? 0.53) > 1 || (o.minShapeScale ?? 0.08) > (o.maxShapeScale ?? 0.53)) throw Error('Invalid shape scale');
+}
+function rng(seed) { let n = seed >>> 0; return () => { n = (n + 0x6D2B79F5) >>> 0; let t = n; t = Math.imul(t ^ t >>> 15, t | 1); t ^= t + Math.imul(t ^ t >>> 7, t | 61); return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+function included(o, p) { return o.rgba[p * 4 + 3] !== 0 && (!o.mask || o.mask[p] !== 0); }
+function sample(o, x, y) { const p = (y * o.width + x) * 4; return [o.rgba[p], o.rgba[p + 1], o.rgba[p + 2]]; }
+function color(pixels) { return pixels.map(v => Math.round(v)).join(' '); }
+function rectContains(s, x, y) { return x >= s.x && y >= s.y && x < s.x + s.w && y < s.y + s.h; }
+function contains(s, x, y) {
+  if (s.kind === 'rect') return rectContains(s, x, y);
+  if (s.kind === 'circle') return (x - s.x) ** 2 + (y - s.y) ** 2 <= s.r ** 2;
+  const a = s.points, cross = (u, v, p) => (v[0] - u[0]) * (p[1] - u[1]) - (v[1] - u[1]) * (p[0] - u[0]);
+  const p = [x, y], u = cross(a[0], a[1], p), v = cross(a[1], a[2], p), z = cross(a[2], a[0], p);
+  return (u >= 0 && v >= 0 && z >= 0) || (u <= 0 && v <= 0 && z <= 0);
+}
+function element(s) {
+  const fill = `rgb(${color(s.rgb)})`;
+  if (s.kind === 'rect') return `<rect x="${s.x}" y="${s.y}" width="${s.w}" height="${s.h}" fill="${fill}"/>`;
+  if (s.kind === 'circle') return `<circle cx="${s.x}" cy="${s.y}" r="${s.r}" fill="${fill}"/>`;
+  return `<polygon points="${s.points.map(p => p.join(',')).join(' ')}" fill="${fill}"/>`;
+}
+function pixel(o) {
+  const shapes = [], size = o.cellSize ?? 8;
+  for (let y = 0; y < o.height; y += size) for (let x = 0; x < o.width; x += size) {
+    const endX = Math.min(x + size, o.width), endY = Math.min(y + size, o.height);
+    let n = 0, rgb = [0, 0, 0], brightness = 0;
+    for (let yy = y; yy < endY; yy++) for (let xx = x; xx < endX; xx++) {
+      const p = yy * o.width + xx; if (!included(o, p)) continue;
+      const c = sample(o, xx, yy); n++; c.forEach((v, i) => rgb[i] += v);
+    }
+    if (!n) continue;
+    rgb = rgb.map(v => Math.round(v / n)); brightness = (0.2126 * rgb[0] + 0.7152 * rgb[1] + 0.0722 * rgb[2]) / 255;
+    // A cell partially covered by a mask emits exact single-pixel tiles.
+    if (n !== (endX - x) * (endY - y)) {
+      for (let yy = y; yy < endY; yy++) for (let xx = x; xx < endX; xx++) if (included(o, yy * o.width + xx)) shapes.push({ kind: 'rect', x: xx, y: yy, w: 1, h: 1, rgb });
+    } else {
+      const side = Math.max(1, Math.min(endX - x, endY - y) * (o.sizeByBrightness ? 1 - brightness * 0.75 : 1));
+      shapes.push({ kind: 'rect', x: +(x + (endX - x - side) / 2).toFixed(3), y: +(y + (endY - y - side) / 2).toFixed(3), w: +side.toFixed(3), h: +side.toFixed(3), rgb });
+    }
+  }
+  return shapes;
+}
+function silhouette(o) {
+  // Run-length silhouette from foreground mask / alpha. Row runs remain editable.
+  const shapes = [];
+  for (let y = 0; y < o.height; y++) {
+    for (let x = 0; x < o.width;) {
+      const p = y * o.width + x;
+      if (!included(o, p)) { x++; continue; }
+      let end = x, rgb = [0, 0, 0];
+      while (end < o.width && included(o, y * o.width + end)) {
+        sample(o, end, y).forEach((v, i) => rgb[i] += v); end++;
+      }
+      shapes.push({ kind: 'rect', x, y, w: end - x, h: 1, rgb: rgb.map(v => Math.round(v / (end - x))) }); x = end;
+    }
+  }
+  return shapes;
+}
+function primitive(o) {
+  const random = rng(o.seed ?? 1), shapes = [], w = o.width, h = o.height, n = w * h;
+  const canvas = new Uint8Array(n * 3), background = o.background ?? [245, 243, 237];
+  if (!Array.isArray(background) || background.length !== 3 || background.some(v => !Number.isInteger(v) || v < 0 || v > 255)) throw Error('Invalid background');
+  for (let p = 0; p < n; p++) canvas.set(background, p * 3);
+  const allowed = o.shapes ?? ['circle', 'rect', 'triangle'];
+  if (!Array.isArray(allowed) || !allowed.length || allowed.some(s => !['circle', 'rect', 'triangle'].includes(s))) throw Error('Invalid shapes');
+  const attempts = o.attempts ?? 80;
+  if (!Number.isInteger(attempts) || attempts < 1 || attempts > 2000) throw Error('Invalid attempts');
+  for (let step = 0; step < (o.count ?? 40); step++) {
+    let best = null;
+    for (let k = 0; k < attempts; k++) {
+      const kind = allowed[Math.floor(random() * allowed.length)], x = Math.floor(random() * w), y = Math.floor(random() * h);
+      const minScale = o.minShapeScale ?? 0.08, maxScale = o.maxShapeScale ?? 0.53;
+      const size = Math.max(1, Math.floor((minScale + random() * (maxScale - minScale)) * Math.min(w, h)));
+      const s = kind === 'circle' ? { kind, x, y, r: size } : kind === 'rect' ? { kind, x: Math.max(0, x - size), y: Math.max(0, y - size), w: Math.min(w - Math.max(0, x - size), size * 2), h: Math.min(h - Math.max(0, y - size), size * 2) } : { kind, points: [[x, y - size], [x - size, y + size], [x + size, y + size]] };
+      const inside = []; let sum = [0, 0, 0];
+      for (let yy = Math.max(0, y - size); yy < Math.min(h, y + size + 1); yy++) for (let xx = Math.max(0, x - size); xx < Math.min(w, x + size + 1); xx++) {
+        const p = yy * w + xx; if (!included(o, p) || !contains(s, xx + 0.5, yy + 0.5)) continue;
+        inside.push(p); sample(o, xx, yy).forEach((v, i) => sum[i] += v);
+      }
+      if (!inside.length) continue;
+      s.rgb = sum.map(v => Math.round(v / inside.length)); let gain = 0;
+      for (const p of inside) for (let c = 0; c < 3; c++) {
+        const target = o.rgba[p * 4 + c], before = canvas[p * 3 + c] - target, after = s.rgb[c] - target;
+        gain += before * before - after * after;
+      }
+      if (gain > 0 && (!best || gain > best.gain)) best = { s, inside, gain };
+    }
+    if (!best) break;
+    // Clip each primitive to the source mask with an SVG mask applied at export.
+    shapes.push(best.s);
+    for (const p of best.inside) canvas.set(best.s.rgb, p * 3);
+  }
+  return shapes;
+}
+function maskSvg(o) {
+  if (!o.mask && o.rgba.every((_, i) => i % 4 !== 3 || o.rgba[i] !== 0)) return '';
+  let rects = '';
+  for (let y = 0; y < o.height; y++) for (let x = 0; x < o.width;) {
+    if (!included(o, y * o.width + x)) { x++; continue; }
+    let e = x + 1; while (e < o.width && included(o, y * o.width + e)) e++;
+    rects += `<rect x="${x}" y="${y}" width="${e - x}" height="1" fill="white"/>`; x = e;
+  }
+  return `<defs><mask id="source-region" maskUnits="userSpaceOnUse"><rect width="${o.width}" height="${o.height}" fill="black"/>${rects}</mask></defs>`;
+}
+export function compose(o) {
+  validate(o);
+  const shapes = o.mode === 'primitive' ? primitive(o) : o.mode === 'silhouette' ? silhouette(o) : pixel(o);
+  const defs = o.mode === 'primitive' ? maskSvg(o) : '';
+  const body = shapes.map(element).join('');
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${o.width} ${o.height}" width="${o.width}" height="${o.height}">${defs}${defs ? '<g mask="url(#source-region)">' : ''}${body}${defs ? '</g>' : ''}</svg>`;
+  const recipe = { schema: 'POS-COMPOSITION/1', module: manifest.id, version: manifest.version, mode: o.mode, width: o.width, height: o.height, cellSize: o.cellSize ?? 8, sizeByBrightness: !!o.sizeByBrightness, count: o.count ?? 40, attempts: o.attempts ?? 80, seed: o.seed ?? 1, shapes: o.shapes ?? ['circle', 'rect', 'triangle'], minShapeScale: o.minShapeScale ?? 0.08, maxShapeScale: o.maxShapeScale ?? 0.53 };
+  return { scene: { width: o.width, height: o.height, shapes }, svg, recipe, stats: { shapeCount: shapes.length, mode: o.mode } };
+}
+
+/* LAB PAGE ADAPTER */
+const el=id=>document.getElementById(id);let data=null,last=null,inputLabel='',loadEpoch=0;const status=s=>el('gStatus').textContent=s;const exports=['gSvg','gPng','gRecipe'];function clear(){last=null;el('generated').replaceChildren();exports.forEach(id=>el(id).disabled=true)}async function load(blob,label){const epoch=++loadEpoch;clear();data=null;el('run').disabled=true;status('載入中…');const url=URL.createObjectURL(blob);try{const img=new Image();img.src=url;await img.decode();if(epoch!==loadEpoch)return false;const scale=Math.min(144/img.naturalWidth,144/img.naturalHeight,1),c=document.createElement('canvas');c.width=Math.max(1,Math.round(img.naturalWidth*scale));c.height=Math.max(1,Math.round(img.naturalHeight*scale));const ctx=c.getContext('2d',{willReadFrequently:true});ctx.drawImage(img,0,0,c.width,c.height);data=ctx.getImageData(0,0,c.width,c.height);inputLabel=label;el('inputPreview').src=c.toDataURL();status(label+' · '+c.width+' × '+c.height);return true}finally{URL.revokeObjectURL(url);if(epoch===loadEpoch)el('run').disabled=!data}}async function fixture(){const scene=LAB_VASE_SCENES.balanced,svg=CORE.create('svg',{xmlns:CORE.NS,viewBox:'0 0 192 288',width:192,height:288});CORE.service('geometric-scene').mount(scene,svg,{x:0,y:0,width:192,height:288});return await load(new Blob([new XMLSerializer().serializeToString(svg)],{type:'image/svg+xml'}),'內建花瓶場景（透明背景）');}async function run(){if(!data)return;const seed=Number(el('seed').value);if(!Number.isInteger(seed)||seed<0||seed>999999){status('seed 必須為 0–999999 整數');return}clear();const mode=el('mode').value;try{last=compose({rgba:data.data,width:data.width,height:data.height,mode,seed,count:+el('count').value,cellSize:+el('cell').value,attempts:32});el('generated').innerHTML=last.svg;exports.forEach(id=>el(id).disabled=false);status(mode+' · '+last.stats.shapeCount+' shapes · seed '+seed)}catch(e){status('失敗：'+e.message)}}el('count').oninput=()=>el('countVal').value=el('count').value;el('cell').oninput=()=>el('cellVal').value=el('cell').value;el('run').onclick=run;el('photo').onchange=async()=>{try{const f=el('photo').files[0];if(!f)return;if(f.size>20000000||!['image/png','image/jpeg','image/webp'].includes(f.type))throw Error('僅支援 20MB 內的 PNG/JPEG/WebP');if(await load(f,f.name))await run()}catch(e){status('載入失敗：'+e.message)}finally{el('photo').value=''}};el('fixture').onclick=async()=>{try{if(await fixture())await run()}catch(e){status(e.message)}};el('gSvg').onclick=()=>last&&CORE.save(new Blob([last.svg],{type:'image/svg+xml'}),'lab-geometry.svg');el('gPng').onclick=async()=>{try{if(last)CORE.save(await CORE.png(last.svg),'lab-geometry.png')}catch(e){status(e.message)}};el('gRecipe').onclick=()=>{if(last)CORE.save(new Blob([JSON.stringify({recipe:last.recipe,input:{label:inputLabel,width:data.width,height:data.height,rgba:Array.from(data.data)}})],{type:'application/json'}),'lab-geometry-research.json')};try{if(await fixture()){el('mode').value='pixel';await run()}}catch(e){status(e.message)}
+</script></body></html>
