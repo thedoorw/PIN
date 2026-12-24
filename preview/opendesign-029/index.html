@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Field Unit 04 — Instrument for the Legible Web</title>
+<meta name="description" content="A sample editorial journal issue exploring the legible web.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#f4f4f0;--paper2:#eae8e3;--ink:#050505;--red:#e61919;--rule:1px solid var(--ink);--mono:"JetBrains Mono",monospace;--sans:"Archivo",Arial,sans-serif;--display:"Archivo Black","Arial Black",sans-serif}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.45}
+a{color:inherit;text-decoration:none}
+a:focus-visible{outline:3px solid var(--red);outline-offset:4px}
+.shell{max-width:1440px;margin:auto;padding:0 5vw}
+.register{min-height:52px;display:flex;align-items:center;justify-content:space-between;border-bottom:var(--rule);font:11px var(--mono);letter-spacing:.07em;text-transform:uppercase}
+.register strong{font-weight:500}
+nav{display:flex;gap:clamp(14px,3vw,42px)}
+nav a{border-bottom:1px solid transparent}
+nav a:hover{border-color:var(--red);color:var(--red)}
+section{scroll-margin-top:18px}
+.hero{padding:clamp(54px,9vw,128px) 0 54px;border-bottom:var(--rule);display:grid;grid-template-columns:1.4fr 1fr;gap:5vw;align-items:end}
+.issue{font:clamp(190px,34vw,470px)/.72 var(--display);letter-spacing:-.11em;color:var(--red);margin-left:-.06em}
+.kicker,.label,.meta,.small{font:11px/1.5 var(--mono);letter-spacing:.03em;text-transform:uppercase}
+.hero-copy{padding-bottom:9px}
+.hero h1{font:clamp(36px,5.8vw,78px)/.92 var(--display);letter-spacing:-.055em;text-transform:uppercase;margin:12px 0 30px;max-width:9ch}
+.hero-deck{font-size:clamp(18px,2vw,26px);line-height:1.18;max-width:23ch;margin:0 0 36px}
+.meta-grid{display:grid;grid-template-columns:1fr 1fr;border-top:var(--rule)}
+.meta-grid div{padding:12px 8px 12px 0;border-bottom:var(--rule)}
+.meta-grid .label{display:block;color:#555;margin-bottom:4px}
+.abstract{display:grid;grid-template-columns:1fr 2fr;gap:5vw;padding:70px 0;border-bottom:var(--rule)}
+.abstract h2,.section-title{font:clamp(30px,5vw,62px)/.95 var(--display);letter-spacing:-.05em;text-transform:uppercase;margin:0}
+.abstract-copy{display:grid;grid-template-columns:1fr 1fr;gap:4vw}
+.abstract-copy p{font-size:clamp(17px,2vw,24px);line-height:1.3;margin:0;max-width:34ch}
+.manifest{padding:70px 0 0}
+.manifest-head{display:flex;justify-content:space-between;align-items:end;padding-bottom:20px;border-bottom:var(--rule)}
+.manifest-list{list-style:none;padding:0;margin:0;counter-reset:item}
+.manifest-list li{counter-increment:item;display:grid;grid-template-columns:90px 1fr 1fr;gap:2vw;padding:18px 0;border-bottom:var(--rule);align-items:baseline}
+.manifest-list li:before{content:"0" counter(item) " /";font:12px var(--mono);color:var(--red)}
+.manifest-list strong{font-size:clamp(20px,3vw,36px);line-height:1.05;text-transform:uppercase}
+.manifest-list span{max-width:43ch}
+.index{padding:82px 0}
+.index-head{display:flex;justify-content:space-between;align-items:end;border-bottom:3px solid var(--ink);padding-bottom:18px;margin-bottom:0}
+.index-head p{font:11px var(--mono);text-transform:uppercase;margin:0}
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:670px}
+th{text-align:left;font:10px var(--mono);text-transform:uppercase;padding:12px 8px 12px 0;border-bottom:var(--rule)}
+td{padding:15px 8px 15px 0;border-bottom:var(--rule);font-size:14px}
+td:first-child,td:nth-child(4),td:nth-child(5){font-family:var(--mono);font-size:12px}
+td:nth-child(2){font-weight:700;font-size:clamp(16px,2vw,21px);text-transform:uppercase}
+tbody tr:hover{background:var(--paper2)}
+.specimen{padding:68px 0;border-top:var(--rule);border-bottom:var(--rule)}
+.specimen-top{display:flex;justify-content:space-between;margin-bottom:34px}
+.type-samples{display:grid;grid-template-columns:1fr 1fr;gap:0 5vw}
+.sample{padding:24px 0;border-top:var(--rule)}
+.sample .small{display:block;margin-bottom:18px}
+.sample h3{margin:0;font:clamp(38px,8vw,104px)/.83 var(--display);letter-spacing:-.07em;text-transform:uppercase}
+.sample p{font-size:clamp(19px,2.7vw,34px);line-height:1.1;margin:0;max-width:20ch}
+.sample.mono p{font:clamp(18px,2.4vw,30px)/1.3 var(--mono);text-transform:uppercase}
+.alert{margin:70px 0 0;padding:20px 0;border-top:3px solid var(--red);border-bottom:3px solid var(--red);display:flex;justify-content:space-between;gap:24px;align-items:center}
+.alert strong{font:clamp(24px,4vw,48px)/.95 var(--display);text-transform:uppercase;max-width:18ch}
+.alert span{font:11px var(--mono);text-transform:uppercase;color:var(--red);white-space:nowrap}
+footer{padding:32px 0 40px;display:grid;grid-template-columns:1fr 2fr 1fr;gap:24px;font:11px/1.6 var(--mono);text-transform:uppercase}
+footer p{margin:0}
+footer .rights{text-align:right}
+@media(max-width:880px){
+ .shell{padding:0 24px}
+ .hero{grid-template-columns:1fr;gap:30px;padding-top:65px}
+ .issue{font-size:42vw}
+ .hero-copy{display:grid;grid-template-columns:1fr 1fr;gap:16px 30px}
+ .hero-copy .kicker,.hero-copy h1,.hero-copy .hero-deck{grid-column:1}
+ .hero-copy .meta-grid{grid-column:2;grid-row:1/4;align-self:end}
+ .hero h1{font-size:clamp(34px,8vw,64px)}
+ .abstract{grid-template-columns:1fr;gap:26px}
+ .abstract-copy{grid-template-columns:1fr 1fr}
+ .manifest-list li{grid-template-columns:58px 1fr}
+ .manifest-list li span{grid-column:2}
+ footer{grid-template-columns:1fr 1fr}
+ footer .rights{text-align:left}
+}
+@media(max-width:560px){
+ .shell{padding:0 16px}
+ .register{align-items:flex-start;padding:14px 0;gap:16px}
+ nav{gap:10px;flex-wrap:wrap;justify-content:flex-end;font-size:9px}
+ .hero{padding-top:55px}
+ .hero-copy{display:block}
+ .hero-copy .meta-grid{margin-top:28px}
+ .abstract{padding:48px 0}
+ .abstract-copy,.type-samples{grid-template-columns:1fr}
+ .abstract-copy{gap:18px}
+ .manifest{padding-top:50px}
+ .manifest-head{align-items:start;gap:16px}
+ .manifest-head .small{max-width:115px;text-align:right}
+ .manifest-list li{padding:15px 0}
+ .manifest-list strong{font-size:22px}
+ .index{padding:58px 0}
+ .index-head{align-items:start;gap:16px}
+ .index-head .section-title{font-size:42px}
+ .specimen{padding:50px 0}
+ .alert{align-items:flex-start;flex-direction:column}
+ footer{grid-template-columns:1fr;gap:16px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="shell">
+<header class="register">
+<strong>FIELD UNIT / VOL. 04</strong>
+<nav aria-label="Issue sections"><a href="#abstract">Abstract</a><a href="#manifest">Manifest</a><a href="#index">Index</a><a href="#specimen">Specimen</a></nav>
+<span>Issue 04 / 2025</span>
+</header>
+<main>
+<section class="hero" aria-labelledby="title">
+<div><div class="kicker">A field guide to attention / Independent journal</div><div class="issue" aria-hidden="true">04</div></div>
+<div class="hero-copy">
+<div class="kicker">Instrument for the legible web</div>
+<h1 id="title">Read the surface.</h1>
+<p class="hero-deck">A journal about making digital things clear enough to matter.</p>
+<div class="meta-grid">
+<div><span class="label">Editor</span>Q. Albrecht</div><div><span class="label">Press</span>Atelier Nord-Ouest</div>
+<div><span class="label">Stock</span>Fedrigoni Arena / 120gsm</div><div><span class="label">Binding</span>Section sewn / open spine</div>
+<div><span class="label">Edition</span>2,400 numbered copies</div><div><span class="label">Issue</span>04 / Spring 2025</div>
+</div>
+</div>
+</section>
+<section class="abstract" id="abstract">
+<h2>Abstract<br><span class="kicker">01 / Premise</span></h2>
+<div class="abstract-copy">
+<p>The web is a reading surface before it is a machine. Every interface asks for attention; few explain what they intend to do with it.</p>
+<p>Field Unit 04 gathers six short positions on clarity, friction and the small decisions that make a page feel human.</p>
+</div>
+</section>
+<section class="manifest" id="manifest">
+<div class="manifest-head"><h2 class="section-title">Manifest</h2><span class="small">Six working theses / 02</span></div>
+<ol class="manifest-list">
+<li><strong>Make the page readable.</strong><span>Legibility is a condition for participation, not a finishing pass.</span></li>
+<li><strong>Show the structure.</strong><span>Hierarchy should explain how a thought is assembled.</span></li>
+<li><strong>Friction is information.</strong><span>A pause can clarify intent when it is placed with care.</span></li>
+<li><strong>Use less, mean more.</strong><span>Every element earns its place through a visible purpose.</span></li>
+<li><strong>Keep the human scale.</strong><span>Systems should leave room for judgement and surprise.</span></li>
+<li><strong>Leave a trace.</strong><span>Good publishing makes its sources, choices and limits legible.</span></li>
+</ol>
+</section>
+<section class="index" id="index">
+<div class="index-head"><h2 class="section-title">Issue index</h2><p>Selected contents / pp. 08—96</p></div>
+<div class="table-wrap"><table>
+<thead><tr><th>No.</th><th>Title</th><th>Author</th><th>Pages</th><th>Read</th></tr></thead>
+<tbody>
+<tr><td>01</td><td>The Useful Pause</td><td>Mara Venn</td><td>08—17</td><td>12 min</td></tr>
+<tr><td>02</td><td>Notes on Plain Speech</td><td>Q. Albrecht</td><td>18—27</td><td>09 min</td></tr>
+<tr><td>03</td><td>Interfaces Have Edges</td><td>Jonas Riedel</td><td>28—39</td><td>14 min</td></tr>
+<tr><td>04</td><td>Type Is a Public Space</td><td>Lea Okafor</td><td>40—51</td><td>11 min</td></tr>
+<tr><td>05</td><td>Against the Infinite Feed</td><td>Sam Ito</td><td>52—63</td><td>16 min</td></tr>
+<tr><td>06</td><td>Small Systems, Real People</td><td>R. Sato</td><td>64—75</td><td>13 min</td></tr>
+<tr><td>07</td><td>Reading in Public</td><td>Mara Venn</td><td>76—85</td><td>10 min</td></tr>
+<tr><td>08</td><td>A Note on Maintenance</td><td>Q. Albrecht</td><td>86—96</td><td>08 min</td></tr>
+</tbody></table></div>
+</section>
+<section class="specimen" id="specimen">
+<div class="specimen-top"><h2 class="section-title">Type specimen</h2><span class="small">03 / Voice & form</span></div>
+<div class="type-samples">
+<div class="sample"><span class="small">A / Display</span><h3>Read<br>closely.</h3></div>
+<div class="sample"><span class="small">B / Editorial</span><p>Attention is a material. Shape it with care.</p></div>
+<div class="sample mono"><span class="small">C / Running data</span><p>FIELD NOTE 04<br>OBSERVE / EDIT / RETURN</p></div>
+<div class="sample"><span class="small">D / Caption</span><p>Clarity begins where the page stops performing and starts communicating.</p></div>
+</div>
+<div class="alert"><strong>Sample issue / No checkout available</strong><span>Illustrative notice →</span></div>
+</section>
+</main>
+<footer>
+<p>Field Unit<br>Independent journal<br>Issue 04 / 2025</p>
+<p>Colophon — Designed as a sample editorial study. Dates, credits, pagination and publication details are illustrative. No sales, checkout or backend is connected.</p>
+<p class="rights">All sample material<br>© Field Unit<br>Rights illustrative</p>
+</footer>
+</div>
+</body>
+</html>
