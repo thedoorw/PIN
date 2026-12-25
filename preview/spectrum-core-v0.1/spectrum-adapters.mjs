@@ -1,3 +1,5 @@
+import { quantizeRgba } from "./palette-quantizer.mjs";
+
 const TXT_MODEL = "https://raw.githubusercontent.com/loadingio/txt2pal/c4f07ff89e56c97fc381a3aca46b63da9838b78d/dist/model/ldio-txt2pal-v1";
 const WP_ROOT = "https://raw.githubusercontent.com/alganet/wordpalette/d60fa5952bea11004c436160e32a6cade05c2eb3/web/";
 const ORT_SCRIPT = "https://cdn.jsdelivr.net/npm/onnxruntime-web@1.20.1/dist/ort.min.js";
@@ -77,10 +79,13 @@ export function paletteLabModule(infer) {
 
 /** Matt-method adapter contract: optional image-generation provider, then palette extraction.
  * It remains inactive until its image provider and licensing are verified. */
-export function mattContextModule(generateContextImage, extractPalette) {
-  if (typeof generateContextImage !== "function" || typeof extractPalette !== "function")
-    return { id: "matt-context", label: "Context image extraction", available: false, reason: "Needs a verified image provider and extraction pipeline." };
+export function mattContextModule(generateContextImage, extractPalette = quantizeRgba) {
+  if (typeof generateContextImage !== "function")
+    return { id: "matt-context", label: "Context image extraction", available: false, reason: "Needs an explicitly authorized image-generation provider." };
   return { id: "matt-context", label: "Context image extraction", stage: "evidence", authority: 1,
-    async run(theme) { return extractPalette(await generateContextImage(theme)); }
+    async run(theme) {
+      const imageData = await generateContextImage(theme);
+      return extractPalette(imageData.data, imageData);
+    }
   };
 }
