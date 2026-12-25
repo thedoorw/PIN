@@ -1,4 +1,4 @@
-import { hexToOklab, oklabToHex } from "./spectrum-core.mjs";
+import { hexToOklab, oklabToHex } from "./color-space.mjs";
 
 const distance2 = (a, b) => a.reduce((sum, value, i) => sum + (value - b[i]) ** 2, 0);
 const clamp = (n, lo, hi) => Math.max(lo, Math.min(hi, n));
