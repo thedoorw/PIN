@@ -1,4 +1,3 @@
-const TXT_SCRIPT = "https://raw.githubusercontent.com/loadingio/txt2pal/c4f07ff89e56c97fc381a3aca46b63da9838b78d/dist/index.js";
 const TXT_MODEL = "https://raw.githubusercontent.com/loadingio/txt2pal/c4f07ff89e56c97fc381a3aca46b63da9838b78d/dist/model/ldio-txt2pal-v1";
 const WP_ROOT = "https://raw.githubusercontent.com/alganet/wordpalette/d60fa5952bea11004c436160e32a6cade05c2eb3/web/";
 const ORT_SCRIPT = "https://cdn.jsdelivr.net/npm/onnxruntime-web@1.20.1/dist/ort.min.js";
@@ -18,7 +17,8 @@ export function txt2palModule() {
   let model;
   return { id: "txt2pal", label: "Image palette experience", stage: "evidence", authority: 1,
     async run(theme) {
-      const api = await loadScript(TXT_SCRIPT, "txt2pal");
+      const api = globalThis.txt2pal;
+      if (!api) throw new Error("txt2pal runtime is not loaded.");
       model ??= await api.load(TXT_MODEL);
       const candidates = model.candidates(theme).sort((a, b) => b.score - a.score);
       return candidates[0].palette.map(hex => ({ hex, share: 1 / candidates[0].palette.length, confidence: 1 }));
