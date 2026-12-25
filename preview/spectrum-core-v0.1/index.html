@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SPECTRUM CORE 0.1</title>
+<style>
+:root{font-family:Inter,"Noto Sans TC",system-ui,sans-serif;color:#20231f;background:#f3f1e9}*{box-sizing:border-box}body{margin:0}main{max-width:1080px;margin:auto;padding:clamp(20px,5vw,56px)}header{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #8a8b82;padding-bottom:14px;font-size:12px;letter-spacing:.12em}.eyebrow{color:#62675d}h1{font:500 clamp(42px,8vw,86px)/.98 Georgia,serif;letter-spacing:-.055em;margin:clamp(38px,8vh,84px) 0 28px}.intro{max-width:650px;color:#5b6058;line-height:1.65}.controls{display:grid;grid-template-columns:1fr auto auto;gap:10px;margin:32px 0 14px}input,select,button{font:inherit;border:1px solid #999b90;background:#f9f8f3;color:inherit;border-radius:2px;padding:12px 14px}button{cursor:pointer}button:disabled{opacity:.45;cursor:wait}input:focus,select:focus,button:focus-visible{outline:2px solid #526b56;outline-offset:2px}.status{min-height:26px;color:#65695f;font-size:13px}.module-status{font-size:12px;color:#777b72}.template{display:flex;gap:8px;margin:20px 0}.template button[aria-pressed=true]{background:#26392f;color:#f3f1e9}.view{min-height:260px;margin:18px 0 14px;display:flex;align-items:stretch}.band{display:flex;width:100%;height:clamp(170px,34vh,300px);border:1px solid #30362f}.band span{min-width:0}.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px;width:100%;align-content:start}.card{min-height:225px;display:flex;flex-direction:column;justify-content:flex-end;padding:14px;color:#151713;border:1px solid #30362f}.card b{font-size:13px}.card small{margin-top:5px}.trace{border-top:1px solid #aaa99e;padding-top:12px;font-size:12px;color:#60645c}.trace summary{cursor:pointer}footer{margin-top:48px;padding-top:12px;border-top:1px solid #aaa99e;font-size:11px;color:#686c64}@media(max-width:600px){.controls{grid-template-columns:1fr 1fr}input{grid-column:1/-1}.view{min-height:200px}.card{min-height:155px}}
+</style>
+</head>
+<body><main>
+<header><b>SPECTRUM / CORE</b><span class="eyebrow">PLUGGABLE COLOR STUDY · 0.1</span></header>
+<h1>Color, in<br>context.</h1>
+<p class="intro">兩種既有模型共同提供色彩證據；CORE 依色彩距離融合近似色，保留來源份量，再形成一條有秩序的光譜。這是第一個可跑的整合草案。</p>
+<div class="controls"><input id="theme" value="forest morning" aria-label="主題文字"><button id="generate">生成光譜</button><select id="template" aria-label="介面模板"><option value="band">光譜模板</option><option value="cards">色票模板</option></select></div>
+<div id="status" class="status" role="status">待生成</div><div id="modules" class="module-status"></div>
+<section id="view" class="view" aria-label="生成結果"></section><section id="trace" class="trace"></section>
+<footer>txt2pal © loadingio · MIT code; upstream model weights are loaded remotely. WordPalette © Alexandre Gomes Gaigalas · MIT code / CC BY 4.0 weights. Prototype inputs are sent only to local browser models; PaletteLab and image-context modules are not active in this build.</footer>
+</main>
+<script type="module">
+import { SpectrumCore } from "./spectrum-core.mjs";
+import { txt2palModule, wordPaletteModule, paletteLabModule, mattContextModule } from "./spectrum-adapters.mjs";
+const core = new SpectrumCore();
+core.register(txt2palModule()); core.register(wordPaletteModule());
+const optional = [paletteLabModule(), mattContextModule()];
+const $ = id => document.getElementById(id);
+const esc = value => String(value).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]));
+function show(result) {
+  const view = $("view"); view.replaceChildren();
+  if ($("template").value === "band") {
+    const band = document.createElement("div"); band.className = "band";
+    for (const c of result.palette) { const s = document.createElement("span"); s.style.flex = `${c.share} 1 0`; s.style.background = c.hex; s.title = `${c.hex} · ${(c.share*100).toFixed(1)}%`; band.append(s); }
+    view.append(band);
+  } else {
+    const cards = document.createElement("div"); cards.className = "cards";
+    for (const c of result.palette) { const d=document.createElement("div"); d.className="card"; d.style.background=c.hex; d.innerHTML=`<b>${esc(c.hex)}</b><small>${(c.share*100).toFixed(1)}%</small>`; cards.append(d); }
+    view.append(cards);
+  }
+  $("trace").innerHTML = `<details><summary>融合依據 · ${result.palette.length} 色</summary><p>${result.sources.map(s=>`${esc(s.label)} (${s.colors} colors)`).join(" · ")}</p>${result.moduleErrors.length?`<p>模組提示：${result.moduleErrors.map(esc).join("; ")}</p>`:""}<p>份量合計 ${(result.palette.reduce((n,c)=>n+c.share,0)*100).toFixed(2)}% · 依 OKLab 距離融合 · 色相角排序</p></details>`;
+}
+$("template").addEventListener("change", () => { if (window.lastResult) show(window.lastResult); });
+$("generate").addEventListener("click", async () => {
+  const button=$("generate"); button.disabled=true; $("status").textContent="載入模型並融合…";
+  try { const result=await core.generate($("theme").value.trim()); window.lastResult=result; show(result); $("status").textContent=result.moduleErrors.length?"部分模組完成；詳見融合依據":"兩個模型已共同完成光譜生成"; }
+  catch(e) { $("status").textContent=`失敗：${e.message}`; $("trace").textContent="目前沒有模組成功提供色彩資料。"; }
+  finally { button.disabled=false; }
+});
+$("theme").addEventListener("keydown", e=>{if(e.key==="Enter")$("generate").click()});
+$("modules").textContent=`已啟用：${core.listModules().map(m=>m.id).join(" · ")} ｜ 預留插槽：${optional.map(m=>m.id).join(" · ")}`;
+</script>
+</body></html>
