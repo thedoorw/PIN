@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat+Alternates:wght@400;700&family=Montserrat:wght@400;700&display=swap" rel="stylesheet">
+    <title>Color Palette Generator</title>
+    <style>
+    /* Apply box-sizing to all elements for consistency */
+    *, *::before, *::after {
+        box-sizing: border-box; /* Include padding and border in the element's total size */
+    }
+
+    html, body {
+        margin: 0;
+    }
+
+    /* reset button styling */
+    button {
+        background: none;
+        color: inherit;
+        border: none;
+        padding: 0;
+        font: inherit;
+        cursor: pointer;
+        outline: inherit;
+    }
+
+    .container {
+        background-color: black;
+        width: 100%;
+        height: calc(100vh - 55px); /* Adjust height to account for the banner */
+        display: flex;
+    }
+
+    .color {
+        height: 100%;
+        display: flex;
+        justify-content: center;
+        align-items: flex-end;
+        cursor: pointer;
+    }
+
+    .color:active {
+        opacity: 0.8;
+        transition: 0.2s opacity;
+    }
+
+    .color span {
+        font-size: 1.5rem;
+        margin-bottom: 1rem;
+    }
+
+    /* Flex Container for Input and Button */
+    #form {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        width: 100%; /* or any specific width you prefer */
+        max-width: 800px; /* optional, for responsive design */
+    }
+
+    .input-wrapper {
+        display: flex;
+        width: 100%; /* Ensures it takes the full width of #form */
+        gap: 10px; /* Adjust the gap as needed */
+    }
+
+    #form input[type="text"] {
+        flex: 1; /* Allows the input to grow and fill available space */
+        font-size: 2rem;
+        outline: 0;
+        border: 2px solid #D9D9D9;
+        border-radius: 4px;
+        background-color: #F2F2F2;
+        padding: 20px;
+        font-family: 'Montserrat', sans-serif;
+        /* Remove flex-basis if using flex shorthand and specify width or max-width if needed */
+        max-width: calc(100% - (30px + 20px * 2));
+    }
+
+    .btn {
+        flex-shrink: 0; /* Prevent the button from shrinking */
+        /* Set explicit width or min-width if necessary */
+        min-width: 120px; /* Example minimum width */
+        padding: 20px 30px;
+        color: #f2f2f2;
+        background-color: #333333;
+        border: none;
+        font-size: 2rem;
+        font-family: 'Montserrat', sans-serif;
+        font-weight: bold;
+        cursor: pointer;
+        border-radius: 4px;
+        transition: background-color 0.3s ease;
+    }
+
+    button:hover {
+        background-color: #4285F4;
+    }
+
+    /* Banner Styling */
+    .banner {
+        height: 55px; /* Set the banner height */
+        background-color: #333; /* Dark background for the banner */
+        color: #fff; /* Light text color for contrast */
+        display: flex;
+        align-items: center; /* Vertically center the text */
+        padding-left: 20px; /* Add some padding on the left for the text */
+        font-size: 2rem; /* Adjust the font size as needed */
+        font-family: 'Montserrat Alternates', sans-serif;
+        font-weight: bold;
+    }
+
+    </style>
+</head>
+<body>
+    <div class="banner">Color Palette Generator</div>
+    <div class="container"></div>
+    <form id="form">
+        <div class="input-wrapper">
+            <input type="text" name="query" placeholder="Demo: fixed palette">
+            <button class="btn">Submit</button>
+        </div>
+    </form>
+    
+    <script>
+        // Calc contrast color for text based on the background color.
+        function getContrastYIQ(hexcolor){
+            // Remove '#' if it exists in the hex color code
+            hexcolor = hexcolor.replace("#", "");
+            // Convert hex color to RGB
+            const r = parseInt(hexcolor.substr(0,2),16);
+            const g = parseInt(hexcolor.substr(2,2),16);
+            const b = parseInt(hexcolor.substr(4,2),16);
+            // Calculate YIQ - a perceived brightness
+            const yiq = ((r*299)+(g*587)+(b*114))/1000;
+            // Return 'dark' for light backgrounds and 'light' for dark backgrounds
+            return yiq >= 128 ? 'dark' : 'light';
+        }
+    
+        // Event listener for form submission
+        const form = document.querySelector('form');
+        form.addEventListener('submit', async e => {
+            e.preventDefault(); // Prevent default form submission behavior
+    
+            const query = form.elements['query'].value; // Get the user input
+    
+            try {
+                // Send user input to server and wait for the color palette response
+                const palette = ['#223448','#537A83','#E6D9BD','#D99867','#A84738']; // static UI fixture only // Extract color palette array from response
+    
+                // Select the container to display the colors and clear previous content
+                const container = document.querySelector(".container");
+                container.innerHTML = "";
+    
+                // Loop through each color in the palette
+                for(const color of palette) { 
+                    // Create a new div for each color
+                    const div = document.createElement("div");
+                    div.classList.add('color'); // Add 'color' class
+                    div.style.backgroundColor = color; // Set background color
+                    div.style.width = `calc(100% / ${palette.length})`; // Set width dynamically based on palette length
+                    div.style.height = '100%'; // Set height to fill container
+
+                    div.addEventListener("click", function(){
+                        navigator.clipboard.writeText(color);
+                    })
+    
+                    // Create a span element to display the hex color text
+                    const span = document.createElement("span");
+                    span.innerText = color; // Set text to hex color code
+    
+                    // Apply contrast color for text based on background color
+                    const textColor = getContrastYIQ(color) === 'light' ? '#FFF' : '#000';
+                    span.style.color = textColor; // Set text color for readability
+
+                    // Adding text shadow based on text color for better readability
+                    const textShadow = textColor === '#FFF' ? '1px 1px 5px rgba(0, 0, 0, 0.7)' : '1px 1px 5px rgba(255, 255, 255, 0.7)';
+                    span.style.textShadow = textShadow;
+    
+                    // Append the span to the div and the div to the container
+                    div.appendChild(span);
+                    container.appendChild(div);
+                }
+            } catch (error) {
+                console.error('Error:', error); // Log errors from fetch operation
+            }
+        });
+    </script>
+    
+    
+</body>
+</html>
+<!-- https://github.com/JsonGallagher/color_palette_generator templates/index.html blob 3c532eba0089d4630c420138dd40e8c3619e38b3
+MIT License
+
+Copyright (c) 2024 Jason Gallagher
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+-->
