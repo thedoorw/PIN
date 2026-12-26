@@ -70,30 +70,3 @@ export class SpectrumCore {
     return this.applyTransforms(base,{layers:options.layers??{},order:options.layerOrder??[]});
   }
 }
-
-
-    const result=fuseSources(theme,results,{mergeDistance});
-    return {...result,moduleErrors:errors,layerTrace:[],layerErrors:[]};
-  }
-
-  #sourceList(sourceConfig) {
-    const output=[];
-    for(const module of this.#sources.values()) {
-      const config=Array.isArray(sourceConfig)?{enabled:sourceConfig.includes(module.id)}:(sourceConfig[module.id]??{});
-      const enabled=config.enabled??module.defaultEnabled;
-      if(!enabled) continue;
-      output.push({module,config});
-    }
-    return output;
-  }
-
-  async applyTransforms(result,config={}) {
-    return this.#pipeline.apply(result,config);
-  }
-
-  async generate(theme,options={}) {
-    const base=await this.generateBase(theme,options);
-    return this.applyTransforms(base,{layers:options.layers??{},order:options.layerOrder??[]});
-  }
-}
-
