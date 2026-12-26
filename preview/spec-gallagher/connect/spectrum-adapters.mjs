@@ -15,7 +15,7 @@ function parsePaletteLabResult(result){
   let colors=Array.isArray(payload?.palette)?payload.palette:(Array.isArray(payload)?payload:[]);
   if(!colors.length&&typeof output==="string")colors=[...new Set(output.match(/#[\\da-f]{6}/gi)??[])];
   const palette=colors.filter(hex=>typeof hex==="string"&&/^#[\\da-f]{6}$/i.test(hex));
-  if(!palette.length)throw Error("PaletteLab 回傳內容沒有有效 HEX 色票");
+  if(!palette.length){let detail="unavailable";try{detail=typeof output==="string"?output.slice(0,180):JSON.stringify(output)?.slice(0,180)??"undefined";}catch{}throw Error("PaletteLab 回傳內容沒有有效 HEX 色票（"+typeof output+": "+detail+"）");}
   return palette.map(hex=>({hex:hex.toUpperCase(),share:1/palette.length,confidence:1}));
 }
 
