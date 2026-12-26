@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>UI Draft — SPEC study</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/grapesjs@0.22.13/dist/css/grapes.min.css">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#efefeb;color:#242621;font:13px system-ui,sans-serif}button,input{font:inherit}button{cursor:pointer;border:1px solid #d0d1ca;border-radius:5px;background:white;color:#252621;padding:7px 10px}button:hover{background:#e9eae3}button.primary{background:#253c34;color:white;border-color:#253c34}header{height:54px;display:flex;align-items:center;gap:7px;padding:0 15px;border-bottom:1px solid #d9d9d3;background:#fafaf7}header strong{font-size:15px;letter-spacing:.06em}header small{color:#777;font-size:12px}header .spacer{flex:1}.workspace{display:grid;grid-template-columns:140px minmax(0,1fr) 200px;height:calc(100vh - 83px);min-height:420px}.side{padding:14px 10px;background:#fafaf7;overflow:auto}.left{border-right:1px solid #d9d9d3}.right{border-left:1px solid #d9d9d3}.side h2{font-size:12px;font-weight:600;margin:0 0 12px;color:#696d63}.side button.add{display:block;width:100%;text-align:left;margin:6px 0}.active-label{font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin-bottom:14px}.fields{display:grid;grid-template-columns:1fr 1fr;gap:10px 8px}.fields label{display:flex;flex-direction:column;gap:4px;color:#777;font-size:11px}.fields input{width:100%;height:30px;border:1px solid #d5d6ce;border-radius:4px;padding:5px;background:#fff;color:#222}.fields .wide{grid-column:span 2}.details{margin-top:16px;display:flex;flex-direction:column;gap:8px}.details button{font-size:12px}.hint{font-size:11px;color:#74776e;line-height:1.7;margin-top:14px}.center{min-width:0;overflow:hidden;display:flex;flex-direction:column}.canvas-head{height:35px;display:flex;align-items:center;justify-content:space-between;padding:0 12px;color:#62665c;border-bottom:1px solid #d3d4cd;background:#e8e9e3;font-size:12px}.editor-host{flex:1;min-height:0;overflow:hidden;background:#dedfd8}#gjs{height:100%;width:100%;border:0}.gjs-one-bg{background:#dedfd8}.gjs-two-color{color:#333}.gjs-three-bg{background:#fff}.gjs-four-color,.gjs-four-color-h:hover{color:#39665b}.gjs-cv-canvas{width:100%;height:100%;top:0;background:#dedfd8}.gjs-frame-wrapper{background:#fff}.gjs-pn-panels{display:none}footer{height:29px;display:flex;align-items:center;justify-content:space-between;padding:0 14px;background:#fafaf7;border-top:1px solid #d9d9d3;color:#6f7469;font-size:11px}#file{display:none}@media(max-width:720px){header small{display:none}header{gap:3px;padding:0 5px}header button{font-size:11px;padding:5px}.workspace{grid-template-columns:100px minmax(0,1fr) 128px}.side{padding:8px 5px}}
+</style></head>
+<body>
+<header><strong>UI DRAFT</strong><small>GrapesJS · SPEC</small><span class="spacer"></span><button id="undo" title="復原">↶</button><button id="redo" title="重做">↷</button><button id="import">開啟 JSON</button><button id="save" class="primary">儲存 JSON</button><button id="export">HTML</button><input type="file" id="file" accept=".json,application/json"></header>
+<main class="workspace">
+<aside class="side left"><h2>元件</h2><button class="add" data-add="title">＋ 標題</button><button class="add" data-add="input">＋ 輸入框</button><button class="add" data-add="button">＋ 按鈕</button><button class="add" data-add="spectrum">＋ 光譜</button><button class="add" data-add="text">＋ 文字</button><button class="add" data-add="slider">＋ 滑桿</button><div class="hint">選取元件，拖動四向箭頭移位，拉曳邊角縮放。</div></aside>
+<section class="center"><div class="canvas-head"><span>SPEC 草稿</span><span>固定畫布 · 自由定位</span></div><div class="editor-host"><div id="gjs"></div></div></section>
+<aside class="side right"><h2>屬性</h2><div class="active-label" id="selected">尚未選取</div><div id="props" class="fields"><label>X<input type="number" data-style="left" disabled></label><label>Y<input type="number" data-style="top" disabled></label><label>W<input type="number" min="12" data-style="width" disabled></label><label>H<input type="number" min="12" data-style="height" disabled></label><label>字級<input type="number" min="8" data-style="font-size" disabled></label><label>圓角<input type="number" min="0" data-style="border-radius" disabled></label><label class="wide">文字色<input type="text" data-style="color" disabled></label><label class="wide">背景<input type="text" data-style="background-color" disabled></label><label class="wide">文字／預設值<input type="text" id="content" disabled></label></div><div class="details"><button id="delete" disabled>移除元件</button><button id="api">AI 定位示範</button><button id="reset">還原初稿</button></div><div class="hint">JSON 保留元件和樣式，可交給 GPT 修改後再開啟；HTML 用於後續功能接線。</div></aside>
+</main><footer><span id="status">載入 GrapesJS…</span><span>UI 草稿 · 光譜為示意</span></footer>
+<script src="https://cdn.jsdelivr.net/npm/grapesjs@0.22.13/dist/grapes.min.js"></script>
+<script>
+(()=>{
+const $=s=>document.querySelector(s), status=s=>$('#status').textContent=s;
+if(!window.grapesjs){status('GrapesJS 載入失敗');return;}
+const palette=['#aaba9b','#d9cba6','#e3a58f','#9c766f','#50695c'];
+const human={title:'標題',input:'輸入框',button:'按鈕',spectrum:'光譜',text:'文字',slider:'滑桿'};
+const defaults={title:[38,34,260,42],input:[38,101,290,40],button:[338,101,96,40],spectrum:[38,162,396,110],text:[38,289,396,36],slider:[38,360,250,32]};
+let seq=0, editor, selection=null;
+function make(kind,x,y,w,h,id){
+  const [a,b,c,d]=defaults[kind]; id=id||kind+'-'+(++seq);
+  const style={position:'absolute',left:(x??a)+'px',top:(y??b)+'px',width:(w??c)+'px',height:(h??d)+'px','box-sizing':'border-box',margin:'0'};
+  const cmp={tagName:'div',name:human[kind],attributes:{'data-ui-id':id,'data-ui-kind':kind},style,draggable:true,droppable:false,resizable:true,dragMode:'absolute'};
+  if(kind==='title'){Object.assign(style,{'font-size':'30px','font-weight':'600',color:'#242b24','line-height':'1.2'});cmp.components='SPEC'}
+  if(kind==='input'){cmp.tagName='input';Object.assign(cmp.attributes,{type:'text',placeholder:'輸入一個字或一句話'});Object.assign(style,{border:'1px solid #b8bdb4','border-radius':'5px',padding:'0 12px','font-size':'14px','background-color':'#ffffff',color:'#242b24'});}
+  if(kind==='button'){cmp.tagName='button';Object.assign(style,{border:'0','background-color':'#253c34',color:'#ffffff','border-radius':'5px','font-size':'14px'});cmp.components='生成'}
+  if(kind==='spectrum'){Object.assign(style,{'border-radius':'3px',background:'linear-gradient(90deg,'+palette.map((c,i)=>c+' '+(i*20)+'% '+((i+1)*20)+'%').join(',')+')'});}
+  if(kind==='text'){Object.assign(style,{'font-size':'12px',color:'#687366'});cmp.components='SAMPLE PALETTE / 5 COLORS'}
+  if(kind==='slider'){cmp.tagName='input';Object.assign(cmp.attributes,{type:'range',min:'0',max:'100',value:'55'});Object.assign(style,{'accent-color':'#39584b'});}
+  return cmp;
+}
+const initial=()=>['title','input','button','spectrum','text'].map(k=>make(k,undefined,undefined,undefined,undefined,'spec-'+k));
+editor=grapesjs.init({container:'#gjs',height:'100%',width:'100%',storageManager:false,panels:{defaults:[]},selectorManager:{componentFirst:true},deviceManager:{devices:[{name:'Draft',width:''}]},canvas:{styles:[]},dragMode:'absolute',components:initial(),style:'body { margin:0; min-height:600px; background:#fff; font-family:system-ui,sans-serif; position:relative; }'});
+window.uiDraft={editor,getProject:()=>editor.getProjectData(),loadProject:data=>editor.loadProjectData(data),set:(id,styles)=>{const c=editor.getWrapper().find('[data-ui-id="'+id+'"]')[0];if(!c)throw Error('找不到元件 '+id);c.addStyle(styles);return c.getStyle();},exportHTML:()=>html()};
+function select(c){while(c&&!c.getAttributes()['data-ui-id'])c=c.parent();selection=c||null;fields();}
+function fields(){const c=selection;$('#selected').textContent=c?(c.getName()+' · '+c.getAttributes()['data-ui-id']):'尚未選取';document.querySelectorAll('[data-style]').forEach(i=>{i.disabled=!c;const v=c?.getStyle()[i.dataset.style]||'';i.value=i.type==='number'?(parseFloat(v)||0):v;});const i=$('#content');i.disabled=!c;const a=c?.getAttributes()||{};const k=a['data-ui-kind'];i.value=!c?'':k==='input'?a.placeholder||'':k==='slider'?a.value||'':k==='spectrum'?'':c.components().map(x=>x.get('content')||'').join('');i.disabled=!c||k==='spectrum';$('#delete').disabled=!c;}
+editor.on('component:selected',select);editor.on('component:deselected',()=>select(null));editor.on('component:styleUpdate component:drag:end component:resize',()=>{if(selection)fields()});
+document.querySelectorAll('[data-style]').forEach(i=>i.addEventListener('change',()=>{if(!selection)return;let v=i.value;if(i.type==='number')v=(Number(v)||0)+'px';selection.addStyle({[i.dataset.style]:v});fields();}));
+$('#content').addEventListener('change',()=>{if(!selection)return;const k=selection.getAttributes()['data-ui-kind'];if(k==='input')selection.addAttributes({placeholder:$('#content').value});else if(k==='slider')selection.addAttributes({value:$('#content').value});else {selection.components([{type:'textnode',content:$('#content').value}]);}});
+document.querySelectorAll('[data-add]').forEach(b=>b.onclick=()=>{const k=b.dataset.add;const id=k+'-'+crypto.randomUUID();const c=editor.addComponents(make(k,52,340+((seq++)%4)*48,undefined,undefined,id))[0];editor.select(c);status('已加入 '+human[k]);});
+$('#delete').onclick=()=>{if(selection){selection.remove();select(null)}};
+$('#undo').onclick=()=>editor.UndoManager.undo();$('#redo').onclick=()=>editor.UndoManager.redo();
+function download(name,data,type){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data],{type}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);}
+function html(){return '<!doctype html><html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>SPEC UI Draft</title><style>'+editor.getCss()+'</style>'+editor.getHtml()+'</html>';}
+$('#save').onclick=()=>{download('SPEC-UI-draft.json',JSON.stringify(editor.getProjectData(),null,2),'application/json');status('已匯出可編輯 JSON')};
+$('#export').onclick=()=>{download('SPEC-UI-draft.html',html(),'text/html');status('已匯出 HTML／CSS 草稿（無 SPEC 功能接線）')};
+$('#import').onclick=()=>$('#file').click();
+$('#file').onchange=async()=>{try{const f=$('#file').files[0];if(!f)return;const data=JSON.parse(await f.text());if(!Array.isArray(data.pages)||!data.pages.length)throw Error('不是 GrapesJS Project Data');editor.loadProjectData(data);select(null);status('已載入 JSON')}catch(e){status('載入失敗：'+e.message)}finally{$('#file').value=''}};
+$('#api').onclick=()=>{try{window.uiDraft.set('spec-input',{left:'38px',top:'101px',width:'268px'});window.uiDraft.set('spec-button',{left:'316px',top:'101px',width:'118px'});status('AI 示範：程式已重新定位輸入框與按鈕（可復原）');}catch(e){status(e.message)}};
+$('#reset').onclick=()=>{editor.setComponents(initial());select(null);status('已還原初稿')};
+editor.on('load',()=>{status('就緒 · '+grapesjs.version);editor.select(editor.getWrapper().find('[data-ui-id="spec-input"]')[0]);});
+})();
+</script></body></html>
