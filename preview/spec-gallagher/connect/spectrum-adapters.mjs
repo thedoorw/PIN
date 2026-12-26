@@ -1,6 +1,6 @@
 import { quantizeRgba } from "./palette-quantizer.mjs";
-const TXT_MODEL="https://raw.githubusercontent.com/loadingio/txt2pal/c4f07ff89e56c97fc381a3aca46b63da9838b78d/dist/model/ldio-txt2pal-v1";
-const WP_ROOT="https://raw.githubusercontent.com/alganet/wordpalette/d60fa5952bea11004c436160e32a6cade05c2eb3/web/";
+const TXT_MODEL="https://cdn.jsdelivr.net/gh/loadingio/txt2pal@c4f07ff89e56c97fc381a3aca46b63da9838b78d/dist/model/ldio-txt2pal-v1";
+const WP_ROOT="https://cdn.jsdelivr.net/gh/alganet/wordpalette@d60fa5952bea11004c436160e32a6cade05c2eb3/web/";
 const ORT_SCRIPT="https://cdn.jsdelivr.net/npm/onnxruntime-web@1.20.1/dist/ort.min.js";
 function loadScript(src,name){if(globalThis[name])return Promise.resolve(globalThis[name]);return new Promise((resolve,reject)=>{const s=document.createElement("script");s.src=src;s.onload=()=>globalThis[name]?resolve(globalThis[name]):reject(Error(`${name} did not initialize`));s.onerror=()=>reject(Error(`Failed to load ${src}`));document.head.append(s);});}
 export function txt2palModule(){let model;return{id:"txt2pal",label:"txt2pal 色彩模型",stage:"source",authority:1,defaultEnabled:true,async run(theme){const api=globalThis.txt2pal;if(!api)throw Error("txt2pal runtime 未載入");model??=await api.load(TXT_MODEL);const c=model.candidates(theme).sort((a,b)=>b.score-a.score)[0];return c.palette.map(hex=>({hex,share:1/c.palette.length,confidence:1}));}};}
