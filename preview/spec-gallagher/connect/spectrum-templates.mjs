@@ -11,7 +11,7 @@ export function renderPalette(container,palette,template="band",doc=container.ow
       const segment=doc.createElement("span");
       segment.style.flex=`${color.share} 1 0`;
       segment.style.backgroundColor=color.hex;
-      segment.title=`${color.hex} · ${(color.share*100).toFixed(1)}%`;
+      
       segment.setAttribute("aria-label",colorName(color.hex,index));
       band.append(segment);
     }
