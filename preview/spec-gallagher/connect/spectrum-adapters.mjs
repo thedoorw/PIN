@@ -10,11 +10,12 @@ function parsePaletteLabResult(result){
   const output=result?.data?.[0];
   let payload=output;
   if(typeof output==="string"){
-    try{payload=JSON.parse(output);}catch{throw Error("PaletteLab 回傳內容不是有效 JSON");}
+    try{payload=JSON.parse(output);}catch{payload=undefined;}
   }
-  const colors=Array.isArray(payload?.palette)?payload.palette:[];
-  const palette=colors.filter(hex=>typeof hex==="string"&&/^#[\da-f]{6}$/i.test(hex));
-  if(!palette.length)throw Error("PaletteLab 沒有回傳有效 HEX 色票");
+  let colors=Array.isArray(payload?.palette)?payload.palette:(Array.isArray(payload)?payload:[]);
+  if(!colors.length&&typeof output==="string")colors=[...new Set(output.match(/#[\\da-f]{6}/gi)??[])];
+  const palette=colors.filter(hex=>typeof hex==="string"&&/^#[\\da-f]{6}$/i.test(hex));
+  if(!palette.length)throw Error("PaletteLab 回傳內容沒有有效 HEX 色票");
   return palette.map(hex=>({hex:hex.toUpperCase(),share:1/palette.length,confidence:1}));
 }
 
