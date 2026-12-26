@@ -45,7 +45,7 @@ export class SpectrumCore {
       return [];
     });
     const errors=settled.flatMap((item,i)=>item.status==="rejected"?[{id:available[i].module.id,message:String(item.reason?.message??item.reason)}]:[]);
-    if(!results.length) throw new AggregateError(errors.map(e=>new Error(`${e.id}: ${e.message}`)),"No selected source returned a palette.");
+    if(!results.length) { const detail=errors.map(e=>`${e.id}: ${e.message}`).join(" | "); throw new AggregateError(errors.map(e=>new Error(`${e.id}: ${e.message}`),detail?`No selected source returned a palette. ${detail}`:"No selected source returned a palette."); }
     const result=fuseSources(theme,results,{mergeDistance});
     return {...result,moduleErrors:errors,layerTrace:[],layerErrors:[]};
   }
