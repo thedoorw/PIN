@@ -1,9 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
   <defs><clipPath id="circle"><circle cx="12" cy="12" r="10.7"/></clipPath></defs>
   <g clip-path="url(#circle)">
-    <path fill="#B00D42" d="M0 0h8v24H0z"/>
-    <path fill="#E7AA1B" d="M8 0h8v24H8z"/>
-    <path fill="#113458" d="M16 0h8v24h-8z"/>
+    <path fill="#F52D32" d="M0 0h8v24H0z"/>
+    <path fill="#F3ECD9" d="M8 0h8v24H8z"/>
+    <path fill="#22C4C9" d="M16 0h8v24h-8z"/>
   </g>
   <circle cx="12" cy="12" r="10.7" fill="none" stroke="#5F6368" stroke-width=".55"/>
 </svg>
