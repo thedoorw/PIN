@@ -151,7 +151,7 @@ function makePinCard(item){
 const pinPreviewBaseRender=render;
 render=function(animate=false){
  pinPreviewBaseRender(animate);
- const side=state.side,gap=2,w=Math.floor((40-2*side-gap)/2),h=11,meta=8,stride=h+meta+2;
+ const side=state.side,gap=4,w=Math.floor((40-2*side-gap)/2),h=11,meta=8,stride=h+meta+2;
  const pageStart=Math.floor(state.offset/pinPreviewPageSize)*pinPreviewPageSize;
  const pageCount=Math.ceil(pinPreviewItems.length/pinPreviewPageSize);
  for(const [sideName,pageIndex] of [["L",0],["R",1]]){
@@ -173,7 +173,7 @@ render=function(animate=false){
   document.querySelector("#label"+sideName).textContent="PAD01-3 / "+(sideName==="L"?"作品索引":"作品索引");
  }
  const spreadEnd=Math.min(pinPreviewItems.length,pageStart+pinPreviewPageSize);
- document.querySelector("#metrics").textContent="PIN 公開型錄 · "+pinPreviewItems.length+" 筆附圖作品 · 40 × 60 格母網格";
+ document.querySelector("#metrics").textContent="PIN 公開型錄 · "+pinPreviewItems.length+" 筆附圖 · 40 × 60 格 · 卡片 "+w+" × "+(h+meta)+" 格 · 欄距 "+gap+" 格";
  document.querySelector("#pos").textContent=String(Math.floor(pageStart/pinPreviewPageSize)+1).padStart(2,"0")+" / "+String(pageCount).padStart(2,"0");
  document.querySelector("#prev").disabled=pageStart<=0;
  document.querySelector("#next").disabled=pageStart+pinPreviewPageSize>=pinPreviewItems.length;
