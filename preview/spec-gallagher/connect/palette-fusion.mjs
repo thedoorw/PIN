@@ -43,9 +43,10 @@ export function fuseSources(theme,sources,{mergeDistance=0.085}={}) {
   }
   const total=clusters.reduce((n,c)=>n+c.weight,0)||1;
   const palette=sortPaletteByHue(clusters.map(c=>({
-    hex:oklabToHex(c.lab),lab:c.lab,share:c.weight/total,evidence:c.evidence
+    hex:oklabToHex(c.lab),lab:c.lab,share:c.weight/total,evidence:c.evidence,
+    origin:c.evidence.length>1?"fused":"source",derived:c.evidence.length>1,derivedFrom:c.evidence.length>1?c.evidence.map(e=>e.hex):[],shareBasis:"source-fusion"
   })));
   return {schema:"t001.spec.palette/v0.1",toolCode:"T001",toolName:"SPEC",version:"0.1",theme,palette,
-    sources:usable.map(s=>({id:s.id,label:s.label,colors:s.colors.length}))};
+    sources:usable.map(s=>({id:s.id,label:s.label,colors:s.colors.length,nativeCount:s.nativeCount??{mode:"variable"}}))};
 }
 
