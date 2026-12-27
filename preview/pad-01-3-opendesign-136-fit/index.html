@@ -151,7 +151,7 @@ function makePinCard(item){
 const pinPreviewBaseRender=render;
 render=function(animate=false){
  pinPreviewBaseRender(animate);
- const cardW=294.734375,cardH=333.21875,thumbH=182.953125,gap=20,pageW=640,side=(pageW-2*cardW-gap)/2;
+ const cardW=276,cardH=322,thumbH=171.25,metaH=148.75,gap=20,pageW=640,side=(pageW-2*cardW-gap)/2;
  const pageStart=Math.floor(state.offset/pinPreviewPageSize)*pinPreviewPageSize;
  const pageCount=Math.ceil(pinPreviewItems.length/pinPreviewPageSize);
  for(const [sideName,pageIndex] of [["L",0],["R",1]]){
@@ -164,7 +164,7 @@ render=function(animate=false){
   paper.style.height=(total+topMargin)+"px";
   records.forEach((item,i)=>{
    const row=Math.floor(i/2),col=i%2,card=makePinCard(item);
-   Object.assign(card.style,{left:(side+col*(cardW+gap))+"px",top:(row*(cardH+gap))+"px",width:cardW+"px",height:cardH+"px"});
+   card.querySelector(".catalog-thumb").style.height=thumbH+"px";card.querySelector(".catalog-meta").style.height=metaH+"px";Object.assign(card.style,{left:(side+col*(cardW+gap))+"px",top:(row*(cardH+gap))+"px",width:cardW+"px",height:cardH+"px"});
    sheet.append(card);
   });
   if(!records.length){const empty=document.createElement("div");empty.className="block catalog-empty";empty.textContent="本頁沒有作品";Object.assign(empty.style,{left:side+"px",top:"0px",width:cardW+"px"});sheet.append(empty)}
