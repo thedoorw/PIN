@@ -114,14 +114,14 @@ $('#padPNG').onclick=()=>task(async()=>{await exportPNG();status('PNG 已匯出'
 const catalogBaseRender=render;
 render=function(animate=false){catalogBaseRender(animate);const side=state.side, gap=2, w=Math.floor((40-2*side-gap)/2), h=Math.round(w*10/16), meta=8, stride=h+meta+2, count=8,total=state.top+count*stride-2+state.bottom;
 for(const k of ['L','R']){const {sheet,paper}=a4[k];sheet.replaceChildren();const topMargin=(960*297/285-960)/2;sheet.style.top=topMargin+'px';sheet.style.height=total*16+'px';paper.style.height=(total*16+topMargin)+'px';for(let row=0;row<count;row++)for(let col=0;col<2;col++){const n=(k==='L'?0:count*2)+row*2+col+1,b=document.createElement('div');b.className='block catalog-card';Object.assign(b.style,{left:(side+col*(w+gap))*16+'px',top:(state.top+row*stride)*16+'px',width:w*16+'px',height:(h+meta)*16+'px'});const t=document.createElement('div');t.className='catalog-thumb';t.style.height=h*16+'px';t.textContent=w+' × '+h;const m=document.createElement('div');m.className='catalog-meta';m.innerHTML='<span>'+String(n).padStart(3,'0')+' / CATEGORY</span><strong>Project Name</strong><small>Prompt　 Original ↗</small>';b.append(t,m);sheet.append(b)}$('#label'+k).textContent='PAD01-3 / INDEX';}$('#metrics').textContent='40 格寬 · 卡片 '+w+' × '+(h+meta)+' 格 · 欄距 '+gap+' 格';$('#prev').disabled=true;$('#next').disabled=true;};
-state.side=1;state.top=0;state.bottom=0;$('#guide').checked=true;document.body.classList.add('guide');const catalogReset=$('#reset').onclick;$('#reset').onclick=()=>{catalogReset();state.side=1;$('#guide').checked=true;document.body.classList.add('guide');render()};$('#padPrint').disabled=true;$('#padPNG').disabled=true;render();
+state.side=1;state.top=0;state.bottom=0;$('#guide').checked=false;document.body.classList.remove('guide');const catalogReset=$('#reset').onclick;$('#reset').onclick=()=>{catalogReset();state.side=1;$('#guide').checked=false;document.body.classList.remove('guide');render()};$('#padPrint').disabled=true;$('#padPNG').disabled=true;render();
 </script>
 <style>
 .catalog-card{background:rgba(76,93,77,.07);border:1px solid rgba(76,93,77,.35);font:12px/16px Arial,"Noto Sans CJK TC",sans-serif;color:#242b27;display:flex;flex-direction:column}
-.catalog-thumb{height:176px;background:rgba(76,93,77,.19);border-bottom:1px solid rgba(76,93,77,.35);display:flex;align-items:center;justify-content:center;overflow:hidden}
+.catalog-thumb{height:182.953125px;background:rgba(76,93,77,.19);border-bottom:1px solid rgba(76,93,77,.35);display:flex;align-items:center;justify-content:center;overflow:hidden}
 .catalog-thumb a{display:flex;width:100%;height:100%;align-items:center;justify-content:center}
 .catalog-thumb img{width:100%;height:100%;object-fit:contain}
-.catalog-meta{height:128px;min-height:128px;padding:6px 8px;display:flex;flex-direction:column;overflow:hidden}
+.catalog-meta{height:150.265625px;min-height:150.265625px;padding:6px 8px;display:flex;flex-direction:column;overflow:hidden}
 .catalog-meta .id{font-size:11px;line-height:16px;color:#626b64;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .catalog-meta strong{display:-webkit-box;font-weight:400;font-size:15px;line-height:20px;max-height:40px;overflow:hidden;-webkit-line-clamp:2;-webkit-box-orient:vertical}
 .catalog-meta .tags{font-size:11px;line-height:16px;color:#626b64;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -151,29 +151,29 @@ function makePinCard(item){
 const pinPreviewBaseRender=render;
 render=function(animate=false){
  pinPreviewBaseRender(animate);
- const side=state.side,gap=1,w=Math.floor((40-2*side-gap)/2),h=11,meta=9,stride=h+meta+1;
+ const cardW=294.734375,cardH=333.21875,thumbH=182.953125,gap=20,pageW=640,side=(pageW-2*cardW-gap)/2;
  const pageStart=Math.floor(state.offset/pinPreviewPageSize)*pinPreviewPageSize;
  const pageCount=Math.ceil(pinPreviewItems.length/pinPreviewPageSize);
  for(const [sideName,pageIndex] of [["L",0],["R",1]]){
   const {sheet,paper}=a4[sideName];sheet.replaceChildren();
   const start=pageStart+pageIndex*16,records=[];for(let rowIndex=0;rowIndex<8;rowIndex++){const first=pageStart+rowIndex*4+pageIndex*2;records.push(...pinPreviewItems.slice(first,first+2))}
   const rows=Math.max(1,Math.ceil(records.length/2));
-  const total=state.top+rows*stride-2+state.bottom;
+  const total=rows*cardH+Math.max(0,rows-1)*gap;
   const topMargin=(960*297/285-960)/2;
-  sheet.style.top=topMargin+"px";sheet.style.height=total*16+"px";
-  paper.style.height=(total*16+topMargin)+"px";
+  sheet.style.top=topMargin+"px";sheet.style.height=total+"px";
+  paper.style.height=(total+topMargin)+"px";
   records.forEach((item,i)=>{
    const row=Math.floor(i/2),col=i%2,card=makePinCard(item);
-   Object.assign(card.style,{left:(side+col*(w+gap))*16+"px",top:(state.top+row*stride)*16+"px",width:w*16+"px",height:(h+meta)*16+"px"});
+   Object.assign(card.style,{left:(side+col*(cardW+gap))+"px",top:(row*(cardH+gap))+"px",width:cardW+"px",height:cardH+"px"});
    sheet.append(card);
   });
-  if(!records.length){const empty=document.createElement("div");empty.className="block catalog-empty";empty.textContent="本頁沒有作品";Object.assign(empty.style,{left:(side*16)+"px",top:(state.top*16)+"px",width:(w*16)+"px"});sheet.append(empty)}
+  if(!records.length){const empty=document.createElement("div");empty.className="block catalog-empty";empty.textContent="本頁沒有作品";Object.assign(empty.style,{left:side+"px",top:"0px",width:cardW+"px"});sheet.append(empty)}
   const end=Math.min(pinPreviewItems.length,start+16);
   if(sideName==="L")document.querySelector("#fl").textContent=String(pageStart+1).padStart(2,"0")+"–"+String(Math.min(pinPreviewItems.length,pageStart+32)).padStart(2,"0");
   document.querySelector("#label"+sideName).textContent="PAD01-3 / "+(sideName==="L"?"作品索引":"作品索引");
  }
  const spreadEnd=Math.min(pinPreviewItems.length,pageStart+pinPreviewPageSize);
- document.querySelector("#metrics").textContent="OpenDesign-136 · "+pinPreviewItems.length+" 張卡片 · 40 × 60 格 · 卡片 "+w+" × "+(h+meta)+" 格 · 欄距 "+gap+" 格";
+ document.querySelector("#metrics").textContent="OpenDesign-136 · "+pinPreviewItems.length+" 張卡片 · 卡片 "+cardW+" × "+cardH+" px · 間距 "+gap+" px";
  document.querySelector("#pos").textContent=String(Math.floor(pageStart/pinPreviewPageSize)+1).padStart(2,"0")+" / "+String(pageCount).padStart(2,"0");
  document.querySelector("#prev").disabled=pageStart<=0;
  document.querySelector("#next").disabled=pageStart+pinPreviewPageSize>=pinPreviewItems.length;
@@ -181,6 +181,6 @@ render=function(animate=false){
 document.querySelector("#prev").onclick=()=>{state.offset=Math.max(0,Math.floor(state.offset/pinPreviewPageSize)*pinPreviewPageSize-pinPreviewPageSize);render(true);a4.L.sc.scrollTop=0;a4.R.sc.scrollTop=0};
 document.querySelector("#next").onclick=()=>{const pageStart=Math.floor(state.offset/pinPreviewPageSize)*pinPreviewPageSize;if(pageStart+pinPreviewPageSize<pinPreviewItems.length){state.offset=pageStart+pinPreviewPageSize;render(true);a4.L.sc.scrollTop=0;a4.R.sc.scrollTop=0}};
 state.side=1;state.top=0;state.bottom=0;state.offset=0;state.history=[];
-document.querySelector("#guide").checked=true;document.body.classList.add("guide");
+document.querySelector("#guide").checked=false;document.body.classList.remove("guide");
 render();
 </script><style>.frame.l{left:16px;top:12px;text-align:left}.frame.r{right:16px;top:12px;text-align:right}.leaf .foot{bottom:4px}</style></body></html>
