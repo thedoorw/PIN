@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080">
+<defs>
+ <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="#74a6b5" stroke-opacity=".28" stroke-width="1"/></pattern>
+ <linearGradient id="spread" x2="1"><stop stop-color="#e7e9e4"/><stop offset=".5" stop-color="#e7e9e4"/><stop offset=".5" stop-color="#f2f0eb"/><stop offset="1" stop-color="#f2f0eb"/></linearGradient>
+ <clipPath id="leftPage"><rect x="0" y="0" width="960" height="1080"/></clipPath><clipPath id="rightPage"><rect x="960" y="0" width="960" height="1080"/></clipPath>
+</defs>
+<rect width="1920" height="1080" fill="url(#spread)"/>
+<!-- frozen PAD frame; 24px cell, 40 columns per page -->
+<g font-family="Arial,'Noto Sans CJK TC',sans-serif" fill="#252b27">
+ <text x="16" y="38" font-size="28">SEE</text><text x="16" y="62" font-size="18" fill="#626b64">PAD01-3 / 作品索引</text>
+ <text x="1904" y="38" text-anchor="end" font-size="28">THINK</text><text x="1904" y="62" text-anchor="end" font-size="18" fill="#626b64">PAD01-3 / 作品索引</text>
+ <g transform="translate(948 24)" fill="none" stroke="#252b27" stroke-width="1"><rect width="14" height="14"/><rect x="20" width="14" height="14"/><rect y="20" width="14" height="14"/><rect x="20" y="20" width="14" height="14"/></g>
+</g>
+<rect y="72" width="1920" height="840" fill="url(#grid)"/>
+<path d="M960 72V912" stroke="#617d83" stroke-opacity=".5" stroke-dasharray="5 5"/>
+<!-- Reflow PIN source CSS inside each 960px PAD page: 48px shell inset, 16px gallery gap, 2 columns => 424px card width; PAD grid cell is 24px. -->
+<g clip-path="url(#leftPage)" font-family="Arial,'Noto Sans CJK TC',sans-serif" fill="#111">
+ <g transform="translate(48 120)">
+  <rect width="424" height="388" fill="#fff" stroke="#d6d8d2"/>
+  <rect width="424" height="283" fill="#f0f0f0"/>
+  <rect x="1" y="1" width="424" height="282" fill="#087e91"/>
+  <circle cx="214" cy="136" r="82" fill="#c9c5b6"/><path d="M121 252l36-111 53 44 43-95 55 162" fill="#ded6bf"/><text x="213" y="167" font-size="22" font-weight="700" text-anchor="middle" fill="#eaff00">GRAIN ACTION</text>
+  <text x="12" y="303" font-size="12" fill="#727772">W008 · ATN</text><text x="12" y="329" font-size="21">Risograph Grain Photoshop Action —</text><text x="12" y="352" font-size="21">Pixelbuddha Studio</text><text x="12" y="374" font-size="17" fill="#666">字體</text><text x="12" y="376" font-size="16" text-decoration="underline">來源 ↗</text>
+ </g>
+ <g transform="translate(488 120)">
+  <rect width="424" height="388" fill="#fff" stroke="#d6d8d2"/><rect width="424" height="283" fill="#e2e3df"/><rect x="65" y="26" width="126" height="230" fill="#303030"/><rect x="210" y="26" width="126" height="230" fill="#f8f8f8"/><g fill="#ddd"><circle cx="82" cy="52" r="2"/><circle cx="119" cy="67" r="2"/><circle cx="168" cy="88" r="2"/><circle cx="94" cy="115" r="2"/><circle cx="154" cy="139" r="2"/></g><g fill="#333"><circle cx="230" cy="52" r="2"/><circle cx="266" cy="67" r="2"/><circle cx="315" cy="88" r="2"/><circle cx="240" cy="115" r="2"/><circle cx="298" cy="139" r="2"/></g>
+  <text x="12" y="303" font-size="12" fill="#727772">G007 · SCRIPT</text><text x="12" y="329" font-size="21">Processing Posters — Volorf</text><text x="12" y="352" font-size="17" fill="#666">海報</text><text x="12" y="376" font-size="16" text-decoration="underline">來源 ↗</text>
+ </g>
+</g>
+<g clip-path="url(#rightPage)" font-family="Arial,'Noto Sans CJK TC',sans-serif" fill="#111">
+ <g transform="translate(1008 120)">
+  <rect width="424" height="388" fill="#fff" stroke="#d6d8d2"/><rect width="424" height="283" fill="#17181d"/><g stroke="#777" stroke-width="2"><path d="M8 8H418M8 96H418M8 190H418M8 276H418M8 8V276M145 8V276M285 8V276M418 8V276"/></g><g fill="#eee" font-size="15"><text x="20" y="38">1  Minimalism</text><text x="155" y="38">2  Swiss Style</text><text x="295" y="38">3  Bauhaus</text><text x="20" y="126">4  De Stijl</text><text x="155" y="126">5  Constructivism</text><text x="295" y="126">6  Modernism</text></g><g fill="#e3a800"><rect x="23" y="145" width="34" height="38"/><rect x="182" y="205" width="66" height="44"/></g><g fill="#3156aa"><rect x="102" y="202" width="32" height="52"/><rect x="319" y="143" width="64" height="53"/></g>
+  <text x="12" y="303" font-size="12" fill="#727772">CON004 · SCRIPT</text><text x="12" y="329" font-size="21">AI-era style comparison cards</text><text x="12" y="352" font-size="17" fill="#666">海報</text><text x="12" y="376" font-size="16" text-decoration="underline">來源 ↗</text>
+ </g>
+ <g transform="translate(1448 120)">
+  <rect width="424" height="388" fill="#fff" stroke="#d6d8d2"/><rect width="424" height="283" fill="#181522"/><text x="24" y="30" fill="#eee" font-size="12">WALLDYE     INDEX     ABOUT     GITHUB</text><path d="M20 55H406M20 89H406M20 123H406M20 157H406M20 191H406M20 225H406" stroke="#484352"/><circle cx="104" cy="142" r="28" fill="#814e73"/><path d="M251 180l62-78 48 60" fill="none" stroke="#d46aa6" stroke-width="5"/>
+  <text x="12" y="303" font-size="12" fill="#727772">DC001 · SCRIPT</text><text x="12" y="329" font-size="21">Lissitzky's Wedge — Walldye</text><text x="12" y="352" font-size="17" fill="#666">海報</text><text x="12" y="376" font-size="16" text-decoration="underline">來源 ↗</text>
+ </g>
+</g>
+<!-- bottom fixed controls retained -->
+<rect y="912" width="1920" height="168" fill="url(#spread)"/><path d="M0 912H1920" stroke="#c9ccc5"/>
+<g font-family="Arial,'Noto Sans CJK TC',sans-serif" fill="#626b64" font-size="18"><text x="16" y="1064">The Work of Art ↗</text><text x="1904" y="1064" text-anchor="end">The Baffler / 57 ↗</text></g>
+<g font-family="Arial,sans-serif" fill="#626b64" font-size="17" text-anchor="middle"><text x="849" y="1064">←</text><text x="888" y="1064">01—16</text><text x="930" y="1064">→</text><text x="990" y="1064">←</text><text x="1030" y="1064">01 / 02</text><text x="1070" y="1064">→</text></g>
+<!-- dimension callouts -->
+<g font-family="Arial,sans-serif" fill="#354b52" font-size="13"><text x="24" y="900">PAD GRID: 40 columns/page · unit 24px · 17.75-cell PIN card = 424px</text><text x="1270" y="900">card width 424px = 17.67 PAD cells</text></g>
+<g stroke="#405e66" stroke-width="1" fill="none"><path d="M48 516V530H472V516M472 523H488M48 538H120M120 534V542M488 538H560M560 534V542"/></g>
+<g font-family="Arial,sans-serif" font-size="13" fill="#405e66"><text x="960" y="548" text-anchor="middle">PIN CSS 換算：外距 48px　｜　卡寬 424px（17.67 格）　｜　卡距 16px（0.67 格）</text></g>
+<g font-family="Arial,sans-serif" fill="#8d4f40" font-size="14"><text x="960" y="700" text-anchor="middle">每頁剛好填滿 40 格：48 + 424 + 16 + 424 + 48 = 960px</text></g>
+</svg>
