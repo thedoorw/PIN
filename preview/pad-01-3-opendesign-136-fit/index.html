@@ -156,7 +156,7 @@ render=function(animate=false){
  const pageCount=Math.ceil(pinPreviewItems.length/pinPreviewPageSize);
  for(const [sideName,pageIndex] of [["L",0],["R",1]]){
   const {sheet,paper}=a4[sideName];sheet.replaceChildren();
-  const records=[];for(let rowIndex=0;rowIndex<8;rowIndex++){const first=pageStart+rowIndex*4+pageIndex*2;records.push(...pinPreviewItems.slice(first,first+2))}
+  const start=pageStart+pageIndex*16,records=[];for(let rowIndex=0;rowIndex<8;rowIndex++){const first=pageStart+rowIndex*4+pageIndex*2;records.push(...pinPreviewItems.slice(first,first+2))}
   const rows=Math.max(1,Math.ceil(records.length/2));
   const total=state.top+rows*stride-2+state.bottom;
   const topMargin=(960*297/285-960)/2;
