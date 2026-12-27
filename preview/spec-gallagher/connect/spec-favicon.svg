@@ -1,9 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
-  <defs><clipPath id="circle"><circle cx="12" cy="12" r="10.8"/></clipPath></defs>
-  <g clip-path="url(#circle)">
-    <path fill="#5D6B3A" d="M0 0h8v24H0z"/>
-    <path fill="#EBDA8C" d="M8 0h8v24H8z"/>
-    <path fill="#829564" d="M16 0h8v24h-8z"/>
-  </g>
-  <circle cx="12" cy="12" r="10.8" fill="none" stroke="#5F6368" stroke-width="1.2"/>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true"><defs><clipPath id="c"><circle cx="12" cy="12" r="10.7"/></clipPath></defs><g clip-path="url(#c)"><path fill="#E53935" d="M0 0h8v24H0z"/><path fill="#FDD835" d="M8 0h8v24H8z"/><path fill="#1E88E5" d="M16 0h8v24h-8z"/></g><circle cx="12" cy="12" r="10.7" fill="none" stroke="#5F6368" stroke-width=".55"/></svg>
