@@ -109,3 +109,98 @@ export function createMergeLayer() {
   };
 }
 
+
+
+const targetColorCount = value => {
+  const count=Number(value);
+  if(!Number.isInteger(count)||count<2||count>12) throw new RangeError("Target color count must be an integer from 2 to 12.");
+  return count;
+};
+
+function allocateByPerceptualGap(gaps,extra) {
+  const total=gaps.reduce((sum,g)=>sum+g.distance,0);
+  if(total<=1e-10) throw new RangeError("Cannot interpolate colors: no distinct adjacent OKLab gaps.");
+  const quotas=gaps.map(g=>extra*g.distance/total);
+  const allocation=quotas.map(Math.floor);
+  let left=extra-allocation.reduce((sum,n)=>sum+n,0);
+  const order=quotas.map((quota,index)=>({index,remainder:quota-allocation[index],distance:gaps[index].distance}))
+    .sort((a,b)=>b.remainder-a.remainder||b.distance-a.distance||a.index-b.index);
+  for(let i=0;i<left;i++) allocation[order[i].index]++;
+  return allocation;
+}
+
+export function createOklabInterpolationLayer() {
+  return {id:"interpolate-oklab",label:"OKLab 中間色補間",stage:"transform",defaultEnabled:false,
+    parameters:{targetCount:{label:"目標色數",min:2,max:12,step:1,default:5,unit:"色"}},
+    run({palette,parameters}) {
+      const target=targetColorCount(parameters.targetCount);
+      if(palette.length>=target) return palette.map(c=>({...c}));
+      if(palette.length<2) throw new RangeError("At least two source colors are needed to interpolate between colors.");
+      const anchors=palette.map(c=>({...c,lab:c.lab??hexToOklab(c.hex)}));
+      const gaps=anchors.slice(0,-1).map((left,index)=>({index,distance:distanceOklab(left.lab,anchors[index+1].lab)}));
+      const allocation=allocateByPerceptualGap(gaps,target-anchors.length);
+      const output=[];
+      for(let i=0;i<anchors.length-1;i++) {
+        const left=anchors[i],right=anchors[i+1],insertCount=allocation[i];
+        output.push({...left,sourceShare:left.sourceShare??left.share,shareBasis:"interpolated-display-estimate"});
+        for(let step=1;step<=insertCount;step++) {
+          const t=step/(insertCount+1);
+          const lab=left.lab.map((value,channel)=>value+(right.lab[channel]-value)*t);
+          output.push({
+            hex:oklabToHex(lab),lab,
+            share:left.share+(right.share-left.share)*t,
+            evidence:[],
+            origin:"interpolated",derived:true,shareBasis:"interpolated-estimate",
+            derivedFrom:[left.hex,right.hex],
+            derivation:{algorithm:"oklab-linear",space:"OKLab",leftHex:left.hex,rightHex:right.hex,t,gapIndex:i,gapDistance:gaps[i].distance,insertCount}
+          });
+        }
+      }
+      const last=anchors.at(-1);
+      output.push({...last,sourceShare:last.sourceShare??last.share,shareBasis:"interpolated-display-estimate"});
+      return output;
+    }
+  };
+}
+
+export function createWeightedClusterReductionLayer() {
+  return {id:"reduce-weighted-ward",label:"加權聚類減色",stage:"transform",defaultEnabled:false,
+    parameters:{targetCount:{label:"目標色數",min:2,max:12,step:1,default:5,unit:"色"}},
+    run({palette,parameters}) {
+      const target=targetColorCount(parameters.targetCount);
+      if(palette.length<=target) return palette.map(c=>({...c}));
+      let clusters=palette.map((color,index)=>({
+        hex:color.hex,lab:color.lab??hexToOklab(color.hex),share:Math.max(0,Number(color.share)||0),
+        evidence:[...(color.evidence??[])],origin:color.origin??"source",derived:!!color.derived,
+        derivedFrom:[...(color.derivedFrom??[color.hex])],
+        sourceShare:color.sourceShare??color.share,shareBasis:color.shareBasis??"source",
+        members:[...(color.derivation?.members??[color.hex])],stableIndex:index
+      }));
+      while(clusters.length>target) {
+        let best=null;
+        for(let i=0;i<clusters.length;i++) for(let j=i+1;j<clusters.length;j++) {
+          const a=clusters[i],b=clusters[j],wa=a.share,wb=b.share;
+          const denominator=wa+wb;
+          const distance=distanceOklab(a.lab,b.lab);
+          const cost=(denominator>0?wa*wb/denominator:0.5)*distance*distance;
+          if(!best||cost<best.cost-1e-15||(Math.abs(cost-best.cost)<=1e-15&&(a.stableIndex<best.a.stableIndex||(a.stableIndex===best.a.stableIndex&&b.stableIndex<best.b.stableIndex))))
+            best={i,j,a,b,cost};
+        }
+        const {i,j,a,b,cost}=best,share=a.share+b.share;
+        const lab=share>0?a.lab.map((value,channel)=>(value*a.share+b.lab[channel]*b.share)/share):a.lab.map((value,channel)=>(value+b.lab[channel])/2);
+        const members=[...a.members,...b.members];
+        const merged={
+          hex:oklabToHex(lab),lab,share,
+          evidence:[...a.evidence,...b.evidence],
+          origin:"clustered",derived:true,shareBasis:"aggregated-source",
+          derivedFrom:members,
+          members,
+          sourceShare:share,
+          derivation:{algorithm:"weighted-ward-oklab",members,mergeCost:cost}
+        };
+        clusters.splice(j,1);clusters.splice(i,1,merged);
+      }
+      return clusters.map(({stableIndex,...color})=>color);
+    }
+  };
+}
