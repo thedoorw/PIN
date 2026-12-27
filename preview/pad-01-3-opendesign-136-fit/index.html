@@ -156,7 +156,7 @@ render=function(animate=false){
  const pageCount=Math.ceil(pinPreviewItems.length/pinPreviewPageSize);
  for(const [sideName,pageIndex] of [["L",0],["R",1]]){
   const {sheet,paper}=a4[sideName];sheet.replaceChildren();
-  const start=pageStart+pageIndex*16,records=pinPreviewItems.slice(start,start+16);
+  const records=[];for(let rowIndex=0;rowIndex<8;rowIndex++){const first=pageStart+rowIndex*4+pageIndex*2;records.push(...pinPreviewItems.slice(first,first+2))}
   const rows=Math.max(1,Math.ceil(records.length/2));
   const total=state.top+rows*stride-2+state.bottom;
   const topMargin=(960*297/285-960)/2;
@@ -169,7 +169,7 @@ render=function(animate=false){
   });
   if(!records.length){const empty=document.createElement("div");empty.className="block catalog-empty";empty.textContent="本頁沒有作品";Object.assign(empty.style,{left:(side*16)+"px",top:(state.top*16)+"px",width:(w*16)+"px"});sheet.append(empty)}
   const end=Math.min(pinPreviewItems.length,start+16);
-  if(sideName==="L")document.querySelector("#fl").textContent=String(start+1).padStart(2,"0")+"–"+String(end).padStart(2,"0");
+  if(sideName==="L")document.querySelector("#fl").textContent=String(pageStart+1).padStart(2,"0")+"–"+String(Math.min(pinPreviewItems.length,pageStart+32)).padStart(2,"0");
   document.querySelector("#label"+sideName).textContent="PAD01-3 / "+(sideName==="L"?"作品索引":"作品索引");
  }
  const spreadEnd=Math.min(pinPreviewItems.length,pageStart+pinPreviewPageSize);
