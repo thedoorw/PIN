@@ -56,7 +56,7 @@
             #pin-wall::-webkit-scrollbar, .menu::-webkit-scrollbar,
             .settings::-webkit-scrollbar { display: none; }
             .menu, .settings { scrollbar-width: none; }
-            .frame[data-menu] { padding: 4px 8px; margin: -4px -8px; border-radius: 8px; }
+            .frame[data-menu] { height: 24px; padding: 4px 8px; margin: -4px -8px; border-radius: 8px; } /* 導覽列 48px 凍結：top12 + 24 + 12 */
             .frame[data-menu]:hover { background: #e3e6df; text-decoration: none; }
             .frame.grid { width: 22px; height: 22px; gap: 3px; }
             @media (max-width: 640px) {

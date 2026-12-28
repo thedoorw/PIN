@@ -71,8 +71,7 @@
 
 .pad-template-card .card-source-link {
   color: inherit;
-  text-decoration: underline;
-  text-underline-offset: 2px;
+  text-decoration: none;
 }
 
 .pad-template-card .card-research {
@@ -100,8 +99,7 @@
   border: 0;
   background: none;
   color: inherit;
-  text-decoration: underline;
-  text-underline-offset: 2px;
+  text-decoration: none;
   cursor: pointer;
 }
 .od-detail-dialog {
