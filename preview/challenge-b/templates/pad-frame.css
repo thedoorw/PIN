@@ -1,0 +1,16 @@
+#pad-template-frame[hidden] {
+  display: none !important;
+}
+
+/* PAD 面板全屏取代 PIN 面板：frame 佔滿視窗，
+   控制全部在 PAD 內部的 THINK 選單，host 無常駐控制列。 */
+#pad-template-frame:not([hidden]) {
+  position: fixed;
+  z-index: 1000;
+  inset: 0;
+  display: block;
+  width: 100vw;
+  height: 100dvh;
+  border: 0;
+  background: transparent;
+}

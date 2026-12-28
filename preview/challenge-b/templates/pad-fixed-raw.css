@@ -1,0 +1,242 @@
+/* PIN 面板挑戰 B：以 1228-1（e5454d8）為基準。
+   文字四級（字級）：導覽 20 / 卡片標題 15 / 選單內文 13 / 小字 10。
+   導覽列 48px 凍結：SEE/THINK 位置與字級不動，只改 hover 呈現。 */
+
+/* ---- 導覽 hover：淺色底、無底線；底色只覆蓋 SEE/THINK 那一行，
+        下方小字不跟著 hover、不推擠版面 ---- */
+button.frame:hover,
+button.frame:focus-visible {
+  text-decoration: none;
+  background-image: linear-gradient(rgba(36, 43, 39, .08), rgba(36, 43, 39, .08));
+  background-size: 100% 24px;
+  background-position: 0 0;
+  background-repeat: no-repeat;
+  border-radius: 4px;
+}
+.frame small { text-decoration: none; }
+
+/* 中央四方格：24×24 → 22×22（每格 10→9px），中心不變 */
+.frame.grid {
+  width: 22px;
+  height: 22px;
+  top: 17px;
+}
+button.frame.grid:hover,
+button.frame.grid:focus-visible {
+  text-decoration: none;
+  background-image: linear-gradient(rgba(36, 43, 39, .08), rgba(36, 43, 39, .08));
+  background-size: 100% 100%;
+}
+
+/* ---- 藏捲軸但可捲：單頁與雙頁共用 .a4-scroll，選單一併藏 ---- */
+.a4-scroll {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.a4-scroll::-webkit-scrollbar { display: none; width: 0; height: 0; }
+.menu, .settings {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.menu::-webkit-scrollbar, .settings::-webkit-scrollbar { display: none; width: 0; height: 0; }
+.menu button:hover, .settings button:hover { text-decoration: none; }
+.metrics { font-size: 10px; }
+
+/* ---- 索引行：導覽（48px）以下、與卡片牆同寬對齊，
+        放在捲動內容裡跟著內容走，不黏導覽列。
+        左右兩半分別在 L/R 頁面內，位置由 adapter 依牆面幾何設定。 ---- */
+.pin-index-line {
+  position: absolute;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  color: #626b64;
+  letter-spacing: .08em;
+  white-space: nowrap;
+  overflow: hidden;
+  pointer-events: none;
+}
+.pin-index-line .pin-index-meta { text-align: right; }
+@media (min-width: 840px) {
+  /* 雙頁：左半只放標籤，計數/範圍在右半右緣，與牆面右緣對齊 */
+  .pin-index-line[data-side="L"] .pin-index-meta { display: none; }
+  .pin-index-line[data-side="R"] .pin-index-label { display: none; }
+  .pin-index-line[data-side="R"] { justify-content: flex-end; }
+}
+
+/* ---- 底部換頁：常駐可見，淺底膠囊避免被捲上來的卡片吃掉 ---- */
+.leaf .foot { z-index: 3; font-size: 10px; line-height: 14px; }
+.leaf .foot a:hover { text-decoration: none; background: rgba(36, 43, 39, .08); border-radius: 4px; }
+.leaf-pages, .leaf .foot .nav {
+  font-size: 13px;
+  line-height: 24px;
+  background: rgba(242, 240, 235, .94) !important;
+  border: 1px solid #d8dcd4;
+  border-radius: 999px;
+  padding: 0 10px;
+}
+.leaf-pages button:hover:not(:disabled) { text-decoration: none; background: rgba(36, 43, 39, .08); border-radius: 4px; }
+.leaf-pages span { font-size: 10px; }
+
+/* ---- 卡片：正方形整格（寬=高由 adapter 設定），
+        兩類（原本作品 / OpenDesign-136）同寬、同圖區比例 8:5，
+        圖以 cover 填滿圖區，不留邊、不變形 ---- */
+.pad-template-card {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  overflow: hidden;
+  color: #111;
+  background: #fff;
+  border: 1px solid #e2e2e2;
+  border-radius: 8px;
+  box-shadow: 0 1px 5px #22222210;
+  font: 13px/18px Arial, "Noto Sans CJK TC", sans-serif;
+}
+
+.pad-template-card .art {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 8 / 5;
+  flex: 0 0 auto;
+  overflow: hidden;
+  background: #f0f0f0;
+}
+
+.pad-template-card .art img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.pad-template-card .cardbody {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+  padding: 6px 9px;
+}
+
+/* 卡片標題：15/20，最多兩行 */
+.pad-template-card .name {
+  min-height: 40px;
+  max-height: 40px;
+  overflow: hidden;
+  font-size: 15px;
+  line-height: 20px;
+}
+
+/* 編號/分類小字：10/14 */
+.pad-template-card .cardline {
+  display: flex;
+  align-items: center;
+  min-height: 14px;
+  color: #626b64;
+  font-size: 10px;
+  line-height: 14px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* 窄畫面卡片較小：標題收為一行，避免正方形卡內文字被裁掉 */
+@media (max-width: 1150px) {
+  .pad-template-card .name {
+    min-height: 20px;
+    max-height: 20px;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+}
+
+.pad-template-card .pin-batch-select,
+.pad-template-card .chip,
+.pad-template-card .style-badge,
+.pad-template-card .source-image-type,
+.pad-template-card .image-edit-trigger {
+  display: none !important;
+}
+
+.pad-template-card .card-footer,
+.pad-template-card .card-detail {
+  margin-top: auto;
+  font-size: 10px;
+  line-height: 14px;
+}
+
+/* 來源：無底線，hover 淺底 */
+.pad-template-card .card-source-link {
+  color: inherit;
+  text-decoration: none;
+  border-radius: 4px;
+  padding: 1px 4px;
+  margin: -1px -4px;
+}
+.pad-template-card .card-source-link:hover {
+  text-decoration: none;
+  background: rgba(36, 43, 39, .08);
+}
+
+.pad-template-card .card-research {
+  display: none;
+}
+
+/* OpenDesign-136 卡片套入同一 PAD 模板：與原本作品共用同一套幾何 */
+.pad-template-card .od-thumb {
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+.pad-template-card .od-card-footer {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.pad-template-card .od-detail-btn {
+  font: inherit;
+  padding: 1px 4px;
+  margin: -1px -4px;
+  border: 0;
+  border-radius: 4px;
+  background: none;
+  color: inherit;
+  text-decoration: none;
+  cursor: pointer;
+}
+.pad-template-card .od-detail-btn:hover {
+  text-decoration: none;
+  background: rgba(36, 43, 39, .08);
+}
+.od-detail-dialog {
+  max-width: min(680px, 92vw);
+  max-height: 88dvh;
+  overflow: auto;
+  border: 1px solid #ddd;
+  border-radius: 12px;
+  padding: 18px 20px;
+  font: 13px/1.6 Arial, "Noto Sans CJK TC", sans-serif;
+  color: #111;
+  background: #fff;
+  scrollbar-width: none;
+}
+.od-detail-dialog::-webkit-scrollbar { display: none; }
+.od-detail-dialog::backdrop { background: #00000055; }
+.od-detail-head { display: flex; align-items: flex-start; gap: 16px; }
+.od-detail-title { flex: 1; margin: 0; font-size: 15px; line-height: 20px; }
+.od-detail-close {
+  font: inherit; font-size: 13px; padding: 4px 12px; border-radius: 999px;
+  border: 1px solid #d8d8d8; background: #fff; cursor: pointer;
+}
+.od-detail-img { width: 100%; margin: 14px 0 6px; border-radius: 8px; background: #f0f0f0; }
+.od-detail-kicker { font-size: 10px; letter-spacing: .08em; color: #777; margin: 10px 0 4px; }
+.od-detail-excerpt { margin: 0 0 14px; }
+.od-detail-source { text-decoration: none; }
+.od-detail-source:hover { text-decoration: none; background: rgba(36, 43, 39, .08); border-radius: 4px; }
