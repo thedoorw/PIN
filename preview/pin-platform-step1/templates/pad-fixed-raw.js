@@ -30,7 +30,107 @@
       const originalRender = render;
       let activeOptions = {};
 
+      // ---- 整頁卡片牆（A/B）與雙頁模式 ----
+      // A：272px（17格）寬、桌面4欄；B：176px（11格）寬、桌面6欄。
+      // 兩類內容共用同一卡片比例（圖 8:5、標題最多兩行），只差尺寸與欄數。
+      // 雙頁（spread）保留給適合雙頁的資料類型，不刪能力。
+      const LAYOUTS = {
+        a: { label: "A 整頁", targetWidth: 272, gap: 20 },
+        b: { label: "B 整頁", targetWidth: 176, gap: 16 }
+      };
+      let wallEl = null, indexEl = null;
+      function ensureWall() {
+        if (!document.getElementById("pin-wall-style")) {
+          const style = document.createElement("style");
+          style.id = "pin-wall-style";
+          style.textContent = `
+            #pin-index-line { position: fixed; z-index: 7; top: 60px; left: 16px; right: 16px;
+              display: flex; justify-content: space-between; gap: 16px;
+              padding-bottom: 8px; border-bottom: 1px solid #c9cec4;
+              font: 11px/16px Arial,"Noto Sans TC",sans-serif; letter-spacing: .06em; color: #626b64; }
+            #pin-wall { position: fixed; z-index: 6; inset: 92px 0 44px;
+              overflow-y: auto; background: #eef0ea; padding: 20px 16px 28px; }
+            #pin-wall-grid { display: grid; justify-content: center; margin: 0 auto; }
+            #pin-wall .pad-template-card { position: static; }
+            #pin-wall-empty { text-align: center; color: #626b64; font: 13px/24px "Noto Sans TC",sans-serif; padding: 48px 0; }
+            body.pin-wall-mode .a4-scroll, body.pin-wall-mode .leaf-pages,
+            body.pin-wall-mode .leaf .foot a { visibility: hidden; }
+            body.pin-wall-mode .leaf .foot .nav { position: fixed; z-index: 8;
+              left: 50%; bottom: 10px; transform: translateX(-50%); }
+          `;
+          document.head.append(style);
+        }
+        if (!indexEl) {
+          indexEl = document.createElement("div");
+          indexEl.id = "pin-index-line";
+          indexEl.innerHTML = "<span id=\"pin-index-left\"></span><span id=\"pin-index-right\"></span>";
+          document.body.append(indexEl);
+        }
+        if (!wallEl) {
+          wallEl = document.createElement("div");
+          wallEl.id = "pin-wall";
+          wallEl.innerHTML = "<div id=\"pin-wall-grid\"></div>";
+          document.body.append(wallEl);
+        }
+        return wallEl;
+      }
+      function syncIndexLine(layoutId) {
+        ensureWall();
+        const total = pinPreviewItems.length;
+        const pageSize = pinPreviewPageSize;
+        const page = Math.floor(state.offset / pageSize) + 1;
+        const pages = Math.max(1, Math.ceil(total / pageSize));
+        const start = total ? state.offset + 1 : 0;
+        const end = Math.min(total, state.offset + pageSize);
+        const menu = activeOptions.thinkMenu || {};
+        const sourceLabel = (menu.sources || []).find(x => x.id === menu.sourceId)?.label || "";
+        const catLabel = (menu.categories || []).find(x => x.id === menu.activeCategory)?.label || "";
+        const layoutLabel = layoutId === "spread" ? "雙頁" : LAYOUTS[layoutId].label;
+        indexEl.querySelector("#pin-index-left").textContent =
+          [sourceLabel, catLabel, total ? String(start).padStart(2,"0") + "–" + String(end).padStart(2,"0") + " / " + total : "0 筆"]
+            .filter(Boolean).join(" · ");
+        indexEl.querySelector("#pin-index-right").textContent =
+          layoutLabel + " · 第 " + page + " / " + pages + " 頁";
+        indexEl.style.display = "flex";
+      }
+      function applyWallLayout(layoutId) {
+        const spec = LAYOUTS[layoutId];
+        ensureWall();
+        document.body.classList.add("pin-wall-mode");
+        wallEl.style.display = "block";
+        const viewportWidth = document.documentElement.clientWidth || window.innerWidth;
+        const available = Math.max(280, viewportWidth - 32);
+        const columns = Math.max(2, Math.floor((available + spec.gap) / (spec.targetWidth + spec.gap)));
+        const cardWidth = Math.min(spec.targetWidth,
+          (available - spec.gap * (columns - 1)) / columns);
+        const imageHeight = cardWidth * 5 / 8;
+        const cardHeight = Math.round(imageHeight + 90);
+        const grid = wallEl.querySelector("#pin-wall-grid");
+        grid.style.gridTemplateColumns = "repeat(" + columns + ", " + cardWidth + "px)";
+        grid.style.gap = spec.gap + "px";
+        const cards = [...document.querySelectorAll(".pad-template-card")];
+        grid.replaceChildren(...cards);
+        cards.forEach(card => {
+          Object.assign(card.style, {
+            position: "static", left: "", top: "",
+            width: cardWidth + "px", height: cardHeight + "px"
+          });
+        });
+        if (!cards.length) {
+          const empty = document.createElement("div");
+          empty.id = "pin-wall-empty";
+          empty.textContent = "沒有符合條件的內容。";
+          grid.replaceChildren(empty);
+        }
+        wallEl.scrollTop = 0;
+        syncIndexLine(layoutId);
+      }
       function applyCardLayout() {
+        const layoutId = activeOptions.layoutVersion || "a";
+        if (layoutId === "a" || layoutId === "b") { applyWallLayout(layoutId); return; }
+        document.body.classList.remove("pin-wall-mode");
+        if (wallEl) wallEl.style.display = "none";
+        syncIndexLine("spread");
         const viewportWidth = document.documentElement.clientWidth || window.innerWidth;
         const singlePage = document.body.classList.contains("single");
         const gap = Number(activeOptions.cardGapPx ?? 20);
@@ -115,6 +215,7 @@
               padding: 5px 6px; border-radius: 999px; font-size: 12px; line-height: 20px; color: #4a524c; }
             .menu .pin-think-segmented button.active { background: #242b27; color: #f2f0eb; text-decoration: none; }
             .pin-think-segmented .pin-think-count { opacity: .65; font-size: 11px; margin-left: 4px; }
+            .pin-think-segmented.layout { grid-template-columns: 1fr 1fr 1fr; }
             .menu .pin-think-cat { display: flex; align-items: center; gap: 8px; width: 100%;
               padding: 6px 8px; border-radius: 8px; font-size: 13px; line-height: 24px; text-align: left; }
             .menu .pin-think-cat:hover { background: #e9ebe4; text-decoration: none; }
@@ -163,6 +264,10 @@
         catSection.append(el("p", "pin-think-label", "分類 CATEGORY"));
         const catList = el("div", "pin-think-cats");
         catSection.append(catList);
+        const layoutSection = el("div", "pin-think-section");
+        layoutSection.append(el("p", "pin-think-label", "排版 LAYOUT"));
+        const layoutSeg = el("div", "pin-think-segmented layout");
+        layoutSection.append(layoutSeg);
         const settingsSection = el("div", "pin-think-section");
         const settingsBtn = el("button", "pin-think-settings");
         settingsBtn.type = "button";
@@ -173,8 +278,8 @@
           activeOptions.thinkActions?.onOpenSettings());
         settingsSection.append(settingsBtn);
         const foot = el("div", "pin-think-foot", "PAD 面板 · 40 × 60 格");
-        thinkRoot.append(head, searchSection, sourceSection, catSection, settingsSection, foot);
-        thinkEls = { searchInput, segmented, catList };
+        thinkRoot.append(head, searchSection, sourceSection, catSection, layoutSection, settingsSection, foot);
+        thinkEls = { searchInput, segmented, catList, layoutSeg };
         return thinkRoot;
       }
       function syncThinkMenu() {
@@ -183,7 +288,7 @@
         if (!state || !menuR) return;
         const rootEl = ensureThinkMenu();
         menuR.classList.add("pin-think-menu");
-        const { searchInput, segmented, catList } = thinkEls;
+        const { searchInput, segmented, catList, layoutSeg } = thinkEls;
         const searchWasFocused = thinkSearchFocus.focused;
         const selStart = thinkSearchFocus.start;
         const selEnd = thinkSearchFocus.end;
@@ -211,6 +316,17 @@
           b.append(count);
           b.addEventListener("click", () =>
             activeOptions.thinkActions?.onSource(src.id));
+          return b;
+        }));
+        layoutSeg.replaceChildren(...[["a","A 整頁"],["b","B 整頁"],["spread","雙頁"]].map(([id,label]) => {
+          const b = document.createElement("button");
+          b.type = "button";
+          const active = (state.layout || "a") === id;
+          b.classList.toggle("active", active);
+          b.setAttribute("aria-pressed", String(active));
+          b.textContent = label;
+          b.addEventListener("click", () =>
+            activeOptions.thinkActions?.onLayout(id));
           return b;
         }));
         const signature = state.sourceId + "|" + state.activeCategory + "|" +
@@ -312,6 +428,8 @@
         destroy() {
           if (destroyed) return;
           destroyed = true;
+          document.body.classList.remove("pin-wall-mode");
+          wallEl?.remove(); indexEl?.remove();
           pinPreviewItems.splice(0, pinPreviewItems.length, ...originalRecords);
           makePinCard = originalCardRenderer;
           render = originalRender;

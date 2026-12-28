@@ -33,7 +33,7 @@
   flex: 1;
   flex-direction: column;
   min-width: 0;
-  padding: 7px 9px;
+  padding: 8px 10px;
 }
 
 .pad-template-card .name {
@@ -42,6 +42,9 @@
   overflow: hidden;
   font-size: 15px;
   line-height: 20px;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
 }
 
 .pad-template-card .cardline {

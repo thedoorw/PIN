@@ -68,6 +68,7 @@ const platformParams = new URLSearchParams(location.search);
 let sourceId = platformParams.get("source") === "opendesign-136" ? "opendesign-136" : "pin-works";
 let currentTemplateId = "pad-frame";
 let odItems = [], odCategory = "全部", odTerm = "";
+let layoutVersion = ["a","b","spread"].includes(platformParams.get("layout")) ? platformParams.get("layout") : "a";
 const isPadTemplate = () => currentTemplateId === "pad-frame";
 let templateController = null;
 function mountTemplate(id) {
@@ -85,6 +86,7 @@ function mountTemplate(id) {
 function syncPlatformUrl() {
   const url = new URL(location.href);
   url.searchParams.set("source", sourceId);
+  url.searchParams.set("layout", layoutVersion);
   url.searchParams.delete("template");
   history.replaceState(null, "", url);
 }
@@ -116,7 +118,8 @@ function thinkMenuState() {
     ],
     categories: (sourceId === "opendesign-136" ? odCats : pinCats)
       .map(([id, label, count]) => ({ id, label, count })),
-    activeCategory: sourceId === "opendesign-136" ? odCategory : type
+    activeCategory: sourceId === "opendesign-136" ? odCategory : type,
+    layout: layoutVersion
   };
 }
 function openHostSettings() {
@@ -160,6 +163,12 @@ const thinkMenuActions = Object.freeze({
     render();
   },
   onSearch(value) { applySearch(value); },
+  onLayout(id) {
+    if (!["a","b","spread"].includes(id) || id === layoutVersion) return;
+    layoutVersion = id;
+    syncPlatformUrl();
+    render();
+  },
   onOpenSettings() { openHostSettings(); }
 });
 window.addEventListener("resize", syncHostControlsHeight);
@@ -405,7 +414,7 @@ function render() {
     records: visibleGroups,
     renderRecord: group => buildCard(group.primary, group.linked),
     actions: Object.freeze({}),
-    options: { gridVisible: false, frameId: "pad-template-frame", thinkMenu: thinkMenuState(), thinkActions: thinkMenuActions },
+    options: { gridVisible: false, frameId: "pad-template-frame", thinkMenu: thinkMenuState(), thinkActions: thinkMenuActions, layoutVersion },
     emptyNode: groups.length
       ? null
       : make("p", "empty", "沒有符合篩選條件的作品。可切換「包含無圖」或清除風格篩選。")
@@ -424,7 +433,7 @@ function renderOpenDesign() {
     records: visible,
     renderRecord: item => PINContentSources.buildOpenDesignCard(item),
     actions: Object.freeze({}),
-    options: { gridVisible: false, frameId: "pad-template-frame", thinkMenu: thinkMenuState(), thinkActions: thinkMenuActions },
+    options: { gridVisible: false, frameId: "pad-template-frame", thinkMenu: thinkMenuState(), thinkActions: thinkMenuActions, layoutVersion },
     emptyNode: filtered.length ? null : make("p", "empty", "沒有符合的 OpenDesign 案例。")
   });
   const rem = isPadTemplate() ? 0 : Math.max(0, filtered.length - visibleLimit);
