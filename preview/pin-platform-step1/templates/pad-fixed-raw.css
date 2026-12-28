@@ -1,0 +1,163 @@
+/* Only host-provided PIN cards inside the fixed PAD RAW use these rules. */
+.pad-template-card {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  overflow: hidden;
+  color: #111;
+  background: #fff;
+  border: 1px solid #e2e2e2;
+  border-radius: 8px;
+  box-shadow: 0 1px 5px #22222210;
+  font: 12px/16px Arial, "Noto Sans CJK TC", sans-serif;
+}
+
+.pad-template-card .art {
+  position: relative;
+  width: 100%;
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: hidden;
+  background: #f0f0f0;
+}
+
+.pad-template-card .art img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.pad-template-card .cardbody {
+  display: flex;
+  flex: 0 0 auto;
+  flex-direction: column;
+  min-width: 0;
+  padding: 7px 9px;
+}
+
+.pad-template-card .name {
+  min-height: 40px;
+  max-height: 40px;
+  overflow: hidden;
+  font-size: 15px;
+  line-height: 20px;
+}
+
+.pad-template-card .cardline {
+  display: flex;
+  align-items: center;
+  min-height: 16px;
+  color: #626b64;
+  font-size: 10px;
+}
+
+.pad-template-card .pin-batch-select,
+.pad-template-card .chip,
+.pad-template-card .style-badge,
+.pad-template-card .source-image-type,
+.pad-template-card .image-edit-trigger {
+  display: none !important;
+}
+
+.pad-template-card .card-footer,
+.pad-template-card .card-detail {
+  margin-top: auto;
+  font-size: 11px;
+}
+
+.pad-template-card .card-source-link {
+  color: inherit;
+  text-decoration: none;
+}
+
+.pad-template-card .card-research {
+  display: none;
+}
+
+/* OpenDesign-136 卡片套入同一 PAD 模板時的呈現（內容欄位與 PIN 卡不同，版面共用） */
+.pad-template-card .od-thumb {
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+.pad-template-card .od-card-footer {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.pad-template-card .od-detail-btn {
+  font: inherit;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  text-decoration: none;
+  cursor: pointer;
+}
+.od-detail-dialog {
+  max-width: min(680px, 92vw);
+  max-height: 88dvh;
+  overflow: auto;
+  border: 1px solid #ddd;
+  border-radius: 12px;
+  padding: 18px 20px;
+  font: 14px/1.6 Arial, "Noto Sans CJK TC", sans-serif;
+  color: #111;
+  background: #fff;
+}
+.od-detail-dialog::backdrop { background: #00000055; }
+.od-detail-head { display: flex; align-items: flex-start; gap: 16px; }
+.od-detail-title { flex: 1; margin: 0; font-size: 18px; line-height: 1.35; }
+.od-detail-close {
+  font: inherit; font-size: 13px; padding: 4px 12px; border-radius: 999px;
+  border: 1px solid #d8d8d8; background: #fff; cursor: pointer;
+}
+.od-detail-img { width: 100%; margin: 14px 0 6px; border-radius: 8px; background: #f0f0f0; }
+.od-detail-kicker { font-size: 11px; letter-spacing: .08em; color: #777; margin: 10px 0 4px; }
+.od-detail-excerpt { margin: 0 0 14px; }
+
+/* ---- 挑戰 A：索引行 / hover / 中央四方格 / 單頁換頁 ---- */
+/* 索引行在導覽列以下、捲動內容內，跟卡片牆一起捲走（不黏住、不改導覽列）。 */
+.pin-index-line {
+  position: absolute;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid #c9cec4;
+  font: 13px/24px "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+  color: #242b27;
+  white-space: nowrap;
+  overflow: hidden;
+}
+.pin-index-line .pin-index-count { font-size: 11px; color: #626b64; }
+/* hover：淺底、無底線（卡片、選單、導覽、來源一致）。 */
+a:hover, button:hover:not(:disabled) { text-decoration: none; }
+.pad-template-card:hover { background: #f7f7f2; }
+.menu button:hover:not(:disabled) { background: #e9ebe4; }
+.frame:hover, .nav button:hover:not(:disabled) { background: #e9ebe4; border-radius: 6px; }
+.pad-template-card .card-source-link:hover,
+.pad-template-card .od-detail-btn:hover { background: #e9ebe4; border-radius: 4px; text-decoration: none; }
+/* 中央四方格：24px → 22px（小 2px），位置不動。 */
+.grid { width: 22px; height: 22px; }
+/* 單頁模式底部換頁也要看得見（基準版 single[data-side=L] 把 .nav 藏掉）。 */
+.single[data-side=L] .nav { display: flex; }
+.single .nav { left: 50%; bottom: 12px; z-index: 9; }
+/* 捲軸藏起但可捲：雙頁與單頁皆同（.a4-scroll 基準已藏，此處明示防覆寫）。 */
+.a4-scroll { scrollbar-width: none; }
+.a4-scroll::-webkit-scrollbar { display: none; width: 0; height: 0; }
+/* 換頁列已移到 body（單頁也看得見），回復固定定位：雙頁在右頁中央、單頁置中。 */
+body > .nav.leaf-pages {
+  position: fixed; bottom: 12px; left: 75%; transform: translateX(-50%);
+  width: auto; z-index: 9; display: flex; align-items: center; gap: 12px;
+}
+.single body > .nav.leaf-pages, body.single > .nav.leaf-pages { left: 50%; }
+body.single[data-side=L] > .nav.leaf-pages,
+body.single[data-side=R] > .nav.leaf-pages { display: flex; left: 50%; }

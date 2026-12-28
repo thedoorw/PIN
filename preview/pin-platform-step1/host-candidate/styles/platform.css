@@ -1,0 +1,60 @@
+/* PAD 面板正式取代 PIN 面板：host 不再有常駐導覽/控制列，
+   內容分頁、分類、搜尋與舊導覽設定全部收進 PAD 的 THINK 選單。
+   host 只保留資料、管理與設定覆蓋層。 */
+body.pin-template-pad { overflow: hidden; background: #e7e9e4; }
+body.pin-template-pad .pin-top-nav,
+body.pin-template-pad main.pin-shell { display: none !important; }
+
+/* 舊 PIN 設定面板：由 THINK 選單開啟的覆蓋層 */
+#site-settings-panel > summary { display: none; }
+body.pin-settings-open #site-settings-panel {
+  position: fixed; z-index: 2000; inset: 0;
+  background: rgba(36, 43, 39, .35);
+}
+body.pin-settings-open #site-settings-panel .site-settings-sheet {
+  position: fixed; z-index: 2001;
+  top: 50%; left: 50%; transform: translate(-50%, -50%);
+  width: min(560px, calc(100vw - 32px));
+  max-height: min(88dvh, 860px);
+}
+.pin-overlay-close {
+  align-self: flex-end;
+  font: inherit; font-size: 12px; padding: 6px 14px;
+  border: 1px solid #d8d8d8; border-radius: 999px; background: #fff; cursor: pointer;
+}
+
+/* 私人研究文件：由 THINK 選單分類開啟的覆蓋層 */
+body.pin-research-open #pin-private-research {
+  position: fixed; z-index: 2000; inset: 16px;
+  overflow: auto; background: #f8f8f8;
+  border: 1px solid #d8d8d8; border-radius: 12px; padding: 16px;
+}
+body.pin-research-open #pin-private-research .pin-overlay-close { margin-bottom: 12px; }
+
+/* OpenDesign-136 卡片（PIN 面板內；PAD 內的呈現見 templates/pad-fixed-raw.css） */
+.od-card .od-thumb {
+  display: block; width: 100%; height: 100%; padding: 0; border: 0;
+  background: none; cursor: pointer;
+}
+.od-card .art { aspect-ratio: 16 / 10; }
+.od-card .art img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.od-card-footer { display: flex; align-items: center; gap: 14px; }
+.od-detail-btn {
+  font: inherit; font-size: 12px; padding: 0; border: 0; background: none;
+  color: inherit; text-decoration: underline; text-underline-offset: 2px; cursor: pointer;
+}
+.od-detail-dialog {
+  max-width: min(680px, 92vw); max-height: 88dvh; overflow: auto;
+  border: 1px solid #ddd; border-radius: 12px; padding: 18px 20px;
+  font: 14px/1.6 Arial, "Noto Sans CJK TC", sans-serif; color: #111; background: #fff;
+}
+.od-detail-dialog::backdrop { background: #00000055; }
+.od-detail-head { display: flex; align-items: flex-start; gap: 16px; }
+.od-detail-title { flex: 1; margin: 0; font-size: 18px; line-height: 1.35; }
+.od-detail-close {
+  font: inherit; font-size: 13px; padding: 4px 12px; border-radius: 999px;
+  border: 1px solid #d8d8d8; background: #fff; cursor: pointer;
+}
+.od-detail-img { width: 100%; margin: 14px 0 6px; border-radius: 8px; background: #f0f0f0; }
+.od-detail-kicker { font-size: 11px; letter-spacing: .08em; color: #777; margin: 10px 0 4px; }
+.od-detail-excerpt { margin: 0 0 14px; }
