@@ -91,6 +91,7 @@
       let thinkRoot = null;
       let thinkEls = null;
       let thinkCategorySignature = "";
+      const thinkSearchFocus = { focused: false, start: null, end: null };
       function ensureThinkMenu() {
         if (thinkRoot) return thinkRoot;
         const doc = document;
@@ -145,8 +146,10 @@
         const searchInput = el("input", "pin-think-search");
         searchInput.type = "search";
         searchInput.setAttribute("aria-label", "搜尋");
-        searchInput.addEventListener("input", () =>
-          activeOptions.thinkActions?.onSearch(searchInput.value));
+        const emitSearch = () =>
+          activeOptions.thinkActions?.onSearch(searchInput.value);
+        searchInput.addEventListener("input", emitSearch);
+        searchInput.addEventListener("search", emitSearch);
         searchInput.addEventListener("keydown", e => {
           if (e.key !== "Escape") e.stopPropagation();
         });
@@ -181,11 +184,9 @@
         const rootEl = ensureThinkMenu();
         menuR.classList.add("pin-think-menu");
         const { searchInput, segmented, catList } = thinkEls;
-        // shell render 會清空 menuR；重新掛回前記住搜尋焦點與游標，掛回後還原，
-        // 否則逐字輸入會在第一個字母後失去焦點。
-        const searchWasFocused = document.activeElement === searchInput;
-        const selStart = searchWasFocused ? searchInput.selectionStart : null;
-        const selEnd = searchWasFocused ? searchInput.selectionEnd : null;
+        const searchWasFocused = thinkSearchFocus.focused;
+        const selStart = thinkSearchFocus.start;
+        const selEnd = thinkSearchFocus.end;
         if (rootEl.parentElement !== menuR) menuR.replaceChildren(rootEl);
         if (searchWasFocused && document.activeElement !== searchInput) {
           searchInput.focus();
@@ -248,6 +249,13 @@
       }
 
       render = function (...args) {
+        // shell render 會清空 THINK 選單，先記住搜尋焦點與游標，syncThinkMenu 還原，
+        // 否則逐字輸入會在第一個字母後失去焦點。
+        if (thinkEls) {
+          thinkSearchFocus.focused = document.activeElement === thinkEls.searchInput;
+          thinkSearchFocus.start = thinkSearchFocus.focused ? thinkEls.searchInput.selectionStart : null;
+          thinkSearchFocus.end = thinkSearchFocus.focused ? thinkEls.searchInput.selectionEnd : null;
+        }
         originalRender.apply(this, args);
         applyCardLayout();
         syncThinkMenu();
