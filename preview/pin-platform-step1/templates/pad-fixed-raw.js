@@ -84,9 +84,164 @@
         }
       }
 
+
+      // ---- THINK 選單：PIN 面板全部控制收進此處 ----
+      // 內容分頁、分類、搜尋、舊 PIN 導覽（字樣/設定）都在這裡，
+      // host 不再有常駐控制列。狀態與動作由 host 經 options 傳入。
+      let thinkRoot = null;
+      let thinkEls = null;
+      let thinkCategorySignature = "";
+      function ensureThinkMenu() {
+        if (thinkRoot) return thinkRoot;
+        const doc = document;
+        if (!doc.getElementById("pin-think-menu-style")) {
+          const style = doc.createElement("style");
+          style.id = "pin-think-menu-style";
+          style.textContent = `
+            .menu.r.pin-think-menu { width: min(320px, calc(100vw - 32px)); padding: 0; overflow: hidden auto; }
+            .pin-think { font: 13px/24px "Noto Sans TC","Microsoft JhengHei",sans-serif; color: #242b27; }
+            .pin-think-head { display: flex; align-items: baseline; gap: 8px; padding: 16px 16px 12px; }
+            .pin-think-wordmark { font: 700 20px/24px Arial,sans-serif; letter-spacing: .04em; }
+            .pin-think-subtitle { font-size: 11px; color: #626b64; }
+            .pin-think-section { padding: 12px 16px; border-top: 1px solid #d8dcd4; }
+            .pin-think-label { font-size: 10px; letter-spacing: .14em; color: #626b64; margin: 0 0 8px; }
+            .pin-think-search { width: 100%; box-sizing: border-box; font: inherit; font-size: 13px;
+              padding: 7px 12px; border: 1px solid #c9cec4; border-radius: 999px; background: #fff; color: inherit; }
+            .pin-think-search:focus-visible { outline: 2px solid #242b27; outline-offset: 1px; }
+            .pin-think-segmented { display: grid; grid-template-columns: 1fr 1fr; gap: 4px;
+              background: #e3e6df; border-radius: 999px; padding: 4px; }
+            .menu .pin-think-segmented button { width: auto; text-align: center; white-space: normal;
+              padding: 5px 6px; border-radius: 999px; font-size: 12px; line-height: 20px; color: #4a524c; }
+            .menu .pin-think-segmented button.active { background: #242b27; color: #f2f0eb; text-decoration: none; }
+            .pin-think-segmented .pin-think-count { opacity: .65; font-size: 11px; margin-left: 4px; }
+            .menu .pin-think-cat { display: flex; align-items: center; gap: 8px; width: 100%;
+              padding: 6px 8px; border-radius: 8px; font-size: 13px; line-height: 24px; text-align: left; }
+            .menu .pin-think-cat:hover { background: #e9ebe4; text-decoration: none; }
+            .menu .pin-think-cat.active { background: #242b27; color: #f2f0eb; text-decoration: none; }
+            .pin-think-cat .pin-think-cat-label { flex: 1; }
+            .pin-think-cat .pin-think-count { font-size: 11px; opacity: .65; }
+            .pin-think-cat .pin-think-check { width: 16px; text-align: center; font-size: 12px; }
+            .menu .pin-think-settings { display: flex; align-items: center; gap: 8px; width: 100%;
+              padding: 6px 8px; border-radius: 8px; font-size: 13px; line-height: 24px; text-align: left; }
+            .menu .pin-think-settings:hover { background: #e9ebe4; text-decoration: none; }
+            .pin-think-settings .pin-think-cat-label { flex: 1; }
+            .pin-think-settings small { display: block; font-size: 11px; line-height: 16px; color: #626b64; }
+            .pin-think-foot { padding: 10px 16px 14px; border-top: 1px solid #d8dcd4;
+              font-size: 10px; letter-spacing: .08em; color: #626b64; }
+          `;
+          doc.head.append(style);
+        }
+        const el = (tag, cls, text) => {
+          const node = doc.createElement(tag);
+          if (cls) node.className = cls;
+          if (text !== undefined) node.textContent = text;
+          return node;
+        };
+        thinkRoot = el("div", "pin-think");
+        const head = el("div", "pin-think-head");
+        head.append(el("span", "pin-think-wordmark", "PIN"),
+                    el("span", "pin-think-subtitle", "個人視覺研究型錄"));
+        const searchSection = el("div", "pin-think-section");
+        const searchInput = el("input", "pin-think-search");
+        searchInput.type = "search";
+        searchInput.setAttribute("aria-label", "搜尋");
+        searchInput.addEventListener("input", () =>
+          activeOptions.thinkActions?.onSearch(searchInput.value));
+        searchInput.addEventListener("keydown", e => {
+          if (e.key !== "Escape") e.stopPropagation();
+        });
+        searchSection.append(searchInput);
+        const sourceSection = el("div", "pin-think-section");
+        sourceSection.append(el("p", "pin-think-label", "內容 CONTENT"));
+        const segmented = el("div", "pin-think-segmented");
+        segmented.setAttribute("role", "tablist");
+        sourceSection.append(segmented);
+        const catSection = el("div", "pin-think-section");
+        catSection.append(el("p", "pin-think-label", "分類 CATEGORY"));
+        const catList = el("div", "pin-think-cats");
+        catSection.append(catList);
+        const settingsSection = el("div", "pin-think-section");
+        const settingsBtn = el("button", "pin-think-settings");
+        settingsBtn.type = "button";
+        const settingsText = el("span", "pin-think-cat-label", "網站設定");
+        settingsText.append(el("small", "", "外觀 · 管理 · 篩選與備份"));
+        settingsBtn.append(settingsText, el("span", "", "›"));
+        settingsBtn.addEventListener("click", () =>
+          activeOptions.thinkActions?.onOpenSettings());
+        settingsSection.append(settingsBtn);
+        const foot = el("div", "pin-think-foot", "PAD 面板 · 40 × 60 格");
+        thinkRoot.append(head, searchSection, sourceSection, catSection, settingsSection, foot);
+        thinkEls = { searchInput, segmented, catList };
+        return thinkRoot;
+      }
+      function syncThinkMenu() {
+        const state = activeOptions.thinkMenu;
+        const menuR = document.querySelector("#menuR");
+        if (!state || !menuR) return;
+        const rootEl = ensureThinkMenu();
+        menuR.classList.add("pin-think-menu");
+        if (rootEl.parentElement !== menuR) menuR.replaceChildren(rootEl);
+        const { searchInput, segmented, catList } = thinkEls;
+        if (document.activeElement !== searchInput &&
+            searchInput.value !== (state.searchValue || "")) {
+          searchInput.value = state.searchValue || "";
+        }
+        searchInput.placeholder = state.searchPlaceholder || "搜尋…";
+        segmented.replaceChildren(...state.sources.map(src => {
+          const b = document.createElement("button");
+          b.type = "button";
+          b.setAttribute("role", "tab");
+          const active = src.id === state.sourceId;
+          b.classList.toggle("active", active);
+          b.setAttribute("aria-selected", String(active));
+          b.textContent = src.label;
+          const count = document.createElement("span");
+          count.className = "pin-think-count";
+          count.textContent = src.count ?? "";
+          b.append(count);
+          b.addEventListener("click", () =>
+            activeOptions.thinkActions?.onSource(src.id));
+          return b;
+        }));
+        const signature = state.sourceId + "|" + state.activeCategory + "|" +
+          state.categories.map(c => c.id + ":" + c.count).join(",");
+        if (signature !== thinkCategorySignature) {
+          thinkCategorySignature = signature;
+          catList.replaceChildren(...state.categories.map(cat => {
+            const b = document.createElement("button");
+            b.type = "button";
+            b.className = "pin-think-cat";
+            const active = cat.id === state.activeCategory;
+            b.classList.toggle("active", active);
+            b.setAttribute("aria-pressed", String(active));
+            const check = document.createElement("span");
+            check.className = "pin-think-check";
+            check.textContent = active ? "✓" : "";
+            const label = document.createElement("span");
+            label.className = "pin-think-cat-label";
+            label.textContent = cat.label;
+            b.append(check, label);
+            if (cat.count !== null && cat.count !== undefined) {
+              const count = document.createElement("span");
+              count.className = "pin-think-count";
+              count.textContent = cat.count;
+              b.append(count);
+            } else {
+              const chevron = document.createElement("span");
+              chevron.textContent = "›";
+              b.append(chevron);
+            }
+            b.addEventListener("click", () =>
+              activeOptions.thinkActions?.onCategory(cat.id));
+            return b;
+          }));
+        }
+      }
+
       render = function (...args) {
         originalRender.apply(this, args);
         applyCardLayout();
+        syncThinkMenu();
       };
       const guide = document.querySelector("#guide");
       const originalGridVisible = guide.checked;

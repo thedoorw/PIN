@@ -61,12 +61,12 @@ const hideExcluded = document.getElementById("hide-excluded");
 const statusLine = document.getElementById("saved-state");
 let items = [], type = "ALL", term = "", access = "all", test = "all", imageMode = "all", visibleLimit = 40;
 const loadMore = document.getElementById("load-more");
-// ---- PIN 平台層：內容分頁（source）× 版面模板（template）----
+// ---- PIN 平台層：內容分頁（source），PAD 面板正式取代 PIN 面板 ----
 // 兩個 source 屬性不同、各有獨立分頁與狀態，不混清單；
-// 同一模板（PIN 面板 / PAD 模板）接收任一 source 的 records。
+// 版面只有 PAD 模板，控制全部收進 THINK 選單（見 pad-fixed-raw.js）。
 const platformParams = new URLSearchParams(location.search);
 let sourceId = platformParams.get("source") === "opendesign-136" ? "opendesign-136" : "pin-works";
-let currentTemplateId = platformParams.get("template") === "pad" ? "pad-frame" : "pin-gallery";
+let currentTemplateId = "pad-frame";
 let odItems = [], odCategory = "全部", odTerm = "";
 const isPadTemplate = () => currentTemplateId === "pad-frame";
 let templateController = null;
@@ -79,36 +79,89 @@ function mountTemplate(id) {
     actions: Object.freeze({}),
     options: { gridVisible: false, frameId: "pad-template-frame" }
   });
-  document.body.classList.toggle("pin-template-pad", isPadTemplate());
-  document.querySelectorAll("[data-template]").forEach(b => {
-    const active = b.dataset.template === id;
-    b.classList.toggle("active", active);
-    b.setAttribute("aria-pressed", String(active));
-  });
+  document.body.classList.add("pin-template-pad");
   syncHostControlsHeight();
-}
-function switchTemplate(id) {
-  if (id === currentTemplateId) return;
-  templateController?.destroy();
-  mountTemplate(id);
-  syncPlatformUrl();
-  render();
 }
 function syncPlatformUrl() {
   const url = new URL(location.href);
   url.searchParams.set("source", sourceId);
-  url.searchParams.set("template", isPadTemplate() ? "pad" : "pin");
+  url.searchParams.delete("template");
   history.replaceState(null, "", url);
 }
-// PAD 模式：host 控制列固定頂端，frame 下移至其下方（見 pad-frame.css），
-// 分頁/模板/搜尋/分類保持可達；PAD 內部凍結導覽在 frame 內位置不變。
+// PAD 面板全屏：host 不再有常駐控制列，frame 佔滿視窗。
 function syncHostControlsHeight() {
-  const controls = document.getElementById("pin-host-controls");
-  if (controls) {
-    document.documentElement.style.setProperty(
-      "--pin-host-controls-height", controls.offsetHeight + "px");
-  }
+  document.documentElement.style.setProperty("--pin-host-controls-height", "0px");
 }
+// ---- THINK 選單狀態與動作（選單 UI 在 PAD frame 內，由 adapter 渲染）----
+function thinkMenuState() {
+  const pinCats = [
+    ["ALL", "全部", items.length],
+    ["POSTER", "海報", items.filter(x => (x.styleTags || []).includes("海報")).length],
+    ["TYPOGRAPHY", "字體", items.filter(x => (x.styleTags || []).includes("字體")).length],
+    ["MATURE", "成熟作品", items.filter(x => x.type === "MATURE").length],
+    ["RESEARCH", "研究文件", null]
+  ];
+  const odCats = PINContentSources.OD_CATEGORIES.map(cat => [
+    cat, cat,
+    cat === "全部" ? odItems.length
+      : odItems.filter(x => (x.category || PINContentSources.odCategory(x.title)) === cat).length
+  ]);
+  return {
+    sourceId,
+    searchValue: sourceId === "opendesign-136" ? odTerm : term,
+    searchPlaceholder: sourceId === "opendesign-136" ? "搜尋案例…" : "搜尋作品…",
+    sources: [
+      { id: "pin-works", label: "原本作品", count: items.length },
+      { id: "opendesign-136", label: "OpenDesign-136", count: odItems.length }
+    ],
+    categories: (sourceId === "opendesign-136" ? odCats : pinCats)
+      .map(([id, label, count]) => ({ id, label, count })),
+    activeCategory: sourceId === "opendesign-136" ? odCategory : type
+  };
+}
+function openHostSettings() {
+  const panel = document.getElementById("site-settings-panel");
+  if (!panel) return;
+  document.body.append(panel);
+  panel.open = true;
+  document.body.classList.add("pin-settings-open");
+}
+function closeHostSettings() {
+  const panel = document.getElementById("site-settings-panel");
+  if (panel) panel.open = false;
+  document.body.classList.remove("pin-settings-open");
+}
+function openResearchOverlay() {
+  const section = document.getElementById("pin-private-research");
+  if (!section) return;
+  document.body.append(section);
+  section.hidden = false;
+  document.body.classList.add("pin-research-view", "pin-research-open");
+}
+function closeResearchOverlay() {
+  const section = document.getElementById("pin-private-research");
+  if (section) section.hidden = true;
+  document.body.classList.remove("pin-research-view", "pin-research-open");
+}
+const thinkMenuActions = Object.freeze({
+  onSource(id) {
+    if (id === sourceId) return;
+    sourceId = id;
+    visibleLimit = 40;
+    document.body.classList.toggle("pin-source-opendesign", id === "opendesign-136");
+    syncPlatformUrl();
+    render();
+  },
+  onCategory(id) {
+    if (sourceId === "opendesign-136") { odCategory = id; }
+    else if (id === "RESEARCH") { openResearchOverlay(); return; }
+    else { type = id; }
+    visibleLimit = 40;
+    render();
+  },
+  onSearch(value) { applySearch(value); },
+  onOpenSettings() { openHostSettings(); }
+});
 window.addEventListener("resize", syncHostControlsHeight);
 mountTemplate(currentTemplateId);
 let annotations = Object.create(null);
@@ -352,7 +405,7 @@ function render() {
     records: visibleGroups,
     renderRecord: group => buildCard(group.primary, group.linked),
     actions: Object.freeze({}),
-    options: { gridVisible: false, frameId: "pad-template-frame" },
+    options: { gridVisible: false, frameId: "pad-template-frame", thinkMenu: thinkMenuState(), thinkActions: thinkMenuActions },
     emptyNode: groups.length
       ? null
       : make("p", "empty", "沒有符合篩選條件的作品。可切換「包含無圖」或清除風格篩選。")
@@ -371,7 +424,7 @@ function renderOpenDesign() {
     records: visible,
     renderRecord: item => PINContentSources.buildOpenDesignCard(item),
     actions: Object.freeze({}),
-    options: { gridVisible: false, frameId: "pad-template-frame" },
+    options: { gridVisible: false, frameId: "pad-template-frame", thinkMenu: thinkMenuState(), thinkActions: thinkMenuActions },
     emptyNode: filtered.length ? null : make("p", "empty", "沒有符合的 OpenDesign 案例。")
   });
   const rem = isPadTemplate() ? 0 : Math.max(0, filtered.length - visibleLimit);
@@ -467,17 +520,14 @@ async function importNotes(file) {
 document.getElementById("pin-trash-batch").addEventListener("click",processSelectedPins);
 document.getElementById("pin-trash-toggle").addEventListener("click",()=>{selectedPins.clear();showingTrash=!showingTrash;document.getElementById("pin-trash-toggle").textContent=showingTrash?"返回型錄":"已刪除區";visibleLimit=40;render();});
 document.getElementById("pin-trash-export").addEventListener("click",exportTrashManifest);
-const platformSearch = document.getElementById("platform-q");
 function applySearch(value) {
   if (sourceId === "opendesign-136") odTerm = value.toLowerCase();
   else term = value.toLowerCase();
   visibleLimit = 40;
   if (search.value !== value) search.value = value;
-  if (platformSearch && platformSearch.value !== value) platformSearch.value = value;
   render();
 }
 search.addEventListener("input", e => applySearch(e.target.value));
-platformSearch?.addEventListener("input", e => applySearch(e.target.value));
 loadMore.addEventListener("click",()=>{visibleLimit+=40;render();});
 document.querySelectorAll("[data-type]").forEach(b=>b.addEventListener("click",()=>{
   type=b.dataset.type;visibleLimit=40;
@@ -595,56 +645,31 @@ search.tabIndex=-1;
 search.addEventListener("keydown",e=>{if(e.key==="Escape"){setPinSearchOpen(false);pinSearchButton.focus();}});
 
 
-// ---- 平台分頁/模板切換 UI ----
-(function setupPlatformUI() {
-  const pinCategoryBar = document.querySelector(".category-bar:not(#od-category-bar)");
-  const odCategoryBar = document.getElementById("od-category-bar");
-  for (const cat of PINContentSources.OD_CATEGORIES) {
-    const b = document.createElement("button");
-    b.type = "button";
-    b.textContent = cat;
-    b.dataset.odCategory = cat;
-    b.setAttribute("aria-pressed", String(cat === odCategory));
-    if (cat === odCategory) b.classList.add("active");
-    b.addEventListener("click", () => {
-      odCategory = cat;
-      visibleLimit = 40;
-      odCategoryBar.querySelectorAll("[data-od-category]").forEach(other => {
-        const active = other === b;
-        other.classList.toggle("active", active);
-        other.setAttribute("aria-pressed", String(active));
-      });
-      render();
-    });
-    odCategoryBar.append(b);
+// ---- THINK 選單宿主側收尾：設定/研究覆蓋層關閉 ----
+(function setupOverlays() {
+  document.body.classList.toggle("pin-source-opendesign", sourceId === "opendesign-136");
+  const panel = document.getElementById("site-settings-panel");
+  if (panel) {
+    const closeBtn = document.createElement("button");
+    closeBtn.type = "button";
+    closeBtn.className = "pin-overlay-close";
+    closeBtn.textContent = "關閉";
+    closeBtn.addEventListener("click", closeHostSettings);
+    panel.querySelector(".site-settings-sheet")?.prepend(closeBtn);
   }
-  function applySourceUI() {
-    document.querySelectorAll("[data-source]").forEach(b => {
-      const active = b.dataset.source === sourceId;
-      b.classList.toggle("active", active);
-      b.setAttribute("aria-selected", String(active));
-    });
-    const isOd = sourceId === "opendesign-136";
-    if (pinCategoryBar) pinCategoryBar.hidden = isOd;
-    if (odCategoryBar) odCategoryBar.hidden = !isOd;
-    document.body.classList.toggle("pin-source-opendesign", isOd);
-    const value = isOd ? odTerm : term;
-    search.value = value;
-    if (platformSearch) platformSearch.value = value;
-    if (platformSearch) platformSearch.placeholder = isOd ? "搜尋案例…" : "搜尋作品…";
-    syncHostControlsHeight();
+  const section = document.getElementById("pin-private-research");
+  if (section) {
+    const closeBtn = document.createElement("button");
+    closeBtn.type = "button";
+    closeBtn.className = "pin-overlay-close";
+    closeBtn.textContent = "關閉研究文件";
+    closeBtn.addEventListener("click", closeResearchOverlay);
+    section.prepend(closeBtn);
   }
-  document.querySelectorAll("[data-source]").forEach(b =>
-    b.addEventListener("click", () => {
-      if (b.dataset.source === sourceId) return;
-      sourceId = b.dataset.source;
-      visibleLimit = 40;
-      applySourceUI();
-      syncPlatformUrl();
-      render();
-    }));
-  document.querySelectorAll("[data-template]").forEach(b =>
-    b.addEventListener("click", () => switchTemplate(b.dataset.template)));
-  applySourceUI();
+  document.addEventListener("keydown", e => {
+    if (e.key !== "Escape") return;
+    closeHostSettings();
+    closeResearchOverlay();
+  });
   syncHostControlsHeight();
 })();

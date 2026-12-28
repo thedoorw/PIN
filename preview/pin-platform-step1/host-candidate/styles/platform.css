@@ -1,32 +1,31 @@
-/* PIN 平台控制列：內容分頁（原本作品｜OpenDesign-136）＋模板切換（PIN 面板｜PAD 模板）。
-   PAD 模式下控制列固定在視窗頂端，PAD frame 下移至其下方，
-   讓分頁/模板/搜尋/分類在 PAD 模式仍可達；PAD 內部凍結導覽在 frame 內位置不變。 */
-#pin-host-controls { display: block; }
-.platform-bar {
-  display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px;
-  padding: 10px 0 8px; border-bottom: 1px solid #e6e6e6; margin-bottom: 10px;
+/* PAD 面板正式取代 PIN 面板：host 不再有常駐導覽/控制列，
+   內容分頁、分類、搜尋與舊導覽設定全部收進 PAD 的 THINK 選單。
+   host 只保留資料、管理與設定覆蓋層。 */
+body.pin-template-pad { overflow: hidden; background: #e7e9e4; }
+body.pin-template-pad .pin-top-nav,
+body.pin-template-pad main.pin-shell { display: none !important; }
+
+/* 舊 PIN 設定面板：由 THINK 選單開啟的覆蓋層 */
+#site-settings-panel > summary { display: none; }
+body.pin-settings-open #site-settings-panel .site-settings-sheet {
+  position: fixed; z-index: 1003;
+  top: 50%; left: 50%; transform: translate(-50%, -50%);
+  width: min(560px, calc(100vw - 32px));
+  max-height: min(88dvh, 860px);
 }
-.platform-group { display: flex; align-items: center; gap: 6px; }
-.platform-group-label { font-size: 11px; letter-spacing: .08em; color: #777; margin-right: 2px; }
-.platform-tab, .platform-template-btn {
-  font: inherit; font-size: 13px; padding: 5px 12px; border-radius: 999px;
-  border: 1px solid #d8d8d8; background: #fff; color: #333; cursor: pointer;
+.pin-overlay-close {
+  align-self: flex-end;
+  font: inherit; font-size: 12px; padding: 6px 14px;
+  border: 1px solid #d8d8d8; border-radius: 999px; background: #fff; cursor: pointer;
 }
-.platform-tab.active, .platform-template-btn.active {
-  background: #111; border-color: #111; color: #fff;
+
+/* 私人研究文件：由 THINK 選單分類開啟的覆蓋層 */
+body.pin-research-open #pin-private-research {
+  position: fixed; z-index: 1003; inset: 16px;
+  overflow: auto; background: #f8f8f8;
+  border: 1px solid #d8d8d8; border-radius: 12px; padding: 16px;
 }
-.platform-search { margin-left: auto; }
-.platform-search input {
-  font: inherit; font-size: 13px; padding: 6px 10px; width: min(240px, 52vw);
-  border: 1px solid #d8d8d8; border-radius: 999px; background: #fff;
-}
-body.pin-template-pad { overflow: hidden; }
-body.pin-template-pad #pin-host-controls {
-  position: fixed; top: 0; left: 0; right: 0; z-index: 1001;
-  background: #f8f8f8; padding: 0 max(16px, 4vw) 8px;
-  box-shadow: inset 0 -1px #e6e6e6;
-}
-body.pin-template-pad .platform-bar { border-bottom: 0; margin-bottom: 2px; padding-top: 8px; }
+body.pin-research-open #pin-private-research .pin-overlay-close { margin-bottom: 12px; }
 
 /* OpenDesign-136 卡片（PIN 面板內；PAD 內的呈現見 templates/pad-fixed-raw.css） */
 .od-card .od-thumb {
