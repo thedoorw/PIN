@@ -16,8 +16,8 @@
 .pad-template-card .art {
   position: relative;
   width: 100%;
-  aspect-ratio: 8 / 5;
-  flex: 0 0 auto;
+  flex: 1 1 auto;
+  min-height: 0;
   overflow: hidden;
   background: #f0f0f0;
 }
@@ -30,7 +30,7 @@
 
 .pad-template-card .cardbody {
   display: flex;
-  flex: 1;
+  flex: 0 0 30%;
   flex-direction: column;
   min-width: 0;
   padding: 8px 10px;
@@ -125,3 +125,12 @@
 .od-detail-img { width: 100%; margin: 14px 0 6px; border-radius: 8px; background: #f0f0f0; }
 .od-detail-kicker { font-size: 11px; letter-spacing: .08em; color: #777; margin: 10px 0 4px; }
 .od-detail-excerpt { margin: 0 0 14px; }
+
+/* B 版小卡：文字同步縮小，圖文比例與 A 版一致 */
+body[data-pin-layout="b"] .pad-template-card .cardbody { padding: 6px 8px; }
+body[data-pin-layout="b"] .pad-template-card .name {
+  font-size: 13px; line-height: 16px; min-height: 32px; max-height: 32px;
+}
+body[data-pin-layout="b"] .pad-template-card .cardline,
+body[data-pin-layout="b"] .pad-template-card .card-footer,
+body[data-pin-layout="b"] .pad-template-card .card-detail { font-size: 10px; }

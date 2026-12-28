@@ -44,12 +44,13 @@
           const style = document.createElement("style");
           style.id = "pin-wall-style";
           style.textContent = `
-            #pin-index-line { position: fixed; z-index: 7; top: 60px; left: 16px; right: 16px;
+            #pin-index-line { position: fixed; z-index: 7; top: 68px; left: 16px; right: 16px;
               display: flex; justify-content: space-between; gap: 16px;
               padding-bottom: 8px; border-bottom: 1px solid #c9cec4;
               font: 11px/16px Arial,"Noto Sans TC",sans-serif; letter-spacing: .06em; color: #626b64; }
-            #pin-wall { position: fixed; z-index: 6; inset: 92px 0 44px;
-              overflow-y: auto; background: #eef0ea; padding: 20px 16px 28px; }
+            #pin-wall { position: fixed; z-index: 6; inset: 104px 0 44px;
+              overflow-y: auto; scrollbar-gutter: stable both-edges;
+              background: #eef0ea; padding: 20px 0 28px; }
             #pin-wall-grid { display: grid; justify-content: center; margin: 0 auto; }
             #pin-wall .pad-template-card { position: static; }
             #pin-wall-empty { text-align: center; color: #626b64; font: 13px/24px "Noto Sans TC",sans-serif; padding: 48px 0; }
@@ -103,15 +104,22 @@
         document.body.classList.add("pin-wall-mode");
         wallEl.style.display = "block";
         const viewportWidth = document.documentElement.clientWidth || window.innerWidth;
-        const available = Math.max(280, viewportWidth - 32);
+        // 正方形卡：寬高同為整格（A 272=17格、B 176=11格，窄畫面等比縮小）。
+        // 整牆置中：內容寬固定後左右留白對稱，索引行與牆同寬對齊。
+        const available = Math.max(280, viewportWidth - 64);
         const columns = Math.max(2, Math.floor((available + spec.gap) / (spec.targetWidth + spec.gap)));
         const cardWidth = Math.min(spec.targetWidth,
           (available - spec.gap * (columns - 1)) / columns);
-        const imageHeight = cardWidth * 5 / 8;
-        const cardHeight = Math.round(imageHeight + 90);
+        const cardHeight = cardWidth;
+        const contentWidth = columns * cardWidth + spec.gap * (columns - 1);
+        const margin = Math.max(16, (viewportWidth - contentWidth) / 2);
+        document.body.dataset.pinLayout = layoutId;
         const grid = wallEl.querySelector("#pin-wall-grid");
+        grid.style.width = contentWidth + "px";
         grid.style.gridTemplateColumns = "repeat(" + columns + ", " + cardWidth + "px)";
         grid.style.gap = spec.gap + "px";
+        indexEl.style.left = margin + "px";
+        indexEl.style.right = margin + "px";
         const cards = [...document.querySelectorAll(".pad-template-card")];
         grid.replaceChildren(...cards);
         cards.forEach(card => {
@@ -133,7 +141,11 @@
         const layoutId = activeOptions.layoutVersion || "a";
         if (layoutId === "a" || layoutId === "b") { applyWallLayout(layoutId); return; }
         document.body.classList.remove("pin-wall-mode");
+        document.body.dataset.pinLayout = "spread";
         if (wallEl) wallEl.style.display = "none";
+        ensureWall();
+        indexEl.style.left = "16px";
+        indexEl.style.right = "16px";
         syncIndexLine("spread");
         const viewportWidth = document.documentElement.clientWidth || window.innerWidth;
         const singlePage = document.body.classList.contains("single");
