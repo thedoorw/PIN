@@ -1,0 +1,57 @@
+/* PIN 平台控制列：內容分頁（原本作品｜OpenDesign-136）＋模板切換（PIN 面板｜PAD 模板）。
+   PAD 模式下控制列固定在視窗頂端，PAD frame 下移至其下方，
+   讓分頁/模板/搜尋/分類在 PAD 模式仍可達；PAD 內部凍結導覽在 frame 內位置不變。 */
+#pin-host-controls { display: block; }
+.platform-bar {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px;
+  padding: 10px 0 8px; border-bottom: 1px solid #e6e6e6; margin-bottom: 10px;
+}
+.platform-group { display: flex; align-items: center; gap: 6px; }
+.platform-group-label { font-size: 11px; letter-spacing: .08em; color: #777; margin-right: 2px; }
+.platform-tab, .platform-template-btn {
+  font: inherit; font-size: 13px; padding: 5px 12px; border-radius: 999px;
+  border: 1px solid #d8d8d8; background: #fff; color: #333; cursor: pointer;
+}
+.platform-tab.active, .platform-template-btn.active {
+  background: #111; border-color: #111; color: #fff;
+}
+.platform-search { margin-left: auto; }
+.platform-search input {
+  font: inherit; font-size: 13px; padding: 6px 10px; width: min(240px, 52vw);
+  border: 1px solid #d8d8d8; border-radius: 999px; background: #fff;
+}
+body.pin-template-pad { overflow: hidden; }
+body.pin-template-pad #pin-host-controls {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 1001;
+  background: #f8f8f8; padding: 0 max(16px, 4vw) 8px;
+  box-shadow: inset 0 -1px #e6e6e6;
+}
+body.pin-template-pad .platform-bar { border-bottom: 0; margin-bottom: 2px; padding-top: 8px; }
+
+/* OpenDesign-136 卡片（PIN 面板內；PAD 內的呈現見 templates/pad-fixed-raw.css） */
+.od-card .od-thumb {
+  display: block; width: 100%; height: 100%; padding: 0; border: 0;
+  background: none; cursor: pointer;
+}
+.od-card .art { aspect-ratio: 16 / 10; }
+.od-card .art img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.od-card-footer { display: flex; align-items: center; gap: 14px; }
+.od-detail-btn {
+  font: inherit; font-size: 12px; padding: 0; border: 0; background: none;
+  color: inherit; text-decoration: underline; text-underline-offset: 2px; cursor: pointer;
+}
+.od-detail-dialog {
+  max-width: min(680px, 92vw); max-height: 88dvh; overflow: auto;
+  border: 1px solid #ddd; border-radius: 12px; padding: 18px 20px;
+  font: 14px/1.6 Arial, "Noto Sans CJK TC", sans-serif; color: #111; background: #fff;
+}
+.od-detail-dialog::backdrop { background: #00000055; }
+.od-detail-head { display: flex; align-items: flex-start; gap: 16px; }
+.od-detail-title { flex: 1; margin: 0; font-size: 18px; line-height: 1.35; }
+.od-detail-close {
+  font: inherit; font-size: 13px; padding: 4px 12px; border-radius: 999px;
+  border: 1px solid #d8d8d8; background: #fff; cursor: pointer;
+}
+.od-detail-img { width: 100%; margin: 14px 0 6px; border-radius: 8px; background: #f0f0f0; }
+.od-detail-kicker { font-size: 11px; letter-spacing: .08em; color: #777; margin: 10px 0 4px; }
+.od-detail-excerpt { margin: 0 0 14px; }

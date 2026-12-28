@@ -1,0 +1,19 @@
+#pad-template-frame[hidden] {
+  display: none !important;
+}
+
+/* PAD 模板 frame 位於 host 平台控制列下方，讓內容分頁/模板切換/搜尋/分類
+   在 PAD 模式仍可達；PAD 內部凍結導覽在 frame 內的相對位置不變。
+   --pin-host-controls-height 由 host app.js 量測控制列高度後設定。 */
+#pad-template-frame:not([hidden]) {
+  position: fixed;
+  z-index: 1000;
+  left: 0;
+  right: 0;
+  top: var(--pin-host-controls-height, 0px);
+  display: block;
+  width: 100vw;
+  height: calc(100dvh - var(--pin-host-controls-height, 0px));
+  border: 0;
+  background: transparent;
+}

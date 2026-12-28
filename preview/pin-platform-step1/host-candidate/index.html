@@ -1,0 +1,91 @@
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>PIN</title><link rel="icon" id="site-favicon" type="image/svg+xml" href="./assets/favicon.svg"><link rel="stylesheet" href="./styles/base.css?v=20261022-viewport48"><link rel="stylesheet" href="./styles/gallery.css?v=20261020-g0-gap1"><link rel="stylesheet" href="./styles/settings.css?v=20261020-topnav-logo"><link rel="stylesheet" href="./styles/research-sheet.css?v=20261020-g0-gap1"><link rel="stylesheet" href="../templates/pad-frame.css"><link rel="stylesheet" href="./styles/platform.css"></head><body><nav class="pin-top-nav" aria-label="網站頂部導覽"><div class="pin-top-nav-inner"><a class="pin-nav-logo" id="pin-nav-logo" href="./" aria-label="PIN 首頁"><span id="pin-nav-logo-text">PIN</span><img id="pin-nav-logo-image" alt="" hidden></a><div class="pin-head-actions"><div id="pin-search-drawer" class="pin-search-drawer" aria-hidden="true"><input id="q" type="search" placeholder="搜尋作品…" aria-label="搜尋作品"></div><button type="button" id="pin-search-toggle" class="pin-icon-button" aria-label="開啟作品搜尋" aria-expanded="false" aria-controls="pin-search-drawer" title="搜尋作品"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg></button>
+<details id="site-settings-panel" class="site-settings">
+<summary class="site-settings-trigger" aria-label="網站設定" title="網站設定"><svg aria-hidden="true" viewBox="0 0 24 24" width="19" height="19" fill="currentColor"><circle cx="5" cy="12" r="1.7"/><circle cx="12" cy="12" r="1.7"/><circle cx="19" cy="12" r="1.7"/></svg></summary>
+<div class="site-settings-sheet">
+<h2>網站外觀</h2>
+<label for="site-name-input">網頁名稱</label>
+<input id="site-name-input" type="text" value="PIN" maxlength="50" placeholder="例如 PIN"><label for="site-caption-input">標題下方自訂文案</label><textarea id="site-caption-input" maxlength="240" rows="3" placeholder="輸入要顯示在 PIN 標題下方的文字（可留白）"></textarea>
+<div class="pin-settings-logo-fields">
+<h3>頂部導覽列 LOGO</h3>
+<label for="pin-nav-logo-text-input">LOGO 文字（與網頁名稱獨立）</label>
+<input id="pin-nav-logo-text-input" type="text" value="PIN" maxlength="50" placeholder="例如 PIN">
+<label for="pin-nav-logo-url">LOGO 圖片網址（選填，會優先顯示圖片）</label>
+<input id="pin-nav-logo-url" type="url" autocomplete="off" placeholder="https:// 圖片網址">
+<label for="pin-nav-logo-file">或上傳 LOGO 圖片</label>
+<input id="pin-nav-logo-file" type="file" accept=".png,.jpg,.jpeg,.webp,image/png,image/jpeg,image/webp">
+<button id="pin-nav-logo-clear" type="button">移除 LOGO 圖片，顯示文字</button>
+<small>支援 PNG、JPG、WebP，256 KB 以內。LOGO 顯示於 48px 導覽列，不影響標頭名稱與 Favicon。</small>
+</div>
+<label for="site-icon-file">Favicon（分頁小圖示）</label>
+<div class="site-icon-field">
+<div class="site-icon-preview"><img id="site-icon-preview" alt="圖示預覽" hidden><span id="site-icon-fallback">P</span></div>
+<div class="site-icon-inputs">
+<input id="site-icon-file" type="file" accept=".png,.jpg,.jpeg,.webp,.ico,image/png,image/jpeg,image/webp,image/x-icon,image/vnd.microsoft.icon">
+<small>PNG、JPG、WebP 或 ICO，建議正方形，256 KB 以內</small>
+<input id="site-icon-url" type="url" autocomplete="off" placeholder="或貼上 https:// 圖片網址" aria-label="Favicon 圖片網址">
+</div></div>
+<div class="site-settings-actions">
+<button id="site-settings-save" type="button" class="settings-primary">儲存本機預覽</button>
+<button id="site-settings-export" type="button">匯出公開設定檔</button>
+<button id="site-settings-reset" type="button">還原公開版本</button>
+</div>
+<p id="site-settings-status" class="site-settings-status" role="status" aria-live="polite">儲存本機只影響此瀏覽器。公開設定需要把 site.json 提交至 PIN Repo。</p>
+</div></details></div></div></nav><main class="pin-shell">
+<header><div class="site-brand-row"><div class="pin-brand-block"><h1 id="site-name">PIN</h1></div></div><p id="pin-custom-caption" class="pin-custom-caption"></p><p class="subhead" id="pin-archive-description" hidden>先集中瀏覽海報、字體與成熟作品，其他研究資料已退出現行型錄。</p>
+<div class="stats"><div class="stat"><b id="listed">—</b>非付費研究紀錄</div><div class="stat"><b id="thumbnailCount">—</b>附圖紀錄</div><div class="stat"><b id="excludedCount">0</b>已標記不考慮</div></div></header>
+<div id="pin-host-controls">
+<div class="platform-bar" aria-label="PIN 平台控制列">
+<div class="platform-group" role="tablist" aria-label="內容分頁"><span class="platform-group-label">內容</span><button type="button" class="platform-tab active" role="tab" aria-selected="true" data-source="pin-works">原本作品</button><button type="button" class="platform-tab" role="tab" aria-selected="false" data-source="opendesign-136">OpenDesign-136</button></div>
+<div class="platform-group" aria-label="模板切換"><span class="platform-group-label">模板</span><button type="button" class="platform-template-btn active" aria-pressed="true" data-template="pin-gallery">PIN 面板</button><button type="button" class="platform-template-btn" aria-pressed="false" data-template="pad-frame">PAD 模板</button></div>
+<label class="platform-search"><input id="platform-q" type="search" placeholder="搜尋…" aria-label="搜尋目前分頁內容"></label>
+</div>
+<div class="filter-shell">
+<nav class="category-bar" aria-label="保留作品類別"><button type="button" data-type="ALL" class="active" aria-pressed="true">全部</button><button type="button" data-type="POSTER" aria-pressed="false">海報</button><button type="button" data-type="TYPOGRAPHY" aria-pressed="false">字體</button><button type="button" data-type="MATURE" aria-pressed="false">成熟作品</button><button type="button" id="pin-private-research-tab" aria-pressed="false" aria-controls="pin-private-research">研究文件</button></nav><nav class="category-bar" id="od-category-bar" aria-label="OpenDesign-136 分類" hidden></nav></div>
+<div class="pin-controls">
+<span class="pin-manager-indicator">管理模式</span>
+<label for="image-filter" class="visually-small"></label>
+<select id="image-filter" aria-label="圖片呈現"><option value="pictured">只看有圖</option><option value="all">包含無圖</option><option value="pending">只看無圖</option></select>
+<label class="hide-checkbox"><input id="hide-excluded" type="checkbox">隱藏不考慮</label>
+<button id="clear-filters" type="button">清除篩選</button><button id="pin-trash-batch" type="button" disabled>移至已刪除區（0）</button><button id="pin-trash-toggle" type="button">已刪除區</button><span class="pin-trash-count">已刪除 <b id="pin-trash-count">0</b></span><button id="pin-trash-export" type="button" title="下載待正式刪除清單，GitHub 不會自動更新">匯出刪除清單</button>
+<details class="filter-settings"><summary>進階條件與備份</summary><div class="annotation-bar">
+<label for="access-filter">取得條件</label><select id="access-filter"><option value="all">全部</option><option value="free">可免費取得／閱讀</option><option value="unknown">取得條件待查</option></select>
+<label for="test-filter">INK 驗證</label><select id="test-filter"><option value="all">全部</option><option value="tested">候選已測試</option><option value="partial">部分分析</option><option value="blocked">分析受限</option><option value="untested">尚未測試</option></select>
+<button id="export" type="button">匯出標記／備註／縮圖</button><button id="import" type="button">匯入備份</button><input id="import-file" type="file" accept=".json,application/json" hidden>
+<span id="saved-state" role="status" aria-live="polite">個人記號儲存在此瀏覽器</span>
+</div></details><span id="counter"></span>
+</div></div>
+<div class="pin-note" id="pin-help-text">點作品縮圖直接開啟原始作品展示；沒有作品展示的程式／工具，請展開技術來源。縮圖框固定 3:2，不裁切作品。研究編號右側核取方塊用於批次選取；使用上方按鈕一次移至已刪除區，進入已刪除區可批次還原；正式 GitHub 型錄不會被直接修改；「來源」下拉只顯示作品來源。目前只保留海報、字體及成熟作品三類。</div>
+<section id="pin-private-research" hidden aria-label="研究文件">
+
+<div class="pin-research-setup" id="pin-research-setup">
+<h3>連接私人研究畫板</h3>
+<p id="pin-research-returning-note" class="pin-research-info" hidden>已記住這台瀏覽器的 PIN Google 用戶端設定，不需要重新輸入 ID。點下方按鈕恢復授權並讀取私人研究資料。</p>
+<div class="pin-research-connect-row"><button id="pin-research-connect" type="button" class="pin-research-control primary">連接 Google（讀取／編輯）</button></div>
+<div class="pin-research-account-row"><label for="pin-research-account-hint">常用 Google 帳號（選填，僅儲存在這台瀏覽器）</label><input id="pin-research-account-hint" type="email" inputmode="email" spellcheck="false" autocomplete="off" placeholder="name@gmail.com" aria-describedby="pin-research-account-help"><p id="pin-research-account-help">如果 Google 每次都要求選帳號，可填入您用來存取研究試算表的 Gmail。PIN 會用它提示 Google 優先選取帳號，但仍可能需要確認。</p></div>
+<details class="pin-research-configuration" id="pin-research-configuration">
+<summary>首次設定／查看或更換 OAuth Client ID</summary>
+<ol><li>在 <a href="https://console.cloud.google.com/apis/library/sheets.googleapis.com" target="_blank" rel="noopener noreferrer">Google Cloud</a> 啟用 Google Sheets API。</li>
+<li>完成 OAuth 同意畫面設定（測試階段將自己的 Google 帳號列為測試使用者），並在 <a href="https://console.cloud.google.com/auth/clients" target="_blank" rel="noopener noreferrer">Google Auth Platform／Clients</a> 建立「網頁應用程式」OAuth Client ID。</li>
+<li>在「已授權的 JavaScript 來源」加入 <code>https://thedoorw.github.io</code>（不加 <code>/PIN/</code>）。將 Client ID 貼在下方。</li></ol>
+<div class="pin-research-connect-row"><input id="pin-research-client-id" type="text" spellcheck="false" autocomplete="off" aria-label="Google OAuth Client ID" placeholder="Google OAuth Client ID（...apps.googleusercontent.com）"></div>
+<p class="pin-research-bottom-note">只儲存非機密的 OAuth Client ID 於此瀏覽器；Google 存取權杖僅暫存在頁面記憶體。授權會要求 Google 試算表讀寫權限，範圍不限這一份檔案；試算表本身仍維持受限制存取。</p>
+</details>
+<p class="pin-research-status" id="pin-research-status" role="status" aria-live="polite"></p>
+</div>
+<div class="pin-research-board" id="pin-research-board" hidden>
+<div class="pin-research-board-head">
+<span id="pin-research-count" class="count"></span>
+<p class="pin-research-board-status" id="pin-research-board-status" role="status" aria-live="polite"></p>
+<label class="pin-research-info" for="pin-research-new-category">新增至</label>
+<select id="pin-research-new-category"><option>03 INK 創作與轉譯能力</option><option>02 繪圖幾何腦</option><option>01 成熟作品與原始 Recipe</option></select>
+<button type="button" id="pin-research-add" class="pin-research-control primary">＋ 新增研究項目</button>
+<button type="button" id="pin-research-reload" class="pin-research-control">重新讀取</button>
+<button type="button" id="pin-research-reset-size" class="pin-research-control" title="還原研究表格的預設欄寬與列高">還原欄列尺寸</button>
+<a class="pin-research-control pin-research-open-sheets" href="https://docs.google.com/spreadsheets/d/1xyJdKCScnB4Krq8sdSdqaWIrM4EyCoy1hUbk6QFewD0/edit?gid=2034182023" target="_blank" rel="noopener noreferrer">Google Sheets 開啟／編輯 ↗</a>
+</div>
+<div class="pin-research-scroller" tabindex="0" aria-label="私人研究資料表，可左右捲動"><table class="pin-research-table" id="pin-research-table"></table></div>
+<p class="pin-research-bottom-note">修改儲存格後點到其他位置，即自動寫回 Google Sheets；多行備註也可按 Ctrl+Enter 儲存。若同一欄位已被其他地方更新，PIN 將停止覆寫並提示重新讀取。雙方請盡量在各自的備註欄協作；此版本不提供完整的歷史版本或即時多人鎖定。</p>
+</div>
+</section><section id="cards" class="grid"></section><div class="load-wrap"><button id="load-more" type="button" hidden>顯示更多</button></div>
+<footer><span id="footer-site-name">PIN</span> — INK 個人視覺研究型錄。已確認須付費的來源從本型錄排除；價格／授權未確認的個案仍需另行核查。清理前的研究資料另存於 PIN Repo 的歷史歸檔。個人標記、備註與自選縮圖只儲存在目前瀏覽器；搬遷前請先匯出備份。</footer>
+</main><iframe id="pad-template-frame" title="PAD 排版面板" src="../pad-shell-candidate/index.html?host=1" hidden></iframe><script src="./site-settings.js?v=20261020-topnav-logo" defer></script><script src="../template-registry.js" defer></script><script src="../templates/pin-gallery.js" defer></script><script src="../templates/pad-frame.js" defer></script><script src="./content-sources.js" defer></script><script src="./app.js" defer></script><script src="https://accounts.google.com/gsi/client" async defer></script><script src="./research-sheet.js?v=20261015-richlinks5" defer></script><script>(()=>{const tab=document.getElementById("pin-private-research-tab");const section=document.getElementById("pin-private-research");const nav=tab.closest("nav");tab.addEventListener("click",()=>{document.body.classList.add("pin-research-view");section.hidden=false;for(const b of nav.querySelectorAll("button")){b.classList.toggle("active",b===tab);b.setAttribute("aria-pressed",String(b===tab));}});for(const b of nav.querySelectorAll("button[data-type]"))b.addEventListener("click",()=>{document.body.classList.remove("pin-research-view");section.hidden=true;tab.classList.remove("active");tab.setAttribute("aria-pressed","false");});})();</script></body></html>

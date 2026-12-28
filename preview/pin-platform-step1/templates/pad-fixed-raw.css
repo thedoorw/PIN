@@ -1,0 +1,124 @@
+/* Only host-provided PIN cards inside the fixed PAD RAW use these rules. */
+.pad-template-card {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  overflow: hidden;
+  color: #111;
+  background: #fff;
+  border: 1px solid #e2e2e2;
+  border-radius: 8px;
+  box-shadow: 0 1px 5px #22222210;
+  font: 12px/16px Arial, "Noto Sans CJK TC", sans-serif;
+}
+
+.pad-template-card .art {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 8 / 5;
+  flex: 0 0 auto;
+  overflow: hidden;
+  background: #f0f0f0;
+}
+
+.pad-template-card .art img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.pad-template-card .cardbody {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+  padding: 7px 9px;
+}
+
+.pad-template-card .name {
+  min-height: 40px;
+  max-height: 40px;
+  overflow: hidden;
+  font-size: 15px;
+  line-height: 20px;
+}
+
+.pad-template-card .cardline {
+  display: flex;
+  align-items: center;
+  min-height: 16px;
+  color: #626b64;
+  font-size: 10px;
+}
+
+.pad-template-card .pin-batch-select,
+.pad-template-card .chip,
+.pad-template-card .style-badge,
+.pad-template-card .source-image-type,
+.pad-template-card .image-edit-trigger {
+  display: none !important;
+}
+
+.pad-template-card .card-footer,
+.pad-template-card .card-detail {
+  margin-top: auto;
+  font-size: 11px;
+}
+
+.pad-template-card .card-source-link {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.pad-template-card .card-research {
+  display: none;
+}
+
+/* OpenDesign-136 卡片套入同一 PAD 模板時的呈現（內容欄位與 PIN 卡不同，版面共用） */
+.pad-template-card .od-thumb {
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+.pad-template-card .od-card-footer {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.pad-template-card .od-detail-btn {
+  font: inherit;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  cursor: pointer;
+}
+.od-detail-dialog {
+  max-width: min(680px, 92vw);
+  max-height: 88dvh;
+  overflow: auto;
+  border: 1px solid #ddd;
+  border-radius: 12px;
+  padding: 18px 20px;
+  font: 14px/1.6 Arial, "Noto Sans CJK TC", sans-serif;
+  color: #111;
+  background: #fff;
+}
+.od-detail-dialog::backdrop { background: #00000055; }
+.od-detail-head { display: flex; align-items: flex-start; gap: 16px; }
+.od-detail-title { flex: 1; margin: 0; font-size: 18px; line-height: 1.35; }
+.od-detail-close {
+  font: inherit; font-size: 13px; padding: 4px 12px; border-radius: 999px;
+  border: 1px solid #d8d8d8; background: #fff; cursor: pointer;
+}
+.od-detail-img { width: 100%; margin: 14px 0 6px; border-radius: 8px; background: #f0f0f0; }
+.od-detail-kicker { font-size: 11px; letter-spacing: .08em; color: #777; margin: 10px 0 4px; }
+.od-detail-excerpt { margin: 0 0 14px; }
