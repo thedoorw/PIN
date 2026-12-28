@@ -50,9 +50,11 @@
               font: 11px/16px Arial,"Noto Sans TC",sans-serif; letter-spacing: .06em; color: #626b64;
               white-space: nowrap; overflow: hidden; }
             body.pin-spread-mode #pin-index-line { position: fixed; z-index: 7; top: 68px; }
-            #pin-wall { position: fixed; z-index: 6; inset: 88px 0 44px;
+            /* 導覽列 48px 凍結（1228-1）：牆面自 48px 起，索引在留白區捲動 */
+            #pin-wall { position: fixed; z-index: 6; inset: 48px 0 44px;
               overflow-y: auto; scrollbar-width: none;
-              background: #eef0ea; padding: 24px 0 28px; }
+              background: #eef0ea; padding: 40px 0 28px; }
+            body.pin-wall-mode .a4 { visibility: hidden; }
             #pin-wall::-webkit-scrollbar, .menu::-webkit-scrollbar,
             .settings::-webkit-scrollbar { display: none; }
             .menu, .settings { scrollbar-width: none; }
@@ -60,7 +62,7 @@
             .frame[data-menu]:hover { background: #e3e6df; text-decoration: none; }
             .frame.grid { width: 22px; height: 22px; gap: 3px; }
             @media (max-width: 640px) {
-              #pin-wall { inset: 80px 0 44px; padding-top: 16px; }
+              #pin-wall { inset: 48px 0 44px; padding-top: 32px; }
               #pin-index-line { font-size: 10px; margin-bottom: 14px; }
             }
             #pin-wall-grid { display: grid; justify-content: center; margin: 0 auto; }
