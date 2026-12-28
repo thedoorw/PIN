@@ -180,8 +180,17 @@
         if (!state || !menuR) return;
         const rootEl = ensureThinkMenu();
         menuR.classList.add("pin-think-menu");
-        if (rootEl.parentElement !== menuR) menuR.replaceChildren(rootEl);
         const { searchInput, segmented, catList } = thinkEls;
+        // shell render 會清空 menuR；重新掛回前記住搜尋焦點與游標，掛回後還原，
+        // 否則逐字輸入會在第一個字母後失去焦點。
+        const searchWasFocused = document.activeElement === searchInput;
+        const selStart = searchWasFocused ? searchInput.selectionStart : null;
+        const selEnd = searchWasFocused ? searchInput.selectionEnd : null;
+        if (rootEl.parentElement !== menuR) menuR.replaceChildren(rootEl);
+        if (searchWasFocused && document.activeElement !== searchInput) {
+          searchInput.focus();
+          try { searchInput.setSelectionRange(selStart, selEnd); } catch {}
+        }
         if (document.activeElement !== searchInput &&
             searchInput.value !== (state.searchValue || "")) {
           searchInput.value = state.searchValue || "";

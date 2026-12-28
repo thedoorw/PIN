@@ -656,6 +656,9 @@ search.addEventListener("keydown",e=>{if(e.key==="Escape"){setPinSearchOpen(fals
     closeBtn.textContent = "關閉";
     closeBtn.addEventListener("click", closeHostSettings);
     panel.querySelector(".site-settings-sheet")?.prepend(closeBtn);
+    panel.addEventListener("click", e => {
+      if (e.target === panel) closeHostSettings();
+    });
   }
   const section = document.getElementById("pin-private-research");
   if (section) {
