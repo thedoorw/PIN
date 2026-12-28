@@ -37,7 +37,7 @@
         if (!scroller) return;
         if (!indexEl) {
           const style = document.createElement("style");
-          style.textContent = "#pin-index-line{position:absolute;z-index:7;top:56px;left:16px;right:16px;" +
+          style.textContent = "#pin-index-line{position:absolute;z-index:7;top:8px;left:16px;right:16px;" +
             "display:flex;justify-content:space-between;gap:16px;padding-bottom:8px;" +
             "border-bottom:1px solid #c9cec4;font:11px/16px Arial,'Noto Sans TC',sans-serif;" +
             "letter-spacing:.06em;color:#626b64;pointer-events:none}";
