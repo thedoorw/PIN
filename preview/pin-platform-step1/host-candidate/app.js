@@ -68,7 +68,6 @@ const platformParams = new URLSearchParams(location.search);
 let sourceId = platformParams.get("source") === "opendesign-136" ? "opendesign-136" : "pin-works";
 let currentTemplateId = "pad-frame";
 let odItems = [], odCategory = "全部", odTerm = "";
-let layoutVersion = ["a","b","spread"].includes(platformParams.get("layout")) ? platformParams.get("layout") : "a";
 const isPadTemplate = () => currentTemplateId === "pad-frame";
 let templateController = null;
 function mountTemplate(id) {
@@ -86,7 +85,6 @@ function mountTemplate(id) {
 function syncPlatformUrl() {
   const url = new URL(location.href);
   url.searchParams.set("source", sourceId);
-  url.searchParams.set("layout", layoutVersion);
   url.searchParams.delete("template");
   history.replaceState(null, "", url);
 }
@@ -95,24 +93,12 @@ function syncHostControlsHeight() {
   document.documentElement.style.setProperty("--pin-host-controls-height", "0px");
 }
 // ---- THINK 選單狀態與動作（選單 UI 在 PAD frame 內，由 adapter 渲染）----
-function countPinGroups(catId) {
-  // 與 render() 相同篩選與分組，選單計數與索引總數一致。
-  const searchable = items.filter(x =>
-    Boolean(pinTrash[x.id]) === showingTrash &&
-    (catId === "ALL" || (catId === "MATURE" ? x.type === "MATURE"
-      : (x.styleTags || []).includes(catId === "POSTER" ? "海報" : "字體"))) &&
-    (access === "all" || (x.access || "unknown") === access) &&
-    (imageMode === "all" || (imageMode === "pictured" ? currentImageAvailable(x) : !currentImageAvailable(x))) &&
-    (test === "all" || (x.testStatus || "untested") === test) &&
-    (!hideExcluded.checked || !getAnnotation(x.id).rejected));
-  return new Set(searchable.map(galleryImageKey)).size;
-}
 function thinkMenuState() {
   const pinCats = [
-    ["ALL", "全部", countPinGroups("ALL")],
-    ["POSTER", "海報", countPinGroups("POSTER")],
-    ["TYPOGRAPHY", "字體", countPinGroups("TYPOGRAPHY")],
-    ["MATURE", "成熟作品", countPinGroups("MATURE")],
+    ["ALL", "全部", items.length],
+    ["POSTER", "海報", items.filter(x => (x.styleTags || []).includes("海報")).length],
+    ["TYPOGRAPHY", "字體", items.filter(x => (x.styleTags || []).includes("字體")).length],
+    ["MATURE", "成熟作品", items.filter(x => x.type === "MATURE").length],
     ["RESEARCH", "研究文件", null]
   ];
   const odCats = PINContentSources.OD_CATEGORIES.map(cat => [
@@ -125,13 +111,12 @@ function thinkMenuState() {
     searchValue: sourceId === "opendesign-136" ? odTerm : term,
     searchPlaceholder: sourceId === "opendesign-136" ? "搜尋案例…" : "搜尋作品…",
     sources: [
-      { id: "pin-works", label: "原本作品", count: countPinGroups("ALL") },
+      { id: "pin-works", label: "原本作品", count: items.length },
       { id: "opendesign-136", label: "OpenDesign-136", count: odItems.length }
     ],
     categories: (sourceId === "opendesign-136" ? odCats : pinCats)
       .map(([id, label, count]) => ({ id, label, count })),
-    activeCategory: sourceId === "opendesign-136" ? odCategory : type,
-    layout: layoutVersion
+    activeCategory: sourceId === "opendesign-136" ? odCategory : type
   };
 }
 function openHostSettings() {
@@ -152,8 +137,6 @@ function openResearchOverlay() {
   document.body.append(section);
   section.hidden = false;
   document.body.classList.add("pin-research-view", "pin-research-open");
-  // 點頁籤直接觸發 Google 授權，不用再按「開啟私人研究畫板」。
-  window.PINResearch?.open();
 }
 function closeResearchOverlay() {
   const section = document.getElementById("pin-private-research");
@@ -177,12 +160,6 @@ const thinkMenuActions = Object.freeze({
     render();
   },
   onSearch(value) { applySearch(value); },
-  onLayout(id) {
-    if (!["a","b","spread"].includes(id) || id === layoutVersion) return;
-    layoutVersion = id;
-    syncPlatformUrl();
-    render();
-  },
   onOpenSettings() { openHostSettings(); }
 });
 window.addEventListener("resize", syncHostControlsHeight);
@@ -428,7 +405,7 @@ function render() {
     records: visibleGroups,
     renderRecord: group => buildCard(group.primary, group.linked),
     actions: Object.freeze({}),
-    options: { frameId: "pad-template-frame", thinkMenu: thinkMenuState(), thinkActions: thinkMenuActions, layoutVersion },
+    options: { gridVisible: false, frameId: "pad-template-frame", thinkMenu: thinkMenuState(), thinkActions: thinkMenuActions },
     emptyNode: groups.length
       ? null
       : make("p", "empty", "沒有符合篩選條件的作品。可切換「包含無圖」或清除風格篩選。")
@@ -447,7 +424,7 @@ function renderOpenDesign() {
     records: visible,
     renderRecord: item => PINContentSources.buildOpenDesignCard(item),
     actions: Object.freeze({}),
-    options: { frameId: "pad-template-frame", thinkMenu: thinkMenuState(), thinkActions: thinkMenuActions, layoutVersion },
+    options: { gridVisible: false, frameId: "pad-template-frame", thinkMenu: thinkMenuState(), thinkActions: thinkMenuActions },
     emptyNode: filtered.length ? null : make("p", "empty", "沒有符合的 OpenDesign 案例。")
   });
   const rem = isPadTemplate() ? 0 : Math.max(0, filtered.length - visibleLimit);
@@ -571,8 +548,9 @@ fileField.addEventListener("change", async () => {
 });
 loadAnnotations();
 Promise.all([
-  PINDataApi.loadWorks().then(items => ({ items })),
-  PINDataApi.loadOpenDesign().catch(err => {
+  fetch("./catalog/entries.json", { cache: "no-cache" })
+    .then(r => { if (!r.ok) throw new Error("catalog HTTP " + r.status); return r.json(); }),
+  PINContentSources.loadOpenDesign().catch(err => {
     console.error("OpenDesign catalog", err);
     return [];
   }),

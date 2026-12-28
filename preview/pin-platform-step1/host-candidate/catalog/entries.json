@@ -907,6 +907,29 @@
       "showcaseKind": "original-external-work-page"
     },
     {
+      "id": "R-JSX-001",
+      "title": "RepeatAfterMe — Illustrator 幾何格網重複",
+      "url": "https://github.com/joshbduncan/illustrator-scripts/blob/main/jsx/RepeatAfterMe.jsx",
+      "type": "JSX",
+      "description": "現成 ExtendScript：Grid、Brick by Row、Brick by Column 重複排列；有可調列距、欄距、畫板填滿與預覽，可作幾何／裝飾圖案的製作步驟研究。",
+      "credit": "Josh Duncan / RepeatAfterMe official README example",
+      "styleTags": [
+        "海報"
+      ],
+      "batch": 10,
+      "image": "https://github.com/user-attachments/assets/7a4281d0-3619-460f-b9ce-6cbd0bcfe060",
+      "imageEvidence": "SOURCE_README",
+      "sourceStatus": "SOURCE_CODE_VERIFIED / SOURCE_README_PREVIEW / INK_UNTESTED",
+      "access": "free",
+      "accessLabel": "公開原始碼可取得",
+      "accessDetail": "公開 repository 可讀；使用與再散布依原授權及各檔規定。",
+      "testStatus": "untested",
+      "testLabel": "INK 未測試",
+      "testDetail": "Illustrator JSX 存在不代表 INK Translator 可執行此腳本；需要另行逐項轉譯驗證。",
+      "showcaseUrl": "https://github.com/joshbduncan/illustrator-scripts#repeatafterme",
+      "showcaseKind": "original-script-demo"
+    },
+    {
       "id": "R-JSX-002",
       "title": "IllustratorArt — 隨機 CMYK 色塊 JSX",
       "url": "https://github.com/jsmentch/IllustratorArt",
