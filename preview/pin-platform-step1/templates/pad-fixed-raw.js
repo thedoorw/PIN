@@ -135,7 +135,9 @@
         grid.style.gap = spec.gap + "px";
         indexEl.style.width = contentWidth + "px";
         indexEl.style.left = ""; indexEl.style.right = "";
-        const cards = [...document.querySelectorAll(".pad-template-card")];
+        const cards = pinPreviewItems.length
+          ? [...document.querySelectorAll(".sheet .pad-template-card")]
+          : [];
         grid.replaceChildren(...cards);
         cards.forEach(card => {
           Object.assign(card.style, {
