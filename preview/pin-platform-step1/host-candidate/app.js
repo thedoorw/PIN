@@ -414,7 +414,7 @@ function render() {
     records: visibleGroups,
     renderRecord: group => buildCard(group.primary, group.linked),
     actions: Object.freeze({}),
-    options: { gridVisible: false, frameId: "pad-template-frame", thinkMenu: thinkMenuState(), thinkActions: thinkMenuActions, layoutVersion },
+    options: { frameId: "pad-template-frame", thinkMenu: thinkMenuState(), thinkActions: thinkMenuActions, layoutVersion },
     emptyNode: groups.length
       ? null
       : make("p", "empty", "沒有符合篩選條件的作品。可切換「包含無圖」或清除風格篩選。")
@@ -433,7 +433,7 @@ function renderOpenDesign() {
     records: visible,
     renderRecord: item => PINContentSources.buildOpenDesignCard(item),
     actions: Object.freeze({}),
-    options: { gridVisible: false, frameId: "pad-template-frame", thinkMenu: thinkMenuState(), thinkActions: thinkMenuActions, layoutVersion },
+    options: { frameId: "pad-template-frame", thinkMenu: thinkMenuState(), thinkActions: thinkMenuActions, layoutVersion },
     emptyNode: filtered.length ? null : make("p", "empty", "沒有符合的 OpenDesign 案例。")
   });
   const rem = isPadTemplate() ? 0 : Math.max(0, filtered.length - visibleLimit);

@@ -55,6 +55,10 @@
             #pin-wall-empty { text-align: center; color: #626b64; font: 13px/24px "Noto Sans TC",sans-serif; padding: 48px 0; }
             body.pin-wall-mode .a4-scroll, body.pin-wall-mode .leaf-pages,
             body.pin-wall-mode .leaf .foot a { visibility: hidden; }
+            body.guide #pin-wall { background-image:
+              linear-gradient(90deg, transparent 15px, #43789635 15px),
+              linear-gradient(transparent 15px, #43789635 15px);
+              background-size: 16px 16px; }
             body.pin-wall-mode .leaf .foot .nav { position: fixed; z-index: 8;
               left: 50%; bottom: 10px; transform: translateX(-50%); }
           `;
@@ -267,7 +271,15 @@
         const layoutSection = el("div", "pin-think-section");
         layoutSection.append(el("p", "pin-think-label", "排版 LAYOUT"));
         const layoutSeg = el("div", "pin-think-segmented layout");
-        layoutSection.append(layoutSeg);
+        const gridBtn = el("button", "pin-think-settings");
+        gridBtn.type = "button";
+        gridBtn.addEventListener("click", () => {
+          const guide = document.querySelector("#guide");
+          guide.checked = !guide.checked;
+          guide.dispatchEvent(new Event("change", { bubbles: true }));
+          syncThinkMenu();
+        });
+        layoutSection.append(layoutSeg, gridBtn);
         const settingsSection = el("div", "pin-think-section");
         const settingsBtn = el("button", "pin-think-settings");
         settingsBtn.type = "button";
@@ -279,7 +291,7 @@
         settingsSection.append(settingsBtn);
         const foot = el("div", "pin-think-foot", "PAD 面板 · 40 × 60 格");
         thinkRoot.append(head, searchSection, sourceSection, catSection, layoutSection, settingsSection, foot);
-        thinkEls = { searchInput, segmented, catList, layoutSeg };
+        thinkEls = { searchInput, segmented, catList, layoutSeg, gridBtn };
         return thinkRoot;
       }
       function syncThinkMenu() {
@@ -288,7 +300,7 @@
         if (!state || !menuR) return;
         const rootEl = ensureThinkMenu();
         menuR.classList.add("pin-think-menu");
-        const { searchInput, segmented, catList, layoutSeg } = thinkEls;
+        const { searchInput, segmented, catList, layoutSeg, gridBtn } = thinkEls;
         const searchWasFocused = thinkSearchFocus.focused;
         const selStart = thinkSearchFocus.start;
         const selEnd = thinkSearchFocus.end;
@@ -329,6 +341,15 @@
             activeOptions.thinkActions?.onLayout(id));
           return b;
         }));
+        const gridOn = document.querySelector("#guide")?.checked === true;
+        gridBtn.setAttribute("aria-pressed", String(gridOn));
+        gridBtn.replaceChildren();
+        const gridLabel = document.createElement("span");
+        gridLabel.className = "pin-think-cat-label";
+        gridLabel.textContent = "網格線";
+        const gridState = document.createElement("span");
+        gridState.textContent = gridOn ? "開 ✓" : "關";
+        gridBtn.append(gridLabel, gridState);
         const signature = state.sourceId + "|" + state.activeCategory + "|" +
           state.categories.map(c => c.id + ":" + c.count).join(",");
         if (signature !== thinkCategorySignature) {
