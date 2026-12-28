@@ -44,13 +44,25 @@
           const style = document.createElement("style");
           style.id = "pin-wall-style";
           style.textContent = `
-            #pin-index-line { position: fixed; z-index: 7; top: 68px; left: 16px; right: 16px;
-              display: flex; justify-content: space-between; gap: 16px;
-              padding-bottom: 8px; border-bottom: 1px solid #c9cec4;
-              font: 11px/16px Arial,"Noto Sans TC",sans-serif; letter-spacing: .06em; color: #626b64; }
-            #pin-wall { position: fixed; z-index: 6; inset: 104px 0 44px;
-              overflow-y: auto; scrollbar-gutter: stable both-edges;
-              background: #eef0ea; padding: 20px 0 28px; }
+            /* 文字四級：導覽 20/24、卡片標題 15/20、選單 13/24、小字 11/16 */
+            #pin-index-line { display: flex; justify-content: space-between; gap: 16px;
+              margin: 0 auto 20px; padding-bottom: 8px; border-bottom: 1px solid #c9cec4;
+              font: 11px/16px Arial,"Noto Sans TC",sans-serif; letter-spacing: .06em; color: #626b64;
+              white-space: nowrap; overflow: hidden; }
+            body.pin-spread-mode #pin-index-line { position: fixed; z-index: 7; top: 68px; }
+            #pin-wall { position: fixed; z-index: 6; inset: 88px 0 44px;
+              overflow-y: auto; scrollbar-width: none;
+              background: #eef0ea; padding: 24px 0 28px; }
+            #pin-wall::-webkit-scrollbar, .menu::-webkit-scrollbar,
+            .settings::-webkit-scrollbar { display: none; }
+            .menu, .settings { scrollbar-width: none; }
+            .frame[data-menu] { padding: 4px 8px; margin: -4px -8px; border-radius: 8px; }
+            .frame[data-menu]:hover { background: #e3e6df; text-decoration: none; }
+            .frame.grid { width: 22px; height: 22px; gap: 3px; }
+            @media (max-width: 640px) {
+              #pin-wall { inset: 80px 0 44px; padding-top: 16px; }
+              #pin-index-line { font-size: 10px; margin-bottom: 14px; }
+            }
             #pin-wall-grid { display: grid; justify-content: center; margin: 0 auto; }
             #pin-wall .pad-template-card { position: static; }
             #pin-wall-empty { text-align: center; color: #626b64; font: 13px/24px "Noto Sans TC",sans-serif; padding: 48px 0; }
@@ -65,17 +77,16 @@
           `;
           document.head.append(style);
         }
-        if (!indexEl) {
-          indexEl = document.createElement("div");
-          indexEl.id = "pin-index-line";
-          indexEl.innerHTML = "<span id=\"pin-index-left\"></span><span id=\"pin-index-right\"></span>";
-          document.body.append(indexEl);
-        }
         if (!wallEl) {
           wallEl = document.createElement("div");
           wallEl.id = "pin-wall";
           wallEl.innerHTML = "<div id=\"pin-wall-grid\"></div>";
           document.body.append(wallEl);
+        }
+        if (!indexEl) {
+          indexEl = document.createElement("div");
+          indexEl.id = "pin-index-line";
+          indexEl.innerHTML = "<span id=\"pin-index-left\"></span><span id=\"pin-index-right\"></span>";
         }
         return wallEl;
       }
@@ -114,12 +125,14 @@
         const contentWidth = columns * cardWidth + spec.gap * (columns - 1);
         const margin = Math.max(16, (viewportWidth - contentWidth) / 2);
         document.body.dataset.pinLayout = layoutId;
+        document.body.classList.remove("pin-spread-mode");
+        if (indexEl.parentElement !== wallEl) wallEl.prepend(indexEl);
         const grid = wallEl.querySelector("#pin-wall-grid");
         grid.style.width = contentWidth + "px";
         grid.style.gridTemplateColumns = "repeat(" + columns + ", " + cardWidth + "px)";
         grid.style.gap = spec.gap + "px";
-        indexEl.style.left = margin + "px";
-        indexEl.style.right = margin + "px";
+        indexEl.style.width = contentWidth + "px";
+        indexEl.style.left = ""; indexEl.style.right = "";
         const cards = [...document.querySelectorAll(".pad-template-card")];
         grid.replaceChildren(...cards);
         cards.forEach(card => {
@@ -141,9 +154,12 @@
         const layoutId = activeOptions.layoutVersion || "a";
         if (layoutId === "a" || layoutId === "b") { applyWallLayout(layoutId); return; }
         document.body.classList.remove("pin-wall-mode");
+        document.body.classList.add("pin-spread-mode");
         document.body.dataset.pinLayout = "spread";
         if (wallEl) wallEl.style.display = "none";
         ensureWall();
+        if (indexEl.parentElement !== document.body) document.body.append(indexEl);
+        indexEl.style.width = "";
         indexEl.style.left = "16px";
         indexEl.style.right = "16px";
         syncIndexLine("spread");

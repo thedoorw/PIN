@@ -95,12 +95,24 @@ function syncHostControlsHeight() {
   document.documentElement.style.setProperty("--pin-host-controls-height", "0px");
 }
 // ---- THINK 選單狀態與動作（選單 UI 在 PAD frame 內，由 adapter 渲染）----
+function countPinGroups(catId) {
+  // 與 render() 相同篩選與分組，選單計數與索引總數一致。
+  const searchable = items.filter(x =>
+    Boolean(pinTrash[x.id]) === showingTrash &&
+    (catId === "ALL" || (catId === "MATURE" ? x.type === "MATURE"
+      : (x.styleTags || []).includes(catId === "POSTER" ? "海報" : "字體"))) &&
+    (access === "all" || (x.access || "unknown") === access) &&
+    (imageMode === "all" || (imageMode === "pictured" ? currentImageAvailable(x) : !currentImageAvailable(x))) &&
+    (test === "all" || (x.testStatus || "untested") === test) &&
+    (!hideExcluded.checked || !getAnnotation(x.id).rejected));
+  return new Set(searchable.map(galleryImageKey)).size;
+}
 function thinkMenuState() {
   const pinCats = [
-    ["ALL", "全部", items.length],
-    ["POSTER", "海報", items.filter(x => (x.styleTags || []).includes("海報")).length],
-    ["TYPOGRAPHY", "字體", items.filter(x => (x.styleTags || []).includes("字體")).length],
-    ["MATURE", "成熟作品", items.filter(x => x.type === "MATURE").length],
+    ["ALL", "全部", countPinGroups("ALL")],
+    ["POSTER", "海報", countPinGroups("POSTER")],
+    ["TYPOGRAPHY", "字體", countPinGroups("TYPOGRAPHY")],
+    ["MATURE", "成熟作品", countPinGroups("MATURE")],
     ["RESEARCH", "研究文件", null]
   ];
   const odCats = PINContentSources.OD_CATEGORIES.map(cat => [
@@ -113,7 +125,7 @@ function thinkMenuState() {
     searchValue: sourceId === "opendesign-136" ? odTerm : term,
     searchPlaceholder: sourceId === "opendesign-136" ? "搜尋案例…" : "搜尋作品…",
     sources: [
-      { id: "pin-works", label: "原本作品", count: items.length },
+      { id: "pin-works", label: "原本作品", count: countPinGroups("ALL") },
       { id: "opendesign-136", label: "OpenDesign-136", count: odItems.length }
     ],
     categories: (sourceId === "opendesign-136" ? odCats : pinCats)
@@ -140,6 +152,8 @@ function openResearchOverlay() {
   document.body.append(section);
   section.hidden = false;
   document.body.classList.add("pin-research-view", "pin-research-open");
+  // 點頁籤直接觸發 Google 授權，不用再按「開啟私人研究畫板」。
+  window.PINResearch?.open();
 }
 function closeResearchOverlay() {
   const section = document.getElementById("pin-private-research");
@@ -557,9 +571,8 @@ fileField.addEventListener("change", async () => {
 });
 loadAnnotations();
 Promise.all([
-  fetch("./catalog/entries.json", { cache: "no-cache" })
-    .then(r => { if (!r.ok) throw new Error("catalog HTTP " + r.status); return r.json(); }),
-  PINContentSources.loadOpenDesign().catch(err => {
+  PINDataApi.loadWorks().then(items => ({ items })),
+  PINDataApi.loadOpenDesign().catch(err => {
     console.error("OpenDesign catalog", err);
     return [];
   }),

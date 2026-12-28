@@ -597,6 +597,10 @@
   });
   addButton.addEventListener("click", addResearchRow);
   window.addEventListener("pagehide", () => { token = ""; tokenExpiry = 0; showAuthenticated(false); });
+  window.PINResearch = Object.freeze({
+    isConnected: connected,
+    open() { if (!connected()) connectButton.click(); }
+  });
   showAuthenticated(false);
   setStatus(savedClientId ? "重新整理後只需按一次「開啟私人研究畫板」；為保護私人資料，不會長期儲存 Google 存取權杖。" : "首次連接請在下方設定 OAuth Client ID。");
 })();
