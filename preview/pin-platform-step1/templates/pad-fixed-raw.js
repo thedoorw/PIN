@@ -38,13 +38,13 @@
         const columns = singlePage ? 2 : 4;
         const fluidContentWidth = Math.min(viewportWidth * Number(activeOptions.contentWidthRatio ?? 0.91), viewportWidth);
         const fluidCardWidth = (fluidContentWidth - gap * (columns - 1)) / columns;
-        // 卡片寬度對齊 16px 網格：桌面 17 格 = 272px（高 20 格 = 320px）。
+        // 卡片寬度對齊 16px 網格：桌面 17 格 = 272px（高 17 格 = 272px）。
         // 視窗較窄時不超過流體寬度，避免溢出；間距本輪不調整。
         const cardWidth = singlePage
           ? fluidCardWidth
           : Math.min(Number(activeOptions.cardWidthPx ?? 272), fluidCardWidth);
         const contentWidth = cardWidth * columns + gap * (columns - 1);
-        const cardHeight = Number(activeOptions.cardHeightPx ?? (singlePage ? 260 : 320));
+        const cardHeight = Number(activeOptions.cardHeightPx ?? (singlePage ? 260 : 272));
         const startX = (viewportWidth - contentWidth) / 2;
         const sheetPageWidth = 640;
         // 用 sheet 實際渲染寬度推算縮放（窄畫面 single 模式下
