@@ -59,7 +59,7 @@
               linear-gradient(90deg, transparent 15px, #43789635 15px),
               linear-gradient(transparent 15px, #43789635 15px);
               background-size: 16px 16px; }
-            body.pin-wall-mode .leaf .foot .nav { position: fixed; z-index: 8;
+            body.pin-wall-mode .leaf .foot .nav { visibility: visible; position: fixed; z-index: 8;
               left: 50%; bottom: 10px; transform: translateX(-50%); }
           `;
           document.head.append(style);
