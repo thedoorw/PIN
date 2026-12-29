@@ -14,7 +14,8 @@
     "WordPalette and PaletteLab are batch-level observed sources; provider-specific contribution for each term/color was not retained.",
     "2026-12-29: Exact Chinese-string matches were searched against text_trad in the user-provided bible-cuv-dataset-main dataset. Matches are candidate references only; semantic suitability and word sense are not approved. No-match terms require synonym/semantic review.",
     "2026-12-29: For terms without exact text matches, heuristic related Chinese phrases were searched in text_trad. These are search leads only, not approved semantic equivalents; the actual queried phrase is recorded in scripture_evidence.matched_terms.",
-    "D081–D120 已依繁體中文和合本逐條核對上下文；每詞保留原候選清單並標記選定經節。D099 堅忍、D114 沉著為相關語境；D085 勇敢、D094 順服、D105 捨己、D116 守約保留原經文特定敘事或信仰主體。經文依據審閱不等於色票語意審核。"
+    "D081–D120 已依繁體中文和合本逐條核對上下文；每詞保留原候選清單並標記選定經節。D099 堅忍、D114 沉著為相關語境；D085 勇敢、D094 順服、D105 捨己、D116 守約保留原經文特定敘事或信仰主體。經文依據審閱不等於色票語意審核。",
+    "D121–D160 已依繁體中文和合本核對候選經文。D159「傳承」在既有候選中無直接跨代傳遞表述，採申命記 4:9 的相關語境並明標待詞義審查；其他相關詞及特定信仰主體亦以 selection_note 說明。"
   ],
   "source_status": {
     "requested": [
@@ -7949,11 +7950,15 @@
         "references": [
           "腓立比書 4:5"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review",
+        "review_status": "context_reviewed_pending_palette_review",
         "matched_terms": [
           "謙讓"
         ],
-        "match_type": "exact_text"
+        "match_type": "exact_text",
+        "candidate_references": [
+          "腓立比書 4:5"
+        ],
+        "selection_note": "直接稱謙讓的心，勸人讓眾人都看見。"
       },
       "palette_id": "B121",
       "palette": [
@@ -8005,14 +8010,18 @@
       },
       "scripture_evidence": {
         "references": [
-          "哥林多後書 11:3",
-          "啟示录 14:10"
+          "哥林多後書 11:3"
         ],
-        "review_status": "related_text_match_candidates_pending_semantic_review",
+        "review_status": "context_reviewed_pending_palette_review",
         "matched_terms": [
           "純一"
         ],
-        "match_type": "related_phrase"
+        "match_type": "exact_text",
+        "candidate_references": [
+          "哥林多後書 11:3",
+          "啟示录 14:10"
+        ],
+        "selection_note": "直接以向基督存純一清潔的心描述純樸；保留保羅的信仰論述語境。"
       },
       "palette_id": "B122",
       "palette": [
@@ -8064,17 +8073,21 @@
       },
       "scripture_evidence": {
         "references": [
+          "提摩太後書 1:5"
+        ],
+        "review_status": "context_reviewed_pending_palette_review",
+        "matched_terms": [
+          "無偽"
+        ],
+        "match_type": "exact_text",
+        "candidate_references": [
           "提摩太前書 1:5",
           "哥林多後書 6:6",
           "提摩太後書 1:5",
           "申命記 32:4",
           "腓立比書 2:15"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review",
-        "matched_terms": [
-          "無偽"
-        ],
-        "match_type": "exact_text"
+        "selection_note": "直接描述提摩太裡面的無偽之信，也提到家人承傳的信心。"
       },
       "palette_id": "B123",
       "palette": [
@@ -8126,17 +8139,21 @@
       },
       "scripture_evidence": {
         "references": [
+          "歷代志下 32:8"
+        ],
+        "review_status": "context_reviewed_pending_palette_review",
+        "matched_terms": [
+          "無懼"
+        ],
+        "match_type": "related_phrase",
+        "candidate_references": [
           "約翰一書 2:28",
           "約翰一書 3:21",
           "約翰一書 4:17",
           "約翰一書 5:14",
           "歷代志下 32:8"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review",
-        "matched_terms": [
-          "無懼"
-        ],
-        "match_type": "exact_text"
+        "selection_note": "百姓因倚靠神而安然無懼；具體描述信靠帶來的安定。"
       },
       "palette_id": "B124",
       "palette": [
@@ -8190,11 +8207,15 @@
         "references": [
           "哥林多前書 9:27"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review",
+        "review_status": "context_reviewed_pending_palette_review",
         "matched_terms": [
           "克己"
         ],
-        "match_type": "exact_text"
+        "match_type": "exact_text",
+        "candidate_references": [
+          "哥林多前書 9:27"
+        ],
+        "selection_note": "保羅以攻克己身說明自我約束；保留其傳道者比喻。"
       },
       "palette_id": "B125",
       "palette": [
@@ -8246,17 +8267,21 @@
       },
       "scripture_evidence": {
         "references": [
+          "以賽亞書 55:3"
+        ],
+        "review_status": "context_reviewed_pending_palette_review",
+        "matched_terms": [
+          "可靠"
+        ],
+        "match_type": "related_phrase",
+        "candidate_references": [
           "使徒行傳 13:34",
           "以賽亞書 30:12",
           "以賽亞書 55:3",
           "耶利米書 17:7",
           "約伯記 13:12"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review",
-        "matched_terms": [
-          "可靠"
-        ],
-        "match_type": "exact_text"
+        "selection_note": "以可靠的恩典指向可信守的應許；經文主體是神的恩典。"
       },
       "palette_id": "B126",
       "palette": [
@@ -8308,16 +8333,20 @@
       },
       "scripture_evidence": {
         "references": [
+          "箴言 19:11"
+        ],
+        "review_status": "context_reviewed_pending_palette_review",
+        "matched_terms": [
+          "寬恕"
+        ],
+        "match_type": "exact_text",
+        "candidate_references": [
           "阿摩司書 7:8",
           "阿摩司書 8:2",
           "希伯來書 8:12",
           "箴言 19:11"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review",
-        "matched_terms": [
-          "寬恕"
-        ],
-        "match_type": "exact_text"
+        "selection_note": "直接說寬恕人的過失是人的榮耀，屬生活智慧。"
       },
       "palette_id": "B127",
       "palette": [
@@ -8369,18 +8398,22 @@
       },
       "scripture_evidence": {
         "references": [
+          "列王紀上 19:10"
+        ],
+        "review_status": "context_reviewed_pending_palette_review",
+        "matched_terms": [
+          "熱心",
+          "火熱"
+        ],
+        "match_type": "related_phrase",
+        "candidate_references": [
           "撒母耳記下 21:2",
           "列王紀上 19:10",
           "列王紀上 19:14",
           "申命記 19:6",
           "約伯記 37:17"
         ],
-        "review_status": "related_text_match_candidates_pending_semantic_review",
-        "matched_terms": [
-          "熱心",
-          "火熱"
-        ],
-        "match_type": "related_phrase"
+        "selection_note": "以「大發熱心」表達熱忱；同段也呈現以利亞的疲憊與孤單。"
       },
       "palette_id": "B128",
       "palette": [
@@ -8432,17 +8465,21 @@
       },
       "scripture_evidence": {
         "references": [
+          "彼得前書 3:2"
+        ],
+        "review_status": "context_reviewed_pending_palette_review",
+        "matched_terms": [
+          "貞潔"
+        ],
+        "match_type": "exact_text",
+        "candidate_references": [
           "彼得前書 3:2",
           "哥林多後書 11:2",
           "申命記 22:14",
           "申命記 22:15",
           "申命記 22:17"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review",
-        "matched_terms": [
-          "貞潔"
-        ],
-        "match_type": "exact_text"
+        "selection_note": "直接描述貞潔的品行；保留經文原有關係與信仰語境。"
       },
       "palette_id": "B129",
       "palette": [
@@ -8494,18 +8531,22 @@
       },
       "scripture_evidence": {
         "references": [
+          "創世記 17:19"
+        ],
+        "review_status": "context_reviewed_pending_palette_review",
+        "matched_terms": [
+          "堅定",
+          "信靠"
+        ],
+        "match_type": "related_phrase",
+        "candidate_references": [
           "創世記 17:19",
           "創世記 17:21",
           "創世記 26:3",
           "士師記 9:26",
           "約伯記 4:18"
         ],
-        "review_status": "related_text_match_candidates_pending_semantic_review",
-        "matched_terms": [
-          "堅定",
-          "信靠"
-        ],
-        "match_type": "related_phrase"
+        "selection_note": "「堅定所立的約」呈現穩固確定；主體是神對約的堅定，不是個人心理狀態。"
       },
       "palette_id": "B130",
       "palette": [
@@ -8557,15 +8598,19 @@
       },
       "scripture_evidence": {
         "references": [
+          "羅馬書 1:6"
+        ],
+        "review_status": "context_reviewed_pending_palette_review",
+        "matched_terms": [
+          "蒙召"
+        ],
+        "match_type": "exact_text",
+        "candidate_references": [
           "以斯帖記 4:11",
           "羅馬書 1:6",
           "哥林多前書 1:1"
         ],
-        "review_status": "related_text_match_candidates_pending_semantic_review",
-        "matched_terms": [
-          "蒙召"
-        ],
-        "match_type": "related_phrase"
+        "selection_note": "直接稱信徒為蒙召屬耶穌基督的人。"
       },
       "palette_id": "B131",
       "palette": [
@@ -8617,17 +8662,21 @@
       },
       "scripture_evidence": {
         "references": [
+          "提摩太前書 6:20"
+        ],
+        "review_status": "context_reviewed_pending_palette_review",
+        "matched_terms": [
+          "託付"
+        ],
+        "match_type": "exact_text",
+        "candidate_references": [
           "哥林多前書 9:17",
           "彼得前書 5:3",
           "撒母耳記上 11:7",
           "帖撒羅尼迦前書 2:4",
           "提摩太前書 6:20"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review",
-        "matched_terms": [
-          "託付"
-        ],
-        "match_type": "exact_text"
+        "selection_note": "直接囑咐保守所託付的事，呈現受託後的責任。"
       },
       "palette_id": "B132",
       "palette": [
@@ -8679,17 +8728,21 @@
       },
       "scripture_evidence": {
         "references": [
+          "哥林多前書 7:35"
+        ],
+        "review_status": "context_reviewed_pending_palette_review",
+        "matched_terms": [
+          "服事"
+        ],
+        "match_type": "exact_text",
+        "candidate_references": [
           "歷代志上 23:28",
           "歷代志上 27:1",
           "歷代志上 28:1",
           "哥林多前書 7:35",
           "哥林多前書 12:2"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review",
-        "matched_terms": [
-          "服事"
-        ],
-        "match_type": "exact_text"
+        "selection_note": "將合宜生活與殷勤服事主連結，呈現服務的投入。"
       },
       "palette_id": "B133",
       "palette": [
@@ -8741,17 +8794,21 @@
       },
       "scripture_evidence": {
         "references": [
+          "約翰一書 1:2"
+        ],
+        "review_status": "context_reviewed_pending_palette_review",
+        "matched_terms": [
+          "見證"
+        ],
+        "match_type": "exact_text",
+        "candidate_references": [
           "哥林多前書 1:6",
           "哥林多前書 15:15",
           "約翰一書 1:2",
           "約翰一書 4:14",
           "約翰一書 5:7"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review",
-        "matched_terms": [
-          "見證"
-        ],
-        "match_type": "exact_text"
+        "selection_note": "作者說自己親眼看見並作見證，明確說明見證是傳遞所見。"
       },
       "palette_id": "B134",
       "palette": [
@@ -8803,17 +8860,21 @@
       },
       "scripture_evidence": {
         "references": [
+          "但以理書 4:2"
+        ],
+        "review_status": "context_reviewed_pending_palette_review",
+        "matched_terms": [
+          "宣揚"
+        ],
+        "match_type": "exact_text",
+        "candidate_references": [
           "彼得前書 2:9",
           "使徒行傳 9:15",
           "但以理書 4:2",
           "以賽亞書 48:20",
           "路加福音 12:3"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review",
-        "matched_terms": [
-          "宣揚"
-        ],
-        "match_type": "exact_text"
+        "selection_note": "尼布甲尼撒宣揚所經歷的神蹟奇事，呈現公開述說。"
       },
       "palette_id": "B135",
       "palette": [
@@ -8865,17 +8926,21 @@
       },
       "scripture_evidence": {
         "references": [
+          "哥林多前書 14:19"
+        ],
+        "review_status": "context_reviewed_pending_palette_review",
+        "matched_terms": [
+          "教導"
+        ],
+        "match_type": "exact_text",
+        "candidate_references": [
           "哥林多前書 2:16",
           "哥林多前書 4:17",
           "哥林多前書 14:19",
           "提摩太前書 2:7",
           "提摩太前書 3:2"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review",
-        "matched_terms": [
-          "教導"
-        ],
-        "match_type": "exact_text"
+        "selection_note": "比較教導人的言語與方言，明確指向讓人理解的教導。"
       },
       "palette_id": "B136",
       "palette": [
@@ -8927,17 +8992,21 @@
       },
       "scripture_evidence": {
         "references": [
+          "彼得前書 5:2"
+        ],
+        "review_status": "context_reviewed_pending_palette_review",
+        "matched_terms": [
+          "牧養"
+        ],
+        "match_type": "exact_text",
+        "candidate_references": [
           "歷代志上 11:2",
           "歷代志上 17:6",
           "歷代志上 27:29",
           "哥林多前書 9:7",
           "彼得前書 5:2"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review",
-        "matched_terms": [
-          "牧養"
-        ],
-        "match_type": "exact_text"
+        "selection_note": "直接勸勉牧養群羊，並說明照管應出於甘心。"
       },
       "palette_id": "B137",
       "palette": [
@@ -8989,17 +9058,21 @@
       },
       "scripture_evidence": {
         "references": [
+          "歷代志上 14:1"
+        ],
+        "review_status": "context_reviewed_pending_palette_review",
+        "matched_terms": [
+          "建造"
+        ],
+        "match_type": "exact_text",
+        "candidate_references": [
           "歷代志上 6:10",
           "歷代志上 6:32",
           "歷代志上 14:1",
           "歷代志上 15:1",
           "歷代志上 17:4"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review",
-        "matched_terms": [
-          "建造"
-        ],
-        "match_type": "exact_text"
+        "selection_note": "石匠、木匠受差遣為大衛建造宮殿，為具體建造行動。"
       },
       "palette_id": "B138",
       "palette": [
@@ -9051,17 +9124,21 @@
       },
       "scripture_evidence": {
         "references": [
+          "阿摩司書 9:13"
+        ],
+        "review_status": "context_reviewed_pending_palette_review",
+        "matched_terms": [
+          "撒種"
+        ],
+        "match_type": "exact_text",
+        "candidate_references": [
           "哥林多後書 9:10",
           "阿摩司書 9:13",
           "申命記 11:10",
           "申命記 14:22",
           "申命記 22:9"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review",
-        "matched_terms": [
-          "撒種"
-        ],
-        "match_type": "exact_text"
+        "selection_note": "以耕種、收割、撒種連續描繪豐收景象。"
       },
       "palette_id": "B139",
       "palette": [
@@ -9113,17 +9190,21 @@
       },
       "scripture_evidence": {
         "references": [
+          "撒母耳記上 6:13"
+        ],
+        "review_status": "context_reviewed_pending_palette_review",
+        "matched_terms": [
+          "收割"
+        ],
+        "match_type": "exact_text",
+        "candidate_references": [
           "哥林多前書 9:11",
           "撒母耳記上 6:13",
           "撒母耳記上 8:12",
           "列王紀下 4:18",
           "列王紀下 19:29"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review",
-        "matched_terms": [
-          "收割"
-        ],
-        "match_type": "exact_text"
+        "selection_note": "平原收割麥子時看見約櫃，提供具體收割場景。"
       },
       "palette_id": "B140",
       "palette": [
@@ -9175,18 +9256,22 @@
       },
       "scripture_evidence": {
         "references": [
+          "創世記 26:12"
+        ],
+        "review_status": "context_reviewed_pending_palette_review",
+        "matched_terms": [
+          "耕種",
+          "撒種"
+        ],
+        "match_type": "exact_text",
+        "candidate_references": [
           "創世記 3:23",
           "創世記 26:12",
           "創世記 45:6",
           "利未記 26:5",
           "利未記 26:16"
         ],
-        "review_status": "related_text_match_candidates_pending_semantic_review",
-        "matched_terms": [
-          "耕種",
-          "撒種"
-        ],
-        "match_type": "related_phrase"
+        "selection_note": "以撒在那地耕種並有收成，呈現耕作與成果。"
       },
       "palette_id": "B141",
       "palette": [
@@ -9238,18 +9323,22 @@
       },
       "scripture_evidence": {
         "references": [
+          "利未記 25:3"
+        ],
+        "review_status": "context_reviewed_pending_palette_review",
+        "matched_terms": [
+          "修理",
+          "枝子"
+        ],
+        "match_type": "related_phrase",
+        "candidate_references": [
           "創世記 2:15",
           "利未記 25:3",
           "利未記 25:4",
           "創世記 30:37",
           "創世記 30:38"
         ],
-        "review_status": "related_text_match_candidates_pending_semantic_review",
-        "matched_terms": [
-          "修理",
-          "枝子"
-        ],
-        "match_type": "related_phrase"
+        "selection_note": "直接提到修理葡萄園，作為修剪、照料的近義實作。"
       },
       "palette_id": "B142",
       "palette": [
@@ -9301,17 +9390,21 @@
       },
       "scripture_evidence": {
         "references": [
+          "列王紀下 9:17"
+        ],
+        "review_status": "context_reviewed_pending_palette_review",
+        "matched_terms": [
+          "守望"
+        ],
+        "match_type": "exact_text",
+        "candidate_references": [
           "撒母耳記上 14:16",
           "列王紀下 9:17",
           "列王紀下 9:18",
           "列王紀下 9:20",
           "撒母耳記下 13:34"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review",
-        "matched_terms": [
-          "守望"
-        ],
-        "match_type": "exact_text"
+        "selection_note": "守望者站在樓上觀察並通報來人，具體呈現警戒職責。"
       },
       "palette_id": "B143",
       "palette": [
@@ -9363,17 +9456,21 @@
       },
       "scripture_evidence": {
         "references": [
+          "歷代志上 29:14"
+        ],
+        "review_status": "context_reviewed_pending_palette_review",
+        "matched_terms": [
+          "奉獻"
+        ],
+        "match_type": "exact_text",
+        "candidate_references": [
           "歷代志上 29:14",
           "歷代志上 29:17",
           "列王紀上 8:63",
           "彼得前書 2:5",
           "歷代志下 7:5"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review",
-        "matched_terms": [
-          "奉獻"
-        ],
-        "match_type": "exact_text"
+        "selection_note": "直接描述百姓甘心奉獻，並反思所有資源的來源。"
       },
       "palette_id": "B144",
       "palette": [
@@ -9425,17 +9522,21 @@
       },
       "scripture_evidence": {
         "references": [
+          "歷代志上 19:2"
+        ],
+        "review_status": "context_reviewed_pending_palette_review",
+        "matched_terms": [
+          "差遣"
+        ],
+        "match_type": "exact_text",
+        "candidate_references": [
           "歷代志上 13:2",
           "歷代志上 14:1",
           "歷代志上 19:2",
           "歷代志上 21:15",
           "哥林多前書 1:17"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review",
-        "matched_terms": [
-          "差遣"
-        ],
-        "match_type": "exact_text"
+        "selection_note": "大衛差遣使者去安慰喪父的哈嫩，呈現帶有關懷目的的差遣。"
       },
       "palette_id": "B145",
       "palette": [
@@ -9487,17 +9588,21 @@
       },
       "scripture_evidence": {
         "references": [
+          "列王紀上 1:40"
+        ],
+        "review_status": "context_reviewed_pending_palette_review",
+        "matched_terms": [
+          "跟隨"
+        ],
+        "match_type": "exact_text",
+        "candidate_references": [
           "歷代志上 5:20",
           "歷代志上 11:10",
           "歷代志上 19:14",
           "列王紀上 1:35",
           "列王紀上 1:40"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review",
-        "matched_terms": [
-          "跟隨"
-        ],
-        "match_type": "exact_text"
+        "selection_note": "眾民跟隨所羅門上來並歡呼，語境清楚。"
       },
       "palette_id": "B146",
       "palette": [
@@ -9549,17 +9654,21 @@
       },
       "scripture_evidence": {
         "references": [
+          "列王紀下 2:3"
+        ],
+        "review_status": "context_reviewed_pending_palette_review",
+        "matched_terms": [
+          "門徒"
+        ],
+        "match_type": "exact_text",
+        "candidate_references": [
           "列王紀上 20:35",
           "列王紀上 20:37",
           "列王紀下 2:3",
           "列王紀下 2:5",
           "列王紀下 2:7"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review",
-        "matched_terms": [
-          "門徒"
-        ],
-        "match_type": "exact_text"
+        "selection_note": "直接以先知門徒稱呼跟隨以利沙的群體。"
       },
       "palette_id": "B147",
       "palette": [
@@ -9611,17 +9720,21 @@
       },
       "scripture_evidence": {
         "references": [
+          "彼得前書 4:10"
+        ],
+        "review_status": "context_reviewed_pending_palette_review",
+        "matched_terms": [
+          "管家"
+        ],
+        "match_type": "exact_text",
+        "candidate_references": [
           "哥林多前書 4:1",
           "哥林多前書 4:2",
           "彼得前書 4:10",
           "加拉太書 4:2",
           "路加福音 12:42"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review",
-        "matched_terms": [
-          "管家"
-        ],
-        "match_type": "exact_text"
+        "selection_note": "將各人所得恩賜用來彼此服事，稱為神恩賜的好管家。"
       },
       "palette_id": "B148",
       "palette": [
@@ -9673,17 +9786,21 @@
       },
       "scripture_evidence": {
         "references": [
+          "哥林多前書 7:7"
+        ],
+        "review_status": "context_reviewed_pending_palette_review",
+        "matched_terms": [
+          "恩賜"
+        ],
+        "match_type": "exact_text",
+        "candidate_references": [
           "哥林多前書 1:7",
           "哥林多前書 2:12",
           "哥林多前書 7:7",
           "哥林多前書 12:1",
           "哥林多前書 12:4"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review",
-        "matched_terms": [
-          "恩賜"
-        ],
-        "match_type": "exact_text"
+        "selection_note": "直接說各人領受不同恩賜，支持個別能力與差異。"
       },
       "palette_id": "B149",
       "palette": [
@@ -9737,11 +9854,15 @@
         "references": [
           "馬太福音 25:15"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review",
+        "review_status": "context_reviewed_pending_palette_review",
         "matched_terms": [
           "才幹"
         ],
-        "match_type": "exact_text"
+        "match_type": "exact_text",
+        "candidate_references": [
+          "馬太福音 25:15"
+        ],
+        "selection_note": "按各人的才幹分配銀子，明確連結個人能力與責任。"
       },
       "palette_id": "B150",
       "palette": [
@@ -9793,17 +9914,21 @@
       },
       "scripture_evidence": {
         "references": [
+          "哥林多前書 15:58"
+        ],
+        "review_status": "context_reviewed_pending_palette_review",
+        "matched_terms": [
+          "勞苦"
+        ],
+        "match_type": "exact_text",
+        "candidate_references": [
           "哥林多前書 4:12",
           "哥林多前書 15:10",
           "哥林多前書 15:58",
           "帖撒羅尼迦前書 1:3",
           "帖撒羅尼迦前書 3:5"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review",
-        "matched_terms": [
-          "勞苦"
-        ],
-        "match_type": "exact_text"
+        "selection_note": "勸人竭力多作工，並說勞苦不徒然。"
       },
       "palette_id": "B151",
       "palette": [
@@ -9855,17 +9980,21 @@
       },
       "scripture_evidence": {
         "references": [
+          "歷代志下 2:8"
+        ],
+        "review_status": "context_reviewed_pending_palette_review",
+        "matched_terms": [
+          "同工"
+        ],
+        "match_type": "exact_text",
+        "candidate_references": [
           "哥林多前書 3:9",
           "哥林多前書 16:16",
           "帖撒羅尼迦前書 3:2",
           "歷代志下 2:8",
           "哥林多後書 6:1"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review",
-        "matched_terms": [
-          "同工"
-        ],
-        "match_type": "exact_text"
+        "selection_note": "兩方工匠彼此同工，呈現跨群體合作的具體例子。"
       },
       "palette_id": "B152",
       "palette": [
@@ -9917,17 +10046,21 @@
       },
       "scripture_evidence": {
         "references": [
+          "哥林多前書 14:3"
+        ],
+        "review_status": "context_reviewed_pending_palette_review",
+        "matched_terms": [
+          "勸勉"
+        ],
+        "match_type": "exact_text",
+        "candidate_references": [
           "哥林多前書 14:3",
           "哥林多前書 14:31",
           "彼得前書 5:12",
           "帖撒羅尼迦前書 2:3",
           "帖撒羅尼迦前書 2:11"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review",
-        "matched_terms": [
-          "勸勉"
-        ],
-        "match_type": "exact_text"
+        "selection_note": "將勸勉、造就、安慰並列，明確呈現支持他人的言語。"
       },
       "palette_id": "B153",
       "palette": [
@@ -9979,17 +10112,21 @@
       },
       "scripture_evidence": {
         "references": [
+          "以賽亞書 41:10"
+        ],
+        "review_status": "context_reviewed_pending_palette_review",
+        "matched_terms": [
+          "扶持"
+        ],
+        "match_type": "exact_text",
+        "candidate_references": [
           "以西結書 30:25",
           "以賽亞書 41:10",
           "以賽亞書 42:1",
           "以賽亞書 59:16",
           "以賽亞書 63:5"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review",
-        "matched_terms": [
-          "扶持"
-        ],
-        "match_type": "exact_text"
+        "selection_note": "直接應許扶持並幫助，對應支援與承托。"
       },
       "palette_id": "B154",
       "palette": [
@@ -10041,17 +10178,21 @@
       },
       "scripture_evidence": {
         "references": [
+          "提摩太前書 5:10"
+        ],
+        "review_status": "context_reviewed_pending_palette_review",
+        "matched_terms": [
+          "接待"
+        ],
+        "match_type": "exact_text",
+        "candidate_references": [
           "提摩太前書 3:2",
           "提摩太前書 5:10",
           "哥林多後書 7:15",
           "約翰三書 1:8",
           "約翰三書 1:9"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review",
-        "matched_terms": [
-          "接待"
-        ],
-        "match_type": "exact_text"
+        "selection_note": "以接待遠人列作可見的善行之一。"
       },
       "palette_id": "B155",
       "palette": [
@@ -10103,18 +10244,22 @@
       },
       "scripture_evidence": {
         "references": [
+          "創世記 50:24"
+        ],
+        "review_status": "context_reviewed_pending_palette_review",
+        "matched_terms": [
+          "探望",
+          "看顧"
+        ],
+        "match_type": "related_phrase",
+        "candidate_references": [
           "列王紀上 20:17",
           "耶利米書 4:16",
           "創世記 16:13",
           "創世記 50:24",
           "創世記 50:25"
         ],
-        "review_status": "related_text_match_candidates_pending_semantic_review",
-        "matched_terms": [
-          "探望",
-          "看顧"
-        ],
-        "match_type": "related_phrase"
+        "selection_note": "「神必定看顧你們」呈現照料與眷顧；是關懷義的探訪，不是到訪行為。"
       },
       "palette_id": "B156",
       "palette": [
@@ -10166,17 +10311,21 @@
       },
       "scripture_evidence": {
         "references": [
+          "箴言 11:25"
+        ],
+        "review_status": "context_reviewed_pending_palette_review",
+        "matched_terms": [
+          "施捨",
+          "捐輸"
+        ],
+        "match_type": "related_phrase",
+        "candidate_references": [
           "詩篇 37:21",
           "詩篇 112:9",
           "箴言 11:25",
           "希伯來書 13:16"
         ],
-        "review_status": "related_text_match_candidates_pending_semantic_review",
-        "matched_terms": [
-          "施捨",
-          "捐輸"
-        ],
-        "match_type": "related_phrase"
+        "selection_note": "以滋潤別人、施予的人也得滋潤表達慷慨給予。"
       },
       "palette_id": "B157",
       "palette": [
@@ -10228,15 +10377,19 @@
       },
       "scripture_evidence": {
         "references": [
+          "創世記 25:6"
+        ],
+        "review_status": "context_reviewed_pending_palette_review",
+        "matched_terms": [
+          "分給"
+        ],
+        "match_type": "related_phrase",
+        "candidate_references": [
           "創世記 25:6",
           "民數記 26:53",
           "民數記 26:54"
         ],
-        "review_status": "related_text_match_candidates_pending_semantic_review",
-        "matched_terms": [
-          "分給"
-        ],
-        "match_type": "related_phrase"
+        "selection_note": "亞伯拉罕把財物分給眾子；這是分配家產，並非平等互享。"
       },
       "palette_id": "B158",
       "palette": [
@@ -10288,18 +10441,22 @@
       },
       "scripture_evidence": {
         "references": [
+          "馬太福音 5:9"
+        ],
+        "review_status": "context_reviewed_pending_palette_review",
+        "matched_terms": [
+          "使人和睦",
+          "和睦"
+        ],
+        "match_type": "exact_text",
+        "candidate_references": [
           "撒迦利亞書 8:16",
           "馬太福音 5:9",
           "創世記 34:21",
           "創世記 37:4",
           "申命記 2:26"
         ],
-        "review_status": "related_text_match_candidates_pending_semantic_review",
-        "matched_terms": [
-          "使人和睦",
-          "和睦"
-        ],
-        "match_type": "related_phrase"
+        "selection_note": "直接稱使人和睦者為有福，貼合主動促成和平。"
       },
       "palette_id": "B159",
       "palette": [
@@ -10351,18 +10508,22 @@
       },
       "scripture_evidence": {
         "references": [
+          "申命記 4:9"
+        ],
+        "review_status": "context_reviewed_pending_palette_review",
+        "matched_terms": [
+          "交託",
+          "傳給"
+        ],
+        "match_type": "related_phrase",
+        "candidate_references": [
           "撒母耳記上 17:20",
           "撒母耳記上 17:28",
           "詩篇 10:14",
           "出埃及記 4:15",
           "出埃及記 25:22"
         ],
-        "review_status": "related_text_match_candidates_pending_semantic_review",
-        "matched_terms": [
-          "交託",
-          "傳給"
-        ],
-        "match_type": "related_phrase"
+        "selection_note": "原候選中沒有直接呈現跨代傳遞的強例；本節「傳給子子孫孫」是最貼近的相關語境，需保留詞義待審。"
       },
       "palette_id": "B160",
       "palette": [
