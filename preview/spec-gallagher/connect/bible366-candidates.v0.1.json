@@ -17,7 +17,8 @@
     "D081–D120 已依繁體中文和合本逐條核對上下文；每詞保留原候選清單並標記選定經節。D099 堅忍、D114 沉著為相關語境；D085 勇敢、D094 順服、D105 捨己、D116 守約保留原經文特定敘事或信仰主體。經文依據審閱不等於色票語意審核。",
     "D121–D160 已依繁體中文和合本核對候選經文。D159「傳承」在既有候選中無直接跨代傳遞表述，採申命記 4:9 的相關語境並明標待詞義審查；其他相關詞及特定信仰主體亦以 selection_note 說明。",
     "2026-12-29: D161–D200 已依繁體中文和合本逐條核對並擇定主經節；D166、D168、D178、D182 等已標明語境關係；D165 採哥林多後書 10:4 的非屬血氣爭戰。經文依據審閱不等於色票語意審核。",
-    "2026-12-29: D201–D240 已逐條核對繁體中文和合本並擇定主經節；保留哀傷、破碎等詞的艱難原境，也標明 D207 塑造、D210 超越、D211 探索、D227 困惑等相關詞面或概念。色票語意仍待審核。"
+    "2026-12-29: D201–D240 已逐條核對繁體中文和合本並擇定主經節；保留哀傷、破碎等詞的艱難原境，也標明 D207 塑造、D210 超越、D211 探索、D227 困惑等相關詞面或概念。色票語意仍待審核。",
+    "2026-12-29: D241–D280 已逐條核對繁體中文和合本並擇定主經節。對 D250 漂泊、D262 黃昏、D269 暴風、D276 煙霧、D277 塵土等保留其艱難或啟示語境；相關詞面與新增參考均有註記。色票語意仍待審核。"
   ],
   "source_status": {
     "requested": [
@@ -15862,15 +15863,19 @@
       },
       "scripture_evidence": {
         "references": [
+          "馬太福音 5:6"
+        ],
+        "review_status": "context_reviewed_pending_palette_review",
+        "matched_terms": [
+          "飢渴"
+        ],
+        "match_type": "exact_text",
+        "candidate_references": [
           "歷代志下 32:11",
           "撒母耳記下 17:29",
           "馬太福音 5:6"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review",
-        "matched_terms": [
-          "飢渴"
-        ],
-        "match_type": "exact_text"
+        "selection_note": "以飢渴慕義表達強烈渴求，並以得飽足作應許。"
       },
       "palette_id": "B241",
       "palette": [
@@ -15922,17 +15927,21 @@
       },
       "scripture_evidence": {
         "references": [
+          "撒母耳記上 10:6"
+        ],
+        "review_status": "context_reviewed_pending_palette_review",
+        "matched_terms": [
+          "感動"
+        ],
+        "match_type": "exact_text",
+        "candidate_references": [
           "歷代志上 12:18",
           "歷代志上 28:12",
           "哥林多前書 7:40",
           "哥林多前書 12:3",
           "撒母耳記上 10:6"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review",
-        "matched_terms": [
-          "感動"
-        ],
-        "match_type": "exact_text"
+        "selection_note": "經文描述耶和華的靈感動掃羅；帶有明確信仰主體。"
       },
       "palette_id": "B242",
       "palette": [
@@ -15986,11 +15995,15 @@
         "references": [
           "哥林多後書 5:14"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review",
+        "review_status": "context_reviewed_pending_palette_review",
         "matched_terms": [
           "激勵"
         ],
-        "match_type": "exact_text"
+        "match_type": "exact_text",
+        "candidate_references": [
+          "哥林多後書 5:14"
+        ],
+        "selection_note": "基督的愛激勵保羅等人，動機清楚且具體。"
       },
       "palette_id": "B243",
       "palette": [
@@ -16042,18 +16055,22 @@
       },
       "scripture_evidence": {
         "references": [
+          "申命記 31:6"
+        ],
+        "review_status": "context_reviewed_pending_palette_review",
+        "matched_terms": [
+          "剛強",
+          "奮勇"
+        ],
+        "match_type": "related_phrase",
+        "candidate_references": [
           "申命記 31:6",
           "申命記 31:7",
           "申命記 31:23",
           "士師記 20:22",
           "撒母耳記上 14:48"
         ],
-        "review_status": "related_text_match_candidates_pending_semantic_review",
-        "matched_terms": [
-          "剛強",
-          "奮勇"
-        ],
-        "match_type": "related_phrase"
+        "selection_note": "以剛強壯膽面對前路，對應振作的相關詞面。"
       },
       "palette_id": "B244",
       "palette": [
@@ -16105,17 +16122,21 @@
       },
       "scripture_evidence": {
         "references": [
+          "詩篇 23:3"
+        ],
+        "review_status": "context_reviewed_pending_palette_review",
+        "matched_terms": [
+          "甦醒"
+        ],
+        "match_type": "exact_text",
+        "candidate_references": [
           "創世記 45:27",
           "何西阿書 6:2",
           "以賽亞書 57:15",
           "詩篇 19:7",
           "詩篇 23:3"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review",
-        "matched_terms": [
-          "甦醒"
-        ],
-        "match_type": "exact_text"
+        "selection_note": "牧者使人的靈魂甦醒，後文接續引導走正路。"
       },
       "palette_id": "B245",
       "palette": [
@@ -16167,18 +16188,22 @@
       },
       "scripture_evidence": {
         "references": [
+          "申命記 30:3"
+        ],
+        "review_status": "context_reviewed_pending_palette_review",
+        "matched_terms": [
+          "轉回",
+          "回轉"
+        ],
+        "match_type": "related_phrase",
+        "candidate_references": [
           "出埃及記 14:2",
           "民數記 14:25",
           "民數記 21:33",
           "民數記 22:23",
           "申命記 30:3"
         ],
-        "review_status": "related_text_match_candidates_pending_semantic_review",
-        "matched_terms": [
-          "轉回",
-          "回轉"
-        ],
-        "match_type": "related_phrase"
+        "selection_note": "經文說神使被擄者歸回並重新招聚；作復原轉折的語境，不是字面「轉機」。"
       },
       "palette_id": "B246",
       "palette": [
@@ -16230,18 +16255,23 @@
       },
       "scripture_evidence": {
         "references": [
+          "創世記 33:4"
+        ],
+        "review_status": "context_reviewed_pending_palette_review",
+        "matched_terms": [
+          "相會",
+          "聚集"
+        ],
+        "match_type": "contextual_selection",
+        "candidate_references": [
+          "創世記 33:4",
           "出埃及記 25:22",
           "出埃及記 29:42",
           "出埃及記 29:43",
           "創世記 29:3",
           "創世記 29:7"
         ],
-        "review_status": "related_text_match_candidates_pending_semantic_review",
-        "matched_terms": [
-          "相會",
-          "聚集"
-        ],
-        "match_type": "related_phrase"
+        "selection_note": "雅各與以掃重逢、擁抱並同哭，是清楚的人際重逢場景。"
       },
       "palette_id": "B247",
       "palette": [
@@ -16293,17 +16323,21 @@
       },
       "scripture_evidence": {
         "references": [
+          "帖撒羅尼迦前書 2:17"
+        ],
+        "review_status": "context_reviewed_pending_palette_review",
+        "matched_terms": [
+          "離別"
+        ],
+        "match_type": "exact_text",
+        "candidate_references": [
           "撒母耳記上 10:2",
           "撒母耳記上 10:9",
           "帖撒羅尼迦前書 2:17",
           "使徒行傳 21:1",
           "創世記 13:14"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review",
-        "matched_terms": [
-          "離別"
-        ],
-        "match_type": "exact_text"
+        "selection_note": "保羅提到暫時離別，卻仍心繫對方；屬書信告別語境。"
       },
       "palette_id": "B248",
       "palette": [
@@ -16355,17 +16389,21 @@
       },
       "scripture_evidence": {
         "references": [
+          "馬太福音 9:36"
+        ],
+        "review_status": "context_reviewed_pending_palette_review",
+        "matched_terms": [
+          "流離"
+        ],
+        "match_type": "exact_text",
+        "candidate_references": [
           "以西結書 34:6",
           "創世記 4:12",
           "創世記 4:14",
           "哈巴谷書 3:1",
           "馬太福音 9:36"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review",
-        "matched_terms": [
-          "流離"
-        ],
-        "match_type": "exact_text"
+        "selection_note": "耶穌看見困苦流離的人群，動了慈心；比單寫流離更完整。"
       },
       "palette_id": "B249",
       "palette": [
@@ -16417,18 +16455,22 @@
       },
       "scripture_evidence": {
         "references": [
+          "創世記 4:12"
+        ],
+        "review_status": "context_reviewed_pending_palette_review",
+        "matched_terms": [
+          "寄居",
+          "流離"
+        ],
+        "match_type": "related_phrase",
+        "candidate_references": [
           "創世記 15:13",
           "創世記 17:8",
           "創世記 19:9",
           "創世記 4:12",
           "創世記 4:14"
         ],
-        "review_status": "related_text_match_candidates_pending_semantic_review",
-        "matched_terms": [
-          "寄居",
-          "流離"
-        ],
-        "match_type": "related_phrase"
+        "selection_note": "該隱被描述為流離飄蕩；是受審判的艱難處境，不美化漂泊。"
       },
       "palette_id": "B250",
       "palette": [
@@ -16480,17 +16522,21 @@
       },
       "scripture_evidence": {
         "references": [
+          "歷代志上 29:15"
+        ],
+        "review_status": "context_reviewed_pending_palette_review",
+        "matched_terms": [
+          "寄居"
+        ],
+        "match_type": "exact_text",
+        "candidate_references": [
           "歷代志上 16:19",
           "歷代志上 29:15",
           "列王紀上 17:1",
           "列王紀上 17:20",
           "彼得前書 1:1"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review",
-        "matched_terms": [
-          "寄居"
-        ],
-        "match_type": "exact_text"
+        "selection_note": "大衛承認人在神面前如客旅寄居，帶有生命短暫的信仰反思。"
       },
       "palette_id": "B251",
       "palette": [
@@ -16542,17 +16588,21 @@
       },
       "scripture_evidence": {
         "references": [
+          "帖撒羅尼迦前書 3:3"
+        ],
+        "review_status": "context_reviewed_pending_palette_review",
+        "matched_terms": [
+          "患難"
+        ],
+        "match_type": "exact_text",
+        "candidate_references": [
           "歷代志上 4:10",
           "列王紀上 11:39",
           "撒母耳記上 26:24",
           "帖撒羅尼迦前書 3:3",
           "帖撒羅尼迦前書 3:4"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review",
-        "matched_terms": [
-          "患難"
-        ],
-        "match_type": "exact_text"
+        "selection_note": "保羅談信徒受患難，鼓勵他們不因此動搖；主體為早期教會。"
       },
       "palette_id": "B252",
       "palette": [
@@ -16604,17 +16654,21 @@
       },
       "scripture_evidence": {
         "references": [
+          "使徒行傳 15:28"
+        ],
+        "review_status": "context_reviewed_pending_palette_review",
+        "matched_terms": [
+          "重擔"
+        ],
+        "match_type": "exact_text",
+        "candidate_references": [
           "使徒行傳 15:28",
           "傳道書 12:5",
           "出埃及記 1:11",
           "出埃及記 2:11",
           "出埃及記 6:6"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review",
-        "matched_terms": [
-          "重擔"
-        ],
-        "match_type": "exact_text"
+        "selection_note": "教會決議不加添過重擔子，關照群體承受能力。"
       },
       "palette_id": "B253",
       "palette": [
@@ -16666,17 +16720,21 @@
       },
       "scripture_evidence": {
         "references": [
+          "提摩太後書 2:9"
+        ],
+        "review_status": "context_reviewed_pending_palette_review",
+        "matched_terms": [
+          "捆綁"
+        ],
+        "match_type": "exact_text",
+        "candidate_references": [
           "撒母耳記下 3:34",
           "提摩太後書 2:9",
           "使徒行傳 8:23",
           "使徒行傳 9:2",
           "使徒行傳 9:14"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review",
-        "matched_terms": [
-          "捆綁"
-        ],
-        "match_type": "exact_text"
+        "selection_note": "保羅雖為福音受捆綁，仍宣告神的道不被捆綁。"
       },
       "palette_id": "B254",
       "palette": [
@@ -16728,17 +16786,21 @@
       },
       "scripture_evidence": {
         "references": [
+          "撒母耳記上 7:8"
+        ],
+        "review_status": "context_reviewed_pending_palette_review",
+        "matched_terms": [
+          "呼求"
+        ],
+        "match_type": "exact_text",
+        "candidate_references": [
           "歷代志上 5:20",
           "撒母耳記上 7:8",
           "撒母耳記上 7:9",
           "撒母耳記上 12:8",
           "撒母耳記上 12:10"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review",
-        "matched_terms": [
-          "呼求"
-        ],
-        "match_type": "exact_text"
+        "selection_note": "百姓求撒母耳不要停止為他們呼求耶和華。"
       },
       "palette_id": "B255",
       "palette": [
@@ -16790,15 +16852,19 @@
       },
       "scripture_evidence": {
         "references": [
+          "出埃及記 2:23"
+        ],
+        "review_status": "context_reviewed_pending_palette_review",
+        "matched_terms": [
+          "歎息"
+        ],
+        "match_type": "related_phrase",
+        "candidate_references": [
           "出埃及記 2:23",
           "約伯記 3:24",
           "詩篇 12:5"
         ],
-        "review_status": "related_text_match_candidates_pending_semantic_review",
-        "matched_terms": [
-          "歎息"
-        ],
-        "match_type": "related_phrase"
+        "selection_note": "以色列人在奴役下歎息，神聽見他們的哀聲；保留苦難背景。"
       },
       "palette_id": "B256",
       "palette": [
@@ -16850,18 +16916,22 @@
       },
       "scripture_evidence": {
         "references": [
+          "創世記 4:6"
+        ],
+        "review_status": "context_reviewed_pending_palette_review",
+        "matched_terms": [
+          "忿怒",
+          "發怒"
+        ],
+        "match_type": "related_phrase",
+        "candidate_references": [
           "民數記 1:53",
           "民數記 16:46",
           "民數記 18:5",
           "創世記 4:5",
           "創世記 4:6"
         ],
-        "review_status": "related_text_match_candidates_pending_semantic_review",
-        "matched_terms": [
-          "忿怒",
-          "發怒"
-        ],
-        "match_type": "related_phrase"
+        "selection_note": "神問該隱為何發怒，呈現憤怒情緒及自我省察的邀請。"
       },
       "palette_id": "B257",
       "palette": [
@@ -16913,17 +16983,21 @@
       },
       "scripture_evidence": {
         "references": [
+          "哥林多前書 13:4"
+        ],
+        "review_status": "context_reviewed_pending_palette_review",
+        "matched_terms": [
+          "嫉妒"
+        ],
+        "match_type": "exact_text",
+        "candidate_references": [
           "哥林多前書 3:3",
           "哥林多前書 13:4",
           "彼得前書 2:1",
           "提摩太前書 6:4",
           "哥林多後書 12:20"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review",
-        "matched_terms": [
-          "嫉妒"
-        ],
-        "match_type": "exact_text"
+        "selection_note": "愛不嫉妒，直接指出嫉妒與愛的張力。"
       },
       "palette_id": "B258",
       "palette": [
@@ -16975,18 +17049,23 @@
       },
       "scripture_evidence": {
         "references": [
+          "羅馬書 7:23"
+        ],
+        "review_status": "context_reviewed_pending_palette_review",
+        "matched_terms": [
+          "爭戰",
+          "爭鬥"
+        ],
+        "match_type": "related_phrase",
+        "candidate_references": [
+          "羅馬書 7:23",
           "出埃及記 1:10",
           "出埃及記 14:14",
           "出埃及記 17:8",
           "出埃及記 2:13",
           "出埃及記 21:22"
         ],
-        "review_status": "related_text_match_candidates_pending_semantic_review",
-        "matched_terms": [
-          "爭戰",
-          "爭鬥"
-        ],
-        "match_type": "related_phrase"
+        "selection_note": "保羅描述心中交戰的內在掙扎；明確是個人與罪的張力。"
       },
       "palette_id": "B259",
       "palette": [
@@ -17038,18 +17117,23 @@
       },
       "scripture_evidence": {
         "references": [
+          "彼得前書 1:13"
+        ],
+        "review_status": "context_reviewed_pending_palette_review",
+        "matched_terms": [
+          "盼望",
+          "等候"
+        ],
+        "match_type": "related_phrase",
+        "candidate_references": [
+          "彼得前書 1:13",
           "以斯帖記 9:1",
           "約伯記 4:6",
           "約伯記 6:20",
           "創世記 22:5",
           "創世記 43:25"
         ],
-        "review_status": "related_text_match_candidates_pending_semantic_review",
-        "matched_terms": [
-          "盼望",
-          "等候"
-        ],
-        "match_type": "related_phrase"
+        "selection_note": "勸人專心盼望基督顯現，作期待的盼望語境。"
       },
       "palette_id": "B260",
       "palette": [
@@ -17101,17 +17185,22 @@
       },
       "scripture_evidence": {
         "references": [
+          "撒母耳記下 23:4"
+        ],
+        "review_status": "context_reviewed_pending_palette_review",
+        "matched_terms": [
+          "黎明"
+        ],
+        "match_type": "contextual_selection",
+        "candidate_references": [
+          "撒母耳記下 23:4",
           "撒母耳記上 9:26",
           "撒母耳記上 30:17",
           "但以理書 6:19",
           "創世記 32:24",
           "創世記 32:26"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review",
-        "matched_terms": [
-          "黎明"
-        ],
-        "match_type": "exact_text"
+        "selection_note": "晨光、雨後晴光與嫩草並列，呈現黎明帶來的新生意象。"
       },
       "palette_id": "B261",
       "palette": [
@@ -17163,17 +17252,21 @@
       },
       "scripture_evidence": {
         "references": [
+          "列王紀下 7:5"
+        ],
+        "review_status": "context_reviewed_pending_palette_review",
+        "matched_terms": [
+          "黃昏"
+        ],
+        "match_type": "exact_text",
+        "candidate_references": [
           "列王紀下 7:5",
           "列王紀下 7:7",
           "出埃及記 12:6",
           "出埃及記 16:12",
           "出埃及記 29:39"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review",
-        "matched_terms": [
-          "黃昏"
-        ],
-        "match_type": "exact_text"
+        "selection_note": "黃昏時幾位痲瘋病人冒險離營；是具體時間背景，不是柔美景色描寫。"
       },
       "palette_id": "B262",
       "palette": [
@@ -17225,17 +17318,21 @@
       },
       "scripture_evidence": {
         "references": [
+          "列王紀下 3:22"
+        ],
+        "review_status": "context_reviewed_pending_palette_review",
+        "matched_terms": [
+          "日光"
+        ],
+        "match_type": "exact_text",
+        "candidate_references": [
           "列王紀下 3:22",
           "撒母耳記下 12:11",
           "撒母耳記下 12:12",
           "使徒行傳 13:11",
           "傳道書 1:3"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review",
-        "matched_terms": [
-          "日光"
-        ],
-        "match_type": "exact_text"
+        "selection_note": "日出映在水面上如血，為戰事中的光線觀察。"
       },
       "palette_id": "B263",
       "palette": [
@@ -17287,17 +17384,21 @@
       },
       "scripture_evidence": {
         "references": [
+          "申命記 33:14"
+        ],
+        "review_status": "context_reviewed_pending_palette_review",
+        "matched_terms": [
+          "月亮"
+        ],
+        "match_type": "exact_text",
+        "candidate_references": [
           "使徒行傳 2:20",
           "申命記 17:3",
           "申命記 33:14",
           "傳道書 12:2",
           "以西結書 32:7"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review",
-        "matched_terms": [
-          "月亮"
-        ],
-        "match_type": "exact_text"
+        "selection_note": "以月亮所產的寶物祝福土地，具自然豐收意象。"
       },
       "palette_id": "B264",
       "palette": [
@@ -17349,17 +17450,22 @@
       },
       "scripture_evidence": {
         "references": [
+          "創世記 15:5"
+        ],
+        "review_status": "context_reviewed_pending_palette_review",
+        "matched_terms": [
+          "星辰"
+        ],
+        "match_type": "contextual_selection",
+        "candidate_references": [
+          "創世記 15:5",
           "使徒行傳 7:42",
           "使徒行傳 27:20",
           "路加福音 21:25",
           "啟示錄 6:13",
           "啟示錄 8:12"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review",
-        "matched_terms": [
-          "星辰"
-        ],
-        "match_type": "exact_text"
+        "selection_note": "神指向眾星，以此比喻亞伯蘭後裔眾多；應許語境。"
       },
       "palette_id": "B265",
       "palette": [
@@ -17411,15 +17517,19 @@
       },
       "scripture_evidence": {
         "references": [
+          "創世記 9:13"
+        ],
+        "review_status": "context_reviewed_pending_palette_review",
+        "matched_terms": [
+          "虹"
+        ],
+        "match_type": "related_phrase",
+        "candidate_references": [
           "創世記 9:13",
           "創世記 9:14",
           "創世記 9:16"
         ],
-        "review_status": "related_text_match_candidates_pending_semantic_review",
-        "matched_terms": [
-          "虹"
-        ],
-        "match_type": "related_phrase"
+        "selection_note": "虹作為神與地立約的記號，經文意義明確。"
       },
       "palette_id": "B266",
       "palette": [
@@ -17471,17 +17581,21 @@
       },
       "scripture_evidence": {
         "references": [
+          "出埃及記 40:34"
+        ],
+        "review_status": "context_reviewed_pending_palette_review",
+        "matched_terms": [
+          "雲彩"
+        ],
+        "match_type": "exact_text",
+        "candidate_references": [
           "使徒行傳 1:9",
           "傳道書 12:2",
           "出埃及記 24:15",
           "出埃及記 24:16",
           "出埃及記 40:34"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review",
-        "matched_terms": [
-          "雲彩"
-        ],
-        "match_type": "exact_text"
+        "selection_note": "雲彩遮蓋會幕、耶和華的榮光充滿會幕；宗教象徵主體清楚。"
       },
       "palette_id": "B267",
       "palette": [
@@ -17533,17 +17647,21 @@
       },
       "scripture_evidence": {
         "references": [
+          "創世記 8:1"
+        ],
+        "review_status": "context_reviewed_pending_palette_review",
+        "matched_terms": [
+          "風吹",
+          "清風"
+        ],
+        "match_type": "related_phrase",
+        "candidate_references": [
           "創世記 8:1",
           "創世記 41:6",
           "創世記 41:23",
           "箴言 11:29"
         ],
-        "review_status": "related_text_match_candidates_pending_semantic_review",
-        "matched_terms": [
-          "風吹",
-          "清風"
-        ],
-        "match_type": "related_phrase"
+        "selection_note": "神使風掠過地面，洪水漸退；屬風與自然變化語境。"
       },
       "palette_id": "B268",
       "palette": [
@@ -17595,17 +17713,21 @@
       },
       "scripture_evidence": {
         "references": [
+          "以賽亞書 17:13"
+        ],
+        "review_status": "context_reviewed_pending_palette_review",
+        "matched_terms": [
+          "暴風"
+        ],
+        "match_type": "exact_text",
+        "candidate_references": [
           "但以理書 11:40",
           "以西結書 38:9",
           "希伯來書 12:18",
           "何西阿書 8:7",
           "以賽亞書 17:13"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review",
-        "matched_terms": [
-          "暴風"
-        ],
-        "match_type": "exact_text"
+        "selection_note": "列國如被風暴驅散；比喻動勢強烈，並非舒適天氣。"
       },
       "palette_id": "B269",
       "palette": [
@@ -17657,18 +17779,22 @@
       },
       "scripture_evidence": {
         "references": [
+          "撒母耳記上 7:10"
+        ],
+        "review_status": "context_reviewed_pending_palette_review",
+        "matched_terms": [
+          "雷聲",
+          "雷轟"
+        ],
+        "match_type": "related_phrase",
+        "candidate_references": [
           "撒母耳記上 7:10",
           "約伯記 26:14",
           "約伯記 36:29",
           "出埃及記 9:28",
           "出埃及記 19:16"
         ],
-        "review_status": "related_text_match_candidates_pending_semantic_review",
-        "matched_terms": [
-          "雷聲",
-          "雷轟"
-        ],
-        "match_type": "related_phrase"
+        "selection_note": "神以雷聲使敵軍潰亂，幫助以色列得勝；信仰主體明確。"
       },
       "palette_id": "B270",
       "palette": [
@@ -17720,17 +17846,21 @@
       },
       "scripture_evidence": {
         "references": [
+          "撒母耳記下 22:15"
+        ],
+        "review_status": "context_reviewed_pending_palette_review",
+        "matched_terms": [
+          "閃電"
+        ],
+        "match_type": "exact_text",
+        "candidate_references": [
           "撒母耳記下 22:15",
           "但以理書 10:6",
           "出埃及記 19:16",
           "出埃及記 20:18",
           "以西結書 1:13"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review",
-        "matched_terms": [
-          "閃電"
-        ],
-        "match_type": "exact_text"
+        "selection_note": "以閃電描寫神驅散仇敵，為詩歌中的神力意象。"
       },
       "palette_id": "B271",
       "palette": [
@@ -17782,16 +17912,20 @@
       },
       "scripture_evidence": {
         "references": [
+          "申命記 11:11"
+        ],
+        "review_status": "context_reviewed_pending_palette_review",
+        "matched_terms": [
+          "雨水"
+        ],
+        "match_type": "exact_text",
+        "candidate_references": [
           "申命記 11:11",
           "希伯來書 6:7",
           "約伯記 38:25",
           "雅歌 2:11"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review",
-        "matched_terms": [
-          "雨水"
-        ],
-        "match_type": "exact_text"
+        "selection_note": "山地得雨水滋潤，與土地蒙福的背景相連。"
       },
       "palette_id": "B272",
       "palette": [
@@ -17843,15 +17977,20 @@
       },
       "scripture_evidence": {
         "references": [
+          "詩篇 51:7"
+        ],
+        "review_status": "context_reviewed_pending_palette_review",
+        "matched_terms": [
+          "雪"
+        ],
+        "match_type": "related_phrase",
+        "candidate_references": [
+          "詩篇 51:7",
           "創世記 27:42",
           "出埃及記 4:6",
           "民數記 12:11"
         ],
-        "review_status": "related_text_match_candidates_pending_semantic_review",
-        "matched_terms": [
-          "雪"
-        ],
-        "match_type": "related_phrase"
+        "selection_note": "以雪白作潔淨的比喻，指向悔改與求赦免。"
       },
       "palette_id": "B273",
       "palette": [
@@ -17903,18 +18042,22 @@
       },
       "scripture_evidence": {
         "references": [
+          "約伯記 38:29"
+        ],
+        "review_status": "context_reviewed_pending_palette_review",
+        "matched_terms": [
+          "霜",
+          "寒霜"
+        ],
+        "match_type": "related_phrase",
+        "candidate_references": [
           "創世記 31:40",
           "出埃及記 16:14",
           "約伯記 38:29",
           "創世記 31:40",
           "耶利米書 36:30"
         ],
-        "review_status": "related_text_match_candidates_pending_semantic_review",
-        "matched_terms": [
-          "霜",
-          "寒霜"
-        ],
-        "match_type": "related_phrase"
+        "selection_note": "以冰雹和霜作受造自然的提問意象。"
       },
       "palette_id": "B274",
       "palette": [
@@ -17966,17 +18109,21 @@
       },
       "scripture_evidence": {
         "references": [
+          "使徒行傳 2:3"
+        ],
+        "review_status": "context_reviewed_pending_palette_review",
+        "matched_terms": [
+          "火焰"
+        ],
+        "match_type": "exact_text",
+        "candidate_references": [
           "帖撒羅尼迦後書 1:7",
           "使徒行傳 2:3",
           "使徒行傳 7:30",
           "但以理書 3:22",
           "但以理書 7:9"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review",
-        "matched_terms": [
-          "火焰"
-        ],
-        "match_type": "exact_text"
+        "selection_note": "五旬節門徒看見如火焰的舌頭，屬聖靈降臨事件。"
       },
       "palette_id": "B275",
       "palette": [
@@ -18030,11 +18177,15 @@
         "references": [
           "使徒行傳 2:19"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review",
+        "review_status": "context_reviewed_pending_palette_review",
         "matched_terms": [
           "煙霧"
         ],
-        "match_type": "exact_text"
+        "match_type": "exact_text",
+        "candidate_references": [
+          "使徒行傳 2:19"
+        ],
+        "selection_note": "煙霧出現在彼得引用的末後日子預兆中，帶有啟示性語境。"
       },
       "palette_id": "B276",
       "palette": [
@@ -18086,17 +18237,21 @@
       },
       "scripture_evidence": {
         "references": [
+          "傳道書 3:20"
+        ],
+        "review_status": "context_reviewed_pending_palette_review",
+        "matched_terms": [
+          "塵土"
+        ],
+        "match_type": "exact_text",
+        "candidate_references": [
           "列王紀上 18:38",
           "列王紀上 20:10",
           "使徒行傳 13:51",
           "使徒行傳 22:23",
           "傳道書 3:20"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review",
-        "matched_terms": [
-          "塵土"
-        ],
-        "match_type": "exact_text"
+        "selection_note": "萬物出於塵土，也歸於塵土；是死亡與生命有限的反思。"
       },
       "palette_id": "B277",
       "palette": [
@@ -18148,17 +18303,21 @@
       },
       "scripture_evidence": {
         "references": [
+          "哥林多前書 10:4"
+        ],
+        "review_status": "context_reviewed_pending_palette_review",
+        "matched_terms": [
+          "磐石"
+        ],
+        "match_type": "exact_text",
+        "candidate_references": [
           "歷代志上 11:15",
           "哥林多前書 10:4",
           "列王紀上 1:9",
           "彼得前書 2:8",
           "撒母耳記上 2:2"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review",
-        "matched_terms": [
-          "磐石"
-        ],
-        "match_type": "exact_text"
+        "selection_note": "以靈磐石比喻基督，信仰象徵與主體明確。"
       },
       "palette_id": "B278",
       "palette": [
@@ -18210,14 +18369,18 @@
       },
       "scripture_evidence": {
         "references": [
-          "撒母耳記上 14:4",
           "約伯記 39:28"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review",
+        "review_status": "context_reviewed_pending_palette_review",
         "matched_terms": [
           "山峰"
         ],
-        "match_type": "exact_text"
+        "match_type": "exact_text",
+        "candidate_references": [
+          "撒母耳記上 14:4",
+          "約伯記 39:28"
+        ],
+        "selection_note": "鷹居住在山峰、磐石與險要處，為山峰的自然觀察。"
       },
       "palette_id": "B279",
       "palette": [
@@ -18269,17 +18432,21 @@
       },
       "scripture_evidence": {
         "references": [
+          "申命記 8:7"
+        ],
+        "review_status": "context_reviewed_pending_palette_review",
+        "matched_terms": [
+          "山谷"
+        ],
+        "match_type": "exact_text",
+        "candidate_references": [
           "歷代志上 27:29",
           "申命記 8:7",
           "申命記 21:4",
           "申命記 21:6",
           "以西結書 6:3"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review",
-        "matched_terms": [
-          "山谷"
-        ],
-        "match_type": "exact_text"
+        "selection_note": "應許之地有溪水、泉源與山谷；地景豐富。"
       },
       "palette_id": "B280",
       "palette": [
@@ -23656,9 +23823,9 @@
     }
   ],
   "audit": {
-    "context_reviewed_through": "D240",
-    "context_reviewed_count": 240,
-    "last_context_review_batch": "D201-D240",
+    "context_reviewed_through": "D280",
+    "context_reviewed_count": 280,
+    "last_context_review_batch": "D241-D280",
     "reviewed_on": "2026-12-29",
     "palette_semantic_review": "pending"
   }
