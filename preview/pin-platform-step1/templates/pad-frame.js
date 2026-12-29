@@ -20,11 +20,14 @@
       let latest = context;
       let childController = null;
       let childDocument = null;
-      function onChromePointer(event) {
-        if (event.target.closest?.('.frame')) global.dispatchEvent(new Event('pad:chrome-activate'));
-      }
-      function onChromeKey(event) {
-        if ((event.key === 'Enter' || event.key === ' ') && event.target.closest?.('.frame')) global.dispatchEvent(new Event('pad:chrome-activate'));
+      let menuObserver = null;
+      function syncMenuCutout() {
+        const menu = childDocument?.querySelector('#menuR');
+        const rect = menu && !menu.hidden ? menu.getBoundingClientRect() : null;
+        const root = global.document.documentElement;
+        root.style.setProperty('--pad-menu-left', rect ? rect.left + 'px' : '100vw');
+        root.style.setProperty('--pad-menu-bottom', rect ? Math.max(0, rect.bottom - 52) + 'px' : '0px');
+        root.classList.toggle('pad-menu-open', !!rect);
       }
       const rootHtml = document.documentElement;
       const priorScrollbarGutter = rootHtml.style.scrollbarGutter;
@@ -62,8 +65,11 @@
             options: latest.options || {}
           });
           childDocument = childWindow.document;
-          childDocument.addEventListener('pointerdown', onChromePointer, true);
-          childDocument.addEventListener('keydown', onChromeKey, true);
+          menuObserver = new childWindow.MutationObserver(syncMenuCutout);
+          const menu = childDocument.querySelector('#menuR');
+          if (menu) menuObserver.observe(menu, {attributes:true, childList:true, subtree:true});
+          global.addEventListener('resize', syncMenuCutout);
+          syncMenuCutout();
           lastError = null;
           frame.removeAttribute("data-template-error");
         } catch (error) {
@@ -101,8 +107,9 @@
           if (destroyed) return;
           destroyed = true;
           frame.removeEventListener("load", sendToChild);
-          childDocument?.removeEventListener('pointerdown', onChromePointer, true);
-          childDocument?.removeEventListener('keydown', onChromeKey, true);
+          menuObserver?.disconnect();
+          global.removeEventListener('resize', syncMenuCutout);
+          global.document.documentElement.classList.remove('pad-menu-open');
           childController?.destroy();
           childController = null;
           frame.hidden = true;
