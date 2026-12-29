@@ -675,5 +675,9 @@ search.addEventListener("keydown",e=>{if(e.key==="Escape"){setPinSearchOpen(fals
     closeHostSettings();
     closeResearchOverlay();
   });
+  window.addEventListener("pad:chrome-activate", () => {
+    closeHostSettings();
+    closeResearchOverlay();
+  });
   syncHostControlsHeight();
 })();
