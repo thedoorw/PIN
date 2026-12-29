@@ -2686,17 +2686,21 @@
       },
       "scripture_evidence": {
         "references": [
+          "彼得前書 1:3"
+        ],
+        "review_status": "context_reviewed_pending_palette_review",
+        "matched_terms": [
+          "盼望"
+        ],
+        "match_type": "exact_text",
+        "candidate_references": [
           "哥林多前書 13:7",
           "彼得前書 1:3",
           "彼得前書 1:13",
           "彼得前書 1:21",
           "彼得前書 3:15"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review",
-        "matched_terms": [
-          "盼望"
-        ],
-        "match_type": "exact_text"
+        "selection_note": "以基督復活帶來活潑盼望，直接把盼望放在生命更新脈絡。"
       },
       "palette_id": "B041",
       "palette": [
@@ -2748,17 +2752,21 @@
       },
       "scripture_evidence": {
         "references": [
+          "歷代志上 22:9"
+        ],
+        "review_status": "context_reviewed_pending_palette_review",
+        "matched_terms": [
+          "平安"
+        ],
+        "match_type": "exact_text",
+        "candidate_references": [
           "歷代志上 12:18",
           "歷代志上 16:1",
           "歷代志上 16:2",
           "歷代志上 21:26",
           "歷代志上 22:9"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review",
-        "matched_terms": [
-          "平安"
-        ],
-        "match_type": "exact_text"
+        "selection_note": "經節將太平、安靜與不受仇敵擾亂並列，支持平安意涵。"
       },
       "palette_id": "B042",
       "palette": [
@@ -2810,17 +2818,21 @@
       },
       "scripture_evidence": {
         "references": [
+          "彼得前書 1:8"
+        ],
+        "review_status": "context_reviewed_pending_palette_review",
+        "matched_terms": [
+          "喜樂"
+        ],
+        "match_type": "exact_text",
+        "candidate_references": [
           "歷代志上 16:27",
           "約翰一書 1:4",
           "列王紀上 8:66",
           "彼得前書 1:6",
           "彼得前書 1:8"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review",
-        "matched_terms": [
-          "喜樂"
-        ],
-        "match_type": "exact_text"
+        "selection_note": "未見仍因信而有滿有榮光的大喜樂，語境完整。"
       },
       "palette_id": "B043",
       "palette": [
@@ -2872,17 +2884,21 @@
       },
       "scripture_evidence": {
         "references": [
+          "歷代志下 6:41"
+        ],
+        "review_status": "context_reviewed_pending_palette_review",
+        "matched_terms": [
+          "安息"
+        ],
+        "match_type": "exact_text",
+        "candidate_references": [
           "歷代志上 9:32",
           "歷代志上 23:31",
           "歷代志下 2:4",
           "歷代志下 6:41",
           "歷代志下 8:13"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review",
-        "matched_terms": [
-          "安息"
-        ],
-        "match_type": "exact_text"
+        "selection_note": "「安息之所」直接指向安歇與居所，不採一般安息日條文。"
       },
       "palette_id": "B044",
       "palette": [
@@ -2934,17 +2950,21 @@
       },
       "scripture_evidence": {
         "references": [
+          "哥林多前書 7:22"
+        ],
+        "review_status": "context_reviewed_pending_palette_review",
+        "matched_terms": [
+          "自由"
+        ],
+        "match_type": "exact_text",
+        "candidate_references": [
           "哥林多前書 7:21",
           "哥林多前書 7:22",
           "哥林多前書 7:39",
           "哥林多前書 8:9",
           "哥林多前書 9:1"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review",
-        "matched_terms": [
-          "自由"
-        ],
-        "match_type": "exact_text"
+        "selection_note": "明確描述被釋放與自由身分；保留經文中的信仰語境。"
       },
       "palette_id": "B045",
       "palette": [
@@ -2996,17 +3016,21 @@
       },
       "scripture_evidence": {
         "references": [
+          "提摩太前書 1:14"
+        ],
+        "review_status": "context_reviewed_pending_palette_review",
+        "matched_terms": [
+          "豐盛"
+        ],
+        "match_type": "exact_text",
+        "candidate_references": [
           "歷代志上 21:13",
           "提摩太前書 1:14",
           "歷代志下 31:10",
           "撒母耳記下 24:14",
           "歌羅西書 1:19"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review",
-        "matched_terms": [
-          "豐盛"
-        ],
-        "match_type": "exact_text"
+        "selection_note": "把恩典的豐盛與信心、愛心連結，適合此詞的心靈方向。"
       },
       "palette_id": "B046",
       "palette": [
@@ -3058,17 +3082,21 @@
       },
       "scripture_evidence": {
         "references": [
+          "哥林多前書 15:57"
+        ],
+        "review_status": "context_reviewed_pending_palette_review",
+        "matched_terms": [
+          "得勝"
+        ],
+        "match_type": "exact_text",
+        "candidate_references": [
           "歷代志上 18:6",
           "歷代志上 18:13",
           "哥林多前書 15:54",
           "哥林多前書 15:55",
           "哥林多前書 15:57"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review",
-        "matched_terms": [
-          "得勝"
-        ],
-        "match_type": "exact_text"
+        "selection_note": "得勝與基督復活及感謝相連，較合本詞主要意涵。"
       },
       "palette_id": "B047",
       "palette": [
@@ -3120,17 +3148,21 @@
       },
       "scripture_evidence": {
         "references": [
+          "哥林多前書 14:3"
+        ],
+        "review_status": "context_reviewed_pending_palette_review",
+        "matched_terms": [
+          "安慰"
+        ],
+        "match_type": "exact_text",
+        "candidate_references": [
           "歷代志上 7:22",
           "歷代志上 19:2",
           "歷代志上 19:3",
           "哥林多前書 14:3",
           "帖撒羅尼迦前書 2:11"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review",
-        "matched_terms": [
-          "安慰"
-        ],
-        "match_type": "exact_text"
+        "selection_note": "安慰與造就、勸勉並列，吻合安慰他人的功能。"
       },
       "palette_id": "B048",
       "palette": [
@@ -3182,17 +3214,21 @@
       },
       "scripture_evidence": {
         "references": [
+          "彼得前書 5:10"
+        ],
+        "review_status": "context_reviewed_pending_palette_review",
+        "matched_terms": [
+          "力量"
+        ],
+        "match_type": "exact_text",
+        "candidate_references": [
           "彼得前書 4:11",
           "彼得前書 5:10",
           "撒母耳記上 2:4",
           "撒母耳記上 2:9",
           "撒母耳記上 2:10"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review",
-        "matched_terms": [
-          "力量"
-        ],
-        "match_type": "exact_text"
+        "selection_note": "苦難後由神堅固並賜力量，直接支持本詞。"
       },
       "palette_id": "B049",
       "palette": [
@@ -3244,17 +3280,21 @@
       },
       "scripture_evidence": {
         "references": [
+          "撒母耳記上 25:16"
+        ],
+        "review_status": "context_reviewed_pending_palette_review",
+        "matched_terms": [
+          "保障"
+        ],
+        "match_type": "exact_text",
+        "candidate_references": [
           "歷代志上 11:5",
           "歷代志上 11:7",
           "歷代志上 27:25",
           "撒母耳記上 25:16",
           "歷代志下 8:5"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review",
-        "matched_terms": [
-          "保障"
-        ],
-        "match_type": "exact_text"
+        "selection_note": "牧羊人晝夜作保障，呈現持續守護的生活圖像。"
       },
       "palette_id": "B050",
       "palette": [
@@ -3306,17 +3346,21 @@
       },
       "scripture_evidence": {
         "references": [
+          "希伯來書 6:18"
+        ],
+        "review_status": "context_reviewed_pending_palette_review",
+        "matched_terms": [
+          "避難所"
+        ],
+        "match_type": "exact_text",
+        "candidate_references": [
           "撒母耳記下 22:3",
           "希伯來書 6:18",
           "耶利米書 16:19",
           "耶利米書 17:17",
           "約珥書 3:16"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review",
-        "matched_terms": [
-          "避難所"
-        ],
-        "match_type": "exact_text"
+        "selection_note": "以逃往避難所描述持定盼望，屬明確比喻語境。"
       },
       "palette_id": "B051",
       "palette": [
@@ -3368,17 +3412,21 @@
       },
       "scripture_evidence": {
         "references": [
+          "列王紀上 8:53"
+        ],
+        "review_status": "context_reviewed_pending_palette_review",
+        "matched_terms": [
+          "產業"
+        ],
+        "match_type": "exact_text",
+        "candidate_references": [
           "歷代志上 16:18",
           "歷代志上 27:31",
           "歷代志上 28:1",
           "列王紀上 8:51",
           "列王紀上 8:53"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review",
-        "matched_terms": [
-          "產業"
-        ],
-        "match_type": "exact_text"
+        "selection_note": "以色列民被稱為神的產業，指向歸屬與承受。"
       },
       "palette_id": "B052",
       "palette": [
@@ -3430,17 +3478,21 @@
       },
       "scripture_evidence": {
         "references": [
+          "彼得前書 5:4"
+        ],
+        "review_status": "context_reviewed_pending_palette_review",
+        "matched_terms": [
+          "冠冕"
+        ],
+        "match_type": "exact_text",
+        "candidate_references": [
           "歷代志上 20:2",
           "哥林多前書 9:25",
           "彼得前書 5:4",
           "帖撒羅尼迦前書 2:19",
           "歷代志下 23:11"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review",
-        "matched_terms": [
-          "冠冕"
-        ],
-        "match_type": "exact_text"
+        "selection_note": "「永不衰殘的榮耀冠冕」具象徵性，適合本詞。"
       },
       "palette_id": "B053",
       "palette": [
@@ -3492,17 +3544,21 @@
       },
       "scripture_evidence": {
         "references": [
+          "約翰一書 5:11"
+        ],
+        "review_status": "context_reviewed_pending_palette_review",
+        "matched_terms": [
+          "永生"
+        ],
+        "match_type": "exact_text",
+        "candidate_references": [
           "約翰一書 2:25",
           "約翰一書 3:15",
           "約翰一書 5:11",
           "約翰一書 5:13",
           "約翰一書 5:20"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review",
-        "matched_terms": [
-          "永生"
-        ],
-        "match_type": "exact_text"
+        "selection_note": "直接說明永生是神所賜、在其子裡面。"
       },
       "palette_id": "B054",
       "palette": [
@@ -3556,11 +3612,15 @@
         "references": [
           "羅馬書 6:4"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review",
+        "review_status": "context_reviewed_pending_palette_review",
         "matched_terms": [
           "新生"
         ],
-        "match_type": "exact_text"
+        "match_type": "exact_text",
+        "candidate_references": [
+          "羅馬書 6:4"
+        ],
+        "selection_note": "明確以「新生的樣式」描述生命更新。"
       },
       "palette_id": "B055",
       "palette": [
@@ -3612,17 +3672,21 @@
       },
       "scripture_evidence": {
         "references": [
+          "哥林多前書 7:11"
+        ],
+        "review_status": "context_reviewed_pending_palette_review",
+        "matched_terms": [
+          "和好"
+        ],
+        "match_type": "exact_text",
+        "candidate_references": [
           "歷代志上 19:19",
           "哥林多前書 7:11",
           "列王紀上 5:12",
           "列王紀上 22:44",
           "撒母耳記上 7:14"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review",
-        "matched_terms": [
-          "和好"
-        ],
-        "match_type": "exact_text"
+        "selection_note": "明確使用「和好」描述關係修復；限於該段婚姻情境。"
       },
       "palette_id": "B056",
       "palette": [
@@ -3674,17 +3738,21 @@
       },
       "scripture_evidence": {
         "references": [
+          "以斯拉記 9:9"
+        ],
+        "review_status": "context_reviewed_pending_palette_review",
+        "matched_terms": [
+          "復興"
+        ],
+        "match_type": "exact_text",
+        "candidate_references": [
           "使徒行傳 1:6",
           "使徒行傳 3:21",
           "以斯拉記 9:8",
           "以斯拉記 9:9",
           "哈巴谷書 3:2"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review",
-        "matched_terms": [
-          "復興"
-        ],
-        "match_type": "exact_text"
+        "selection_note": "復興連結重建殿宇與修補毀壞，保留群體重建脈絡。"
       },
       "palette_id": "B057",
       "palette": [
@@ -3736,18 +3804,22 @@
       },
       "scripture_evidence": {
         "references": [
+          "以斯拉記 9:9"
+        ],
+        "review_status": "context_reviewed_pending_palette_review",
+        "matched_terms": [
+          "復興",
+          "歸回"
+        ],
+        "match_type": "related_phrase",
+        "candidate_references": [
           "以斯拉記 9:8",
           "以斯拉記 9:9",
           "詩篇 60:1",
           "創世記 28:15",
           "出埃及記 18:23"
         ],
-        "review_status": "related_text_match_candidates_pending_semantic_review",
-        "matched_terms": [
-          "復興",
-          "歸回"
-        ],
-        "match_type": "related_phrase"
+        "selection_note": "經文用「復興、重建、修其毀壞」支持恢復概念，原詞不是逐字出現。"
       },
       "palette_id": "B058",
       "palette": [
@@ -3799,16 +3871,20 @@
       },
       "scripture_evidence": {
         "references": [
+          "啟示錄 21:5"
+        ],
+        "review_status": "context_reviewed_pending_palette_review",
+        "matched_terms": [
+          "更新"
+        ],
+        "match_type": "exact_text",
+        "candidate_references": [
           "歌羅西書 3:10",
           "啟示錄 21:5",
           "羅馬書 12:2",
           "提多書 3:5"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review",
-        "matched_terms": [
-          "更新"
-        ],
-        "match_type": "exact_text"
+        "selection_note": "「一切都更新了」直接支持更新意涵。"
       },
       "palette_id": "B059",
       "palette": [
@@ -3860,17 +3936,21 @@
       },
       "scripture_evidence": {
         "references": [
+          "哥林多前書 7:22"
+        ],
+        "review_status": "context_reviewed_pending_palette_review",
+        "matched_terms": [
+          "釋放"
+        ],
+        "match_type": "exact_text",
+        "candidate_references": [
           "哥林多前書 7:22",
           "撒母耳記上 6:6",
           "歷代志下 28:11",
           "使徒行傳 3:13",
           "使徒行傳 3:14"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review",
-        "matched_terms": [
-          "釋放"
-        ],
-        "match_type": "exact_text"
+        "selection_note": "「主所釋放的人」是清楚的釋放語境。"
       },
       "palette_id": "B060",
       "palette": [
@@ -3924,11 +4004,15 @@
         "references": [
           "哥林多前書 10:13"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review",
+        "review_status": "context_reviewed_pending_palette_review",
         "matched_terms": [
           "出路"
         ],
-        "match_type": "exact_text"
+        "match_type": "exact_text",
+        "candidate_references": [
+          "哥林多前書 10:13"
+        ],
+        "selection_note": "直接描述受試探時所開的出路，語境貼合。"
       },
       "palette_id": "B061",
       "palette": [
@@ -3980,17 +4064,21 @@
       },
       "scripture_evidence": {
         "references": [
+          "約翰福音 10:3"
+        ],
+        "review_status": "context_reviewed_pending_palette_review",
+        "matched_terms": [
+          "開門"
+        ],
+        "match_type": "exact_text",
+        "candidate_references": [
           "歷代志上 9:27",
           "列王紀下 9:3",
           "列王紀下 9:10",
           "使徒行傳 12:14",
           "約翰福音 10:3"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review",
-        "matched_terms": [
-          "開門"
-        ],
-        "match_type": "exact_text"
+        "selection_note": "開門是牧人進入並呼喚羊群的入口意象；不是機會之門用法。"
       },
       "palette_id": "B062",
       "palette": [
@@ -4042,17 +4130,21 @@
       },
       "scripture_evidence": {
         "references": [
+          "彼得前書 5:10"
+        ],
+        "review_status": "context_reviewed_pending_palette_review",
+        "matched_terms": [
+          "成全"
+        ],
+        "match_type": "exact_text",
+        "candidate_references": [
           "列王紀上 5:9",
           "彼得前書 5:10",
           "以弗所書 4:12",
           "以西結書 27:11",
           "加拉太書 3:3"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review",
-        "matched_terms": [
-          "成全"
-        ],
-        "match_type": "exact_text"
+        "selection_note": "成全、堅固、賜力量連續出現，直接支持成全意涵。"
       },
       "palette_id": "B063",
       "palette": [
@@ -4104,17 +4196,21 @@
       },
       "scripture_evidence": {
         "references": [
+          "歷代志上 17:14"
+        ],
+        "review_status": "context_reviewed_pending_palette_review",
+        "matched_terms": [
+          "堅立"
+        ],
+        "match_type": "exact_text",
+        "candidate_references": [
           "歷代志上 14:2",
           "歷代志上 17:14",
           "歷代志上 17:24",
           "列王紀上 2:24",
           "列王紀上 15:4"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review",
-        "matched_terms": [
-          "堅立"
-        ],
-        "match_type": "exact_text"
+        "selection_note": "以神將王位永遠堅立呈現穩定建立。"
       },
       "palette_id": "B064",
       "palette": [
@@ -4166,17 +4262,21 @@
       },
       "scripture_evidence": {
         "references": [
+          "哥林多前書 15:58"
+        ],
+        "review_status": "context_reviewed_pending_palette_review",
+        "matched_terms": [
+          "堅固"
+        ],
+        "match_type": "exact_text",
+        "candidate_references": [
           "哥林多前書 1:6",
           "哥林多前書 1:8",
           "哥林多前書 15:58",
           "列王紀上 2:12",
           "列王紀上 9:5"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review",
-        "matched_terms": [
-          "堅固"
-        ],
-        "match_type": "exact_text"
+        "selection_note": "勸人堅固、不搖動，清楚呈現堅定狀態。"
       },
       "palette_id": "B065",
       "palette": [
@@ -4228,17 +4328,21 @@
       },
       "scripture_evidence": {
         "references": [
+          "使徒行傳 14:17"
+        ],
+        "review_status": "context_reviewed_pending_palette_review",
+        "matched_terms": [
+          "飽足"
+        ],
+        "match_type": "exact_text",
+        "candidate_references": [
           "哥林多前書 4:8",
           "撒母耳記上 2:5",
           "使徒行傳 14:17",
           "申命記 6:11",
           "申命記 8:10"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review",
-        "matched_terms": [
-          "飽足"
-        ],
-        "match_type": "exact_text"
+        "selection_note": "飲食飽足與滿心喜樂並列，生活情境清楚。"
       },
       "palette_id": "B066",
       "palette": [
@@ -4290,17 +4394,21 @@
       },
       "scripture_evidence": {
         "references": [
+          "申命記 33:13"
+        ],
+        "review_status": "context_reviewed_pending_palette_review",
+        "matched_terms": [
+          "甘露"
+        ],
+        "match_type": "exact_text",
+        "candidate_references": [
           "申命記 33:13",
           "申命記 33:28",
           "創世記 27:28",
           "創世記 27:39",
           "哈該書 1:10"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review",
-        "matched_terms": [
-          "甘露"
-        ],
-        "match_type": "exact_text"
+        "selection_note": "甘露作為土地蒙福的自然意象。"
       },
       "palette_id": "B067",
       "palette": [
@@ -4352,17 +4460,21 @@
       },
       "scripture_evidence": {
         "references": [
+          "約翰福音 4:10"
+        ],
+        "review_status": "context_reviewed_pending_palette_review",
+        "matched_terms": [
+          "活水"
+        ],
+        "match_type": "exact_text",
+        "candidate_references": [
           "創世記 26:19",
           "耶利米書 2:13",
           "耶利米書 17:13",
           "約翰福音 4:10",
           "約翰福音 4:11"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review",
-        "matched_terms": [
-          "活水"
-        ],
-        "match_type": "exact_text"
+        "selection_note": "耶穌以活水作象徵性應許，適合作為詞義錨點。"
       },
       "palette_id": "B068",
       "palette": [
@@ -4414,17 +4526,21 @@
       },
       "scripture_evidence": {
         "references": [
+          "箴言 3:18"
+        ],
+        "review_status": "context_reviewed_pending_palette_review",
+        "matched_terms": [
+          "生命樹"
+        ],
+        "match_type": "exact_text",
+        "candidate_references": [
           "創世記 2:9",
           "創世記 3:22",
           "創世記 3:24",
           "箴言 3:18",
           "箴言 11:30"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review",
-        "matched_terms": [
-          "生命樹"
-        ],
-        "match_type": "exact_text"
+        "selection_note": "以生命樹比喻智慧，呈現正向生命意象。"
       },
       "palette_id": "B069",
       "palette": [
@@ -4476,16 +4592,20 @@
       },
       "scripture_evidence": {
         "references": [
+          "啟示錄 22:16"
+        ],
+        "review_status": "context_reviewed_pending_palette_review",
+        "matched_terms": [
+          "晨星"
+        ],
+        "match_type": "exact_text",
+        "candidate_references": [
           "彼得後書 1:19",
           "約伯記 38:7",
           "啟示錄 2:28",
           "啟示錄 22:16"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review",
-        "matched_terms": [
-          "晨星"
-        ],
-        "match_type": "exact_text"
+        "selection_note": "「明亮的晨星」由耶穌自我表述，語境直接。"
       },
       "palette_id": "B070",
       "palette": [
@@ -4537,16 +4657,20 @@
       },
       "scripture_evidence": {
         "references": [
+          "啟示錄 21:1"
+        ],
+        "review_status": "context_reviewed_pending_palette_review",
+        "matched_terms": [
+          "新天新地"
+        ],
+        "match_type": "exact_text",
+        "candidate_references": [
           "彼得後書 3:13",
           "以賽亞書 65:17",
           "以賽亞書 66:22",
           "啟示錄 21:1"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review",
-        "matched_terms": [
-          "新天新地"
-        ],
-        "match_type": "exact_text"
+        "selection_note": "直接描寫新天新地，亦接續更新盼望。"
       },
       "palette_id": "B071",
       "palette": [
@@ -4598,17 +4722,21 @@
       },
       "scripture_evidence": {
         "references": [
+          "哥林多前書 4:20"
+        ],
+        "review_status": "context_reviewed_pending_palette_review",
+        "matched_terms": [
+          "神的國"
+        ],
+        "match_type": "exact_text",
+        "candidate_references": [
           "哥林多前書 4:20",
           "哥林多前書 6:9",
           "哥林多前書 6:10",
           "哥林多前書 15:50",
           "帖撒羅尼迦後書 1:5"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review",
-        "matched_terms": [
-          "神的國"
-        ],
-        "match_type": "exact_text"
+        "selection_note": "指出神國在乎權能，支持此主題的核心意涵。"
       },
       "palette_id": "B072",
       "palette": [
@@ -4660,17 +4788,21 @@
       },
       "scripture_evidence": {
         "references": [
+          "希伯來書 8:8"
+        ],
+        "review_status": "context_reviewed_pending_palette_review",
+        "matched_terms": [
+          "新約"
+        ],
+        "match_type": "exact_text",
+        "candidate_references": [
           "哥林多前書 11:25",
           "哥林多後書 3:6",
           "希伯來書 8:8",
           "希伯來書 8:13",
           "希伯來書 9:15"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review",
-        "matched_terms": [
-          "新約"
-        ],
-        "match_type": "exact_text"
+        "selection_note": "直接提到另立新約，保留其盟約語境。"
       },
       "palette_id": "B073",
       "palette": [
@@ -4722,17 +4854,21 @@
       },
       "scripture_evidence": {
         "references": [
+          "以弗所書 1:13"
+        ],
+        "review_status": "context_reviewed_pending_palette_review",
+        "matched_terms": [
+          "印記"
+        ],
+        "match_type": "exact_text",
+        "candidate_references": [
           "提摩太後書 2:19",
           "以弗所書 1:13",
           "以弗所書 4:30",
           "加拉太書 6:17",
           "啟示錄 9:4"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review",
-        "matched_terms": [
-          "印記"
-        ],
-        "match_type": "exact_text"
+        "selection_note": "以所應許的聖靈為印記，支持象徵用法。"
       },
       "palette_id": "B074",
       "palette": [
@@ -4784,17 +4920,21 @@
       },
       "scripture_evidence": {
         "references": [
+          "哥林多前書 3:8"
+        ],
+        "review_status": "context_reviewed_pending_palette_review",
+        "matched_terms": [
+          "賞賜"
+        ],
+        "match_type": "exact_text",
+        "candidate_references": [
           "哥林多前書 3:8",
           "哥林多前書 3:14",
           "哥林多前書 9:17",
           "哥林多前書 9:18",
           "列王紀上 8:32"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review",
-        "matched_terms": [
-          "賞賜"
-        ],
-        "match_type": "exact_text"
+        "selection_note": "各人按工夫得賞賜，語境直接。"
       },
       "palette_id": "B075",
       "palette": [
@@ -4846,17 +4986,21 @@
       },
       "scripture_evidence": {
         "references": [
+          "列王紀下 13:5"
+        ],
+        "review_status": "context_reviewed_pending_palette_review",
+        "matched_terms": [
+          "安居"
+        ],
+        "match_type": "exact_text",
+        "candidate_references": [
           "歷代志下 25:19",
           "列王紀下 4:13",
           "列王紀下 13:5",
           "列王紀下 14:10",
           "使徒行傳 2:26"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review",
-        "matched_terms": [
-          "安居"
-        ],
-        "match_type": "exact_text"
+        "selection_note": "以脫離壓迫後安居在家，支持安居意涵。"
       },
       "palette_id": "B076",
       "palette": [
@@ -4908,18 +5052,22 @@
       },
       "scripture_evidence": {
         "references": [
+          "出埃及記 29:42"
+        ],
+        "review_status": "context_reviewed_pending_palette_review",
+        "matched_terms": [
+          "聚集",
+          "相會"
+        ],
+        "match_type": "related_phrase",
+        "candidate_references": [
           "創世記 29:3",
           "創世記 29:7",
           "創世記 34:30",
           "出埃及記 25:22",
           "出埃及記 29:42"
         ],
-        "review_status": "related_text_match_candidates_pending_semantic_review",
-        "matched_terms": [
-          "聚集",
-          "相會"
-        ],
-        "match_type": "related_phrase"
+        "selection_note": "經文的「相會」支持聚合／相遇，並不等同家庭團聚；需保留詞義審核。"
       },
       "palette_id": "B077",
       "palette": [
@@ -4971,17 +5119,21 @@
       },
       "scripture_evidence": {
         "references": [
+          "歷代志下 30:9"
+        ],
+        "review_status": "context_reviewed_pending_palette_review",
+        "matched_terms": [
+          "歸回"
+        ],
+        "match_type": "exact_text",
+        "candidate_references": [
           "列王紀上 8:34",
           "歷代志下 6:25",
           "歷代志下 11:4",
           "歷代志下 30:9",
           "歷代志下 33:13"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review",
-        "matched_terms": [
-          "歸回"
-        ],
-        "match_type": "exact_text"
+        "selection_note": "轉向後蒙憐恤、歸回故地，支持歸回意涵。"
       },
       "palette_id": "B078",
       "palette": [
@@ -5033,18 +5185,22 @@
       },
       "scripture_evidence": {
         "references": [
+          "哥林多後書 11:9"
+        ],
+        "review_status": "context_reviewed_pending_palette_review",
+        "matched_terms": [
+          "補足",
+          "修補"
+        ],
+        "match_type": "related_phrase",
+        "candidate_references": [
           "以斯帖記 7:4",
           "哥林多後書 11:9",
           "腓立比書 2:30",
           "列王紀上 11:27",
           "以賽亞書 22:10"
         ],
-        "review_status": "related_text_match_candidates_pending_semantic_review",
-        "matched_terms": [
-          "補足",
-          "修補"
-        ],
-        "match_type": "related_phrase"
+        "selection_note": "「補足缺乏」較接近補足，不等於完整的彌補／修復；需保留詞義審核。"
       },
       "palette_id": "B079",
       "palette": [
@@ -5098,11 +5254,15 @@
         "references": [
           "以賽亞書 28:5"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review",
+        "review_status": "context_reviewed_pending_palette_review",
         "matched_terms": [
           "榮冠"
         ],
-        "match_type": "exact_text"
+        "match_type": "exact_text",
+        "candidate_references": [
+          "以賽亞書 28:5"
+        ],
+        "selection_note": "直接使用「榮冠華冕」，意象明確。"
       },
       "palette_id": "B080",
       "palette": [
