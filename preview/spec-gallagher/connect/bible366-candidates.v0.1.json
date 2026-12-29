@@ -46,16 +46,21 @@
       },
       "scripture_evidence": {
         "references": [
+          "利未記 19:2"
+        ],
+        "review_status": "context_reviewed_pending_palette_review",
+        "matched_terms": [
+          "聖潔"
+        ],
+        "candidate_references": [
           "歷代志上 16:29",
           "哥林多前書 1:30",
           "哥林多前書 7:14",
           "哥林多前書 7:34",
           "哥林多前書 16:20"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review",
-        "matched_terms": [
-          "聖潔"
-        ]
+        "match_type": "exact_text",
+        "selection_note": "直接陳述神是聖潔的，支持核心詞義。"
       },
       "palette_id": "B001",
       "palette": [
@@ -107,16 +112,21 @@
       },
       "scripture_evidence": {
         "references": [
+          "歷代志上 29:11"
+        ],
+        "review_status": "context_reviewed_pending_palette_review",
+        "matched_terms": [
+          "榮耀"
+        ],
+        "candidate_references": [
           "歷代志上 16:24",
           "歷代志上 16:28",
           "歷代志上 16:29",
           "歷代志上 22:5",
           "歷代志上 29:11"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review",
-        "matched_terms": [
-          "榮耀"
-        ]
+        "match_type": "exact_text",
+        "selection_note": "將榮耀歸於耶和華，對應神的榮耀。"
       },
       "palette_id": "B002",
       "palette": [
@@ -168,17 +178,21 @@
       },
       "scripture_evidence": {
         "references": [
+          "詩篇 90:2"
+        ],
+        "review_status": "context_reviewed_pending_palette_review",
+        "matched_terms": [
+          "亙古到永遠"
+        ],
+        "candidate_references": [
           "創世記 3:22",
           "創世記 6:3",
           "創世記 13:15",
           "創世記 21:33",
           "民數記 14:21"
         ],
-        "review_status": "related_text_match_candidates_pending_semantic_review",
-        "matched_terms": [
-          "永遠",
-          "永生"
-        ]
+        "match_type": "contextual_selection",
+        "selection_note": "直接描述神從亙古到永遠；比一般「永遠」用例更貼題。"
       },
       "palette_id": "B003",
       "palette": [
@@ -230,16 +244,21 @@
       },
       "scripture_evidence": {
         "references": [
+          "創世記 17:1"
+        ],
+        "review_status": "context_reviewed_pending_palette_review",
+        "matched_terms": [
+          "全能的神"
+        ],
+        "candidate_references": [
           "哥林多後書 6:18",
           "出埃及記 6:3",
           "以西結書 1:24",
           "以西結書 10:5",
           "創世記 17:1"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review",
-        "matched_terms": [
-          "全能"
-        ]
+        "match_type": "contextual_selection",
+        "selection_note": "神自稱全能的神，直接支持詞義。"
       },
       "palette_id": "B004",
       "palette": [
@@ -291,14 +310,19 @@
       },
       "scripture_evidence": {
         "references": [
+          "約翰一書 3:20"
+        ],
+        "review_status": "context_reviewed_pending_palette_review",
+        "matched_terms": [
+          "一切事沒有不知道的"
+        ],
+        "candidate_references": [
           "哥林多前書 13:12",
           "約伯記 36:26",
           "約伯記 38:18"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review",
-        "matched_terms": [
-          "全知"
-        ]
+        "match_type": "contextual_selection",
+        "selection_note": "經文明說神知道一切，支持全知概念。"
       },
       "palette_id": "B005",
       "palette": [
@@ -350,17 +374,24 @@
       },
       "scripture_evidence": {
         "references": [
+          "詩篇 139:7",
+          "詩篇 139:8",
+          "詩篇 139:9",
+          "詩篇 139:10"
+        ],
+        "review_status": "context_reviewed_pending_palette_review",
+        "matched_terms": [
+          "無處可躲避神的靈與面"
+        ],
+        "candidate_references": [
           "詩篇 72:19",
           "以賽亞書 6:3",
           "創世記 1:28",
           "創世記 9:1",
           "創世記 41:56"
         ],
-        "review_status": "related_text_match_candidates_pending_semantic_review",
-        "matched_terms": [
-          "充滿全地",
-          "遍滿"
-        ]
+        "match_type": "contextual_selection",
+        "selection_note": "詩篇描寫無論在天、陰間或海極，神都在那裡；屬語境支持，不是詞面命中。"
       },
       "palette_id": "B006",
       "palette": [
@@ -412,16 +443,21 @@
       },
       "scripture_evidence": {
         "references": [
+          "申命記 32:4"
+        ],
+        "review_status": "context_reviewed_pending_palette_review",
+        "matched_terms": [
+          "又公義，又正直"
+        ],
+        "candidate_references": [
           "哥林多前書 1:30",
           "約翰一書 1:9",
           "約翰一書 2:29",
           "列王紀上 3:6",
           "彼得前書 2:23"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review",
-        "matched_terms": [
-          "公義"
-        ]
+        "match_type": "contextual_selection",
+        "selection_note": "明說神公義正直。"
       },
       "palette_id": "B007",
       "palette": [
@@ -473,16 +509,21 @@
       },
       "scripture_evidence": {
         "references": [
+          "出埃及記 34:6"
+        ],
+        "review_status": "context_reviewed_pending_palette_review",
+        "matched_terms": [
+          "豐盛的慈愛"
+        ],
+        "candidate_references": [
           "歷代志上 16:34",
           "歷代志上 16:41",
           "歷代志上 17:13",
           "哥林多前書 4:21",
           "約翰一書 3:1"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review",
-        "matched_terms": [
-          "慈愛"
-        ]
+        "match_type": "contextual_selection",
+        "selection_note": "經文描述神有豐盛慈愛。"
       },
       "palette_id": "B008",
       "palette": [
@@ -534,16 +575,21 @@
       },
       "scripture_evidence": {
         "references": [
+          "申命記 7:9"
+        ],
+        "review_status": "context_reviewed_pending_palette_review",
+        "matched_terms": [
+          "信實的神"
+        ],
+        "candidate_references": [
           "哥林多前書 1:9",
           "哥林多前書 10:13",
           "約翰一書 1:9",
           "彼得前書 4:19",
           "帖撒羅尼迦前書 5:24"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review",
-        "matched_terms": [
-          "信實"
-        ]
+        "match_type": "contextual_selection",
+        "selection_note": "直接稱耶和華為信實的神。"
       },
       "palette_id": "B009",
       "palette": [
@@ -595,16 +641,21 @@
       },
       "scripture_evidence": {
         "references": [
+          "出埃及記 34:6"
+        ],
+        "review_status": "context_reviewed_pending_palette_review",
+        "matched_terms": [
+          "有憐憫"
+        ],
+        "candidate_references": [
           "歷代志上 21:13",
           "彼得前書 1:3",
           "提摩太前書 1:2",
           "提摩太前書 1:13",
           "提摩太前書 1:16"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review",
-        "matched_terms": [
-          "憐憫"
-        ]
+        "match_type": "contextual_selection",
+        "selection_note": "直接描述神有憐憫。"
       },
       "palette_id": "B010",
       "palette": [
@@ -656,16 +707,21 @@
       },
       "scripture_evidence": {
         "references": [
+          "出埃及記 34:6"
+        ],
+        "review_status": "context_reviewed_pending_palette_review",
+        "matched_terms": [
+          "有恩典"
+        ],
+        "candidate_references": [
           "歷代志上 19:2",
           "列王紀上 3:6",
           "列王紀上 13:6",
           "彼得前書 1:10",
           "彼得前書 5:10"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review",
-        "matched_terms": [
-          "恩典"
-        ]
+        "match_type": "contextual_selection",
+        "selection_note": "直接描述神有恩典。"
       },
       "palette_id": "B011",
       "palette": [
@@ -717,16 +773,21 @@
       },
       "scripture_evidence": {
         "references": [
+          "箴言 2:6"
+        ],
+        "review_status": "context_reviewed_pending_palette_review",
+        "matched_terms": [
+          "耶和華賜人智慧"
+        ],
+        "candidate_references": [
           "歷代志上 22:12",
           "歷代志上 27:32",
           "哥林多前書 1:17",
           "哥林多前書 1:19",
           "哥林多前書 1:20"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review",
-        "matched_terms": [
-          "智慧"
-        ]
+        "match_type": "contextual_selection",
+        "selection_note": "智慧由耶和華賜下，直接支持智慧源於神。"
       },
       "palette_id": "B012",
       "palette": [
@@ -778,16 +839,21 @@
       },
       "scripture_evidence": {
         "references": [
+          "詩篇 86:5"
+        ],
+        "review_status": "context_reviewed_pending_palette_review",
+        "matched_terms": [
+          "主啊，你本為良善"
+        ],
+        "candidate_references": [
           "帖撒羅尼迦前書 5:15",
           "帖撒羅尼迦後書 1:11",
           "提摩太後書 3:3",
           "以弗所書 5:9",
           "加拉太書 5:22"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review",
-        "matched_terms": [
-          "良善"
-        ]
+        "match_type": "contextual_selection",
+        "selection_note": "直接稱主為良善。"
       },
       "palette_id": "B013",
       "palette": [
@@ -839,17 +905,21 @@
       },
       "scripture_evidence": {
         "references": [
+          "詩篇 103:19"
+        ],
+        "review_status": "context_reviewed_pending_palette_review",
+        "matched_terms": [
+          "權柄統管萬有"
+        ],
+        "candidate_references": [
           "創世記 36:31",
           "創世記 36:32",
           "創世記 36:33",
           "士師記 5:14",
           "士師記 18:7"
         ],
-        "review_status": "related_text_match_candidates_pending_semantic_review",
-        "matched_terms": [
-          "作王",
-          "掌權"
-        ]
+        "match_type": "contextual_selection",
+        "selection_note": "描寫神的寶座與統管萬有的權柄；比一般君王作王用例更貼題。"
       },
       "palette_id": "B014",
       "palette": [
@@ -901,16 +971,21 @@
       },
       "scripture_evidence": {
         "references": [
+          "歷代志上 29:11"
+        ],
+        "review_status": "context_reviewed_pending_palette_review",
+        "matched_terms": [
+          "威嚴都是你的"
+        ],
+        "candidate_references": [
           "歷代志上 16:27",
           "歷代志上 29:11",
           "歷代志上 29:25",
           "但以理書 4:30",
           "但以理書 4:36"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review",
-        "matched_terms": [
-          "威嚴"
-        ]
+        "match_type": "contextual_selection",
+        "selection_note": "將威嚴歸於耶和華。"
       },
       "palette_id": "B015",
       "palette": [
@@ -962,16 +1037,21 @@
       },
       "scripture_evidence": {
         "references": [
+          "詩篇 96:6"
+        ],
+        "review_status": "context_reviewed_pending_palette_review",
+        "matched_terms": [
+          "尊榮和威嚴在他面前"
+        ],
+        "candidate_references": [
           "歷代志上 4:9",
           "歷代志上 11:21",
           "歷代志上 11:25",
           "哥林多前書 1:26",
           "彼得前書 1:7"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review",
-        "matched_terms": [
-          "尊貴"
-        ]
+        "match_type": "contextual_selection",
+        "selection_note": "描寫神面前的尊榮與威嚴。"
       },
       "palette_id": "B016",
       "palette": [
@@ -1023,16 +1103,21 @@
       },
       "scripture_evidence": {
         "references": [
+          "申命記 32:4"
+        ],
+        "review_status": "context_reviewed_pending_palette_review",
+        "matched_terms": [
+          "他的作為完全"
+        ],
+        "candidate_references": [
           "哥林多前書 2:6",
           "哥林多前書 13:10",
           "約翰一書 2:5",
           "約翰一書 4:12",
           "約翰一書 4:17"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review",
-        "matched_terms": [
-          "完全"
-        ]
+        "match_type": "contextual_selection",
+        "selection_note": "經文說神的作為完全。"
       },
       "palette_id": "B017",
       "palette": [
@@ -1084,17 +1169,21 @@
       },
       "scripture_evidence": {
         "references": [
+          "詩篇 102:27"
+        ],
+        "review_status": "context_reviewed_pending_palette_review",
+        "matched_terms": [
+          "永不改變"
+        ],
+        "candidate_references": [
           "詩篇 102:27",
           "希伯來書 1:12",
           "詩篇 89:34",
           "詩篇 102:27",
           "玛拉基書 3:6"
         ],
-        "review_status": "related_text_match_candidates_pending_semantic_review",
-        "matched_terms": [
-          "永不改變",
-          "不改變"
-        ]
+        "match_type": "contextual_selection",
+        "selection_note": "直接表達神永不改變。"
       },
       "palette_id": "B018",
       "palette": [
@@ -1146,16 +1235,21 @@
       },
       "scripture_evidence": {
         "references": [
+          "詩篇 25:5"
+        ],
+        "review_status": "context_reviewed_pending_palette_review",
+        "matched_terms": [
+          "你的真理"
+        ],
+        "candidate_references": [
           "哥林多前書 13:6",
           "約翰一書 1:6",
           "約翰一書 1:8",
           "約翰一書 2:4",
           "約翰一書 2:21"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review",
-        "matched_terms": [
-          "真理"
-        ]
+        "match_type": "contextual_selection",
+        "selection_note": "以神的真理作引導，支持真理屬神的特質。"
       },
       "palette_id": "B019",
       "palette": [
@@ -1207,16 +1301,21 @@
       },
       "scripture_evidence": {
         "references": [
+          "約翰一書 1:5"
+        ],
+        "review_status": "context_reviewed_pending_palette_review",
+        "matched_terms": [
+          "神就是光"
+        ],
+        "candidate_references": [
           "哥林多前書 15:40",
           "哥林多前書 15:41",
           "約翰一書 1:5",
           "約翰一書 1:7",
           "約翰一書 2:8"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review",
-        "matched_terms": [
-          "光"
-        ]
+        "match_type": "contextual_selection",
+        "selection_note": "直接以光描述神。"
       },
       "palette_id": "B020",
       "palette": [
@@ -1268,16 +1367,21 @@
       },
       "scripture_evidence": {
         "references": [
+          "創世記 1:1"
+        ],
+        "review_status": "context_reviewed_pending_palette_review",
+        "matched_terms": [
+          "神創造天地"
+        ],
+        "candidate_references": [
           "歷代志上 16:26",
           "歷代志下 2:12",
           "列王紀下 19:15",
           "彼得後書 3:4",
           "使徒行傳 14:15"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review",
-        "matched_terms": [
-          "創造"
-        ]
+        "match_type": "contextual_selection",
+        "selection_note": "直接記述神創造天地。"
       },
       "palette_id": "B021",
       "palette": [
@@ -1329,16 +1433,21 @@
       },
       "scripture_evidence": {
         "references": [
+          "加拉太書 1:12"
+        ],
+        "review_status": "context_reviewed_pending_palette_review",
+        "matched_terms": [
+          "從耶穌基督啟示來的"
+        ],
+        "candidate_references": [
           "歷代志上 17:25",
           "哥林多前書 14:6",
           "哥林多前書 14:26",
           "哥林多前書 14:30",
           "彼得前書 1:12"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review",
-        "matched_terms": [
-          "啟示"
-        ]
+        "match_type": "contextual_selection",
+        "selection_note": "保羅明說福音由耶穌基督啟示。"
       },
       "palette_id": "B022",
       "palette": [
@@ -1390,16 +1499,21 @@
       },
       "scripture_evidence": {
         "references": [
+          "創世記 28:15"
+        ],
+        "review_status": "context_reviewed_pending_palette_review",
+        "matched_terms": [
+          "我也與你同在"
+        ],
+        "candidate_references": [
           "歷代志上 4:10",
           "歷代志上 9:20",
           "歷代志上 11:9",
           "歷代志上 17:2",
           "歷代志上 17:8"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review",
-        "matched_terms": [
-          "同在"
-        ]
+        "match_type": "contextual_selection",
+        "selection_note": "神直接應許與雅各同在。"
       },
       "palette_id": "B023",
       "palette": [
@@ -1451,16 +1565,21 @@
       },
       "scripture_evidence": {
         "references": [
+          "申命記 11:12"
+        ],
+        "review_status": "context_reviewed_pending_palette_review",
+        "matched_terms": [
+          "耶和華你神所眷顧"
+        ],
+        "candidate_references": [
           "彼得前書 2:12",
           "撒母耳記上 2:21",
           "撒母耳記上 9:16",
           "列王紀下 13:23",
           "撒母耳記下 9:8"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review",
-        "matched_terms": [
-          "眷顧"
-        ]
+        "match_type": "contextual_selection",
+        "selection_note": "經文描述神持續眷顧那地。"
       },
       "palette_id": "B024",
       "palette": [
@@ -1512,12 +1631,17 @@
       },
       "scripture_evidence": {
         "references": [
+          "腓立比書 4:19"
+        ],
+        "review_status": "context_reviewed_pending_palette_review",
+        "matched_terms": [
+          "一切所需用的都充足"
+        ],
+        "candidate_references": [
           "傳道書 5:9"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review",
-        "matched_terms": [
-          "供應"
-        ]
+        "match_type": "contextual_selection",
+        "selection_note": "說明神按豐富供應一切所需；詞面是概念候選。"
       },
       "palette_id": "B025",
       "palette": [
@@ -1569,16 +1693,22 @@
       },
       "scripture_evidence": {
         "references": [
+          "詩篇 121:7",
+          "詩篇 121:8"
+        ],
+        "review_status": "context_reviewed_pending_palette_review",
+        "matched_terms": [
+          "耶和華要保護你"
+        ],
+        "candidate_references": [
           "約翰一書 5:18",
           "彼得前書 1:5",
           "帖撒羅尼迦前書 5:23",
           "提摩太前書 5:22",
           "提摩太前書 6:20"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review",
-        "matched_terms": [
-          "保守"
-        ]
+        "match_type": "contextual_selection",
+        "selection_note": "反覆應許神保護人的出入與性命。"
       },
       "palette_id": "B026",
       "palette": [
@@ -1630,16 +1760,21 @@
       },
       "scripture_evidence": {
         "references": [
+          "詩篇 32:8"
+        ],
+        "review_status": "context_reviewed_pending_palette_review",
+        "matched_terms": [
+          "指示你當行的路"
+        ],
+        "candidate_references": [
           "哥林多前書 3:5",
           "歷代志下 19:4",
           "歷代志下 24:19",
           "撒母耳記下 22:33",
           "帖撒羅尼迦後書 3:5"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review",
-        "matched_terms": [
-          "引導"
-        ]
+        "match_type": "contextual_selection",
+        "selection_note": "神應許教導並指示當行之路。"
       },
       "palette_id": "B027",
       "palette": [
@@ -1691,16 +1826,21 @@
       },
       "scripture_evidence": {
         "references": [
+          "出埃及記 15:26"
+        ],
+        "review_status": "context_reviewed_pending_palette_review",
+        "matched_terms": [
+          "我是耶和華─醫治你的"
+        ],
+        "candidate_references": [
           "彼得前書 2:24",
           "歷代志下 7:14",
           "歷代志下 21:18",
           "歷代志下 22:6",
           "歷代志下 30:20"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review",
-        "matched_terms": [
-          "醫治"
-        ]
+        "match_type": "contextual_selection",
+        "selection_note": "直接稱耶和華為醫治者。"
       },
       "palette_id": "B028",
       "palette": [
@@ -1752,16 +1892,21 @@
       },
       "scripture_evidence": {
         "references": [
+          "出埃及記 15:2"
+        ],
+        "review_status": "context_reviewed_pending_palette_review",
+        "matched_terms": [
+          "成了我的拯救"
+        ],
+        "candidate_references": [
           "歷代志上 16:35",
           "哥林多前書 1:21",
           "彼得前書 3:21",
           "撒母耳記上 11:13",
           "撒母耳記上 14:45"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review",
-        "matched_terms": [
-          "拯救"
-        ]
+        "match_type": "contextual_selection",
+        "selection_note": "直接稱耶和華為拯救。"
       },
       "palette_id": "B029",
       "palette": [
@@ -1813,16 +1958,21 @@
       },
       "scripture_evidence": {
         "references": [
+          "詩篇 96:13"
+        ],
+        "review_status": "context_reviewed_pending_palette_review",
+        "matched_terms": [
+          "按公義審判世界"
+        ],
+        "candidate_references": [
           "歷代志上 16:33",
           "哥林多前書 5:12",
           "哥林多前書 5:13",
           "哥林多前書 6:2",
           "哥林多前書 6:3"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review",
-        "matched_terms": [
-          "審判"
-        ]
+        "match_type": "contextual_selection",
+        "selection_note": "直接描述神按公義審判世界。"
       },
       "palette_id": "B030",
       "palette": [
@@ -1874,16 +2024,21 @@
       },
       "scripture_evidence": {
         "references": [
+          "歷代志上 28:9"
+        ],
+        "review_status": "context_reviewed_pending_palette_review",
+        "matched_terms": [
+          "鑒察眾人的心"
+        ],
+        "candidate_references": [
           "歷代志上 28:9",
           "彼得前書 2:12",
           "撒母耳記上 24:15",
           "歷代志下 24:22",
           "使徒行傳 4:29"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review",
-        "matched_terms": [
-          "鑒察"
-        ]
+        "match_type": "contextual_selection",
+        "selection_note": "描述神鑒察人的心與意念。"
       },
       "palette_id": "B031",
       "palette": [
@@ -1935,16 +2090,21 @@
       },
       "scripture_evidence": {
         "references": [
+          "希伯來書 12:6"
+        ],
+        "review_status": "context_reviewed_pending_palette_review",
+        "matched_terms": [
+          "主所愛的，他必管教"
+        ],
+        "candidate_references": [
           "申命記 8:5",
           "申命記 11:2",
           "希伯來書 12:5",
           "希伯來書 12:6",
           "希伯來書 12:7"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review",
-        "matched_terms": [
-          "管教"
-        ]
+        "match_type": "contextual_selection",
+        "selection_note": "直接連結主的愛與管教。"
       },
       "palette_id": "B032",
       "palette": [
@@ -1996,16 +2156,21 @@
       },
       "scripture_evidence": {
         "references": [
+          "詩篇 103:3"
+        ],
+        "review_status": "context_reviewed_pending_palette_review",
+        "matched_terms": [
+          "赦免你的一切罪孽"
+        ],
+        "candidate_references": [
           "約翰一書 1:9",
           "約翰一書 2:12",
           "列王紀上 8:30",
           "列王紀上 8:34",
           "列王紀上 8:36"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review",
-        "matched_terms": [
-          "赦免"
-        ]
+        "match_type": "contextual_selection",
+        "selection_note": "直接描述赦罪。"
       },
       "palette_id": "B033",
       "palette": [
@@ -2057,16 +2222,21 @@
       },
       "scripture_evidence": {
         "references": [
+          "申命記 7:6"
+        ],
+        "review_status": "context_reviewed_pending_palette_review",
+        "matched_terms": [
+          "揀選你"
+        ],
+        "candidate_references": [
           "歷代志上 15:2",
           "歷代志上 16:12",
           "歷代志上 28:4",
           "歷代志上 28:5",
           "歷代志上 28:6"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review",
-        "matched_terms": [
-          "揀選"
-        ]
+        "match_type": "contextual_selection",
+        "selection_note": "直接說耶和華揀選以色列民。"
       },
       "palette_id": "B034",
       "palette": [
@@ -2118,16 +2288,21 @@
       },
       "scripture_evidence": {
         "references": [
+          "以賽亞書 61:1"
+        ],
+        "review_status": "context_reviewed_pending_palette_review",
+        "matched_terms": [
+          "耶和華用膏膏我"
+        ],
+        "candidate_references": [
           "歷代志下 28:15",
           "撒母耳記下 14:2",
           "出埃及記 29:36",
           "約翰福音 11:2",
           "路加福音 7:38"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review",
-        "matched_terms": [
-          "膏抹"
-        ]
+        "match_type": "contextual_selection",
+        "selection_note": "先知受膏的經文；詞面與神的差遣相關。"
       },
       "palette_id": "B035",
       "palette": [
@@ -2179,16 +2354,23 @@
       },
       "scripture_evidence": {
         "references": [
+          "民數記 6:24",
+          "民數記 6:25",
+          "民數記 6:26"
+        ],
+        "review_status": "context_reviewed_pending_palette_review",
+        "matched_terms": [
+          "願耶和華賜福給你"
+        ],
+        "candidate_references": [
           "歷代志上 16:2",
           "歷代志上 16:43",
           "歷代志上 18:10",
           "歷代志上 23:13",
           "哥林多前書 4:12"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review",
-        "matched_terms": [
-          "祝福"
-        ]
+        "match_type": "contextual_selection",
+        "selection_note": "祭司祝福文，清楚呈現祝福內容。"
       },
       "palette_id": "B036",
       "palette": [
@@ -2240,16 +2422,21 @@
       },
       "scripture_evidence": {
         "references": [
+          "約翰福音 2:11"
+        ],
+        "review_status": "context_reviewed_pending_palette_review",
+        "matched_terms": [
+          "耶穌所行的頭一件神蹟"
+        ],
+        "candidate_references": [
           "哥林多前書 1:22",
           "哥林多後書 12:12",
           "帖撒羅尼迦後書 2:9",
           "使徒行傳 2:19",
           "使徒行傳 2:22"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review",
-        "matched_terms": [
-          "神蹟"
-        ]
+        "match_type": "contextual_selection",
+        "selection_note": "直接記述耶穌行神蹟並顯出榮耀。"
       },
       "palette_id": "B037",
       "palette": [
@@ -2301,16 +2488,21 @@
       },
       "scripture_evidence": {
         "references": [
+          "提摩太前書 2:1"
+        ],
+        "review_status": "context_reviewed_pending_palette_review",
+        "matched_terms": [
+          "為萬人代求"
+        ],
+        "candidate_references": [
           "提摩太前書 2:1",
           "以賽亞書 53:12",
           "以賽亞書 59:16",
           "雅各書 5:16",
           "耶利米書 15:1"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review",
-        "matched_terms": [
-          "代求"
-        ]
+        "match_type": "contextual_selection",
+        "selection_note": "直接列出為萬人代求。"
       },
       "palette_id": "B038",
       "palette": [
@@ -2362,16 +2554,21 @@
       },
       "scripture_evidence": {
         "references": [
+          "出埃及記 6:6"
+        ],
+        "review_status": "context_reviewed_pending_palette_review",
+        "matched_terms": [
+          "救贖你們脫離"
+        ],
+        "candidate_references": [
           "歷代志上 17:21",
           "哥林多前書 1:30",
           "撒母耳記下 7:23",
           "使徒行傳 7:35",
           "使徒行傳 20:28"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review",
-        "matched_terms": [
-          "救贖"
-        ]
+        "match_type": "contextual_selection",
+        "selection_note": "直接描述神救贖以色列人脫離奴役。"
       },
       "palette_id": "B039",
       "palette": [
@@ -2423,16 +2620,21 @@
       },
       "scripture_evidence": {
         "references": [
+          "哥林多前書 15:20"
+        ],
+        "review_status": "context_reviewed_pending_palette_review",
+        "matched_terms": [
+          "基督已經從死裡復活"
+        ],
+        "candidate_references": [
           "哥林多前書 6:14",
           "哥林多前書 15:4",
           "哥林多前書 15:12",
           "哥林多前書 15:13",
           "哥林多前書 15:14"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review",
-        "matched_terms": [
-          "復活"
-        ]
+        "match_type": "contextual_selection",
+        "selection_note": "直接宣告基督復活。"
       },
       "palette_id": "B040",
       "palette": [
@@ -2493,7 +2695,8 @@
         "review_status": "exact_text_match_candidates_pending_semantic_review",
         "matched_terms": [
           "盼望"
-        ]
+        ],
+        "match_type": "exact_text"
       },
       "palette_id": "B041",
       "palette": [
@@ -2554,7 +2757,8 @@
         "review_status": "exact_text_match_candidates_pending_semantic_review",
         "matched_terms": [
           "平安"
-        ]
+        ],
+        "match_type": "exact_text"
       },
       "palette_id": "B042",
       "palette": [
@@ -2615,7 +2819,8 @@
         "review_status": "exact_text_match_candidates_pending_semantic_review",
         "matched_terms": [
           "喜樂"
-        ]
+        ],
+        "match_type": "exact_text"
       },
       "palette_id": "B043",
       "palette": [
@@ -2676,7 +2881,8 @@
         "review_status": "exact_text_match_candidates_pending_semantic_review",
         "matched_terms": [
           "安息"
-        ]
+        ],
+        "match_type": "exact_text"
       },
       "palette_id": "B044",
       "palette": [
@@ -2737,7 +2943,8 @@
         "review_status": "exact_text_match_candidates_pending_semantic_review",
         "matched_terms": [
           "自由"
-        ]
+        ],
+        "match_type": "exact_text"
       },
       "palette_id": "B045",
       "palette": [
@@ -2798,7 +3005,8 @@
         "review_status": "exact_text_match_candidates_pending_semantic_review",
         "matched_terms": [
           "豐盛"
-        ]
+        ],
+        "match_type": "exact_text"
       },
       "palette_id": "B046",
       "palette": [
@@ -2859,7 +3067,8 @@
         "review_status": "exact_text_match_candidates_pending_semantic_review",
         "matched_terms": [
           "得勝"
-        ]
+        ],
+        "match_type": "exact_text"
       },
       "palette_id": "B047",
       "palette": [
@@ -2920,7 +3129,8 @@
         "review_status": "exact_text_match_candidates_pending_semantic_review",
         "matched_terms": [
           "安慰"
-        ]
+        ],
+        "match_type": "exact_text"
       },
       "palette_id": "B048",
       "palette": [
@@ -2981,7 +3191,8 @@
         "review_status": "exact_text_match_candidates_pending_semantic_review",
         "matched_terms": [
           "力量"
-        ]
+        ],
+        "match_type": "exact_text"
       },
       "palette_id": "B049",
       "palette": [
@@ -3042,7 +3253,8 @@
         "review_status": "exact_text_match_candidates_pending_semantic_review",
         "matched_terms": [
           "保障"
-        ]
+        ],
+        "match_type": "exact_text"
       },
       "palette_id": "B050",
       "palette": [
@@ -3103,7 +3315,8 @@
         "review_status": "exact_text_match_candidates_pending_semantic_review",
         "matched_terms": [
           "避難所"
-        ]
+        ],
+        "match_type": "exact_text"
       },
       "palette_id": "B051",
       "palette": [
@@ -3164,7 +3377,8 @@
         "review_status": "exact_text_match_candidates_pending_semantic_review",
         "matched_terms": [
           "產業"
-        ]
+        ],
+        "match_type": "exact_text"
       },
       "palette_id": "B052",
       "palette": [
@@ -3225,7 +3439,8 @@
         "review_status": "exact_text_match_candidates_pending_semantic_review",
         "matched_terms": [
           "冠冕"
-        ]
+        ],
+        "match_type": "exact_text"
       },
       "palette_id": "B053",
       "palette": [
@@ -3286,7 +3501,8 @@
         "review_status": "exact_text_match_candidates_pending_semantic_review",
         "matched_terms": [
           "永生"
-        ]
+        ],
+        "match_type": "exact_text"
       },
       "palette_id": "B054",
       "palette": [
@@ -3343,7 +3559,8 @@
         "review_status": "exact_text_match_candidates_pending_semantic_review",
         "matched_terms": [
           "新生"
-        ]
+        ],
+        "match_type": "exact_text"
       },
       "palette_id": "B055",
       "palette": [
@@ -3404,7 +3621,8 @@
         "review_status": "exact_text_match_candidates_pending_semantic_review",
         "matched_terms": [
           "和好"
-        ]
+        ],
+        "match_type": "exact_text"
       },
       "palette_id": "B056",
       "palette": [
@@ -3465,7 +3683,8 @@
         "review_status": "exact_text_match_candidates_pending_semantic_review",
         "matched_terms": [
           "復興"
-        ]
+        ],
+        "match_type": "exact_text"
       },
       "palette_id": "B057",
       "palette": [
@@ -3527,7 +3746,8 @@
         "matched_terms": [
           "復興",
           "歸回"
-        ]
+        ],
+        "match_type": "related_phrase"
       },
       "palette_id": "B058",
       "palette": [
@@ -3587,7 +3807,8 @@
         "review_status": "exact_text_match_candidates_pending_semantic_review",
         "matched_terms": [
           "更新"
-        ]
+        ],
+        "match_type": "exact_text"
       },
       "palette_id": "B059",
       "palette": [
@@ -3648,7 +3869,8 @@
         "review_status": "exact_text_match_candidates_pending_semantic_review",
         "matched_terms": [
           "釋放"
-        ]
+        ],
+        "match_type": "exact_text"
       },
       "palette_id": "B060",
       "palette": [
@@ -3705,7 +3927,8 @@
         "review_status": "exact_text_match_candidates_pending_semantic_review",
         "matched_terms": [
           "出路"
-        ]
+        ],
+        "match_type": "exact_text"
       },
       "palette_id": "B061",
       "palette": [
@@ -3766,7 +3989,8 @@
         "review_status": "exact_text_match_candidates_pending_semantic_review",
         "matched_terms": [
           "開門"
-        ]
+        ],
+        "match_type": "exact_text"
       },
       "palette_id": "B062",
       "palette": [
@@ -3827,7 +4051,8 @@
         "review_status": "exact_text_match_candidates_pending_semantic_review",
         "matched_terms": [
           "成全"
-        ]
+        ],
+        "match_type": "exact_text"
       },
       "palette_id": "B063",
       "palette": [
@@ -3888,7 +4113,8 @@
         "review_status": "exact_text_match_candidates_pending_semantic_review",
         "matched_terms": [
           "堅立"
-        ]
+        ],
+        "match_type": "exact_text"
       },
       "palette_id": "B064",
       "palette": [
@@ -3949,7 +4175,8 @@
         "review_status": "exact_text_match_candidates_pending_semantic_review",
         "matched_terms": [
           "堅固"
-        ]
+        ],
+        "match_type": "exact_text"
       },
       "palette_id": "B065",
       "palette": [
@@ -4010,7 +4237,8 @@
         "review_status": "exact_text_match_candidates_pending_semantic_review",
         "matched_terms": [
           "飽足"
-        ]
+        ],
+        "match_type": "exact_text"
       },
       "palette_id": "B066",
       "palette": [
@@ -4071,7 +4299,8 @@
         "review_status": "exact_text_match_candidates_pending_semantic_review",
         "matched_terms": [
           "甘露"
-        ]
+        ],
+        "match_type": "exact_text"
       },
       "palette_id": "B067",
       "palette": [
@@ -4132,7 +4361,8 @@
         "review_status": "exact_text_match_candidates_pending_semantic_review",
         "matched_terms": [
           "活水"
-        ]
+        ],
+        "match_type": "exact_text"
       },
       "palette_id": "B068",
       "palette": [
@@ -4193,7 +4423,8 @@
         "review_status": "exact_text_match_candidates_pending_semantic_review",
         "matched_terms": [
           "生命樹"
-        ]
+        ],
+        "match_type": "exact_text"
       },
       "palette_id": "B069",
       "palette": [
@@ -4253,7 +4484,8 @@
         "review_status": "exact_text_match_candidates_pending_semantic_review",
         "matched_terms": [
           "晨星"
-        ]
+        ],
+        "match_type": "exact_text"
       },
       "palette_id": "B070",
       "palette": [
@@ -4313,7 +4545,8 @@
         "review_status": "exact_text_match_candidates_pending_semantic_review",
         "matched_terms": [
           "新天新地"
-        ]
+        ],
+        "match_type": "exact_text"
       },
       "palette_id": "B071",
       "palette": [
@@ -4374,7 +4607,8 @@
         "review_status": "exact_text_match_candidates_pending_semantic_review",
         "matched_terms": [
           "神的國"
-        ]
+        ],
+        "match_type": "exact_text"
       },
       "palette_id": "B072",
       "palette": [
@@ -4435,7 +4669,8 @@
         "review_status": "exact_text_match_candidates_pending_semantic_review",
         "matched_terms": [
           "新約"
-        ]
+        ],
+        "match_type": "exact_text"
       },
       "palette_id": "B073",
       "palette": [
@@ -4496,7 +4731,8 @@
         "review_status": "exact_text_match_candidates_pending_semantic_review",
         "matched_terms": [
           "印記"
-        ]
+        ],
+        "match_type": "exact_text"
       },
       "palette_id": "B074",
       "palette": [
@@ -4557,7 +4793,8 @@
         "review_status": "exact_text_match_candidates_pending_semantic_review",
         "matched_terms": [
           "賞賜"
-        ]
+        ],
+        "match_type": "exact_text"
       },
       "palette_id": "B075",
       "palette": [
@@ -4618,7 +4855,8 @@
         "review_status": "exact_text_match_candidates_pending_semantic_review",
         "matched_terms": [
           "安居"
-        ]
+        ],
+        "match_type": "exact_text"
       },
       "palette_id": "B076",
       "palette": [
@@ -4680,7 +4918,8 @@
         "matched_terms": [
           "聚集",
           "相會"
-        ]
+        ],
+        "match_type": "related_phrase"
       },
       "palette_id": "B077",
       "palette": [
@@ -4741,7 +4980,8 @@
         "review_status": "exact_text_match_candidates_pending_semantic_review",
         "matched_terms": [
           "歸回"
-        ]
+        ],
+        "match_type": "exact_text"
       },
       "palette_id": "B078",
       "palette": [
@@ -4803,7 +5043,8 @@
         "matched_terms": [
           "補足",
           "修補"
-        ]
+        ],
+        "match_type": "related_phrase"
       },
       "palette_id": "B079",
       "palette": [
@@ -4860,7 +5101,8 @@
         "review_status": "exact_text_match_candidates_pending_semantic_review",
         "matched_terms": [
           "榮冠"
-        ]
+        ],
+        "match_type": "exact_text"
       },
       "palette_id": "B080",
       "palette": [
@@ -4921,7 +5163,8 @@
         "review_status": "exact_text_match_candidates_pending_semantic_review",
         "matched_terms": [
           "謙卑"
-        ]
+        ],
+        "match_type": "exact_text"
       },
       "palette_id": "B081",
       "palette": [
@@ -4982,7 +5225,8 @@
         "review_status": "exact_text_match_candidates_pending_semantic_review",
         "matched_terms": [
           "溫柔"
-        ]
+        ],
+        "match_type": "exact_text"
       },
       "palette_id": "B082",
       "palette": [
@@ -5043,7 +5287,8 @@
         "review_status": "exact_text_match_candidates_pending_semantic_review",
         "matched_terms": [
           "忍耐"
-        ]
+        ],
+        "match_type": "exact_text"
       },
       "palette_id": "B083",
       "palette": [
@@ -5104,7 +5349,8 @@
         "review_status": "exact_text_match_candidates_pending_semantic_review",
         "matched_terms": [
           "節制"
-        ]
+        ],
+        "match_type": "exact_text"
       },
       "palette_id": "B084",
       "palette": [
@@ -5165,7 +5411,8 @@
         "review_status": "exact_text_match_candidates_pending_semantic_review",
         "matched_terms": [
           "勇敢"
-        ]
+        ],
+        "match_type": "exact_text"
       },
       "palette_id": "B085",
       "palette": [
@@ -5226,7 +5473,8 @@
         "review_status": "exact_text_match_candidates_pending_semantic_review",
         "matched_terms": [
           "誠實"
-        ]
+        ],
+        "match_type": "exact_text"
       },
       "palette_id": "B086",
       "palette": [
@@ -5287,7 +5535,8 @@
         "review_status": "exact_text_match_candidates_pending_semantic_review",
         "matched_terms": [
           "正直"
-        ]
+        ],
+        "match_type": "exact_text"
       },
       "palette_id": "B087",
       "palette": [
@@ -5349,7 +5598,8 @@
         "matched_terms": [
           "甘心",
           "樂意"
-        ]
+        ],
+        "match_type": "related_phrase"
       },
       "palette_id": "B088",
       "palette": [
@@ -5411,7 +5661,8 @@
         "matched_terms": [
           "殷勤",
           "勤勞"
-        ]
+        ],
+        "match_type": "related_phrase"
       },
       "palette_id": "B089",
       "palette": [
@@ -5472,7 +5723,8 @@
         "review_status": "exact_text_match_candidates_pending_semantic_review",
         "matched_terms": [
           "謹慎"
-        ]
+        ],
+        "match_type": "exact_text"
       },
       "palette_id": "B090",
       "palette": [
@@ -5533,7 +5785,8 @@
         "review_status": "exact_text_match_candidates_pending_semantic_review",
         "matched_terms": [
           "清潔"
-        ]
+        ],
+        "match_type": "exact_text"
       },
       "palette_id": "B091",
       "palette": [
@@ -5595,7 +5848,8 @@
         "matched_terms": [
           "誠實",
           "誠心"
-        ]
+        ],
+        "match_type": "related_phrase"
       },
       "palette_id": "B092",
       "palette": [
@@ -5656,7 +5910,8 @@
         "review_status": "exact_text_match_candidates_pending_semantic_review",
         "matched_terms": [
           "忠心"
-        ]
+        ],
+        "match_type": "exact_text"
       },
       "palette_id": "B093",
       "palette": [
@@ -5717,7 +5972,8 @@
         "review_status": "exact_text_match_candidates_pending_semantic_review",
         "matched_terms": [
           "順服"
-        ]
+        ],
+        "match_type": "exact_text"
       },
       "palette_id": "B094",
       "palette": [
@@ -5775,7 +6031,8 @@
         "review_status": "exact_text_match_candidates_pending_semantic_review",
         "matched_terms": [
           "感恩"
-        ]
+        ],
+        "match_type": "exact_text"
       },
       "palette_id": "B095",
       "palette": [
@@ -5836,7 +6093,8 @@
         "review_status": "exact_text_match_candidates_pending_semantic_review",
         "matched_terms": [
           "知足"
-        ]
+        ],
+        "match_type": "exact_text"
       },
       "palette_id": "B096",
       "palette": [
@@ -5897,7 +6155,8 @@
         "review_status": "exact_text_match_candidates_pending_semantic_review",
         "matched_terms": [
           "敬畏"
-        ]
+        ],
+        "match_type": "exact_text"
       },
       "palette_id": "B097",
       "palette": [
@@ -5958,7 +6217,8 @@
         "review_status": "exact_text_match_candidates_pending_semantic_review",
         "matched_terms": [
           "信靠"
-        ]
+        ],
+        "match_type": "exact_text"
       },
       "palette_id": "B098",
       "palette": [
@@ -6017,7 +6277,8 @@
         "review_status": "related_text_match_candidates_pending_semantic_review",
         "matched_terms": [
           "忍耐"
-        ]
+        ],
+        "match_type": "related_phrase"
       },
       "palette_id": "B099",
       "palette": [
@@ -6078,7 +6339,8 @@
         "review_status": "exact_text_match_candidates_pending_semantic_review",
         "matched_terms": [
           "寬容"
-        ]
+        ],
+        "match_type": "exact_text"
       },
       "palette_id": "B100",
       "palette": [
@@ -6138,7 +6400,8 @@
         "review_status": "exact_text_match_candidates_pending_semantic_review",
         "matched_terms": [
           "體恤"
-        ]
+        ],
+        "match_type": "exact_text"
       },
       "palette_id": "B101",
       "palette": [
@@ -6199,7 +6462,8 @@
         "review_status": "exact_text_match_candidates_pending_semantic_review",
         "matched_terms": [
           "仁慈"
-        ]
+        ],
+        "match_type": "exact_text"
       },
       "palette_id": "B102",
       "palette": [
@@ -6260,7 +6524,8 @@
         "review_status": "exact_text_match_candidates_pending_semantic_review",
         "matched_terms": [
           "公平"
-        ]
+        ],
+        "match_type": "exact_text"
       },
       "palette_id": "B103",
       "palette": [
@@ -6322,7 +6587,8 @@
         "matched_terms": [
           "捨己",
           "不求自己的益處"
-        ]
+        ],
+        "match_type": "related_phrase"
       },
       "palette_id": "B104",
       "palette": [
@@ -6383,7 +6649,8 @@
         "review_status": "exact_text_match_candidates_pending_semantic_review",
         "matched_terms": [
           "捨己"
-        ]
+        ],
+        "match_type": "exact_text"
       },
       "palette_id": "B105",
       "palette": [
@@ -6444,7 +6711,8 @@
         "review_status": "exact_text_match_candidates_pending_semantic_review",
         "matched_terms": [
           "警醒"
-        ]
+        ],
+        "match_type": "exact_text"
       },
       "palette_id": "B106",
       "palette": [
@@ -6505,7 +6773,8 @@
         "review_status": "exact_text_match_candidates_pending_semantic_review",
         "matched_terms": [
           "分辨"
-        ]
+        ],
+        "match_type": "exact_text"
       },
       "palette_id": "B107",
       "palette": [
@@ -6567,7 +6836,8 @@
         "matched_terms": [
           "省察",
           "察驗"
-        ]
+        ],
+        "match_type": "related_phrase"
       },
       "palette_id": "B108",
       "palette": [
@@ -6628,7 +6898,8 @@
         "review_status": "exact_text_match_candidates_pending_semantic_review",
         "matched_terms": [
           "悔改"
-        ]
+        ],
+        "match_type": "exact_text"
       },
       "palette_id": "B109",
       "palette": [
@@ -6689,7 +6960,8 @@
         "review_status": "exact_text_match_candidates_pending_semantic_review",
         "matched_terms": [
           "受教"
-        ]
+        ],
+        "match_type": "exact_text"
       },
       "palette_id": "B110",
       "palette": [
@@ -6750,7 +7022,8 @@
         "review_status": "exact_text_match_candidates_pending_semantic_review",
         "matched_terms": [
           "柔和"
-        ]
+        ],
+        "match_type": "exact_text"
       },
       "palette_id": "B111",
       "palette": [
@@ -6809,7 +7082,8 @@
         "review_status": "exact_text_match_candidates_pending_semantic_review",
         "matched_terms": [
           "專一"
-        ]
+        ],
+        "match_type": "exact_text"
       },
       "palette_id": "B112",
       "palette": [
@@ -6871,7 +7145,8 @@
         "matched_terms": [
           "定意",
           "立志"
-        ]
+        ],
+        "match_type": "related_phrase"
       },
       "palette_id": "B113",
       "palette": [
@@ -6932,7 +7207,8 @@
         "matched_terms": [
           "安穩",
           "不驚惶"
-        ]
+        ],
+        "match_type": "related_phrase"
       },
       "palette_id": "B114",
       "palette": [
@@ -6990,7 +7266,8 @@
         "review_status": "exact_text_match_candidates_pending_semantic_review",
         "matched_terms": [
           "寬宏"
-        ]
+        ],
+        "match_type": "exact_text"
       },
       "palette_id": "B115",
       "palette": [
@@ -7051,7 +7328,8 @@
         "review_status": "exact_text_match_candidates_pending_semantic_review",
         "matched_terms": [
           "守約"
-        ]
+        ],
+        "match_type": "exact_text"
       },
       "palette_id": "B116",
       "palette": [
@@ -7108,7 +7386,8 @@
         "review_status": "exact_text_match_candidates_pending_semantic_review",
         "matched_terms": [
           "廉潔"
-        ]
+        ],
+        "match_type": "exact_text"
       },
       "palette_id": "B117",
       "palette": [
@@ -7169,7 +7448,8 @@
         "review_status": "exact_text_match_candidates_pending_semantic_review",
         "matched_terms": [
           "端莊"
-        ]
+        ],
+        "match_type": "exact_text"
       },
       "palette_id": "B118",
       "palette": [
@@ -7231,7 +7511,8 @@
         "matched_terms": [
           "接待",
           "款待"
-        ]
+        ],
+        "match_type": "related_phrase"
       },
       "palette_id": "B119",
       "palette": [
@@ -7292,7 +7573,8 @@
         "review_status": "exact_text_match_candidates_pending_semantic_review",
         "matched_terms": [
           "和睦"
-        ]
+        ],
+        "match_type": "exact_text"
       },
       "palette_id": "B120",
       "palette": [
@@ -7349,7 +7631,8 @@
         "review_status": "exact_text_match_candidates_pending_semantic_review",
         "matched_terms": [
           "謙讓"
-        ]
+        ],
+        "match_type": "exact_text"
       },
       "palette_id": "B121",
       "palette": [
@@ -7407,7 +7690,8 @@
         "review_status": "related_text_match_candidates_pending_semantic_review",
         "matched_terms": [
           "純一"
-        ]
+        ],
+        "match_type": "related_phrase"
       },
       "palette_id": "B122",
       "palette": [
@@ -7468,7 +7752,8 @@
         "review_status": "exact_text_match_candidates_pending_semantic_review",
         "matched_terms": [
           "無偽"
-        ]
+        ],
+        "match_type": "exact_text"
       },
       "palette_id": "B123",
       "palette": [
@@ -7529,7 +7814,8 @@
         "review_status": "exact_text_match_candidates_pending_semantic_review",
         "matched_terms": [
           "無懼"
-        ]
+        ],
+        "match_type": "exact_text"
       },
       "palette_id": "B124",
       "palette": [
@@ -7586,7 +7872,8 @@
         "review_status": "exact_text_match_candidates_pending_semantic_review",
         "matched_terms": [
           "克己"
-        ]
+        ],
+        "match_type": "exact_text"
       },
       "palette_id": "B125",
       "palette": [
@@ -7647,7 +7934,8 @@
         "review_status": "exact_text_match_candidates_pending_semantic_review",
         "matched_terms": [
           "可靠"
-        ]
+        ],
+        "match_type": "exact_text"
       },
       "palette_id": "B126",
       "palette": [
@@ -7707,7 +7995,8 @@
         "review_status": "exact_text_match_candidates_pending_semantic_review",
         "matched_terms": [
           "寬恕"
-        ]
+        ],
+        "match_type": "exact_text"
       },
       "palette_id": "B127",
       "palette": [
@@ -7769,7 +8058,8 @@
         "matched_terms": [
           "熱心",
           "火熱"
-        ]
+        ],
+        "match_type": "related_phrase"
       },
       "palette_id": "B128",
       "palette": [
@@ -7830,7 +8120,8 @@
         "review_status": "exact_text_match_candidates_pending_semantic_review",
         "matched_terms": [
           "貞潔"
-        ]
+        ],
+        "match_type": "exact_text"
       },
       "palette_id": "B129",
       "palette": [
@@ -7892,7 +8183,8 @@
         "matched_terms": [
           "堅定",
           "信靠"
-        ]
+        ],
+        "match_type": "related_phrase"
       },
       "palette_id": "B130",
       "palette": [
@@ -7951,7 +8243,8 @@
         "review_status": "related_text_match_candidates_pending_semantic_review",
         "matched_terms": [
           "蒙召"
-        ]
+        ],
+        "match_type": "related_phrase"
       },
       "palette_id": "B131",
       "palette": [
@@ -8012,7 +8305,8 @@
         "review_status": "exact_text_match_candidates_pending_semantic_review",
         "matched_terms": [
           "託付"
-        ]
+        ],
+        "match_type": "exact_text"
       },
       "palette_id": "B132",
       "palette": [
@@ -8073,7 +8367,8 @@
         "review_status": "exact_text_match_candidates_pending_semantic_review",
         "matched_terms": [
           "服事"
-        ]
+        ],
+        "match_type": "exact_text"
       },
       "palette_id": "B133",
       "palette": [
@@ -8134,7 +8429,8 @@
         "review_status": "exact_text_match_candidates_pending_semantic_review",
         "matched_terms": [
           "見證"
-        ]
+        ],
+        "match_type": "exact_text"
       },
       "palette_id": "B134",
       "palette": [
@@ -8195,7 +8491,8 @@
         "review_status": "exact_text_match_candidates_pending_semantic_review",
         "matched_terms": [
           "宣揚"
-        ]
+        ],
+        "match_type": "exact_text"
       },
       "palette_id": "B135",
       "palette": [
@@ -8256,7 +8553,8 @@
         "review_status": "exact_text_match_candidates_pending_semantic_review",
         "matched_terms": [
           "教導"
-        ]
+        ],
+        "match_type": "exact_text"
       },
       "palette_id": "B136",
       "palette": [
@@ -8317,7 +8615,8 @@
         "review_status": "exact_text_match_candidates_pending_semantic_review",
         "matched_terms": [
           "牧養"
-        ]
+        ],
+        "match_type": "exact_text"
       },
       "palette_id": "B137",
       "palette": [
@@ -8378,7 +8677,8 @@
         "review_status": "exact_text_match_candidates_pending_semantic_review",
         "matched_terms": [
           "建造"
-        ]
+        ],
+        "match_type": "exact_text"
       },
       "palette_id": "B138",
       "palette": [
@@ -8439,7 +8739,8 @@
         "review_status": "exact_text_match_candidates_pending_semantic_review",
         "matched_terms": [
           "撒種"
-        ]
+        ],
+        "match_type": "exact_text"
       },
       "palette_id": "B139",
       "palette": [
@@ -8500,7 +8801,8 @@
         "review_status": "exact_text_match_candidates_pending_semantic_review",
         "matched_terms": [
           "收割"
-        ]
+        ],
+        "match_type": "exact_text"
       },
       "palette_id": "B140",
       "palette": [
@@ -8562,7 +8864,8 @@
         "matched_terms": [
           "耕種",
           "撒種"
-        ]
+        ],
+        "match_type": "related_phrase"
       },
       "palette_id": "B141",
       "palette": [
@@ -8624,7 +8927,8 @@
         "matched_terms": [
           "修理",
           "枝子"
-        ]
+        ],
+        "match_type": "related_phrase"
       },
       "palette_id": "B142",
       "palette": [
@@ -8685,7 +8989,8 @@
         "review_status": "exact_text_match_candidates_pending_semantic_review",
         "matched_terms": [
           "守望"
-        ]
+        ],
+        "match_type": "exact_text"
       },
       "palette_id": "B143",
       "palette": [
@@ -8746,7 +9051,8 @@
         "review_status": "exact_text_match_candidates_pending_semantic_review",
         "matched_terms": [
           "奉獻"
-        ]
+        ],
+        "match_type": "exact_text"
       },
       "palette_id": "B144",
       "palette": [
@@ -8807,7 +9113,8 @@
         "review_status": "exact_text_match_candidates_pending_semantic_review",
         "matched_terms": [
           "差遣"
-        ]
+        ],
+        "match_type": "exact_text"
       },
       "palette_id": "B145",
       "palette": [
@@ -8868,7 +9175,8 @@
         "review_status": "exact_text_match_candidates_pending_semantic_review",
         "matched_terms": [
           "跟隨"
-        ]
+        ],
+        "match_type": "exact_text"
       },
       "palette_id": "B146",
       "palette": [
@@ -8929,7 +9237,8 @@
         "review_status": "exact_text_match_candidates_pending_semantic_review",
         "matched_terms": [
           "門徒"
-        ]
+        ],
+        "match_type": "exact_text"
       },
       "palette_id": "B147",
       "palette": [
@@ -8990,7 +9299,8 @@
         "review_status": "exact_text_match_candidates_pending_semantic_review",
         "matched_terms": [
           "管家"
-        ]
+        ],
+        "match_type": "exact_text"
       },
       "palette_id": "B148",
       "palette": [
@@ -9051,7 +9361,8 @@
         "review_status": "exact_text_match_candidates_pending_semantic_review",
         "matched_terms": [
           "恩賜"
-        ]
+        ],
+        "match_type": "exact_text"
       },
       "palette_id": "B149",
       "palette": [
@@ -9108,7 +9419,8 @@
         "review_status": "exact_text_match_candidates_pending_semantic_review",
         "matched_terms": [
           "才幹"
-        ]
+        ],
+        "match_type": "exact_text"
       },
       "palette_id": "B150",
       "palette": [
@@ -9169,7 +9481,8 @@
         "review_status": "exact_text_match_candidates_pending_semantic_review",
         "matched_terms": [
           "勞苦"
-        ]
+        ],
+        "match_type": "exact_text"
       },
       "palette_id": "B151",
       "palette": [
@@ -9230,7 +9543,8 @@
         "review_status": "exact_text_match_candidates_pending_semantic_review",
         "matched_terms": [
           "同工"
-        ]
+        ],
+        "match_type": "exact_text"
       },
       "palette_id": "B152",
       "palette": [
@@ -9291,7 +9605,8 @@
         "review_status": "exact_text_match_candidates_pending_semantic_review",
         "matched_terms": [
           "勸勉"
-        ]
+        ],
+        "match_type": "exact_text"
       },
       "palette_id": "B153",
       "palette": [
@@ -9352,7 +9667,8 @@
         "review_status": "exact_text_match_candidates_pending_semantic_review",
         "matched_terms": [
           "扶持"
-        ]
+        ],
+        "match_type": "exact_text"
       },
       "palette_id": "B154",
       "palette": [
@@ -9413,7 +9729,8 @@
         "review_status": "exact_text_match_candidates_pending_semantic_review",
         "matched_terms": [
           "接待"
-        ]
+        ],
+        "match_type": "exact_text"
       },
       "palette_id": "B155",
       "palette": [
@@ -9475,7 +9792,8 @@
         "matched_terms": [
           "探望",
           "看顧"
-        ]
+        ],
+        "match_type": "related_phrase"
       },
       "palette_id": "B156",
       "palette": [
@@ -9536,7 +9854,8 @@
         "matched_terms": [
           "施捨",
           "捐輸"
-        ]
+        ],
+        "match_type": "related_phrase"
       },
       "palette_id": "B157",
       "palette": [
@@ -9595,7 +9914,8 @@
         "review_status": "related_text_match_candidates_pending_semantic_review",
         "matched_terms": [
           "分給"
-        ]
+        ],
+        "match_type": "related_phrase"
       },
       "palette_id": "B158",
       "palette": [
@@ -9657,7 +9977,8 @@
         "matched_terms": [
           "使人和睦",
           "和睦"
-        ]
+        ],
+        "match_type": "related_phrase"
       },
       "palette_id": "B159",
       "palette": [
@@ -9719,7 +10040,8 @@
         "matched_terms": [
           "交託",
           "傳給"
-        ]
+        ],
+        "match_type": "related_phrase"
       },
       "palette_id": "B160",
       "palette": [
@@ -9780,7 +10102,8 @@
         "review_status": "exact_text_match_candidates_pending_semantic_review",
         "matched_terms": [
           "異象"
-        ]
+        ],
+        "match_type": "exact_text"
       },
       "palette_id": "B161",
       "palette": [
@@ -9842,7 +10165,8 @@
         "matched_terms": [
           "異象",
           "夢"
-        ]
+        ],
+        "match_type": "related_phrase"
       },
       "palette_id": "B162",
       "palette": [
@@ -9902,7 +10226,8 @@
         "review_status": "exact_text_match_candidates_pending_semantic_review",
         "matched_terms": [
           "定向"
-        ]
+        ],
+        "match_type": "exact_text"
       },
       "palette_id": "B163",
       "palette": [
@@ -9963,7 +10288,8 @@
         "review_status": "exact_text_match_candidates_pending_semantic_review",
         "matched_terms": [
           "奔跑"
-        ]
+        ],
+        "match_type": "exact_text"
       },
       "palette_id": "B164",
       "palette": [
@@ -10024,7 +10350,8 @@
         "review_status": "exact_text_match_candidates_pending_semantic_review",
         "matched_terms": [
           "爭戰"
-        ]
+        ],
+        "match_type": "exact_text"
       },
       "palette_id": "B165",
       "palette": [
@@ -10086,7 +10413,8 @@
         "matched_terms": [
           "成全",
           "預備"
-        ]
+        ],
+        "match_type": "related_phrase"
       },
       "palette_id": "B166",
       "palette": [
@@ -10145,7 +10473,8 @@
         "review_status": "exact_text_match_candidates_pending_semantic_review",
         "matched_terms": [
           "修補"
-        ]
+        ],
+        "match_type": "exact_text"
       },
       "palette_id": "B167",
       "palette": [
@@ -10207,7 +10536,8 @@
         "matched_terms": [
           "開路",
           "建立"
-        ]
+        ],
+        "match_type": "related_phrase"
       },
       "palette_id": "B168",
       "palette": [
@@ -10268,7 +10598,8 @@
         "review_status": "exact_text_match_candidates_pending_semantic_review",
         "matched_terms": [
           "照耀"
-        ]
+        ],
+        "match_type": "exact_text"
       },
       "palette_id": "B169",
       "palette": [
@@ -10329,7 +10660,8 @@
         "review_status": "exact_text_match_candidates_pending_semantic_review",
         "matched_terms": [
           "結果"
-        ]
+        ],
+        "match_type": "exact_text"
       },
       "palette_id": "B170",
       "palette": [
@@ -10391,7 +10723,8 @@
         "matched_terms": [
           "生下",
           "生產"
-        ]
+        ],
+        "match_type": "related_phrase"
       },
       "palette_id": "B171",
       "palette": [
@@ -10453,7 +10786,8 @@
         "matched_terms": [
           "長大",
           "長進"
-        ]
+        ],
+        "match_type": "related_phrase"
       },
       "palette_id": "B172",
       "palette": [
@@ -10512,7 +10846,8 @@
         "review_status": "exact_text_match_candidates_pending_semantic_review",
         "matched_terms": [
           "成熟"
-        ]
+        ],
+        "match_type": "exact_text"
       },
       "palette_id": "B173",
       "palette": [
@@ -10573,7 +10908,8 @@
         "review_status": "exact_text_match_candidates_pending_semantic_review",
         "matched_terms": [
           "扎根"
-        ]
+        ],
+        "match_type": "exact_text"
       },
       "palette_id": "B174",
       "palette": [
@@ -10635,7 +10971,8 @@
         "matched_terms": [
           "發芽",
           "生長"
-        ]
+        ],
+        "match_type": "related_phrase"
       },
       "palette_id": "B175",
       "palette": [
@@ -10696,7 +11033,8 @@
         "review_status": "exact_text_match_candidates_pending_semantic_review",
         "matched_terms": [
           "開花"
-        ]
+        ],
+        "match_type": "exact_text"
       },
       "palette_id": "B176",
       "palette": [
@@ -10759,7 +11097,8 @@
           "更新",
           "變化",
           "改變"
-        ]
+        ],
+        "match_type": "related_phrase"
       },
       "palette_id": "B177",
       "palette": [
@@ -10821,7 +11160,8 @@
         "matched_terms": [
           "醒",
           "起來"
-        ]
+        ],
+        "match_type": "related_phrase"
       },
       "palette_id": "B178",
       "palette": [
@@ -10882,7 +11222,8 @@
         "review_status": "exact_text_match_candidates_pending_semantic_review",
         "matched_terms": [
           "重生"
-        ]
+        ],
+        "match_type": "exact_text"
       },
       "palette_id": "B179",
       "palette": [
@@ -10943,7 +11284,8 @@
         "review_status": "exact_text_match_candidates_pending_semantic_review",
         "matched_terms": [
           "尋求"
-        ]
+        ],
+        "match_type": "exact_text"
       },
       "palette_id": "B180",
       "palette": [
@@ -11004,7 +11346,8 @@
         "review_status": "exact_text_match_candidates_pending_semantic_review",
         "matched_terms": [
           "等候"
-        ]
+        ],
+        "match_type": "exact_text"
       },
       "palette_id": "B181",
       "palette": [
@@ -11065,7 +11408,8 @@
         "review_status": "exact_text_match_candidates_pending_semantic_review",
         "matched_terms": [
           "選擇"
-        ]
+        ],
+        "match_type": "exact_text"
       },
       "palette_id": "B182",
       "palette": [
@@ -11127,7 +11471,8 @@
         "matched_terms": [
           "立志",
           "定意"
-        ]
+        ],
+        "match_type": "related_phrase"
       },
       "palette_id": "B183",
       "palette": [
@@ -11188,7 +11533,8 @@
         "review_status": "exact_text_match_candidates_pending_semantic_review",
         "matched_terms": [
           "轉向"
-        ]
+        ],
+        "match_type": "exact_text"
       },
       "palette_id": "B184",
       "palette": [
@@ -11249,7 +11595,8 @@
         "review_status": "exact_text_match_candidates_pending_semantic_review",
         "matched_terms": [
           "放下"
-        ]
+        ],
+        "match_type": "exact_text"
       },
       "palette_id": "B185",
       "palette": [
@@ -11310,7 +11657,8 @@
         "review_status": "exact_text_match_candidates_pending_semantic_review",
         "matched_terms": [
           "交託"
-        ]
+        ],
+        "match_type": "exact_text"
       },
       "palette_id": "B186",
       "palette": [
@@ -11372,7 +11720,8 @@
         "matched_terms": [
           "倚靠",
           "仰望"
-        ]
+        ],
+        "match_type": "related_phrase"
       },
       "palette_id": "B187",
       "palette": [
@@ -11434,7 +11783,8 @@
         "matched_terms": [
           "聯絡",
           "相連"
-        ]
+        ],
+        "match_type": "related_phrase"
       },
       "palette_id": "B188",
       "palette": [
@@ -11492,7 +11842,8 @@
         "review_status": "exact_text_match_candidates_pending_semantic_review",
         "matched_terms": [
           "合一"
-        ]
+        ],
+        "match_type": "exact_text"
       },
       "palette_id": "B189",
       "palette": [
@@ -11553,7 +11904,8 @@
         "review_status": "exact_text_match_candidates_pending_semantic_review",
         "matched_terms": [
           "相愛"
-        ]
+        ],
+        "match_type": "exact_text"
       },
       "palette_id": "B190",
       "palette": [
@@ -11614,7 +11966,8 @@
         "review_status": "exact_text_match_candidates_pending_semantic_review",
         "matched_terms": [
           "相交"
-        ]
+        ],
+        "match_type": "exact_text"
       },
       "palette_id": "B191",
       "palette": [
@@ -11675,7 +12028,8 @@
         "review_status": "exact_text_match_candidates_pending_semantic_review",
         "matched_terms": [
           "陪伴"
-        ]
+        ],
+        "match_type": "exact_text"
       },
       "palette_id": "B192",
       "palette": [
@@ -11736,7 +12090,8 @@
         "review_status": "exact_text_match_candidates_pending_semantic_review",
         "matched_terms": [
           "親近"
-        ]
+        ],
+        "match_type": "exact_text"
       },
       "palette_id": "B193",
       "palette": [
@@ -11794,7 +12149,8 @@
         "review_status": "exact_text_match_candidates_pending_semantic_review",
         "matched_terms": [
           "渴慕"
-        ]
+        ],
+        "match_type": "exact_text"
       },
       "palette_id": "B194",
       "palette": [
@@ -11855,7 +12211,8 @@
         "review_status": "exact_text_match_candidates_pending_semantic_review",
         "matched_terms": [
           "默想"
-        ]
+        ],
+        "match_type": "exact_text"
       },
       "palette_id": "B195",
       "palette": [
@@ -11916,7 +12273,8 @@
         "review_status": "exact_text_match_candidates_pending_semantic_review",
         "matched_terms": [
           "禱告"
-        ]
+        ],
+        "match_type": "exact_text"
       },
       "palette_id": "B196",
       "palette": [
@@ -11977,7 +12335,8 @@
         "review_status": "exact_text_match_candidates_pending_semantic_review",
         "matched_terms": [
           "敬拜"
-        ]
+        ],
+        "match_type": "exact_text"
       },
       "palette_id": "B197",
       "palette": [
@@ -12038,7 +12397,8 @@
         "review_status": "exact_text_match_candidates_pending_semantic_review",
         "matched_terms": [
           "讚美"
-        ]
+        ],
+        "match_type": "exact_text"
       },
       "palette_id": "B198",
       "palette": [
@@ -12099,7 +12459,8 @@
         "review_status": "exact_text_match_candidates_pending_semantic_review",
         "matched_terms": [
           "禁食"
-        ]
+        ],
+        "match_type": "exact_text"
       },
       "palette_id": "B199",
       "palette": [
@@ -12160,7 +12521,8 @@
         "review_status": "exact_text_match_candidates_pending_semantic_review",
         "matched_terms": [
           "認罪"
-        ]
+        ],
+        "match_type": "exact_text"
       },
       "palette_id": "B200",
       "palette": [
@@ -12221,7 +12583,8 @@
         "review_status": "exact_text_match_candidates_pending_semantic_review",
         "matched_terms": [
           "記念"
-        ]
+        ],
+        "match_type": "exact_text"
       },
       "palette_id": "B201",
       "palette": [
@@ -12282,7 +12645,8 @@
         "review_status": "exact_text_match_candidates_pending_semantic_review",
         "matched_terms": [
           "立約"
-        ]
+        ],
+        "match_type": "exact_text"
       },
       "palette_id": "B202",
       "palette": [
@@ -12343,7 +12707,8 @@
         "review_status": "exact_text_match_candidates_pending_semantic_review",
         "matched_terms": [
           "分別為聖"
-        ]
+        ],
+        "match_type": "exact_text"
       },
       "palette_id": "B203",
       "palette": [
@@ -12404,7 +12769,8 @@
         "review_status": "exact_text_match_candidates_pending_semantic_review",
         "matched_terms": [
           "潔淨"
-        ]
+        ],
+        "match_type": "exact_text"
       },
       "palette_id": "B204",
       "palette": [
@@ -12465,7 +12831,8 @@
         "review_status": "exact_text_match_candidates_pending_semantic_review",
         "matched_terms": [
           "試煉"
-        ]
+        ],
+        "match_type": "exact_text"
       },
       "palette_id": "B205",
       "palette": [
@@ -12526,7 +12893,8 @@
         "review_status": "exact_text_match_candidates_pending_semantic_review",
         "matched_terms": [
           "熬煉"
-        ]
+        ],
+        "match_type": "exact_text"
       },
       "palette_id": "B206",
       "palette": [
@@ -12585,7 +12953,8 @@
         "review_status": "related_text_match_candidates_pending_semantic_review",
         "matched_terms": [
           "造就"
-        ]
+        ],
+        "match_type": "related_phrase"
       },
       "palette_id": "B207",
       "palette": [
@@ -12642,7 +13011,8 @@
         "review_status": "exact_text_match_candidates_pending_semantic_review",
         "matched_terms": [
           "破碎"
-        ]
+        ],
+        "match_type": "exact_text"
       },
       "palette_id": "B208",
       "palette": [
@@ -12703,7 +13073,8 @@
         "review_status": "exact_text_match_candidates_pending_semantic_review",
         "matched_terms": [
           "重建"
-        ]
+        ],
+        "match_type": "exact_text"
       },
       "palette_id": "B209",
       "palette": [
@@ -12765,7 +13136,8 @@
         "matched_terms": [
           "勝過",
           "超乎"
-        ]
+        ],
+        "match_type": "related_phrase"
       },
       "palette_id": "B210",
       "palette": [
@@ -12827,7 +13199,8 @@
         "matched_terms": [
           "尋求",
           "查考"
-        ]
+        ],
+        "match_type": "related_phrase"
       },
       "palette_id": "B211",
       "palette": [
@@ -12888,7 +13261,8 @@
         "review_status": "exact_text_match_candidates_pending_semantic_review",
         "matched_terms": [
           "發現"
-        ]
+        ],
+        "match_type": "exact_text"
       },
       "palette_id": "B212",
       "palette": [
@@ -12949,7 +13323,8 @@
         "review_status": "exact_text_match_candidates_pending_semantic_review",
         "matched_terms": [
           "領受"
-        ]
+        ],
+        "match_type": "exact_text"
       },
       "palette_id": "B213",
       "palette": [
@@ -13010,7 +13385,8 @@
         "review_status": "exact_text_match_candidates_pending_semantic_review",
         "matched_terms": [
           "明白"
-        ]
+        ],
+        "match_type": "exact_text"
       },
       "palette_id": "B214",
       "palette": [
@@ -13071,7 +13447,8 @@
         "review_status": "exact_text_match_candidates_pending_semantic_review",
         "matched_terms": [
           "學習"
-        ]
+        ],
+        "match_type": "exact_text"
       },
       "palette_id": "B215",
       "palette": [
@@ -13129,7 +13506,8 @@
         "review_status": "exact_text_match_candidates_pending_semantic_review",
         "matched_terms": [
           "操練"
-        ]
+        ],
+        "match_type": "exact_text"
       },
       "palette_id": "B216",
       "palette": [
@@ -13190,7 +13568,8 @@
         "review_status": "exact_text_match_candidates_pending_semantic_review",
         "matched_terms": [
           "預備"
-        ]
+        ],
+        "match_type": "exact_text"
       },
       "palette_id": "B217",
       "palette": [
@@ -13251,7 +13630,8 @@
         "review_status": "exact_text_match_candidates_pending_semantic_review",
         "matched_terms": [
           "盡力"
-        ]
+        ],
+        "match_type": "exact_text"
       },
       "palette_id": "B218",
       "palette": [
@@ -13312,7 +13692,8 @@
         "review_status": "exact_text_match_candidates_pending_semantic_review",
         "matched_terms": [
           "歇息"
-        ]
+        ],
+        "match_type": "exact_text"
       },
       "palette_id": "B219",
       "palette": [
@@ -13370,7 +13751,8 @@
         "review_status": "exact_text_match_candidates_pending_semantic_review",
         "matched_terms": [
           "完成"
-        ]
+        ],
+        "match_type": "exact_text"
       },
       "palette_id": "B220",
       "palette": [
@@ -13432,7 +13814,8 @@
         "matched_terms": [
           "憂傷",
           "悲哀"
-        ]
+        ],
+        "match_type": "related_phrase"
       },
       "palette_id": "B221",
       "palette": [
@@ -13493,7 +13876,8 @@
         "review_status": "exact_text_match_candidates_pending_semantic_review",
         "matched_terms": [
           "眼淚"
-        ]
+        ],
+        "match_type": "exact_text"
       },
       "palette_id": "B222",
       "palette": [
@@ -13552,7 +13936,8 @@
         "review_status": "exact_text_match_candidates_pending_semantic_review",
         "matched_terms": [
           "孤獨"
-        ]
+        ],
+        "match_type": "exact_text"
       },
       "palette_id": "B223",
       "palette": [
@@ -13613,7 +13998,8 @@
         "review_status": "exact_text_match_candidates_pending_semantic_review",
         "matched_terms": [
           "恐懼"
-        ]
+        ],
+        "match_type": "exact_text"
       },
       "palette_id": "B224",
       "palette": [
@@ -13674,7 +14060,8 @@
         "review_status": "exact_text_match_candidates_pending_semantic_review",
         "matched_terms": [
           "憂慮"
-        ]
+        ],
+        "match_type": "exact_text"
       },
       "palette_id": "B225",
       "palette": [
@@ -13735,7 +14122,8 @@
         "review_status": "exact_text_match_candidates_pending_semantic_review",
         "matched_terms": [
           "疲乏"
-        ]
+        ],
+        "match_type": "exact_text"
       },
       "palette_id": "B226",
       "palette": [
@@ -13797,7 +14185,8 @@
         "matched_terms": [
           "迷惑",
           "不明白"
-        ]
+        ],
+        "match_type": "related_phrase"
       },
       "palette_id": "B227",
       "palette": [
@@ -13858,7 +14247,8 @@
         "review_status": "exact_text_match_candidates_pending_semantic_review",
         "matched_terms": [
           "失落"
-        ]
+        ],
+        "match_type": "exact_text"
       },
       "palette_id": "B228",
       "palette": [
@@ -13919,7 +14309,8 @@
         "review_status": "exact_text_match_candidates_pending_semantic_review",
         "matched_terms": [
           "思念"
-        ]
+        ],
+        "match_type": "exact_text"
       },
       "palette_id": "B229",
       "palette": [
@@ -13980,7 +14371,8 @@
         "review_status": "exact_text_match_candidates_pending_semantic_review",
         "matched_terms": [
           "懊悔"
-        ]
+        ],
+        "match_type": "exact_text"
       },
       "palette_id": "B230",
       "palette": [
@@ -14041,7 +14433,8 @@
         "review_status": "exact_text_match_candidates_pending_semantic_review",
         "matched_terms": [
           "羞愧"
-        ]
+        ],
+        "match_type": "exact_text"
       },
       "palette_id": "B231",
       "palette": [
@@ -14103,7 +14496,8 @@
         "matched_terms": [
           "震動",
           "驚奇"
-        ]
+        ],
+        "match_type": "related_phrase"
       },
       "palette_id": "B232",
       "palette": [
@@ -14164,7 +14558,8 @@
         "review_status": "exact_text_match_candidates_pending_semantic_review",
         "matched_terms": [
           "驚奇"
-        ]
+        ],
+        "match_type": "exact_text"
       },
       "palette_id": "B233",
       "palette": [
@@ -14227,7 +14622,8 @@
           "歡喜",
           "慶賀",
           "快樂"
-        ]
+        ],
+        "match_type": "related_phrase"
       },
       "palette_id": "B234",
       "palette": [
@@ -14289,7 +14685,8 @@
         "matched_terms": [
           "跳躍",
           "踴躍"
-        ]
+        ],
+        "match_type": "related_phrase"
       },
       "palette_id": "B235",
       "palette": [
@@ -14350,7 +14747,8 @@
         "review_status": "exact_text_match_candidates_pending_semantic_review",
         "matched_terms": [
           "甘甜"
-        ]
+        ],
+        "match_type": "exact_text"
       },
       "palette_id": "B236",
       "palette": [
@@ -14412,7 +14810,8 @@
         "matched_terms": [
           "苦毒",
           "苦膽"
-        ]
+        ],
+        "match_type": "related_phrase"
       },
       "palette_id": "B237",
       "palette": [
@@ -14474,7 +14873,8 @@
         "matched_terms": [
           "靜默",
           "不言"
-        ]
+        ],
+        "match_type": "related_phrase"
       },
       "palette_id": "B238",
       "palette": [
@@ -14536,7 +14936,8 @@
         "matched_terms": [
           "安靜",
           "平安"
-        ]
+        ],
+        "match_type": "related_phrase"
       },
       "palette_id": "B239",
       "palette": [
@@ -14598,7 +14999,8 @@
         "matched_terms": [
           "渴慕",
           "切慕"
-        ]
+        ],
+        "match_type": "related_phrase"
       },
       "palette_id": "B240",
       "palette": [
@@ -14657,7 +15059,8 @@
         "review_status": "exact_text_match_candidates_pending_semantic_review",
         "matched_terms": [
           "飢渴"
-        ]
+        ],
+        "match_type": "exact_text"
       },
       "palette_id": "B241",
       "palette": [
@@ -14718,7 +15121,8 @@
         "review_status": "exact_text_match_candidates_pending_semantic_review",
         "matched_terms": [
           "感動"
-        ]
+        ],
+        "match_type": "exact_text"
       },
       "palette_id": "B242",
       "palette": [
@@ -14775,7 +15179,8 @@
         "review_status": "exact_text_match_candidates_pending_semantic_review",
         "matched_terms": [
           "激勵"
-        ]
+        ],
+        "match_type": "exact_text"
       },
       "palette_id": "B243",
       "palette": [
@@ -14837,7 +15242,8 @@
         "matched_terms": [
           "剛強",
           "奮勇"
-        ]
+        ],
+        "match_type": "related_phrase"
       },
       "palette_id": "B244",
       "palette": [
@@ -14898,7 +15304,8 @@
         "review_status": "exact_text_match_candidates_pending_semantic_review",
         "matched_terms": [
           "甦醒"
-        ]
+        ],
+        "match_type": "exact_text"
       },
       "palette_id": "B245",
       "palette": [
@@ -14960,7 +15367,8 @@
         "matched_terms": [
           "轉回",
           "回轉"
-        ]
+        ],
+        "match_type": "related_phrase"
       },
       "palette_id": "B246",
       "palette": [
@@ -15022,7 +15430,8 @@
         "matched_terms": [
           "相會",
           "聚集"
-        ]
+        ],
+        "match_type": "related_phrase"
       },
       "palette_id": "B247",
       "palette": [
@@ -15083,7 +15492,8 @@
         "review_status": "exact_text_match_candidates_pending_semantic_review",
         "matched_terms": [
           "離別"
-        ]
+        ],
+        "match_type": "exact_text"
       },
       "palette_id": "B248",
       "palette": [
@@ -15144,7 +15554,8 @@
         "review_status": "exact_text_match_candidates_pending_semantic_review",
         "matched_terms": [
           "流離"
-        ]
+        ],
+        "match_type": "exact_text"
       },
       "palette_id": "B249",
       "palette": [
@@ -15206,7 +15617,8 @@
         "matched_terms": [
           "寄居",
           "流離"
-        ]
+        ],
+        "match_type": "related_phrase"
       },
       "palette_id": "B250",
       "palette": [
@@ -15267,7 +15679,8 @@
         "review_status": "exact_text_match_candidates_pending_semantic_review",
         "matched_terms": [
           "寄居"
-        ]
+        ],
+        "match_type": "exact_text"
       },
       "palette_id": "B251",
       "palette": [
@@ -15328,7 +15741,8 @@
         "review_status": "exact_text_match_candidates_pending_semantic_review",
         "matched_terms": [
           "患難"
-        ]
+        ],
+        "match_type": "exact_text"
       },
       "palette_id": "B252",
       "palette": [
@@ -15389,7 +15803,8 @@
         "review_status": "exact_text_match_candidates_pending_semantic_review",
         "matched_terms": [
           "重擔"
-        ]
+        ],
+        "match_type": "exact_text"
       },
       "palette_id": "B253",
       "palette": [
@@ -15450,7 +15865,8 @@
         "review_status": "exact_text_match_candidates_pending_semantic_review",
         "matched_terms": [
           "捆綁"
-        ]
+        ],
+        "match_type": "exact_text"
       },
       "palette_id": "B254",
       "palette": [
@@ -15511,7 +15927,8 @@
         "review_status": "exact_text_match_candidates_pending_semantic_review",
         "matched_terms": [
           "呼求"
-        ]
+        ],
+        "match_type": "exact_text"
       },
       "palette_id": "B255",
       "palette": [
@@ -15570,7 +15987,8 @@
         "review_status": "related_text_match_candidates_pending_semantic_review",
         "matched_terms": [
           "歎息"
-        ]
+        ],
+        "match_type": "related_phrase"
       },
       "palette_id": "B256",
       "palette": [
@@ -15632,7 +16050,8 @@
         "matched_terms": [
           "忿怒",
           "發怒"
-        ]
+        ],
+        "match_type": "related_phrase"
       },
       "palette_id": "B257",
       "palette": [
@@ -15693,7 +16112,8 @@
         "review_status": "exact_text_match_candidates_pending_semantic_review",
         "matched_terms": [
           "嫉妒"
-        ]
+        ],
+        "match_type": "exact_text"
       },
       "palette_id": "B258",
       "palette": [
@@ -15755,7 +16175,8 @@
         "matched_terms": [
           "爭戰",
           "爭鬥"
-        ]
+        ],
+        "match_type": "related_phrase"
       },
       "palette_id": "B259",
       "palette": [
@@ -15817,7 +16238,8 @@
         "matched_terms": [
           "盼望",
           "等候"
-        ]
+        ],
+        "match_type": "related_phrase"
       },
       "palette_id": "B260",
       "palette": [
@@ -15878,7 +16300,8 @@
         "review_status": "exact_text_match_candidates_pending_semantic_review",
         "matched_terms": [
           "黎明"
-        ]
+        ],
+        "match_type": "exact_text"
       },
       "palette_id": "B261",
       "palette": [
@@ -15939,7 +16362,8 @@
         "review_status": "exact_text_match_candidates_pending_semantic_review",
         "matched_terms": [
           "黃昏"
-        ]
+        ],
+        "match_type": "exact_text"
       },
       "palette_id": "B262",
       "palette": [
@@ -16000,7 +16424,8 @@
         "review_status": "exact_text_match_candidates_pending_semantic_review",
         "matched_terms": [
           "日光"
-        ]
+        ],
+        "match_type": "exact_text"
       },
       "palette_id": "B263",
       "palette": [
@@ -16061,7 +16486,8 @@
         "review_status": "exact_text_match_candidates_pending_semantic_review",
         "matched_terms": [
           "月亮"
-        ]
+        ],
+        "match_type": "exact_text"
       },
       "palette_id": "B264",
       "palette": [
@@ -16122,7 +16548,8 @@
         "review_status": "exact_text_match_candidates_pending_semantic_review",
         "matched_terms": [
           "星辰"
-        ]
+        ],
+        "match_type": "exact_text"
       },
       "palette_id": "B265",
       "palette": [
@@ -16181,7 +16608,8 @@
         "review_status": "related_text_match_candidates_pending_semantic_review",
         "matched_terms": [
           "虹"
-        ]
+        ],
+        "match_type": "related_phrase"
       },
       "palette_id": "B266",
       "palette": [
@@ -16242,7 +16670,8 @@
         "review_status": "exact_text_match_candidates_pending_semantic_review",
         "matched_terms": [
           "雲彩"
-        ]
+        ],
+        "match_type": "exact_text"
       },
       "palette_id": "B267",
       "palette": [
@@ -16303,7 +16732,8 @@
         "matched_terms": [
           "風吹",
           "清風"
-        ]
+        ],
+        "match_type": "related_phrase"
       },
       "palette_id": "B268",
       "palette": [
@@ -16364,7 +16794,8 @@
         "review_status": "exact_text_match_candidates_pending_semantic_review",
         "matched_terms": [
           "暴風"
-        ]
+        ],
+        "match_type": "exact_text"
       },
       "palette_id": "B269",
       "palette": [
@@ -16426,7 +16857,8 @@
         "matched_terms": [
           "雷聲",
           "雷轟"
-        ]
+        ],
+        "match_type": "related_phrase"
       },
       "palette_id": "B270",
       "palette": [
@@ -16487,7 +16919,8 @@
         "review_status": "exact_text_match_candidates_pending_semantic_review",
         "matched_terms": [
           "閃電"
-        ]
+        ],
+        "match_type": "exact_text"
       },
       "palette_id": "B271",
       "palette": [
@@ -16547,7 +16980,8 @@
         "review_status": "exact_text_match_candidates_pending_semantic_review",
         "matched_terms": [
           "雨水"
-        ]
+        ],
+        "match_type": "exact_text"
       },
       "palette_id": "B272",
       "palette": [
@@ -16606,7 +17040,8 @@
         "review_status": "related_text_match_candidates_pending_semantic_review",
         "matched_terms": [
           "雪"
-        ]
+        ],
+        "match_type": "related_phrase"
       },
       "palette_id": "B273",
       "palette": [
@@ -16668,7 +17103,8 @@
         "matched_terms": [
           "霜",
           "寒霜"
-        ]
+        ],
+        "match_type": "related_phrase"
       },
       "palette_id": "B274",
       "palette": [
@@ -16729,7 +17165,8 @@
         "review_status": "exact_text_match_candidates_pending_semantic_review",
         "matched_terms": [
           "火焰"
-        ]
+        ],
+        "match_type": "exact_text"
       },
       "palette_id": "B275",
       "palette": [
@@ -16786,7 +17223,8 @@
         "review_status": "exact_text_match_candidates_pending_semantic_review",
         "matched_terms": [
           "煙霧"
-        ]
+        ],
+        "match_type": "exact_text"
       },
       "palette_id": "B276",
       "palette": [
@@ -16847,7 +17285,8 @@
         "review_status": "exact_text_match_candidates_pending_semantic_review",
         "matched_terms": [
           "塵土"
-        ]
+        ],
+        "match_type": "exact_text"
       },
       "palette_id": "B277",
       "palette": [
@@ -16908,7 +17347,8 @@
         "review_status": "exact_text_match_candidates_pending_semantic_review",
         "matched_terms": [
           "磐石"
-        ]
+        ],
+        "match_type": "exact_text"
       },
       "palette_id": "B278",
       "palette": [
@@ -16966,7 +17406,8 @@
         "review_status": "exact_text_match_candidates_pending_semantic_review",
         "matched_terms": [
           "山峰"
-        ]
+        ],
+        "match_type": "exact_text"
       },
       "palette_id": "B279",
       "palette": [
@@ -17027,7 +17468,8 @@
         "review_status": "exact_text_match_candidates_pending_semantic_review",
         "matched_terms": [
           "山谷"
-        ]
+        ],
+        "match_type": "exact_text"
       },
       "palette_id": "B280",
       "palette": [
@@ -17088,7 +17530,8 @@
         "review_status": "exact_text_match_candidates_pending_semantic_review",
         "matched_terms": [
           "平原"
-        ]
+        ],
+        "match_type": "exact_text"
       },
       "palette_id": "B281",
       "palette": [
@@ -17149,7 +17592,8 @@
         "review_status": "exact_text_match_candidates_pending_semantic_review",
         "matched_terms": [
           "曠野"
-        ]
+        ],
+        "match_type": "exact_text"
       },
       "palette_id": "B282",
       "palette": [
@@ -17210,7 +17654,8 @@
         "review_status": "exact_text_match_candidates_pending_semantic_review",
         "matched_terms": [
           "沙漠"
-        ]
+        ],
+        "match_type": "exact_text"
       },
       "palette_id": "B283",
       "palette": [
@@ -17267,7 +17712,8 @@
         "review_status": "exact_text_match_candidates_pending_semantic_review",
         "matched_terms": [
           "海洋"
-        ]
+        ],
+        "match_type": "exact_text"
       },
       "palette_id": "B284",
       "palette": [
@@ -17324,7 +17770,8 @@
         "review_status": "exact_text_match_candidates_pending_semantic_review",
         "matched_terms": [
           "河流"
-        ]
+        ],
+        "match_type": "exact_text"
       },
       "palette_id": "B285",
       "palette": [
@@ -17385,7 +17832,8 @@
         "review_status": "exact_text_match_candidates_pending_semantic_review",
         "matched_terms": [
           "泉源"
-        ]
+        ],
+        "match_type": "exact_text"
       },
       "palette_id": "B286",
       "palette": [
@@ -17446,7 +17894,8 @@
         "review_status": "exact_text_match_candidates_pending_semantic_review",
         "matched_terms": [
           "深淵"
-        ]
+        ],
+        "match_type": "exact_text"
       },
       "palette_id": "B287",
       "palette": [
@@ -17507,7 +17956,8 @@
         "review_status": "exact_text_match_candidates_pending_semantic_review",
         "matched_terms": [
           "青草"
-        ]
+        ],
+        "match_type": "exact_text"
       },
       "palette_id": "B288",
       "palette": [
@@ -17568,7 +18018,8 @@
         "review_status": "exact_text_match_candidates_pending_semantic_review",
         "matched_terms": [
           "百合"
-        ]
+        ],
+        "match_type": "exact_text"
       },
       "palette_id": "B289",
       "palette": [
@@ -17629,7 +18080,8 @@
         "review_status": "exact_text_match_candidates_pending_semantic_review",
         "matched_terms": [
           "香柏"
-        ]
+        ],
+        "match_type": "exact_text"
       },
       "palette_id": "B290",
       "palette": [
@@ -17690,7 +18142,8 @@
         "review_status": "exact_text_match_candidates_pending_semantic_review",
         "matched_terms": [
           "橄欖"
-        ]
+        ],
+        "match_type": "exact_text"
       },
       "palette_id": "B291",
       "palette": [
@@ -17751,7 +18204,8 @@
         "review_status": "exact_text_match_candidates_pending_semantic_review",
         "matched_terms": [
           "葡萄"
-        ]
+        ],
+        "match_type": "exact_text"
       },
       "palette_id": "B292",
       "palette": [
@@ -17812,7 +18266,8 @@
         "review_status": "exact_text_match_candidates_pending_semantic_review",
         "matched_terms": [
           "無花果"
-        ]
+        ],
+        "match_type": "exact_text"
       },
       "palette_id": "B293",
       "palette": [
@@ -17873,7 +18328,8 @@
         "review_status": "exact_text_match_candidates_pending_semantic_review",
         "matched_terms": [
           "石榴"
-        ]
+        ],
+        "match_type": "exact_text"
       },
       "palette_id": "B294",
       "palette": [
@@ -17934,7 +18390,8 @@
         "review_status": "exact_text_match_candidates_pending_semantic_review",
         "matched_terms": [
           "麥穗"
-        ]
+        ],
+        "match_type": "exact_text"
       },
       "palette_id": "B295",
       "palette": [
@@ -17995,7 +18452,8 @@
         "review_status": "exact_text_match_candidates_pending_semantic_review",
         "matched_terms": [
           "芥菜種"
-        ]
+        ],
+        "match_type": "exact_text"
       },
       "palette_id": "B296",
       "palette": [
@@ -18056,7 +18514,8 @@
         "review_status": "exact_text_match_candidates_pending_semantic_review",
         "matched_terms": [
           "荊棘"
-        ]
+        ],
+        "match_type": "exact_text"
       },
       "palette_id": "B297",
       "palette": [
@@ -18118,7 +18577,8 @@
         "matched_terms": [
           "棕樹",
           "棕枝"
-        ]
+        ],
+        "match_type": "related_phrase"
       },
       "palette_id": "B298",
       "palette": [
@@ -18179,7 +18639,8 @@
         "review_status": "exact_text_match_candidates_pending_semantic_review",
         "matched_terms": [
           "乳香"
-        ]
+        ],
+        "match_type": "exact_text"
       },
       "palette_id": "B299",
       "palette": [
@@ -18240,7 +18701,8 @@
         "review_status": "exact_text_match_candidates_pending_semantic_review",
         "matched_terms": [
           "沒藥"
-        ]
+        ],
+        "match_type": "exact_text"
       },
       "palette_id": "B300",
       "palette": [
@@ -18301,7 +18763,8 @@
         "review_status": "exact_text_match_candidates_pending_semantic_review",
         "matched_terms": [
           "蜂蜜"
-        ]
+        ],
+        "match_type": "exact_text"
       },
       "palette_id": "B301",
       "palette": [
@@ -18358,7 +18821,8 @@
         "review_status": "exact_text_match_candidates_pending_semantic_review",
         "matched_terms": [
           "牛奶"
-        ]
+        ],
+        "match_type": "exact_text"
       },
       "palette_id": "B302",
       "palette": [
@@ -18419,7 +18883,8 @@
         "review_status": "exact_text_match_candidates_pending_semantic_review",
         "matched_terms": [
           "鴿子"
-        ]
+        ],
+        "match_type": "exact_text"
       },
       "palette_id": "B303",
       "palette": [
@@ -18481,7 +18946,8 @@
         "matched_terms": [
           "鷹",
           "大鷹"
-        ]
+        ],
+        "match_type": "related_phrase"
       },
       "palette_id": "B304",
       "palette": [
@@ -18542,7 +19008,8 @@
         "review_status": "exact_text_match_candidates_pending_semantic_review",
         "matched_terms": [
           "獅子"
-        ]
+        ],
+        "match_type": "exact_text"
       },
       "palette_id": "B305",
       "palette": [
@@ -18603,7 +19070,8 @@
         "review_status": "exact_text_match_candidates_pending_semantic_review",
         "matched_terms": [
           "羔羊"
-        ]
+        ],
+        "match_type": "exact_text"
       },
       "palette_id": "B306",
       "palette": [
@@ -18664,7 +19132,8 @@
         "review_status": "exact_text_match_candidates_pending_semantic_review",
         "matched_terms": [
           "麻雀"
-        ]
+        ],
+        "match_type": "exact_text"
       },
       "palette_id": "B307",
       "palette": [
@@ -18725,7 +19194,8 @@
         "review_status": "exact_text_match_candidates_pending_semantic_review",
         "matched_terms": [
           "鹿"
-        ]
+        ],
+        "match_type": "exact_text"
       },
       "palette_id": "B308",
       "palette": [
@@ -18786,7 +19256,8 @@
         "review_status": "exact_text_match_candidates_pending_semantic_review",
         "matched_terms": [
           "烏鴉"
-        ]
+        ],
+        "match_type": "exact_text"
       },
       "palette_id": "B309",
       "palette": [
@@ -18847,7 +19318,8 @@
         "review_status": "exact_text_match_candidates_pending_semantic_review",
         "matched_terms": [
           "珍珠"
-        ]
+        ],
+        "match_type": "exact_text"
       },
       "palette_id": "B310",
       "palette": [
@@ -18908,7 +19380,8 @@
         "review_status": "exact_text_match_candidates_pending_semantic_review",
         "matched_terms": [
           "黃金"
-        ]
+        ],
+        "match_type": "exact_text"
       },
       "palette_id": "B311",
       "palette": [
@@ -18967,7 +19440,8 @@
         "review_status": "exact_text_match_candidates_pending_semantic_review",
         "matched_terms": [
           "白銀"
-        ]
+        ],
+        "match_type": "exact_text"
       },
       "palette_id": "B312",
       "palette": [
@@ -19028,7 +19502,8 @@
         "review_status": "exact_text_match_candidates_pending_semantic_review",
         "matched_terms": [
           "碧玉"
-        ]
+        ],
+        "match_type": "exact_text"
       },
       "palette_id": "B313",
       "palette": [
@@ -19089,7 +19564,8 @@
         "review_status": "exact_text_match_candidates_pending_semantic_review",
         "matched_terms": [
           "藍寶石"
-        ]
+        ],
+        "match_type": "exact_text"
       },
       "palette_id": "B314",
       "palette": [
@@ -19150,7 +19626,8 @@
         "review_status": "exact_text_match_candidates_pending_semantic_review",
         "matched_terms": [
           "紅寶石"
-        ]
+        ],
+        "match_type": "exact_text"
       },
       "palette_id": "B315",
       "palette": [
@@ -19211,7 +19688,8 @@
         "review_status": "exact_text_match_candidates_pending_semantic_review",
         "matched_terms": [
           "細麻"
-        ]
+        ],
+        "match_type": "exact_text"
       },
       "palette_id": "B316",
       "palette": [
@@ -19273,7 +19751,8 @@
         "matched_terms": [
           "泥土",
           "瓦器"
-        ]
+        ],
+        "match_type": "related_phrase"
       },
       "palette_id": "B317",
       "palette": [
@@ -19334,7 +19813,8 @@
         "review_status": "exact_text_match_candidates_pending_semantic_review",
         "matched_terms": [
           "香膏"
-        ]
+        ],
+        "match_type": "exact_text"
       },
       "palette_id": "B318",
       "palette": [
@@ -19395,7 +19875,8 @@
         "review_status": "exact_text_match_candidates_pending_semantic_review",
         "matched_terms": [
           "鹽"
-        ]
+        ],
+        "match_type": "exact_text"
       },
       "palette_id": "B319",
       "palette": [
@@ -19456,7 +19937,8 @@
         "review_status": "exact_text_match_candidates_pending_semantic_review",
         "matched_terms": [
           "餅"
-        ]
+        ],
+        "match_type": "exact_text"
       },
       "palette_id": "B320",
       "palette": [
@@ -19518,7 +20000,8 @@
         "matched_terms": [
           "愛惜",
           "看重"
-        ]
+        ],
+        "match_type": "related_phrase"
       },
       "palette_id": "B321",
       "palette": [
@@ -19578,7 +20061,8 @@
         "review_status": "exact_text_match_candidates_pending_semantic_review",
         "matched_terms": [
           "接納"
-        ]
+        ],
+        "match_type": "exact_text"
       },
       "palette_id": "B322",
       "palette": [
@@ -19640,7 +20124,8 @@
         "matched_terms": [
           "側耳",
           "聽從"
-        ]
+        ],
+        "match_type": "related_phrase"
       },
       "palette_id": "B323",
       "palette": [
@@ -19702,7 +20187,8 @@
         "matched_terms": [
           "明白",
           "通達"
-        ]
+        ],
+        "match_type": "related_phrase"
       },
       "palette_id": "B324",
       "palette": [
@@ -19763,7 +20249,8 @@
         "review_status": "exact_text_match_candidates_pending_semantic_review",
         "matched_terms": [
           "尊重"
-        ]
+        ],
+        "match_type": "exact_text"
       },
       "palette_id": "B325",
       "palette": [
@@ -19825,7 +20312,8 @@
         "matched_terms": [
           "朋友",
           "彼此相愛"
-        ]
+        ],
+        "match_type": "related_phrase"
       },
       "palette_id": "B326",
       "palette": [
@@ -19887,7 +20375,8 @@
         "matched_terms": [
           "幫助",
           "互相"
-        ]
+        ],
+        "match_type": "related_phrase"
       },
       "palette_id": "B327",
       "palette": [
@@ -19944,7 +20433,8 @@
         "review_status": "exact_text_match_candidates_pending_semantic_review",
         "matched_terms": [
           "承擔"
-        ]
+        ],
+        "match_type": "exact_text"
       },
       "palette_id": "B328",
       "palette": [
@@ -20006,7 +20496,8 @@
         "matched_terms": [
           "修理",
           "修補"
-        ]
+        ],
+        "match_type": "related_phrase"
       },
       "palette_id": "B329",
       "palette": [
@@ -20068,7 +20559,8 @@
         "matched_terms": [
           "接納",
           "歸回"
-        ]
+        ],
+        "match_type": "related_phrase"
       },
       "palette_id": "B330",
       "palette": [
@@ -20130,7 +20622,8 @@
         "matched_terms": [
           "信靠",
           "倚靠"
-        ]
+        ],
+        "match_type": "related_phrase"
       },
       "palette_id": "B331",
       "palette": [
@@ -20192,7 +20685,8 @@
         "matched_terms": [
           "隱密",
           "暗中"
-        ]
+        ],
+        "match_type": "related_phrase"
       },
       "palette_id": "B332",
       "palette": [
@@ -20254,7 +20748,8 @@
         "matched_terms": [
           "勸戒",
           "訓誨"
-        ]
+        ],
+        "match_type": "related_phrase"
       },
       "palette_id": "B333",
       "palette": [
@@ -20315,7 +20810,8 @@
         "review_status": "exact_text_match_candidates_pending_semantic_review",
         "matched_terms": [
           "應允"
-        ]
+        ],
+        "match_type": "exact_text"
       },
       "palette_id": "B334",
       "palette": [
@@ -20377,7 +20873,8 @@
         "matched_terms": [
           "境界",
           "邊界"
-        ]
+        ],
+        "match_type": "related_phrase"
       },
       "palette_id": "B335",
       "palette": [
@@ -20438,7 +20935,8 @@
         "review_status": "exact_text_match_candidates_pending_semantic_review",
         "matched_terms": [
           "次序"
-        ]
+        ],
+        "match_type": "exact_text"
       },
       "palette_id": "B336",
       "palette": [
@@ -20500,7 +20998,8 @@
         "matched_terms": [
           "時候",
           "日期"
-        ]
+        ],
+        "match_type": "related_phrase"
       },
       "palette_id": "B337",
       "palette": [
@@ -20560,7 +21059,8 @@
         "review_status": "exact_text_match_candidates_pending_semantic_review",
         "matched_terms": [
           "衡量"
-        ]
+        ],
+        "match_type": "exact_text"
       },
       "palette_id": "B338",
       "palette": [
@@ -20622,7 +21122,8 @@
         "matched_terms": [
           "選擇",
           "撇下"
-        ]
+        ],
+        "match_type": "related_phrase"
       },
       "palette_id": "B339",
       "palette": [
@@ -20684,7 +21185,8 @@
         "matched_terms": [
           "節制",
           "有節"
-        ]
+        ],
+        "match_type": "related_phrase"
       },
       "palette_id": "B340",
       "palette": [
@@ -20746,7 +21248,8 @@
         "matched_terms": [
           "專心",
           "定睛"
-        ]
+        ],
+        "match_type": "related_phrase"
       },
       "palette_id": "B341",
       "palette": [
@@ -20808,7 +21311,8 @@
         "matched_terms": [
           "默想",
           "思想"
-        ]
+        ],
+        "match_type": "related_phrase"
       },
       "palette_id": "B342",
       "palette": [
@@ -20866,7 +21370,8 @@
         "review_status": "exact_text_match_candidates_pending_semantic_review",
         "matched_terms": [
           "求知"
-        ]
+        ],
+        "match_type": "exact_text"
       },
       "palette_id": "B343",
       "palette": [
@@ -20928,7 +21433,8 @@
         "matched_terms": [
           "手藝",
           "巧工"
-        ]
+        ],
+        "match_type": "related_phrase"
       },
       "palette_id": "B344",
       "palette": [
@@ -20990,7 +21496,8 @@
         "matched_terms": [
           "巧工",
           "智慧"
-        ]
+        ],
+        "match_type": "related_phrase"
       },
       "palette_id": "B345",
       "palette": [
@@ -21052,7 +21559,8 @@
         "matched_terms": [
           "謀算",
           "籌算"
-        ]
+        ],
+        "match_type": "related_phrase"
       },
       "palette_id": "B346",
       "palette": [
@@ -21113,7 +21621,8 @@
         "review_status": "exact_text_match_candidates_pending_semantic_review",
         "matched_terms": [
           "合宜"
-        ]
+        ],
+        "match_type": "exact_text"
       },
       "palette_id": "B347",
       "palette": [
@@ -21175,7 +21684,8 @@
         "matched_terms": [
           "佳美",
           "秀美"
-        ]
+        ],
+        "match_type": "related_phrase"
       },
       "palette_id": "B348",
       "palette": [
@@ -21234,7 +21744,8 @@
         "matched_terms": [
           "甜美",
           "琴聲"
-        ]
+        ],
+        "match_type": "related_phrase"
       },
       "palette_id": "B349",
       "palette": [
@@ -21296,7 +21807,8 @@
         "matched_terms": [
           "香氣",
           "香料"
-        ]
+        ],
+        "match_type": "related_phrase"
       },
       "palette_id": "B350",
       "palette": [
@@ -21358,7 +21870,8 @@
         "matched_terms": [
           "牧養",
           "養育"
-        ]
+        ],
+        "match_type": "related_phrase"
       },
       "palette_id": "B351",
       "palette": [
@@ -21420,7 +21933,8 @@
         "matched_terms": [
           "氣息",
           "生命"
-        ]
+        ],
+        "match_type": "related_phrase"
       },
       "palette_id": "B352",
       "palette": [
@@ -21482,7 +21996,8 @@
         "matched_terms": [
           "時令",
           "節期"
-        ]
+        ],
+        "match_type": "related_phrase"
       },
       "palette_id": "B353",
       "palette": [
@@ -21544,7 +22059,8 @@
         "matched_terms": [
           "居所",
           "安居"
-        ]
+        ],
+        "match_type": "related_phrase"
       },
       "palette_id": "B354",
       "palette": [
@@ -21603,7 +22119,8 @@
         "review_status": "related_text_match_candidates_pending_semantic_review",
         "matched_terms": [
           "道路"
-        ]
+        ],
+        "match_type": "related_phrase"
       },
       "palette_id": "B355",
       "palette": [
@@ -21665,7 +22182,8 @@
         "matched_terms": [
           "腳步",
           "路徑"
-        ]
+        ],
+        "match_type": "related_phrase"
       },
       "palette_id": "B356",
       "palette": [
@@ -21726,7 +22244,8 @@
         "review_status": "exact_text_match_candidates_pending_semantic_review",
         "matched_terms": [
           "遠方"
-        ]
+        ],
+        "match_type": "exact_text"
       },
       "palette_id": "B357",
       "palette": [
@@ -21788,7 +22307,8 @@
         "matched_terms": [
           "地極",
           "日出"
-        ]
+        ],
+        "match_type": "related_phrase"
       },
       "palette_id": "B358",
       "palette": [
@@ -21850,7 +22370,8 @@
         "matched_terms": [
           "深處",
           "深淵"
-        ]
+        ],
+        "match_type": "related_phrase"
       },
       "palette_id": "B359",
       "palette": [
@@ -21908,7 +22429,8 @@
         "review_status": "exact_text_match_candidates_pending_semantic_review",
         "matched_terms": [
           "寬廣"
-        ]
+        ],
+        "match_type": "exact_text"
       },
       "palette_id": "B360",
       "palette": [
@@ -21970,7 +22492,8 @@
         "matched_terms": [
           "新造",
           "更新"
-        ]
+        ],
+        "match_type": "related_phrase"
       },
       "palette_id": "B361",
       "palette": [
@@ -22032,7 +22555,8 @@
         "matched_terms": [
           "輕省",
           "安息"
-        ]
+        ],
+        "match_type": "related_phrase"
       },
       "palette_id": "B362",
       "palette": [
@@ -22089,7 +22613,8 @@
         "review_status": "exact_text_match_candidates_pending_semantic_review",
         "matched_terms": [
           "溫暖"
-        ]
+        ],
+        "match_type": "exact_text"
       },
       "palette_id": "B363",
       "palette": [
@@ -22151,7 +22676,8 @@
         "matched_terms": [
           "豐盛",
           "滿足"
-        ]
+        ],
+        "match_type": "related_phrase"
       },
       "palette_id": "B364",
       "palette": [
@@ -22212,7 +22738,8 @@
         "matched_terms": [
           "奇妙",
           "未曾想到"
-        ]
+        ],
+        "match_type": "related_phrase"
       },
       "palette_id": "B365",
       "palette": [
@@ -22273,7 +22800,8 @@
         "matched_terms": [
           "起初的愛",
           "起初"
-        ]
+        ],
+        "match_type": "related_phrase"
       },
       "palette_id": "B366",
       "palette": [
