@@ -4,6 +4,7 @@ const positive=(value,fallback=1)=>Number.isFinite(Number(value))&&Number(value)
 
 function normalizeSource(source) {
   const colors=source.colors.map(c=>({
+    ...c,
     hex:String(c.hex).startsWith("#")?String(c.hex).toLowerCase():`#${String(c.hex).toLowerCase()}`,
     lab:hexToOklab(c.hex),
     share:Math.max(0,Number(c.share??1)),
@@ -42,10 +43,20 @@ export function fuseSources(theme,sources,{mergeDistance=0.085}={}) {
     } else clusters.push({lab:[...p.lab],weight:p.weight,evidence:[{source:p.sourceId,hex:p.hex,share:p.share,confidence:p.confidence}]});
   }
   const total=clusters.reduce((n,c)=>n+c.weight,0)||1;
-  const palette=sortPaletteByHue(clusters.map(c=>({
+  let palette=sortPaletteByHue(clusters.map(c=>({
     hex:oklabToHex(c.lab),lab:c.lab,share:c.weight/total,evidence:c.evidence,
     origin:c.evidence.length>1?"fused":"source",derived:c.evidence.length>1,derivedFrom:c.evidence.length>1?c.evidence.map(e=>e.hex):[],shareBasis:"source-fusion"
   })));
+  if(usable.length===1){
+    const source=usable[0];
+    palette=normalizeSource(source).map(color=>({
+      ...color,
+      evidence:[{source:source.id,hex:color.hex,share:color.share,confidence:color.confidence}],
+      origin:color.origin??"source",
+      derived:false,
+      shareBasis:"source-palette"
+    }));
+  }
   return {schema:"t001.spec.palette/v0.1",toolCode:"T001",toolName:"SPEC",version:"0.1",theme,palette,
     sources:usable.map(s=>({id:s.id,label:s.label,colors:s.colors.length,nativeCount:s.nativeCount??{mode:"variable"}}))};
 }
