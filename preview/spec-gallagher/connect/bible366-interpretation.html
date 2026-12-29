@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SPEC / BIBLE 366｜色票詮釋審核</title>
+<style>
+:root{color-scheme:light;--ink:#202124;--muted:#687078;--line:#d7dadd;--blue:#415a70;--paper:#f7f7f5}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:14px/1.55 Arial,"Noto Sans TC",sans-serif}
+header{height:48px;border-bottom:1px solid #c9ccce;display:flex;align-items:center;padding:0 24px;font-size:14px}
+main{max-width:1160px;margin:36px auto;padding:0 24px}h1{font-size:24px;font-weight:500;letter-spacing:.01em;margin:0 0 7px}p{margin:0;color:var(--muted)}
+.controls{display:flex;gap:10px;margin:22px 0 14px;align-items:center;flex-wrap:wrap}input,select{height:40px;border:1px solid #c8cccf;border-radius:7px;background:#fff;padding:0 12px;font:inherit;color:inherit}input{width:min(380px,100%)}.count{color:var(--muted);font-size:13px}.notice{padding:12px 14px;border-left:2px solid #687b88;background:#eef0ef;color:#4e565c;margin:16px 0 24px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:16px}.card{background:#fff;border:1px solid var(--line);border-radius:10px;overflow:hidden}.cardhead{padding:15px 16px 12px;display:flex;justify-content:space-between;gap:12px}.id{color:var(--muted);font-size:12px}.word{font-size:18px}.en{font-size:13px;color:var(--muted)}.ref{font-size:12px;color:var(--muted);text-align:right}.strip{height:86px;display:flex}.swatch{min-width:0;position:relative}.swatch small{position:absolute;left:7px;bottom:5px;color:#fff;text-shadow:0 1px 3px #000;font-size:11px;opacity:.94}.swatch.light small{color:#202124;text-shadow:0 1px 2px #fff}.details{padding:14px 16px 16px}.chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}.chip{border:1px solid #e0e1e1;border-radius:20px;padding:3px 8px;color:#596168;font-size:11px}.detail{margin-top:10px}.label{font-size:11px;letter-spacing:.04em;color:#71797e;margin-bottom:2px}.detail p{color:#30363a}.ratio{font-size:12px;color:#596168;margin-top:8px}.empty{padding:36px;color:var(--muted);text-align:center}
+footer{border-top:1px solid var(--line);margin-top:30px;padding:16px 0 26px;color:var(--muted);font-size:12px}
+@media(max-width:560px){header{padding:0 16px}main{margin:24px auto;padding:0 14px}.grid{grid-template-columns:1fr}}
+</style>
+<header>SPEC　/　BIBLE 366</header>
+<main><h1>色票詮釋｜第一批</h1><p>依聖經位置順序審閱選色、色序與比例；所有意義目前都是提案。</p>
+<div class="controls"><input id="q" placeholder="搜尋詞彙、英文或經文"><select id="cat"><option value="">全部分類</option></select><span class="count" id="count">載入中</span></div>
+<div class="notice">色票 HEX 與比例原樣保留。顏色角色與經文聯想是創作解讀，不代表聖經指定色彩；來源模型沒有保留到逐色對應。</div>
+<section id="grid" class="grid"></section>
+<footer>SPEC / BIBLE 366　·　詮釋候選 v0.1　·　可持續增加同一詞的替代色票。此頁為審核草稿。</footer>
+</main>
+<script>
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const grid=document.querySelector("#grid"),q=document.querySelector("#q"),cat=document.querySelector("#cat"),count=document.querySelector("#count");
+let records=[];
+function draw(){const query=q.value.trim().toLowerCase(),category=cat.value;
+const rows=records.filter(r=>(!category||r.word.category===category)&&(!query||[r.term_id,r.word.zh,r.word.en,r.scripture.reference,r.scripture.context_summary].join(" ").toLowerCase().includes(query)));
+count.textContent=rows.length+" / "+records.length+" 組";
+grid.innerHTML=rows.map(r=>{const p=r.palette_candidates[0],colors=p.colors||[],story=p.selection_and_story||r.scripture.context_summary,ratio=p.proportion||{};
+return '<article class="card"><div class="cardhead"><div><div class="id">'+esc(r.term_id)+' · '+String(r.display_order).padStart(3,"0")+'</div><div class="word">'+esc(r.word.zh)+' <span class="en">/ '+esc(r.word.en)+'</span></div></div><div class="ref">'+esc(r.scripture.reference)+'<br>'+esc(p.palette_id)+' · '+esc(p.review_status)+'</div></div><div class="strip">'+colors.map(c=>'<div class="swatch '+(parseInt(c.hex.slice(1,3),16)*.299+parseInt(c.hex.slice(3,5),16)*.587+parseInt(c.hex.slice(5,7),16)*.114>155?'light':'')+'" style="background:'+esc(c.hex)+';flex:'+Number(c.share_percent)+'"><small>'+esc(c.hex)+' · '+esc(c.share_percent)+'%</small></div>').join("")+'</div><div class="details"><div class="chips">'+colors.map(c=>'<span class="chip">'+esc(c.proposed_compositional_role)+'</span>').join("")+'</div><div class="detail"><div class="label">經文情境</div><p>'+esc(r.scripture.context_summary)+'</p></div><div class="detail"><div class="label">選色與創作故事</div><p>'+esc(story)+'</p></div><div class="detail"><div class="label">色序</div><p>'+esc(p.arrangement?.reason||"")+'</p></div><div class="detail"><div class="label">配比</div><p>'+esc(ratio.interpretive_reading||"")+'</p><div class="ratio">主色 '+esc(ratio.dominant_color||"")+' · '+esc(ratio.dominant_share_percent??"")+"%</div></div><div class="ratio">來源逐色歸屬："+esc(r.source_lineage?.provider_assignment_per_color||"未保留")+"　·　審核：待共同確認</div></div></article>'}).join("")||'<div class="empty">沒有符合的詞彙</div>'}
+fetch("./bible366-interpretation.v0.1.json").then(r=>{if(!r.ok)throw Error("data "+r.status);return r.json()}).then(d=>{records=d.records;[...new Set(records.map(r=>r.word.category))].sort().forEach(c=>{const o=document.createElement("option");o.value=c;o.textContent=c;cat.append(o)});draw()}).catch(e=>{count.textContent="資料載入失敗";grid.innerHTML='<div class="empty">詮釋資料未載入：'+esc(e.message)+'</div>'});
+q.addEventListener("input",draw);cat.addEventListener("change",draw);
+</script></html>
