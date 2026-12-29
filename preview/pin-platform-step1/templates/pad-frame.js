@@ -19,6 +19,13 @@
 
       let latest = context;
       let childController = null;
+      let childDocument = null;
+      function onChromePointer(event) {
+        if (event.target.closest?.('.frame')) global.dispatchEvent(new Event('pad:chrome-activate'));
+      }
+      function onChromeKey(event) {
+        if ((event.key === 'Enter' || event.key === ' ') && event.target.closest?.('.frame')) global.dispatchEvent(new Event('pad:chrome-activate'));
+      }
       const rootHtml = document.documentElement;
       const priorScrollbarGutter = rootHtml.style.scrollbarGutter;
       rootHtml.style.scrollbarGutter = "auto";
@@ -54,6 +61,9 @@
             actions: latest.actions,
             options: latest.options || {}
           });
+          childDocument = childWindow.document;
+          childDocument.addEventListener('pointerdown', onChromePointer, true);
+          childDocument.addEventListener('keydown', onChromeKey, true);
           lastError = null;
           frame.removeAttribute("data-template-error");
         } catch (error) {
@@ -91,6 +101,8 @@
           if (destroyed) return;
           destroyed = true;
           frame.removeEventListener("load", sendToChild);
+          childDocument?.removeEventListener('pointerdown', onChromePointer, true);
+          childDocument?.removeEventListener('keydown', onChromeKey, true);
           childController?.destroy();
           childController = null;
           frame.hidden = true;
