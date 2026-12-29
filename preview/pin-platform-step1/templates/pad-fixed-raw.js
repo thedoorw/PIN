@@ -29,6 +29,24 @@
       const originalCardRenderer = makePinCard;
       const originalRender = render;
       let activeOptions = {};
+      let cargoStudy = false;
+      function syncCargoStudy() {
+        const menu = document.querySelector('#menuL');
+        const button = document.createElement('button');
+        button.textContent = cargoStudy ? '返回作品索引' : 'CARGO G937 / 版型研究';
+        button.onclick = () => { cargoStudy = !cargoStudy; menu.hidden = true; document.querySelector('[data-menu=L]').setAttribute('aria-expanded','false'); render(); a4.L.sc.scrollTop = 0; };
+        menu.append(button);
+        if (!cargoStudy) return;
+        const {sheet,paper} = a4.L;
+        sheet.replaceChildren();
+        sheet.style.height = '960px'; paper.style.height = (960 + parseFloat(sheet.style.top || '0')) + 'px';
+        const study = document.createElement('article');
+        study.style.cssText = 'position:absolute;inset:0;font:14px/20px Arial,sans-serif;color:inherit';
+        study.innerHTML = `<div style="position:absolute;left:6px;top:0;font-size:12px">Group 01</div><div aria-label="大圖位置" style="position:absolute;left:6px;top:24px;width:628px;height:453px;border:1px solid currentColor"></div><div style="position:absolute;left:6px;top:493px;width:300px">Project Name</div><div style="position:absolute;left:320px;top:493px;width:314px">CARGO G937<br>橫向大圖與雙欄文字配置。<br>Layout study / 01</div><div style="position:absolute;left:6px;top:701px;width:628px;border-top:1px solid currentColor"></div>`;
+        sheet.append(study);
+        document.querySelector('#labelL').textContent = 'CARGO G937';
+        document.querySelector('#fl').textContent = '01';
+      }
 
       function applyCardLayout() {
         const viewportWidth = document.documentElement.clientWidth || window.innerWidth;
@@ -259,6 +277,7 @@
         originalRender.apply(this, args);
         applyCardLayout();
         syncThinkMenu();
+        syncCargoStudy();
       };
       const guide = document.querySelector("#guide");
       const originalGridVisible = guide.checked;
