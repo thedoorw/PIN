@@ -15,7 +15,8 @@
     "2026-12-29: Exact Chinese-string matches were searched against text_trad in the user-provided bible-cuv-dataset-main dataset. Matches are candidate references only; semantic suitability and word sense are not approved. No-match terms require synonym/semantic review.",
     "2026-12-29: For terms without exact text matches, heuristic related Chinese phrases were searched in text_trad. These are search leads only, not approved semantic equivalents; the actual queried phrase is recorded in scripture_evidence.matched_terms.",
     "D081–D120 已依繁體中文和合本逐條核對上下文；每詞保留原候選清單並標記選定經節。D099 堅忍、D114 沉著為相關語境；D085 勇敢、D094 順服、D105 捨己、D116 守約保留原經文特定敘事或信仰主體。經文依據審閱不等於色票語意審核。",
-    "D121–D160 已依繁體中文和合本核對候選經文。D159「傳承」在既有候選中無直接跨代傳遞表述，採申命記 4:9 的相關語境並明標待詞義審查；其他相關詞及特定信仰主體亦以 selection_note 說明。"
+    "D121–D160 已依繁體中文和合本核對候選經文。D159「傳承」在既有候選中無直接跨代傳遞表述，採申命記 4:9 的相關語境並明標待詞義審查；其他相關詞及特定信仰主體亦以 selection_note 說明。",
+    "2026-12-29: D161–D200 已依繁體中文和合本逐條核對並擇定主經節；D166、D168、D178、D182 等已標明語境關係；D165 採哥林多後書 10:4 的非屬血氣爭戰。經文依據審閱不等於色票語意審核。"
   ],
   "source_status": {
     "requested": [
@@ -10575,17 +10576,21 @@
       },
       "scripture_evidence": {
         "references": [
+          "使徒行傳 2:17"
+        ],
+        "review_status": "context_reviewed_pending_palette_review",
+        "matched_terms": [
+          "異象"
+        ],
+        "match_type": "exact_text",
+        "candidate_references": [
           "使徒行傳 2:17",
           "使徒行傳 7:31",
           "使徒行傳 9:10",
           "使徒行傳 10:3",
           "使徒行傳 10:17"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review",
-        "matched_terms": [
-          "異象"
-        ],
-        "match_type": "exact_text"
+        "selection_note": "直接提到少年人得見異象；屬預言語境，保留其信仰主體。"
       },
       "palette_id": "B161",
       "palette": [
@@ -10637,18 +10642,23 @@
       },
       "scripture_evidence": {
         "references": [
+          "創世記 28:12"
+        ],
+        "review_status": "context_reviewed_pending_palette_review",
+        "matched_terms": [
+          "異象",
+          "夢"
+        ],
+        "match_type": "contextual_selection",
+        "candidate_references": [
+          "創世記 28:12",
           "創世記 15:1",
           "創世記 46:2",
           "出埃及記 3:3",
           "創世記 20:3",
           "創世記 20:6"
         ],
-        "review_status": "related_text_match_candidates_pending_semantic_review",
-        "matched_terms": [
-          "異象",
-          "夢"
-        ],
-        "match_type": "related_phrase"
+        "selection_note": "雅各在夢中看見通天的梯子，夢境連結盼望與神同在；不是一般人生計畫的直接同義詞。"
       },
       "palette_id": "B162",
       "palette": [
@@ -10700,16 +10710,20 @@
       },
       "scripture_evidence": {
         "references": [
+          "哥林多前書 9:26"
+        ],
+        "review_status": "context_reviewed_pending_palette_review",
+        "matched_terms": [
+          "定向"
+        ],
+        "match_type": "exact_text",
+        "candidate_references": [
           "哥林多前書 9:26",
           "申命記 23:21",
           "耶利米書 2:35",
           "耶利米書 11:5"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review",
-        "matched_terms": [
-          "定向"
-        ],
-        "match_type": "exact_text"
+        "selection_note": "「不跑得無定向」直接表達行動方向與目標。"
       },
       "palette_id": "B163",
       "palette": [
@@ -10761,17 +10775,21 @@
       },
       "scripture_evidence": {
         "references": [
+          "哥林多前書 9:26"
+        ],
+        "review_status": "context_reviewed_pending_palette_review",
+        "matched_terms": [
+          "奔跑"
+        ],
+        "match_type": "exact_text",
+        "candidate_references": [
           "哥林多前書 9:26",
           "阿摩司書 6:12",
           "阿摩司書 8:12",
           "但以理書 12:4",
           "申命記 32:15"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review",
-        "matched_terms": [
-          "奔跑"
-        ],
-        "match_type": "exact_text"
+        "selection_note": "奔跑比喻有明確目標的生命行動。"
       },
       "palette_id": "B164",
       "palette": [
@@ -10823,17 +10841,22 @@
       },
       "scripture_evidence": {
         "references": [
+          "哥林多後書 10:4"
+        ],
+        "review_status": "context_reviewed_pending_palette_review",
+        "matched_terms": [
+          "爭戰"
+        ],
+        "match_type": "exact_text",
+        "candidate_references": [
+          "哥林多後書 10:4",
           "歷代志上 5:10",
           "歷代志上 5:19",
           "歷代志上 5:22",
           "歷代志上 10:1",
           "歷代志上 12:19"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review",
-        "matched_terms": [
-          "爭戰"
-        ],
-        "match_type": "exact_text"
+        "selection_note": "經文明說爭戰，但界定為非屬血氣的爭戰；避免落在軍事勝負的狹義。"
       },
       "palette_id": "B165",
       "palette": [
@@ -10885,18 +10908,23 @@
       },
       "scripture_evidence": {
         "references": [
+          "以弗所書 4:12"
+        ],
+        "review_status": "context_reviewed_pending_palette_review",
+        "matched_terms": [
+          "成全",
+          "預備"
+        ],
+        "match_type": "related_phrase",
+        "candidate_references": [
+          "以弗所書 4:12",
           "創世記 28:15",
           "列王紀上 5:9",
           "詩篇 37:5",
           "創世記 18:7",
           "創世記 18:8"
         ],
-        "review_status": "related_text_match_candidates_pending_semantic_review",
-        "matched_terms": [
-          "成全",
-          "預備"
-        ],
-        "match_type": "related_phrase"
+        "selection_note": "「成全聖徒，各盡其職」最接近裝備人的概念；原文並非「裝備」字面。"
       },
       "palette_id": "B166",
       "palette": [
@@ -10948,15 +10976,19 @@
       },
       "scripture_evidence": {
         "references": [
+          "列王紀上 11:27"
+        ],
+        "review_status": "context_reviewed_pending_palette_review",
+        "matched_terms": [
+          "修補"
+        ],
+        "match_type": "exact_text",
+        "candidate_references": [
           "列王紀上 11:27",
           "以賽亞書 22:10",
           "那鴻書 3:14"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review",
-        "matched_terms": [
-          "修補"
-        ],
-        "match_type": "exact_text"
+        "selection_note": "修補大衛城的破口，為實際修復語境。"
       },
       "palette_id": "B167",
       "palette": [
@@ -11008,18 +11040,22 @@
       },
       "scripture_evidence": {
         "references": [
+          "以賽亞書 43:16"
+        ],
+        "review_status": "context_reviewed_pending_palette_review",
+        "matched_terms": [
+          "開路",
+          "建立"
+        ],
+        "match_type": "contextual_selection",
+        "candidate_references": [
           "約伯記 38:25",
           "箴言 18:16",
           "以賽亞書 43:16",
           "創世記 16:2",
           "創世記 30:3"
         ],
-        "review_status": "related_text_match_candidates_pending_semantic_review",
-        "matched_terms": [
-          "開路",
-          "建立"
-        ],
-        "match_type": "related_phrase"
+        "selection_note": "神在海中開道、在大水中開路；作開拓道路的意象，非現代創業用語。"
       },
       "palette_id": "B168",
       "palette": [
@@ -11071,17 +11107,21 @@
       },
       "scripture_evidence": {
         "references": [
+          "以賽亞書 60:1"
+        ],
+        "review_status": "context_reviewed_pending_palette_review",
+        "matched_terms": [
+          "照耀"
+        ],
+        "match_type": "exact_text",
+        "candidate_references": [
           "約翰一書 2:8",
           "使徒行傳 12:7",
           "以賽亞書 9:2",
           "以賽亞書 60:1",
           "以賽亞書 60:2"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review",
-        "matched_terms": [
-          "照耀"
-        ],
-        "match_type": "exact_text"
+        "selection_note": "發光、光已來到，明確呈現照耀意象。"
       },
       "palette_id": "B169",
       "palette": [
@@ -11133,17 +11173,21 @@
       },
       "scripture_evidence": {
         "references": [
+          "彼得後書 1:8"
+        ],
+        "review_status": "context_reviewed_pending_palette_review",
+        "matched_terms": [
+          "結果"
+        ],
+        "match_type": "exact_text",
+        "candidate_references": [
           "列王紀下 19:30",
           "彼得後書 1:8",
           "歌羅西書 1:6",
           "歌羅西書 1:10",
           "申命記 20:20"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review",
-        "matched_terms": [
-          "結果"
-        ],
-        "match_type": "exact_text"
+        "selection_note": "以生命品格增長而不至不結果子，對應持續結果。"
       },
       "palette_id": "B170",
       "palette": [
@@ -11195,18 +11239,22 @@
       },
       "scripture_evidence": {
         "references": [
+          "創世記 25:26"
+        ],
+        "review_status": "context_reviewed_pending_palette_review",
+        "matched_terms": [
+          "生下",
+          "生產"
+        ],
+        "match_type": "related_phrase",
+        "candidate_references": [
           "創世記 17:12",
           "創世記 21:4",
           "創世記 25:26",
           "創世記 3:16",
           "創世記 25:24"
         ],
-        "review_status": "related_text_match_candidates_pending_semantic_review",
-        "matched_terms": [
-          "生下",
-          "生產"
-        ],
-        "match_type": "related_phrase"
+        "selection_note": "直接敘述利百加生下雙子，為誕生的具體語境。"
       },
       "palette_id": "B171",
       "palette": [
@@ -11258,18 +11306,22 @@
       },
       "scripture_evidence": {
         "references": [
+          "創世記 25:27"
+        ],
+        "review_status": "context_reviewed_pending_palette_review",
+        "matched_terms": [
+          "長大",
+          "長進"
+        ],
+        "match_type": "related_phrase",
+        "candidate_references": [
           "創世記 25:27",
           "創世記 38:11",
           "創世記 38:14",
           "馬太福音 8:5",
           "加拉太書 1:14"
         ],
-        "review_status": "related_text_match_candidates_pending_semantic_review",
-        "matched_terms": [
-          "長大",
-          "長進"
-        ],
-        "match_type": "related_phrase"
+        "selection_note": "直接說孩子漸漸長大，對應成長過程。"
       },
       "palette_id": "B172",
       "palette": [
@@ -11321,15 +11373,19 @@
       },
       "scripture_evidence": {
         "references": [
+          "雅歌 2:13"
+        ],
+        "review_status": "context_reviewed_pending_palette_review",
+        "matched_terms": [
+          "成熟"
+        ],
+        "match_type": "exact_text",
+        "candidate_references": [
           "創世記 40:10",
           "路加福音 8:14",
           "雅歌 2:13"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review",
-        "matched_terms": [
-          "成熟"
-        ],
-        "match_type": "exact_text"
+        "selection_note": "果子成熟與葡萄開花並置，呈現成熟、豐盛的自然意象。"
       },
       "palette_id": "B173",
       "palette": [
@@ -11381,17 +11437,21 @@
       },
       "scripture_evidence": {
         "references": [
+          "耶利米書 17:8"
+        ],
+        "review_status": "context_reviewed_pending_palette_review",
+        "matched_terms": [
+          "扎根"
+        ],
+        "match_type": "exact_text",
+        "candidate_references": [
           "列王紀下 19:30",
           "何西阿書 14:5",
           "以賽亞書 27:6",
           "以賽亞書 37:31",
           "耶利米書 17:8"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review",
-        "matched_terms": [
-          "扎根"
-        ],
-        "match_type": "exact_text"
+        "selection_note": "樹栽水旁、向河邊扎根，呈現穩定生長。"
       },
       "palette_id": "B174",
       "palette": [
@@ -11443,18 +11503,22 @@
       },
       "scripture_evidence": {
         "references": [
+          "約伯記 14:7"
+        ],
+        "review_status": "context_reviewed_pending_palette_review",
+        "matched_terms": [
+          "發芽",
+          "生長"
+        ],
+        "match_type": "related_phrase",
+        "candidate_references": [
           "民數記 17:5",
           "約伯記 14:7",
           "約伯記 14:9",
           "創世記 10:15",
           "創世記 19:25"
         ],
-        "review_status": "related_text_match_candidates_pending_semantic_review",
-        "matched_terms": [
-          "發芽",
-          "生長"
-        ],
-        "match_type": "related_phrase"
+        "selection_note": "被砍的樹仍可望發芽，帶有重新生長的盼望。"
       },
       "palette_id": "B175",
       "palette": [
@@ -11506,17 +11570,21 @@
       },
       "scripture_evidence": {
         "references": [
+          "何西阿書 14:7"
+        ],
+        "review_status": "context_reviewed_pending_palette_review",
+        "matched_terms": [
+          "開花"
+        ],
+        "match_type": "exact_text",
+        "candidate_references": [
           "傳道書 12:5",
           "以西結書 7:10",
           "何西阿書 14:7",
           "以賽亞書 17:11",
           "以賽亞書 27:6"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review",
-        "matched_terms": [
-          "開花"
-        ],
-        "match_type": "exact_text"
+        "selection_note": "復興意象中提到發旺與開花，語境正向。"
       },
       "palette_id": "B176",
       "palette": [
@@ -11568,19 +11636,23 @@
       },
       "scripture_evidence": {
         "references": [
+          "羅馬書 12:2"
+        ],
+        "review_status": "context_reviewed_pending_palette_review",
+        "matched_terms": [
+          "更新",
+          "變化",
+          "改變"
+        ],
+        "match_type": "related_phrase",
+        "candidate_references": [
           "羅馬書 12:2",
           "歌羅西書 3:10",
           "提多書 3:5",
           "羅馬書 12:2",
           "撒母耳記上 21:13"
         ],
-        "review_status": "related_text_match_candidates_pending_semantic_review",
-        "matched_terms": [
-          "更新",
-          "變化",
-          "改變"
-        ],
-        "match_type": "related_phrase"
+        "selection_note": "心意更新而變化，支持內在轉變。"
       },
       "palette_id": "B177",
       "palette": [
@@ -11632,18 +11704,22 @@
       },
       "scripture_evidence": {
         "references": [
+          "創世記 28:16"
+        ],
+        "review_status": "context_reviewed_pending_palette_review",
+        "matched_terms": [
+          "醒",
+          "起來"
+        ],
+        "match_type": "contextual_selection",
+        "candidate_references": [
           "創世記 9:24",
           "創世記 28:16",
           "創世記 41:4",
           "創世記 2:5",
           "創世記 2:21"
         ],
-        "review_status": "related_text_match_candidates_pending_semantic_review",
-        "matched_terms": [
-          "醒",
-          "起來"
-        ],
-        "match_type": "related_phrase"
+        "selection_note": "雅各睡醒後意識到神同在；以「醒悟」作覺醒語境，非只指睡醒。"
       },
       "palette_id": "B178",
       "palette": [
@@ -11695,17 +11771,21 @@
       },
       "scripture_evidence": {
         "references": [
+          "彼得前書 1:3"
+        ],
+        "review_status": "context_reviewed_pending_palette_review",
+        "matched_terms": [
+          "重生"
+        ],
+        "match_type": "exact_text",
+        "candidate_references": [
           "彼得前書 1:3",
           "彼得前書 1:23",
           "約翰福音 3:3",
           "約翰福音 3:4",
           "約翰福音 3:7"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review",
-        "matched_terms": [
-          "重生"
-        ],
-        "match_type": "exact_text"
+        "selection_note": "以基督復活帶來重生與活潑盼望。"
       },
       "palette_id": "B179",
       "palette": [
@@ -11757,17 +11837,21 @@
       },
       "scripture_evidence": {
         "references": [
+          "歷代志上 16:11"
+        ],
+        "review_status": "context_reviewed_pending_palette_review",
+        "matched_terms": [
+          "尋求"
+        ],
+        "match_type": "exact_text",
+        "candidate_references": [
           "歷代志上 16:10",
           "歷代志上 16:11",
           "歷代志上 22:19",
           "歷代志上 28:8",
           "歷代志上 28:9"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review",
-        "matched_terms": [
-          "尋求"
-        ],
-        "match_type": "exact_text"
+        "selection_note": "直接勸人尋求耶和華與他的能力。"
       },
       "palette_id": "B180",
       "palette": [
@@ -11819,17 +11903,21 @@
       },
       "scripture_evidence": {
         "references": [
+          "哥林多前書 1:7"
+        ],
+        "review_status": "context_reviewed_pending_palette_review",
+        "matched_terms": [
+          "等候"
+        ],
+        "match_type": "exact_text",
+        "candidate_references": [
           "哥林多前書 1:7",
           "列王紀上 20:38",
           "列王紀上 22:27",
           "撒母耳記上 10:8",
           "撒母耳記上 20:19"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review",
-        "matched_terms": [
-          "等候"
-        ],
-        "match_type": "exact_text"
+        "selection_note": "「等候主顯現」為帶盼望的等候。"
       },
       "palette_id": "B181",
       "palette": [
@@ -11881,17 +11969,22 @@
       },
       "scripture_evidence": {
         "references": [
+          "申命記 30:19"
+        ],
+        "review_status": "context_reviewed_pending_palette_review",
+        "matched_terms": [
+          "選擇"
+        ],
+        "match_type": "related_phrase",
+        "candidate_references": [
+          "申命記 30:19",
           "歷代志上 21:10",
           "歷代志上 21:11",
           "列王紀上 8:16",
           "列王紀上 8:44",
           "列王紀上 8:48"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review",
-        "matched_terms": [
-          "選擇"
-        ],
-        "match_type": "exact_text"
+        "selection_note": "明確勸人揀選生命，最貼合有方向的選擇。"
       },
       "palette_id": "B182",
       "palette": [
@@ -11943,18 +12036,22 @@
       },
       "scripture_evidence": {
         "references": [
+          "但以理書 1:8"
+        ],
+        "review_status": "context_reviewed_pending_palette_review",
+        "matched_terms": [
+          "立志",
+          "定意"
+        ],
+        "match_type": "related_phrase",
+        "candidate_references": [
           "詩篇 17:3",
           "但以理書 1:8",
           "約翰福音 7:17",
           "路得記 1:18",
           "撒母耳記下 13:32"
         ],
-        "review_status": "related_text_match_candidates_pending_semantic_review",
-        "matched_terms": [
-          "立志",
-          "定意"
-        ],
-        "match_type": "related_phrase"
+        "selection_note": "但以理立志守持界線，具體呈現決志。"
       },
       "palette_id": "B183",
       "palette": [
@@ -12006,17 +12103,21 @@
       },
       "scripture_evidence": {
         "references": [
+          "歷代志下 30:6"
+        ],
+        "review_status": "context_reviewed_pending_palette_review",
+        "matched_terms": [
+          "轉向"
+        ],
+        "match_type": "exact_text",
+        "candidate_references": [
           "撒母耳記上 17:30",
           "歷代志下 30:6",
           "歷代志下 30:9",
           "撒母耳記下 2:21",
           "使徒行傳 13:46"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review",
-        "matched_terms": [
-          "轉向"
-        ],
-        "match_type": "exact_text"
+        "selection_note": "呼召百姓轉向耶和華，支持生命方向改變。"
       },
       "palette_id": "B184",
       "palette": [
@@ -12068,17 +12169,21 @@
       },
       "scripture_evidence": {
         "references": [
+          "希伯來書 12:1"
+        ],
+        "review_status": "context_reviewed_pending_palette_review",
+        "matched_terms": [
+          "放下"
+        ],
+        "match_type": "exact_text",
+        "candidate_references": [
           "撒母耳記下 15:24",
           "使徒行傳 27:36",
           "以西結書 42:14",
           "希伯來書 12:1",
           "路加福音 19:21"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review",
-        "matched_terms": [
-          "放下"
-        ],
-        "match_type": "exact_text"
+        "selection_note": "放下重擔並忍耐奔跑，直接支持放下的比喻。"
       },
       "palette_id": "B185",
       "palette": [
@@ -12130,17 +12235,21 @@
       },
       "scripture_evidence": {
         "references": [
+          "彼得前書 2:23"
+        ],
+        "review_status": "context_reviewed_pending_palette_review",
+        "matched_terms": [
+          "交託"
+        ],
+        "match_type": "exact_text",
+        "candidate_references": [
           "彼得前書 2:23",
           "撒母耳記上 17:20",
           "撒母耳記上 17:28",
           "提摩太前書 1:11",
           "提摩太前書 1:18"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review",
-        "matched_terms": [
-          "交託"
-        ],
-        "match_type": "exact_text"
+        "selection_note": "受害時將自己交託公義審判者，交託對象與行動清楚。"
       },
       "palette_id": "B186",
       "palette": [
@@ -12192,18 +12301,22 @@
       },
       "scripture_evidence": {
         "references": [
+          "撒母耳記上 23:16"
+        ],
+        "review_status": "context_reviewed_pending_palette_review",
+        "matched_terms": [
+          "倚靠",
+          "仰望"
+        ],
+        "match_type": "related_phrase",
+        "candidate_references": [
           "創世記 27:40",
           "申命記 28:52",
           "撒母耳記上 23:16",
           "撒母耳記下 22:42",
           "列王紀上 1:20"
         ],
-        "review_status": "related_text_match_candidates_pending_semantic_review",
-        "matched_terms": [
-          "倚靠",
-          "仰望"
-        ],
-        "match_type": "related_phrase"
+        "selection_note": "約拿單使大衛倚靠神得堅固，直接呈現依靠。"
       },
       "palette_id": "B187",
       "palette": [
@@ -12255,18 +12368,23 @@
       },
       "scripture_evidence": {
         "references": [
+          "以弗所書 4:3"
+        ],
+        "review_status": "context_reviewed_pending_palette_review",
+        "matched_terms": [
+          "聯絡",
+          "相連"
+        ],
+        "match_type": "related_phrase",
+        "candidate_references": [
+          "以弗所書 4:3",
           "創世記 49:6",
           "約書亞記 23:12",
           "約伯記 10:11",
           "創世記 44:30",
           "出埃及記 26:3"
         ],
-        "review_status": "related_text_match_candidates_pending_semantic_review",
-        "matched_terms": [
-          "聯絡",
-          "相連"
-        ],
-        "match_type": "related_phrase"
+        "selection_note": "「用和平彼此聯絡」並保守合一，對應關係連結。"
       },
       "palette_id": "B188",
       "palette": [
@@ -12318,14 +12436,18 @@
       },
       "scripture_evidence": {
         "references": [
-          "但以理書 2:43",
           "以西結書 11:19"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review",
+        "review_status": "context_reviewed_pending_palette_review",
         "matched_terms": [
           "合一"
         ],
-        "match_type": "exact_text"
+        "match_type": "exact_text",
+        "candidate_references": [
+          "但以理書 2:43",
+          "以西結書 11:19"
+        ],
+        "selection_note": "直接提到合一的心，支持合一主題。"
       },
       "palette_id": "B189",
       "palette": [
@@ -12377,17 +12499,21 @@
       },
       "scripture_evidence": {
         "references": [
+          "約翰一書 3:18"
+        ],
+        "review_status": "context_reviewed_pending_palette_review",
+        "matched_terms": [
+          "相愛"
+        ],
+        "match_type": "exact_text",
+        "candidate_references": [
           "約翰一書 3:11",
           "約翰一書 3:18",
           "約翰一書 3:23",
           "約翰一書 4:7",
           "約翰一書 4:11"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review",
-        "matched_terms": [
-          "相愛"
-        ],
-        "match_type": "exact_text"
+        "selection_note": "要求相愛落實於行為與誠實，避免只停留言語。"
       },
       "palette_id": "B190",
       "palette": [
@@ -12439,17 +12565,21 @@
       },
       "scripture_evidence": {
         "references": [
+          "約翰一書 1:3"
+        ],
+        "review_status": "context_reviewed_pending_palette_review",
+        "matched_terms": [
+          "相交"
+        ],
+        "match_type": "exact_text",
+        "candidate_references": [
           "哥林多前書 5:9",
           "哥林多前書 5:11",
           "哥林多前書 10:20",
           "約翰一書 1:3",
           "約翰一書 1:6"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review",
-        "matched_terms": [
-          "相交"
-        ],
-        "match_type": "exact_text"
+        "selection_note": "描述彼此及與父、子相交，為正向團契語境。"
       },
       "palette_id": "B191",
       "palette": [
@@ -12501,17 +12631,21 @@
       },
       "scripture_evidence": {
         "references": [
+          "希伯來書 10:33"
+        ],
+        "review_status": "context_reviewed_pending_palette_review",
+        "matched_terms": [
+          "陪伴"
+        ],
+        "match_type": "exact_text",
+        "candidate_references": [
           "歷代志上 27:33",
           "希伯來書 10:33",
           "士師記 14:11",
           "士師記 14:20",
           "士師記 15:2"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review",
-        "matched_terms": [
-          "陪伴"
-        ],
-        "match_type": "exact_text"
+        "selection_note": "在患難中陪伴受苦的人，貼近陪伴的支持性含義。"
       },
       "palette_id": "B192",
       "palette": [
@@ -12563,17 +12697,21 @@
       },
       "scripture_evidence": {
         "references": [
+          "撒母耳記上 14:36"
+        ],
+        "review_status": "context_reviewed_pending_palette_review",
+        "matched_terms": [
+          "親近"
+        ],
+        "match_type": "exact_text",
+        "candidate_references": [
           "列王紀上 1:4",
           "列王紀上 9:9",
           "撒母耳記上 14:36",
           "撒母耳記上 21:4",
           "撒母耳記上 21:5"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review",
-        "matched_terms": [
-          "親近"
-        ],
-        "match_type": "exact_text"
+        "selection_note": "祭司提出先親近神，符合親近的心靈語境。"
       },
       "palette_id": "B193",
       "palette": [
@@ -12625,14 +12763,18 @@
       },
       "scripture_evidence": {
         "references": [
-          "馬太福音 5:6",
           "詩篇 107:9"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review",
+        "review_status": "context_reviewed_pending_palette_review",
         "matched_terms": [
           "渴慕"
         ],
-        "match_type": "exact_text"
+        "match_type": "exact_text",
+        "candidate_references": [
+          "馬太福音 5:6",
+          "詩篇 107:9"
+        ],
+        "selection_note": "渴慕者得知足，對應內在渴求與滿足。"
       },
       "palette_id": "B194",
       "palette": [
@@ -12684,17 +12826,21 @@
       },
       "scripture_evidence": {
         "references": [
+          "詩篇 119:15"
+        ],
+        "review_status": "context_reviewed_pending_palette_review",
+        "matched_terms": [
+          "默想"
+        ],
+        "match_type": "exact_text",
+        "candidate_references": [
           "列王紀上 18:27",
           "傳道書 12:9",
           "創世記 24:63",
           "詩篇 39:3",
           "詩篇 119:15"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review",
-        "matched_terms": [
-          "默想"
-        ],
-        "match_type": "exact_text"
+        "selection_note": "默想訓詞並看重道路，對應安靜思考與實踐。"
       },
       "palette_id": "B195",
       "palette": [
@@ -12746,17 +12892,21 @@
       },
       "scripture_evidence": {
         "references": [
+          "歷代志上 21:8"
+        ],
+        "review_status": "context_reviewed_pending_palette_review",
+        "matched_terms": [
+          "禱告"
+        ],
+        "match_type": "exact_text",
+        "candidate_references": [
           "歷代志上 21:8",
           "歷代志上 21:17",
           "哥林多前書 7:5",
           "哥林多前書 11:4",
           "哥林多前書 11:5"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review",
-        "matched_terms": [
-          "禱告"
-        ],
-        "match_type": "exact_text"
+        "selection_note": "大衛禱告並承認過犯，為禱告的具體例子；情境含認罪。"
       },
       "palette_id": "B196",
       "palette": [
@@ -12808,17 +12958,21 @@
       },
       "scripture_evidence": {
         "references": [
+          "歷代志上 16:29"
+        ],
+        "review_status": "context_reviewed_pending_palette_review",
+        "matched_terms": [
+          "敬拜"
+        ],
+        "match_type": "exact_text",
+        "candidate_references": [
           "歷代志上 16:29",
           "哥林多前書 14:25",
           "列王紀上 9:6",
           "列王紀上 9:9",
           "列王紀上 11:33"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review",
-        "matched_terms": [
-          "敬拜"
-        ],
-        "match_type": "exact_text"
+        "selection_note": "呼召以聖潔妝飾敬拜耶和華，信仰主體明確。"
       },
       "palette_id": "B197",
       "palette": [
@@ -12870,17 +13024,21 @@
       },
       "scripture_evidence": {
         "references": [
+          "歷代志上 16:4"
+        ],
+        "review_status": "context_reviewed_pending_palette_review",
+        "matched_terms": [
+          "讚美"
+        ],
+        "match_type": "exact_text",
+        "candidate_references": [
           "歷代志上 16:4",
           "歷代志上 16:25",
           "歷代志上 16:35",
           "歷代志上 16:36",
           "歷代志上 23:30"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review",
-        "matched_terms": [
-          "讚美"
-        ],
-        "match_type": "exact_text"
+        "selection_note": "安排利未人事奉、稱謝、讚美，為群體禮儀語境。"
       },
       "palette_id": "B198",
       "palette": [
@@ -12932,17 +13090,21 @@
       },
       "scripture_evidence": {
         "references": [
+          "撒母耳記上 7:6"
+        ],
+        "review_status": "context_reviewed_pending_palette_review",
+        "matched_terms": [
+          "禁食"
+        ],
+        "match_type": "exact_text",
+        "candidate_references": [
           "歷代志上 10:12",
           "列王紀上 21:9",
           "列王紀上 21:12",
           "列王紀上 21:27",
           "撒母耳記上 7:6"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review",
-        "matched_terms": [
-          "禁食"
-        ],
-        "match_type": "exact_text"
+        "selection_note": "百姓禁食並承認得罪耶和華，為悔改的群體行動。"
       },
       "palette_id": "B199",
       "palette": [
@@ -12994,17 +13156,21 @@
       },
       "scripture_evidence": {
         "references": [
+          "雅各書 5:16"
+        ],
+        "review_status": "context_reviewed_pending_palette_review",
+        "matched_terms": [
+          "認罪"
+        ],
+        "match_type": "exact_text",
+        "candidate_references": [
           "歷代志下 30:22",
           "但以理書 9:4",
           "以斯拉記 10:1",
           "以斯拉記 10:11",
           "雅各書 5:16"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review",
-        "matched_terms": [
-          "認罪"
-        ],
-        "match_type": "exact_text"
+        "selection_note": "彼此認罪、互相代求並連到醫治，最貼近人際及修復語境。"
       },
       "palette_id": "B200",
       "palette": [
@@ -23326,5 +23492,12 @@
       },
       "status": "candidate_not_semantically_approved"
     }
-  ]
+  ],
+  "audit": {
+    "context_reviewed_through": "D200",
+    "context_reviewed_count": 200,
+    "last_context_review_batch": "D161-D200",
+    "reviewed_on": "2026-12-29",
+    "palette_semantic_review": "pending"
+  }
 }
