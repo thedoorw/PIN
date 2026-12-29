@@ -12,7 +12,8 @@
     "Scripture references are retained as present in the source dictionary and remain pending; palette/word semantic fit has not been reviewed or approved.",
     "D310 uses a documented OKLab lightness ramp from its single returned source color to reach five distinct swatches.",
     "WordPalette and PaletteLab are batch-level observed sources; provider-specific contribution for each term/color was not retained.",
-    "2026-12-29: Exact Chinese-string matches were searched against text_trad in the user-provided bible-cuv-dataset-main dataset. Matches are candidate references only; semantic suitability and word sense are not approved. No-match terms require synonym/semantic review."
+    "2026-12-29: Exact Chinese-string matches were searched against text_trad in the user-provided bible-cuv-dataset-main dataset. Matches are candidate references only; semantic suitability and word sense are not approved. No-match terms require synonym/semantic review.",
+    "2026-12-29: For terms without exact text matches, heuristic related Chinese phrases were searched in text_trad. These are search leads only, not approved semantic equivalents; the actual queried phrase is recorded in scripture_evidence.matched_terms."
   ],
   "source_status": {
     "requested": [
@@ -27,7 +28,7 @@
     ],
     "txt2pal": "runtime was not loaded in this batch",
     "matt": "provider unavailable in this batch",
-    "scripture_text": "user-supplied CUV dataset; exact-string candidates only, semantic review pending"
+    "scripture_text": "user-supplied 1919 CUV dataset; exact and related-phrase candidate search; semantic review pending"
   },
   "method_legend": {
     "native": "five-color source palette returned without count adjustment",
@@ -51,7 +52,10 @@
           "哥林多前書 7:34",
           "哥林多前書 16:20"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review"
+        "review_status": "exact_text_match_candidates_pending_semantic_review",
+        "matched_terms": [
+          "聖潔"
+        ]
       },
       "palette_id": "B001",
       "palette": [
@@ -109,7 +113,10 @@
           "歷代志上 22:5",
           "歷代志上 29:11"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review"
+        "review_status": "exact_text_match_candidates_pending_semantic_review",
+        "matched_terms": [
+          "榮耀"
+        ]
       },
       "palette_id": "B002",
       "palette": [
@@ -160,8 +167,18 @@
         "category": "01｜神性"
       },
       "scripture_evidence": {
-        "references": [],
-        "review_status": "no_exact_match_pending_semantic_search"
+        "references": [
+          "創世記 3:22",
+          "創世記 6:3",
+          "創世記 13:15",
+          "創世記 21:33",
+          "民數記 14:21"
+        ],
+        "review_status": "related_text_match_candidates_pending_semantic_review",
+        "matched_terms": [
+          "永遠",
+          "永生"
+        ]
       },
       "palette_id": "B003",
       "palette": [
@@ -219,7 +236,10 @@
           "以西結書 10:5",
           "創世記 17:1"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review"
+        "review_status": "exact_text_match_candidates_pending_semantic_review",
+        "matched_terms": [
+          "全能"
+        ]
       },
       "palette_id": "B004",
       "palette": [
@@ -275,7 +295,10 @@
           "約伯記 36:26",
           "約伯記 38:18"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review"
+        "review_status": "exact_text_match_candidates_pending_semantic_review",
+        "matched_terms": [
+          "全知"
+        ]
       },
       "palette_id": "B005",
       "palette": [
@@ -326,8 +349,18 @@
         "category": "01｜神性"
       },
       "scripture_evidence": {
-        "references": [],
-        "review_status": "no_exact_match_pending_semantic_search"
+        "references": [
+          "詩篇 72:19",
+          "以賽亞書 6:3",
+          "創世記 1:28",
+          "創世記 9:1",
+          "創世記 41:56"
+        ],
+        "review_status": "related_text_match_candidates_pending_semantic_review",
+        "matched_terms": [
+          "充滿全地",
+          "遍滿"
+        ]
       },
       "palette_id": "B006",
       "palette": [
@@ -385,7 +418,10 @@
           "列王紀上 3:6",
           "彼得前書 2:23"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review"
+        "review_status": "exact_text_match_candidates_pending_semantic_review",
+        "matched_terms": [
+          "公義"
+        ]
       },
       "palette_id": "B007",
       "palette": [
@@ -443,7 +479,10 @@
           "哥林多前書 4:21",
           "約翰一書 3:1"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review"
+        "review_status": "exact_text_match_candidates_pending_semantic_review",
+        "matched_terms": [
+          "慈愛"
+        ]
       },
       "palette_id": "B008",
       "palette": [
@@ -501,7 +540,10 @@
           "彼得前書 4:19",
           "帖撒羅尼迦前書 5:24"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review"
+        "review_status": "exact_text_match_candidates_pending_semantic_review",
+        "matched_terms": [
+          "信實"
+        ]
       },
       "palette_id": "B009",
       "palette": [
@@ -559,7 +601,10 @@
           "提摩太前書 1:13",
           "提摩太前書 1:16"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review"
+        "review_status": "exact_text_match_candidates_pending_semantic_review",
+        "matched_terms": [
+          "憐憫"
+        ]
       },
       "palette_id": "B010",
       "palette": [
@@ -617,7 +662,10 @@
           "彼得前書 1:10",
           "彼得前書 5:10"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review"
+        "review_status": "exact_text_match_candidates_pending_semantic_review",
+        "matched_terms": [
+          "恩典"
+        ]
       },
       "palette_id": "B011",
       "palette": [
@@ -675,7 +723,10 @@
           "哥林多前書 1:19",
           "哥林多前書 1:20"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review"
+        "review_status": "exact_text_match_candidates_pending_semantic_review",
+        "matched_terms": [
+          "智慧"
+        ]
       },
       "palette_id": "B012",
       "palette": [
@@ -733,7 +784,10 @@
           "以弗所書 5:9",
           "加拉太書 5:22"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review"
+        "review_status": "exact_text_match_candidates_pending_semantic_review",
+        "matched_terms": [
+          "良善"
+        ]
       },
       "palette_id": "B013",
       "palette": [
@@ -784,8 +838,18 @@
         "category": "01｜神性"
       },
       "scripture_evidence": {
-        "references": [],
-        "review_status": "no_exact_match_pending_semantic_search"
+        "references": [
+          "創世記 36:31",
+          "創世記 36:32",
+          "創世記 36:33",
+          "士師記 5:14",
+          "士師記 18:7"
+        ],
+        "review_status": "related_text_match_candidates_pending_semantic_review",
+        "matched_terms": [
+          "作王",
+          "掌權"
+        ]
       },
       "palette_id": "B014",
       "palette": [
@@ -843,7 +907,10 @@
           "但以理書 4:30",
           "但以理書 4:36"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review"
+        "review_status": "exact_text_match_candidates_pending_semantic_review",
+        "matched_terms": [
+          "威嚴"
+        ]
       },
       "palette_id": "B015",
       "palette": [
@@ -901,7 +968,10 @@
           "哥林多前書 1:26",
           "彼得前書 1:7"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review"
+        "review_status": "exact_text_match_candidates_pending_semantic_review",
+        "matched_terms": [
+          "尊貴"
+        ]
       },
       "palette_id": "B016",
       "palette": [
@@ -959,7 +1029,10 @@
           "約翰一書 4:12",
           "約翰一書 4:17"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review"
+        "review_status": "exact_text_match_candidates_pending_semantic_review",
+        "matched_terms": [
+          "完全"
+        ]
       },
       "palette_id": "B017",
       "palette": [
@@ -1010,8 +1083,18 @@
         "category": "01｜神性"
       },
       "scripture_evidence": {
-        "references": [],
-        "review_status": "no_exact_match_pending_semantic_search"
+        "references": [
+          "詩篇 102:27",
+          "希伯來書 1:12",
+          "詩篇 89:34",
+          "詩篇 102:27",
+          "玛拉基書 3:6"
+        ],
+        "review_status": "related_text_match_candidates_pending_semantic_review",
+        "matched_terms": [
+          "永不改變",
+          "不改變"
+        ]
       },
       "palette_id": "B018",
       "palette": [
@@ -1069,7 +1152,10 @@
           "約翰一書 2:4",
           "約翰一書 2:21"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review"
+        "review_status": "exact_text_match_candidates_pending_semantic_review",
+        "matched_terms": [
+          "真理"
+        ]
       },
       "palette_id": "B019",
       "palette": [
@@ -1127,7 +1213,10 @@
           "約翰一書 1:7",
           "約翰一書 2:8"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review"
+        "review_status": "exact_text_match_candidates_pending_semantic_review",
+        "matched_terms": [
+          "光"
+        ]
       },
       "palette_id": "B020",
       "palette": [
@@ -1185,7 +1274,10 @@
           "彼得後書 3:4",
           "使徒行傳 14:15"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review"
+        "review_status": "exact_text_match_candidates_pending_semantic_review",
+        "matched_terms": [
+          "創造"
+        ]
       },
       "palette_id": "B021",
       "palette": [
@@ -1243,7 +1335,10 @@
           "哥林多前書 14:30",
           "彼得前書 1:12"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review"
+        "review_status": "exact_text_match_candidates_pending_semantic_review",
+        "matched_terms": [
+          "啟示"
+        ]
       },
       "palette_id": "B022",
       "palette": [
@@ -1301,7 +1396,10 @@
           "歷代志上 17:2",
           "歷代志上 17:8"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review"
+        "review_status": "exact_text_match_candidates_pending_semantic_review",
+        "matched_terms": [
+          "同在"
+        ]
       },
       "palette_id": "B023",
       "palette": [
@@ -1359,7 +1457,10 @@
           "列王紀下 13:23",
           "撒母耳記下 9:8"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review"
+        "review_status": "exact_text_match_candidates_pending_semantic_review",
+        "matched_terms": [
+          "眷顧"
+        ]
       },
       "palette_id": "B024",
       "palette": [
@@ -1413,7 +1514,10 @@
         "references": [
           "傳道書 5:9"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review"
+        "review_status": "exact_text_match_candidates_pending_semantic_review",
+        "matched_terms": [
+          "供應"
+        ]
       },
       "palette_id": "B025",
       "palette": [
@@ -1471,7 +1575,10 @@
           "提摩太前書 5:22",
           "提摩太前書 6:20"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review"
+        "review_status": "exact_text_match_candidates_pending_semantic_review",
+        "matched_terms": [
+          "保守"
+        ]
       },
       "palette_id": "B026",
       "palette": [
@@ -1529,7 +1636,10 @@
           "撒母耳記下 22:33",
           "帖撒羅尼迦後書 3:5"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review"
+        "review_status": "exact_text_match_candidates_pending_semantic_review",
+        "matched_terms": [
+          "引導"
+        ]
       },
       "palette_id": "B027",
       "palette": [
@@ -1587,7 +1697,10 @@
           "歷代志下 22:6",
           "歷代志下 30:20"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review"
+        "review_status": "exact_text_match_candidates_pending_semantic_review",
+        "matched_terms": [
+          "醫治"
+        ]
       },
       "palette_id": "B028",
       "palette": [
@@ -1645,7 +1758,10 @@
           "撒母耳記上 11:13",
           "撒母耳記上 14:45"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review"
+        "review_status": "exact_text_match_candidates_pending_semantic_review",
+        "matched_terms": [
+          "拯救"
+        ]
       },
       "palette_id": "B029",
       "palette": [
@@ -1703,7 +1819,10 @@
           "哥林多前書 6:2",
           "哥林多前書 6:3"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review"
+        "review_status": "exact_text_match_candidates_pending_semantic_review",
+        "matched_terms": [
+          "審判"
+        ]
       },
       "palette_id": "B030",
       "palette": [
@@ -1761,7 +1880,10 @@
           "歷代志下 24:22",
           "使徒行傳 4:29"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review"
+        "review_status": "exact_text_match_candidates_pending_semantic_review",
+        "matched_terms": [
+          "鑒察"
+        ]
       },
       "palette_id": "B031",
       "palette": [
@@ -1819,7 +1941,10 @@
           "希伯來書 12:6",
           "希伯來書 12:7"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review"
+        "review_status": "exact_text_match_candidates_pending_semantic_review",
+        "matched_terms": [
+          "管教"
+        ]
       },
       "palette_id": "B032",
       "palette": [
@@ -1877,7 +2002,10 @@
           "列王紀上 8:34",
           "列王紀上 8:36"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review"
+        "review_status": "exact_text_match_candidates_pending_semantic_review",
+        "matched_terms": [
+          "赦免"
+        ]
       },
       "palette_id": "B033",
       "palette": [
@@ -1935,7 +2063,10 @@
           "歷代志上 28:5",
           "歷代志上 28:6"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review"
+        "review_status": "exact_text_match_candidates_pending_semantic_review",
+        "matched_terms": [
+          "揀選"
+        ]
       },
       "palette_id": "B034",
       "palette": [
@@ -1993,7 +2124,10 @@
           "約翰福音 11:2",
           "路加福音 7:38"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review"
+        "review_status": "exact_text_match_candidates_pending_semantic_review",
+        "matched_terms": [
+          "膏抹"
+        ]
       },
       "palette_id": "B035",
       "palette": [
@@ -2051,7 +2185,10 @@
           "歷代志上 23:13",
           "哥林多前書 4:12"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review"
+        "review_status": "exact_text_match_candidates_pending_semantic_review",
+        "matched_terms": [
+          "祝福"
+        ]
       },
       "palette_id": "B036",
       "palette": [
@@ -2109,7 +2246,10 @@
           "使徒行傳 2:19",
           "使徒行傳 2:22"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review"
+        "review_status": "exact_text_match_candidates_pending_semantic_review",
+        "matched_terms": [
+          "神蹟"
+        ]
       },
       "palette_id": "B037",
       "palette": [
@@ -2167,7 +2307,10 @@
           "雅各書 5:16",
           "耶利米書 15:1"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review"
+        "review_status": "exact_text_match_candidates_pending_semantic_review",
+        "matched_terms": [
+          "代求"
+        ]
       },
       "palette_id": "B038",
       "palette": [
@@ -2225,7 +2368,10 @@
           "使徒行傳 7:35",
           "使徒行傳 20:28"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review"
+        "review_status": "exact_text_match_candidates_pending_semantic_review",
+        "matched_terms": [
+          "救贖"
+        ]
       },
       "palette_id": "B039",
       "palette": [
@@ -2283,7 +2429,10 @@
           "哥林多前書 15:13",
           "哥林多前書 15:14"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review"
+        "review_status": "exact_text_match_candidates_pending_semantic_review",
+        "matched_terms": [
+          "復活"
+        ]
       },
       "palette_id": "B040",
       "palette": [
@@ -2341,7 +2490,10 @@
           "彼得前書 1:21",
           "彼得前書 3:15"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review"
+        "review_status": "exact_text_match_candidates_pending_semantic_review",
+        "matched_terms": [
+          "盼望"
+        ]
       },
       "palette_id": "B041",
       "palette": [
@@ -2399,7 +2551,10 @@
           "歷代志上 21:26",
           "歷代志上 22:9"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review"
+        "review_status": "exact_text_match_candidates_pending_semantic_review",
+        "matched_terms": [
+          "平安"
+        ]
       },
       "palette_id": "B042",
       "palette": [
@@ -2457,7 +2612,10 @@
           "彼得前書 1:6",
           "彼得前書 1:8"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review"
+        "review_status": "exact_text_match_candidates_pending_semantic_review",
+        "matched_terms": [
+          "喜樂"
+        ]
       },
       "palette_id": "B043",
       "palette": [
@@ -2515,7 +2673,10 @@
           "歷代志下 6:41",
           "歷代志下 8:13"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review"
+        "review_status": "exact_text_match_candidates_pending_semantic_review",
+        "matched_terms": [
+          "安息"
+        ]
       },
       "palette_id": "B044",
       "palette": [
@@ -2573,7 +2734,10 @@
           "哥林多前書 8:9",
           "哥林多前書 9:1"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review"
+        "review_status": "exact_text_match_candidates_pending_semantic_review",
+        "matched_terms": [
+          "自由"
+        ]
       },
       "palette_id": "B045",
       "palette": [
@@ -2631,7 +2795,10 @@
           "撒母耳記下 24:14",
           "歌羅西書 1:19"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review"
+        "review_status": "exact_text_match_candidates_pending_semantic_review",
+        "matched_terms": [
+          "豐盛"
+        ]
       },
       "palette_id": "B046",
       "palette": [
@@ -2689,7 +2856,10 @@
           "哥林多前書 15:55",
           "哥林多前書 15:57"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review"
+        "review_status": "exact_text_match_candidates_pending_semantic_review",
+        "matched_terms": [
+          "得勝"
+        ]
       },
       "palette_id": "B047",
       "palette": [
@@ -2747,7 +2917,10 @@
           "哥林多前書 14:3",
           "帖撒羅尼迦前書 2:11"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review"
+        "review_status": "exact_text_match_candidates_pending_semantic_review",
+        "matched_terms": [
+          "安慰"
+        ]
       },
       "palette_id": "B048",
       "palette": [
@@ -2805,7 +2978,10 @@
           "撒母耳記上 2:9",
           "撒母耳記上 2:10"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review"
+        "review_status": "exact_text_match_candidates_pending_semantic_review",
+        "matched_terms": [
+          "力量"
+        ]
       },
       "palette_id": "B049",
       "palette": [
@@ -2863,7 +3039,10 @@
           "撒母耳記上 25:16",
           "歷代志下 8:5"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review"
+        "review_status": "exact_text_match_candidates_pending_semantic_review",
+        "matched_terms": [
+          "保障"
+        ]
       },
       "palette_id": "B050",
       "palette": [
@@ -2921,7 +3100,10 @@
           "耶利米書 17:17",
           "約珥書 3:16"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review"
+        "review_status": "exact_text_match_candidates_pending_semantic_review",
+        "matched_terms": [
+          "避難所"
+        ]
       },
       "palette_id": "B051",
       "palette": [
@@ -2979,7 +3161,10 @@
           "列王紀上 8:51",
           "列王紀上 8:53"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review"
+        "review_status": "exact_text_match_candidates_pending_semantic_review",
+        "matched_terms": [
+          "產業"
+        ]
       },
       "palette_id": "B052",
       "palette": [
@@ -3037,7 +3222,10 @@
           "帖撒羅尼迦前書 2:19",
           "歷代志下 23:11"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review"
+        "review_status": "exact_text_match_candidates_pending_semantic_review",
+        "matched_terms": [
+          "冠冕"
+        ]
       },
       "palette_id": "B053",
       "palette": [
@@ -3095,7 +3283,10 @@
           "約翰一書 5:13",
           "約翰一書 5:20"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review"
+        "review_status": "exact_text_match_candidates_pending_semantic_review",
+        "matched_terms": [
+          "永生"
+        ]
       },
       "palette_id": "B054",
       "palette": [
@@ -3149,7 +3340,10 @@
         "references": [
           "羅馬書 6:4"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review"
+        "review_status": "exact_text_match_candidates_pending_semantic_review",
+        "matched_terms": [
+          "新生"
+        ]
       },
       "palette_id": "B055",
       "palette": [
@@ -3207,7 +3401,10 @@
           "列王紀上 22:44",
           "撒母耳記上 7:14"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review"
+        "review_status": "exact_text_match_candidates_pending_semantic_review",
+        "matched_terms": [
+          "和好"
+        ]
       },
       "palette_id": "B056",
       "palette": [
@@ -3265,7 +3462,10 @@
           "以斯拉記 9:9",
           "哈巴谷書 3:2"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review"
+        "review_status": "exact_text_match_candidates_pending_semantic_review",
+        "matched_terms": [
+          "復興"
+        ]
       },
       "palette_id": "B057",
       "palette": [
@@ -3316,8 +3516,18 @@
         "category": "02｜應許"
       },
       "scripture_evidence": {
-        "references": [],
-        "review_status": "no_exact_match_pending_semantic_search"
+        "references": [
+          "以斯拉記 9:8",
+          "以斯拉記 9:9",
+          "詩篇 60:1",
+          "創世記 28:15",
+          "出埃及記 18:23"
+        ],
+        "review_status": "related_text_match_candidates_pending_semantic_review",
+        "matched_terms": [
+          "復興",
+          "歸回"
+        ]
       },
       "palette_id": "B058",
       "palette": [
@@ -3374,7 +3584,10 @@
           "羅馬書 12:2",
           "提多書 3:5"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review"
+        "review_status": "exact_text_match_candidates_pending_semantic_review",
+        "matched_terms": [
+          "更新"
+        ]
       },
       "palette_id": "B059",
       "palette": [
@@ -3432,7 +3645,10 @@
           "使徒行傳 3:13",
           "使徒行傳 3:14"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review"
+        "review_status": "exact_text_match_candidates_pending_semantic_review",
+        "matched_terms": [
+          "釋放"
+        ]
       },
       "palette_id": "B060",
       "palette": [
@@ -3486,7 +3702,10 @@
         "references": [
           "哥林多前書 10:13"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review"
+        "review_status": "exact_text_match_candidates_pending_semantic_review",
+        "matched_terms": [
+          "出路"
+        ]
       },
       "palette_id": "B061",
       "palette": [
@@ -3544,7 +3763,10 @@
           "使徒行傳 12:14",
           "約翰福音 10:3"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review"
+        "review_status": "exact_text_match_candidates_pending_semantic_review",
+        "matched_terms": [
+          "開門"
+        ]
       },
       "palette_id": "B062",
       "palette": [
@@ -3602,7 +3824,10 @@
           "以西結書 27:11",
           "加拉太書 3:3"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review"
+        "review_status": "exact_text_match_candidates_pending_semantic_review",
+        "matched_terms": [
+          "成全"
+        ]
       },
       "palette_id": "B063",
       "palette": [
@@ -3660,7 +3885,10 @@
           "列王紀上 2:24",
           "列王紀上 15:4"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review"
+        "review_status": "exact_text_match_candidates_pending_semantic_review",
+        "matched_terms": [
+          "堅立"
+        ]
       },
       "palette_id": "B064",
       "palette": [
@@ -3718,7 +3946,10 @@
           "列王紀上 2:12",
           "列王紀上 9:5"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review"
+        "review_status": "exact_text_match_candidates_pending_semantic_review",
+        "matched_terms": [
+          "堅固"
+        ]
       },
       "palette_id": "B065",
       "palette": [
@@ -3776,7 +4007,10 @@
           "申命記 6:11",
           "申命記 8:10"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review"
+        "review_status": "exact_text_match_candidates_pending_semantic_review",
+        "matched_terms": [
+          "飽足"
+        ]
       },
       "palette_id": "B066",
       "palette": [
@@ -3834,7 +4068,10 @@
           "創世記 27:39",
           "哈該書 1:10"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review"
+        "review_status": "exact_text_match_candidates_pending_semantic_review",
+        "matched_terms": [
+          "甘露"
+        ]
       },
       "palette_id": "B067",
       "palette": [
@@ -3892,7 +4129,10 @@
           "約翰福音 4:10",
           "約翰福音 4:11"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review"
+        "review_status": "exact_text_match_candidates_pending_semantic_review",
+        "matched_terms": [
+          "活水"
+        ]
       },
       "palette_id": "B068",
       "palette": [
@@ -3950,7 +4190,10 @@
           "箴言 3:18",
           "箴言 11:30"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review"
+        "review_status": "exact_text_match_candidates_pending_semantic_review",
+        "matched_terms": [
+          "生命樹"
+        ]
       },
       "palette_id": "B069",
       "palette": [
@@ -4007,7 +4250,10 @@
           "啟示錄 2:28",
           "啟示錄 22:16"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review"
+        "review_status": "exact_text_match_candidates_pending_semantic_review",
+        "matched_terms": [
+          "晨星"
+        ]
       },
       "palette_id": "B070",
       "palette": [
@@ -4064,7 +4310,10 @@
           "以賽亞書 66:22",
           "啟示錄 21:1"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review"
+        "review_status": "exact_text_match_candidates_pending_semantic_review",
+        "matched_terms": [
+          "新天新地"
+        ]
       },
       "palette_id": "B071",
       "palette": [
@@ -4122,7 +4371,10 @@
           "哥林多前書 15:50",
           "帖撒羅尼迦後書 1:5"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review"
+        "review_status": "exact_text_match_candidates_pending_semantic_review",
+        "matched_terms": [
+          "神的國"
+        ]
       },
       "palette_id": "B072",
       "palette": [
@@ -4180,7 +4432,10 @@
           "希伯來書 8:13",
           "希伯來書 9:15"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review"
+        "review_status": "exact_text_match_candidates_pending_semantic_review",
+        "matched_terms": [
+          "新約"
+        ]
       },
       "palette_id": "B073",
       "palette": [
@@ -4238,7 +4493,10 @@
           "加拉太書 6:17",
           "啟示錄 9:4"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review"
+        "review_status": "exact_text_match_candidates_pending_semantic_review",
+        "matched_terms": [
+          "印記"
+        ]
       },
       "palette_id": "B074",
       "palette": [
@@ -4296,7 +4554,10 @@
           "哥林多前書 9:18",
           "列王紀上 8:32"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review"
+        "review_status": "exact_text_match_candidates_pending_semantic_review",
+        "matched_terms": [
+          "賞賜"
+        ]
       },
       "palette_id": "B075",
       "palette": [
@@ -4354,7 +4615,10 @@
           "列王紀下 14:10",
           "使徒行傳 2:26"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review"
+        "review_status": "exact_text_match_candidates_pending_semantic_review",
+        "matched_terms": [
+          "安居"
+        ]
       },
       "palette_id": "B076",
       "palette": [
@@ -4405,8 +4669,18 @@
         "category": "02｜應許"
       },
       "scripture_evidence": {
-        "references": [],
-        "review_status": "no_exact_match_pending_semantic_search"
+        "references": [
+          "創世記 29:3",
+          "創世記 29:7",
+          "創世記 34:30",
+          "出埃及記 25:22",
+          "出埃及記 29:42"
+        ],
+        "review_status": "related_text_match_candidates_pending_semantic_review",
+        "matched_terms": [
+          "聚集",
+          "相會"
+        ]
       },
       "palette_id": "B077",
       "palette": [
@@ -4464,7 +4738,10 @@
           "歷代志下 30:9",
           "歷代志下 33:13"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review"
+        "review_status": "exact_text_match_candidates_pending_semantic_review",
+        "matched_terms": [
+          "歸回"
+        ]
       },
       "palette_id": "B078",
       "palette": [
@@ -4515,8 +4792,18 @@
         "category": "02｜應許"
       },
       "scripture_evidence": {
-        "references": [],
-        "review_status": "no_exact_match_pending_semantic_search"
+        "references": [
+          "以斯帖記 7:4",
+          "哥林多後書 11:9",
+          "腓立比書 2:30",
+          "列王紀上 11:27",
+          "以賽亞書 22:10"
+        ],
+        "review_status": "related_text_match_candidates_pending_semantic_review",
+        "matched_terms": [
+          "補足",
+          "修補"
+        ]
       },
       "palette_id": "B079",
       "palette": [
@@ -4570,7 +4857,10 @@
         "references": [
           "以賽亞書 28:5"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review"
+        "review_status": "exact_text_match_candidates_pending_semantic_review",
+        "matched_terms": [
+          "榮冠"
+        ]
       },
       "palette_id": "B080",
       "palette": [
@@ -4628,7 +4918,10 @@
           "使徒行傳 20:19",
           "阿摩司書 2:7"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review"
+        "review_status": "exact_text_match_candidates_pending_semantic_review",
+        "matched_terms": [
+          "謙卑"
+        ]
       },
       "palette_id": "B081",
       "palette": [
@@ -4686,7 +4979,10 @@
           "帖撒羅尼迦前書 2:7",
           "提摩太前書 6:11"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review"
+        "review_status": "exact_text_match_candidates_pending_semantic_review",
+        "matched_terms": [
+          "溫柔"
+        ]
       },
       "palette_id": "B082",
       "palette": [
@@ -4744,7 +5040,10 @@
           "帖撒羅尼迦前書 1:3",
           "帖撒羅尼迦前書 5:14"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review"
+        "review_status": "exact_text_match_candidates_pending_semantic_review",
+        "matched_terms": [
+          "忍耐"
+        ]
       },
       "palette_id": "B083",
       "palette": [
@@ -4802,7 +5101,10 @@
           "彼得後書 1:6",
           "使徒行傳 24:25"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review"
+        "review_status": "exact_text_match_candidates_pending_semantic_review",
+        "matched_terms": [
+          "節制"
+        ]
       },
       "palette_id": "B084",
       "palette": [
@@ -4860,7 +5162,10 @@
           "歷代志下 33:14",
           "哥林多後書 10:1"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review"
+        "review_status": "exact_text_match_candidates_pending_semantic_review",
+        "matched_terms": [
+          "勇敢"
+        ]
       },
       "palette_id": "B085",
       "palette": [
@@ -4918,7 +5223,10 @@
           "列王紀上 2:4",
           "列王紀上 3:6"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review"
+        "review_status": "exact_text_match_candidates_pending_semantic_review",
+        "matched_terms": [
+          "誠實"
+        ]
       },
       "palette_id": "B086",
       "palette": [
@@ -4976,7 +5284,10 @@
           "撒母耳記上 8:3",
           "撒母耳記上 29:6"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review"
+        "review_status": "exact_text_match_candidates_pending_semantic_review",
+        "matched_terms": [
+          "正直"
+        ]
       },
       "palette_id": "B087",
       "palette": [
@@ -5027,8 +5338,18 @@
         "category": "03｜品格"
       },
       "scripture_evidence": {
-        "references": [],
-        "review_status": "no_exact_match_pending_semantic_search"
+        "references": [
+          "創世記 46:30",
+          "出埃及記 2:21",
+          "出埃及記 25:2",
+          "出埃及記 25:2",
+          "出埃及記 35:5"
+        ],
+        "review_status": "related_text_match_candidates_pending_semantic_review",
+        "matched_terms": [
+          "甘心",
+          "樂意"
+        ]
       },
       "palette_id": "B088",
       "palette": [
@@ -5079,8 +5400,18 @@
         "category": "03｜品格"
       },
       "scripture_evidence": {
-        "references": [],
-        "review_status": "no_exact_match_pending_semantic_search"
+        "references": [
+          "申命記 4:9",
+          "申命記 6:7",
+          "列王紀上 11:28",
+          "箴言 10:16",
+          "箴言 13:11"
+        ],
+        "review_status": "related_text_match_candidates_pending_semantic_review",
+        "matched_terms": [
+          "殷勤",
+          "勤勞"
+        ]
       },
       "palette_id": "B089",
       "palette": [
@@ -5138,7 +5469,10 @@
           "哥林多前書 10:12",
           "列王紀上 2:4"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review"
+        "review_status": "exact_text_match_candidates_pending_semantic_review",
+        "matched_terms": [
+          "謹慎"
+        ]
       },
       "palette_id": "B090",
       "palette": [
@@ -5196,7 +5530,10 @@
           "提摩太前書 4:12",
           "提摩太前書 5:2"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review"
+        "review_status": "exact_text_match_candidates_pending_semantic_review",
+        "matched_terms": [
+          "清潔"
+        ]
       },
       "palette_id": "B091",
       "palette": [
@@ -5247,8 +5584,18 @@
         "category": "03｜品格"
       },
       "scripture_evidence": {
-        "references": [],
-        "review_status": "no_exact_match_pending_semantic_search"
+        "references": [
+          "創世記 24:27",
+          "創世記 24:49",
+          "創世記 32:10",
+          "約書亞記 24:14",
+          "列王紀下 10:15"
+        ],
+        "review_status": "related_text_match_candidates_pending_semantic_review",
+        "matched_terms": [
+          "誠實",
+          "誠心"
+        ]
       },
       "palette_id": "B092",
       "palette": [
@@ -5306,7 +5653,10 @@
           "彼得前書 5:12",
           "撒母耳記上 2:35"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review"
+        "review_status": "exact_text_match_candidates_pending_semantic_review",
+        "matched_terms": [
+          "忠心"
+        ]
       },
       "palette_id": "B093",
       "palette": [
@@ -5364,7 +5714,10 @@
           "哥林多前書 16:16",
           "列王紀上 11:4"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review"
+        "review_status": "exact_text_match_candidates_pending_semantic_review",
+        "matched_terms": [
+          "順服"
+        ]
       },
       "palette_id": "B094",
       "palette": [
@@ -5419,7 +5772,10 @@
           "歌羅西書 4:2",
           "希伯來書 12:28"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review"
+        "review_status": "exact_text_match_candidates_pending_semantic_review",
+        "matched_terms": [
+          "感恩"
+        ]
       },
       "palette_id": "B095",
       "palette": [
@@ -5477,7 +5833,10 @@
           "傳道書 6:7",
           "以西結書 7:19"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review"
+        "review_status": "exact_text_match_candidates_pending_semantic_review",
+        "matched_terms": [
+          "知足"
+        ]
       },
       "palette_id": "B096",
       "palette": [
@@ -5535,7 +5894,10 @@
           "列王紀上 8:43",
           "列王紀上 18:3"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review"
+        "review_status": "exact_text_match_candidates_pending_semantic_review",
+        "matched_terms": [
+          "敬畏"
+        ]
       },
       "palette_id": "B097",
       "palette": [
@@ -5593,7 +5955,10 @@
           "但以理書 6:23",
           "希伯來書 6:1"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review"
+        "review_status": "exact_text_match_candidates_pending_semantic_review",
+        "matched_terms": [
+          "信靠"
+        ]
       },
       "palette_id": "B098",
       "palette": [
@@ -5644,8 +6009,15 @@
         "category": "03｜品格"
       },
       "scripture_evidence": {
-        "references": [],
-        "review_status": "no_exact_match_pending_semantic_search"
+        "references": [
+          "民數記 14:27",
+          "以斯帖記 5:10",
+          "約伯記 6:11"
+        ],
+        "review_status": "related_text_match_candidates_pending_semantic_review",
+        "matched_terms": [
+          "忍耐"
+        ]
       },
       "palette_id": "B099",
       "palette": [
@@ -5703,7 +6075,10 @@
           "哥林多後書 13:2",
           "哥林多後書 13:3"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review"
+        "review_status": "exact_text_match_candidates_pending_semantic_review",
+        "matched_terms": [
+          "寬容"
+        ]
       },
       "palette_id": "B100",
       "palette": [
@@ -5760,7 +6135,10 @@
           "希伯來書 10:34",
           "詩篇 69:20"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review"
+        "review_status": "exact_text_match_candidates_pending_semantic_review",
+        "matched_terms": [
+          "體恤"
+        ]
       },
       "palette_id": "B101",
       "palette": [
@@ -5818,7 +6196,10 @@
           "箴言 20:6",
           "箴言 20:28"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review"
+        "review_status": "exact_text_match_candidates_pending_semantic_review",
+        "matched_terms": [
+          "仁慈"
+        ]
       },
       "palette_id": "B102",
       "palette": [
@@ -5876,7 +6257,10 @@
           "歌羅西書 4:1",
           "但以理書 4:37"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review"
+        "review_status": "exact_text_match_candidates_pending_semantic_review",
+        "matched_terms": [
+          "公平"
+        ]
       },
       "palette_id": "B103",
       "palette": [
@@ -5927,8 +6311,18 @@
         "category": "03｜品格"
       },
       "scripture_evidence": {
-        "references": [],
-        "review_status": "no_exact_match_pending_semantic_search"
+        "references": [
+          "馬太福音 16:24",
+          "馬可福音 8:34",
+          "路加福音 9:23",
+          "哥林多前書 10:33",
+          "哥林多前書 13:5"
+        ],
+        "review_status": "related_text_match_candidates_pending_semantic_review",
+        "matched_terms": [
+          "捨己",
+          "不求自己的益處"
+        ]
       },
       "palette_id": "B104",
       "palette": [
@@ -5986,7 +6380,10 @@
           "加拉太書 2:20",
           "路加福音 9:23"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review"
+        "review_status": "exact_text_match_candidates_pending_semantic_review",
+        "matched_terms": [
+          "捨己"
+        ]
       },
       "palette_id": "B105",
       "palette": [
@@ -6044,7 +6441,10 @@
           "帖撒羅尼迦前書 5:6",
           "哥林多後書 6:5"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review"
+        "review_status": "exact_text_match_candidates_pending_semantic_review",
+        "matched_terms": [
+          "警醒"
+        ]
       },
       "palette_id": "B106",
       "palette": [
@@ -6102,7 +6502,10 @@
           "以西結書 44:23",
           "以斯拉記 3:13"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review"
+        "review_status": "exact_text_match_candidates_pending_semantic_review",
+        "matched_terms": [
+          "分辨"
+        ]
       },
       "palette_id": "B107",
       "palette": [
@@ -6153,8 +6556,18 @@
         "category": "03｜品格"
       },
       "scripture_evidence": {
-        "references": [],
-        "review_status": "no_exact_match_pending_semantic_search"
+        "references": [
+          "詩篇 77:6",
+          "哈该書 1:5",
+          "哈该書 1:7",
+          "歷代志上 29:17",
+          "詩篇 7:9"
+        ],
+        "review_status": "related_text_match_candidates_pending_semantic_review",
+        "matched_terms": [
+          "省察",
+          "察驗"
+        ]
       },
       "palette_id": "B108",
       "palette": [
@@ -6212,7 +6625,10 @@
           "使徒行傳 2:38",
           "使徒行傳 3:19"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review"
+        "review_status": "exact_text_match_candidates_pending_semantic_review",
+        "matched_terms": [
+          "悔改"
+        ]
       },
       "palette_id": "B109",
       "palette": [
@@ -6270,7 +6686,10 @@
           "耶利米書 6:8",
           "耶利米書 7:28"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review"
+        "review_status": "exact_text_match_candidates_pending_semantic_review",
+        "matched_terms": [
+          "受教"
+        ]
       },
       "palette_id": "B110",
       "palette": [
@@ -6328,7 +6747,10 @@
           "馬太福音 11:29",
           "箴言 15:1"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review"
+        "review_status": "exact_text_match_candidates_pending_semantic_review",
+        "matched_terms": [
+          "柔和"
+        ]
       },
       "palette_id": "B111",
       "palette": [
@@ -6384,7 +6806,10 @@
           "羅馬書 12:7",
           "羅馬書 12:8"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review"
+        "review_status": "exact_text_match_candidates_pending_semantic_review",
+        "matched_terms": [
+          "專一"
+        ]
       },
       "palette_id": "B112",
       "palette": [
@@ -6435,8 +6860,18 @@
         "category": "03｜品格"
       },
       "scripture_evidence": {
-        "references": [],
-        "review_status": "no_exact_match_pending_semantic_search"
+        "references": [
+          "路得記 1:18",
+          "撒母耳記下 13:32",
+          "撒母耳記下 17:14",
+          "詩篇 17:3",
+          "但以理書 1:8"
+        ],
+        "review_status": "related_text_match_candidates_pending_semantic_review",
+        "matched_terms": [
+          "定意",
+          "立志"
+        ]
       },
       "palette_id": "B113",
       "palette": [
@@ -6487,8 +6922,17 @@
         "category": "03｜品格"
       },
       "scripture_evidence": {
-        "references": [],
-        "review_status": "no_exact_match_pending_semantic_search"
+        "references": [
+          "撒母耳記下 22:34",
+          "以斯拉記 9:8",
+          "約伯記 24:23",
+          "約伯記 39:22"
+        ],
+        "review_status": "related_text_match_candidates_pending_semantic_review",
+        "matched_terms": [
+          "安穩",
+          "不驚惶"
+        ]
       },
       "palette_id": "B114",
       "palette": [
@@ -6543,7 +6987,10 @@
           "哥林多後書 6:11",
           "哥林多後書 6:13"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review"
+        "review_status": "exact_text_match_candidates_pending_semantic_review",
+        "matched_terms": [
+          "寬宏"
+        ]
       },
       "palette_id": "B115",
       "palette": [
@@ -6601,7 +7048,10 @@
           "申命記 7:9",
           "申命記 7:12"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review"
+        "review_status": "exact_text_match_candidates_pending_semantic_review",
+        "matched_terms": [
+          "守約"
+        ]
       },
       "palette_id": "B116",
       "palette": [
@@ -6655,7 +7105,10 @@
         "references": [
           "哥林多後書 6:6"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review"
+        "review_status": "exact_text_match_candidates_pending_semantic_review",
+        "matched_terms": [
+          "廉潔"
+        ]
       },
       "palette_id": "B117",
       "palette": [
@@ -6713,7 +7166,10 @@
           "提多書 2:2",
           "提多書 2:7"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review"
+        "review_status": "exact_text_match_candidates_pending_semantic_review",
+        "matched_terms": [
+          "端莊"
+        ]
       },
       "palette_id": "B118",
       "palette": [
@@ -6764,8 +7220,18 @@
         "category": "03｜品格"
       },
       "scripture_evidence": {
-        "references": [],
-        "review_status": "no_exact_match_pending_semantic_search"
+        "references": [
+          "以西結書 16:61",
+          "馬太福音 10:14",
+          "馬太福音 10:40",
+          "使徒行傳 28:7",
+          "羅馬書 12:13"
+        ],
+        "review_status": "related_text_match_candidates_pending_semantic_review",
+        "matched_terms": [
+          "接待",
+          "款待"
+        ]
       },
       "palette_id": "B119",
       "palette": [
@@ -6823,7 +7289,10 @@
           "哥林多後書 13:11",
           "使徒行傳 7:26"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review"
+        "review_status": "exact_text_match_candidates_pending_semantic_review",
+        "matched_terms": [
+          "和睦"
+        ]
       },
       "palette_id": "B120",
       "palette": [
@@ -6877,7 +7346,10 @@
         "references": [
           "腓立比書 4:5"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review"
+        "review_status": "exact_text_match_candidates_pending_semantic_review",
+        "matched_terms": [
+          "謙讓"
+        ]
       },
       "palette_id": "B121",
       "palette": [
@@ -6928,8 +7400,14 @@
         "category": "03｜品格"
       },
       "scripture_evidence": {
-        "references": [],
-        "review_status": "no_exact_match_pending_semantic_search"
+        "references": [
+          "哥林多後書 11:3",
+          "啟示录 14:10"
+        ],
+        "review_status": "related_text_match_candidates_pending_semantic_review",
+        "matched_terms": [
+          "純一"
+        ]
       },
       "palette_id": "B122",
       "palette": [
@@ -6987,7 +7465,10 @@
           "申命記 32:4",
           "腓立比書 2:15"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review"
+        "review_status": "exact_text_match_candidates_pending_semantic_review",
+        "matched_terms": [
+          "無偽"
+        ]
       },
       "palette_id": "B123",
       "palette": [
@@ -7045,7 +7526,10 @@
           "約翰一書 5:14",
           "歷代志下 32:8"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review"
+        "review_status": "exact_text_match_candidates_pending_semantic_review",
+        "matched_terms": [
+          "無懼"
+        ]
       },
       "palette_id": "B124",
       "palette": [
@@ -7099,7 +7583,10 @@
         "references": [
           "哥林多前書 9:27"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review"
+        "review_status": "exact_text_match_candidates_pending_semantic_review",
+        "matched_terms": [
+          "克己"
+        ]
       },
       "palette_id": "B125",
       "palette": [
@@ -7157,7 +7644,10 @@
           "耶利米書 17:7",
           "約伯記 13:12"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review"
+        "review_status": "exact_text_match_candidates_pending_semantic_review",
+        "matched_terms": [
+          "可靠"
+        ]
       },
       "palette_id": "B126",
       "palette": [
@@ -7214,7 +7704,10 @@
           "希伯來書 8:12",
           "箴言 19:11"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review"
+        "review_status": "exact_text_match_candidates_pending_semantic_review",
+        "matched_terms": [
+          "寬恕"
+        ]
       },
       "palette_id": "B127",
       "palette": [
@@ -7265,8 +7758,18 @@
         "category": "03｜品格"
       },
       "scripture_evidence": {
-        "references": [],
-        "review_status": "no_exact_match_pending_semantic_search"
+        "references": [
+          "撒母耳記下 21:2",
+          "列王紀上 19:10",
+          "列王紀上 19:14",
+          "申命記 19:6",
+          "約伯記 37:17"
+        ],
+        "review_status": "related_text_match_candidates_pending_semantic_review",
+        "matched_terms": [
+          "熱心",
+          "火熱"
+        ]
       },
       "palette_id": "B128",
       "palette": [
@@ -7324,7 +7827,10 @@
           "申命記 22:15",
           "申命記 22:17"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review"
+        "review_status": "exact_text_match_candidates_pending_semantic_review",
+        "matched_terms": [
+          "貞潔"
+        ]
       },
       "palette_id": "B129",
       "palette": [
@@ -7375,8 +7881,18 @@
         "category": "03｜品格"
       },
       "scripture_evidence": {
-        "references": [],
-        "review_status": "no_exact_match_pending_semantic_search"
+        "references": [
+          "創世記 17:19",
+          "創世記 17:21",
+          "創世記 26:3",
+          "士師記 9:26",
+          "約伯記 4:18"
+        ],
+        "review_status": "related_text_match_candidates_pending_semantic_review",
+        "matched_terms": [
+          "堅定",
+          "信靠"
+        ]
       },
       "palette_id": "B130",
       "palette": [
@@ -7427,8 +7943,15 @@
         "category": "04｜使命"
       },
       "scripture_evidence": {
-        "references": [],
-        "review_status": "no_exact_match_pending_semantic_search"
+        "references": [
+          "以斯帖記 4:11",
+          "羅馬書 1:6",
+          "哥林多前書 1:1"
+        ],
+        "review_status": "related_text_match_candidates_pending_semantic_review",
+        "matched_terms": [
+          "蒙召"
+        ]
       },
       "palette_id": "B131",
       "palette": [
@@ -7486,7 +8009,10 @@
           "帖撒羅尼迦前書 2:4",
           "提摩太前書 6:20"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review"
+        "review_status": "exact_text_match_candidates_pending_semantic_review",
+        "matched_terms": [
+          "託付"
+        ]
       },
       "palette_id": "B132",
       "palette": [
@@ -7544,7 +8070,10 @@
           "哥林多前書 7:35",
           "哥林多前書 12:2"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review"
+        "review_status": "exact_text_match_candidates_pending_semantic_review",
+        "matched_terms": [
+          "服事"
+        ]
       },
       "palette_id": "B133",
       "palette": [
@@ -7602,7 +8131,10 @@
           "約翰一書 4:14",
           "約翰一書 5:7"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review"
+        "review_status": "exact_text_match_candidates_pending_semantic_review",
+        "matched_terms": [
+          "見證"
+        ]
       },
       "palette_id": "B134",
       "palette": [
@@ -7660,7 +8192,10 @@
           "以賽亞書 48:20",
           "路加福音 12:3"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review"
+        "review_status": "exact_text_match_candidates_pending_semantic_review",
+        "matched_terms": [
+          "宣揚"
+        ]
       },
       "palette_id": "B135",
       "palette": [
@@ -7718,7 +8253,10 @@
           "提摩太前書 2:7",
           "提摩太前書 3:2"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review"
+        "review_status": "exact_text_match_candidates_pending_semantic_review",
+        "matched_terms": [
+          "教導"
+        ]
       },
       "palette_id": "B136",
       "palette": [
@@ -7776,7 +8314,10 @@
           "哥林多前書 9:7",
           "彼得前書 5:2"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review"
+        "review_status": "exact_text_match_candidates_pending_semantic_review",
+        "matched_terms": [
+          "牧養"
+        ]
       },
       "palette_id": "B137",
       "palette": [
@@ -7834,7 +8375,10 @@
           "歷代志上 15:1",
           "歷代志上 17:4"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review"
+        "review_status": "exact_text_match_candidates_pending_semantic_review",
+        "matched_terms": [
+          "建造"
+        ]
       },
       "palette_id": "B138",
       "palette": [
@@ -7892,7 +8436,10 @@
           "申命記 14:22",
           "申命記 22:9"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review"
+        "review_status": "exact_text_match_candidates_pending_semantic_review",
+        "matched_terms": [
+          "撒種"
+        ]
       },
       "palette_id": "B139",
       "palette": [
@@ -7950,7 +8497,10 @@
           "列王紀下 4:18",
           "列王紀下 19:29"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review"
+        "review_status": "exact_text_match_candidates_pending_semantic_review",
+        "matched_terms": [
+          "收割"
+        ]
       },
       "palette_id": "B140",
       "palette": [
@@ -8001,8 +8551,18 @@
         "category": "04｜使命"
       },
       "scripture_evidence": {
-        "references": [],
-        "review_status": "no_exact_match_pending_semantic_search"
+        "references": [
+          "創世記 3:23",
+          "創世記 26:12",
+          "創世記 45:6",
+          "利未記 26:5",
+          "利未記 26:16"
+        ],
+        "review_status": "related_text_match_candidates_pending_semantic_review",
+        "matched_terms": [
+          "耕種",
+          "撒種"
+        ]
       },
       "palette_id": "B141",
       "palette": [
@@ -8053,8 +8613,18 @@
         "category": "04｜使命"
       },
       "scripture_evidence": {
-        "references": [],
-        "review_status": "no_exact_match_pending_semantic_search"
+        "references": [
+          "創世記 2:15",
+          "利未記 25:3",
+          "利未記 25:4",
+          "創世記 30:37",
+          "創世記 30:38"
+        ],
+        "review_status": "related_text_match_candidates_pending_semantic_review",
+        "matched_terms": [
+          "修理",
+          "枝子"
+        ]
       },
       "palette_id": "B142",
       "palette": [
@@ -8112,7 +8682,10 @@
           "列王紀下 9:20",
           "撒母耳記下 13:34"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review"
+        "review_status": "exact_text_match_candidates_pending_semantic_review",
+        "matched_terms": [
+          "守望"
+        ]
       },
       "palette_id": "B143",
       "palette": [
@@ -8170,7 +8743,10 @@
           "彼得前書 2:5",
           "歷代志下 7:5"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review"
+        "review_status": "exact_text_match_candidates_pending_semantic_review",
+        "matched_terms": [
+          "奉獻"
+        ]
       },
       "palette_id": "B144",
       "palette": [
@@ -8228,7 +8804,10 @@
           "歷代志上 21:15",
           "哥林多前書 1:17"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review"
+        "review_status": "exact_text_match_candidates_pending_semantic_review",
+        "matched_terms": [
+          "差遣"
+        ]
       },
       "palette_id": "B145",
       "palette": [
@@ -8286,7 +8865,10 @@
           "列王紀上 1:35",
           "列王紀上 1:40"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review"
+        "review_status": "exact_text_match_candidates_pending_semantic_review",
+        "matched_terms": [
+          "跟隨"
+        ]
       },
       "palette_id": "B146",
       "palette": [
@@ -8344,7 +8926,10 @@
           "列王紀下 2:5",
           "列王紀下 2:7"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review"
+        "review_status": "exact_text_match_candidates_pending_semantic_review",
+        "matched_terms": [
+          "門徒"
+        ]
       },
       "palette_id": "B147",
       "palette": [
@@ -8402,7 +8987,10 @@
           "加拉太書 4:2",
           "路加福音 12:42"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review"
+        "review_status": "exact_text_match_candidates_pending_semantic_review",
+        "matched_terms": [
+          "管家"
+        ]
       },
       "palette_id": "B148",
       "palette": [
@@ -8460,7 +9048,10 @@
           "哥林多前書 12:1",
           "哥林多前書 12:4"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review"
+        "review_status": "exact_text_match_candidates_pending_semantic_review",
+        "matched_terms": [
+          "恩賜"
+        ]
       },
       "palette_id": "B149",
       "palette": [
@@ -8514,7 +9105,10 @@
         "references": [
           "馬太福音 25:15"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review"
+        "review_status": "exact_text_match_candidates_pending_semantic_review",
+        "matched_terms": [
+          "才幹"
+        ]
       },
       "palette_id": "B150",
       "palette": [
@@ -8572,7 +9166,10 @@
           "帖撒羅尼迦前書 1:3",
           "帖撒羅尼迦前書 3:5"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review"
+        "review_status": "exact_text_match_candidates_pending_semantic_review",
+        "matched_terms": [
+          "勞苦"
+        ]
       },
       "palette_id": "B151",
       "palette": [
@@ -8630,7 +9227,10 @@
           "歷代志下 2:8",
           "哥林多後書 6:1"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review"
+        "review_status": "exact_text_match_candidates_pending_semantic_review",
+        "matched_terms": [
+          "同工"
+        ]
       },
       "palette_id": "B152",
       "palette": [
@@ -8688,7 +9288,10 @@
           "帖撒羅尼迦前書 2:3",
           "帖撒羅尼迦前書 2:11"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review"
+        "review_status": "exact_text_match_candidates_pending_semantic_review",
+        "matched_terms": [
+          "勸勉"
+        ]
       },
       "palette_id": "B153",
       "palette": [
@@ -8746,7 +9349,10 @@
           "以賽亞書 59:16",
           "以賽亞書 63:5"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review"
+        "review_status": "exact_text_match_candidates_pending_semantic_review",
+        "matched_terms": [
+          "扶持"
+        ]
       },
       "palette_id": "B154",
       "palette": [
@@ -8804,7 +9410,10 @@
           "約翰三書 1:8",
           "約翰三書 1:9"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review"
+        "review_status": "exact_text_match_candidates_pending_semantic_review",
+        "matched_terms": [
+          "接待"
+        ]
       },
       "palette_id": "B155",
       "palette": [
@@ -8855,8 +9464,18 @@
         "category": "04｜使命"
       },
       "scripture_evidence": {
-        "references": [],
-        "review_status": "no_exact_match_pending_semantic_search"
+        "references": [
+          "列王紀上 20:17",
+          "耶利米書 4:16",
+          "創世記 16:13",
+          "創世記 50:24",
+          "創世記 50:25"
+        ],
+        "review_status": "related_text_match_candidates_pending_semantic_review",
+        "matched_terms": [
+          "探望",
+          "看顧"
+        ]
       },
       "palette_id": "B156",
       "palette": [
@@ -8907,8 +9526,17 @@
         "category": "04｜使命"
       },
       "scripture_evidence": {
-        "references": [],
-        "review_status": "no_exact_match_pending_semantic_search"
+        "references": [
+          "詩篇 37:21",
+          "詩篇 112:9",
+          "箴言 11:25",
+          "希伯來書 13:16"
+        ],
+        "review_status": "related_text_match_candidates_pending_semantic_review",
+        "matched_terms": [
+          "施捨",
+          "捐輸"
+        ]
       },
       "palette_id": "B157",
       "palette": [
@@ -8959,8 +9587,15 @@
         "category": "04｜使命"
       },
       "scripture_evidence": {
-        "references": [],
-        "review_status": "no_exact_match_pending_semantic_search"
+        "references": [
+          "創世記 25:6",
+          "民數記 26:53",
+          "民數記 26:54"
+        ],
+        "review_status": "related_text_match_candidates_pending_semantic_review",
+        "matched_terms": [
+          "分給"
+        ]
       },
       "palette_id": "B158",
       "palette": [
@@ -9011,8 +9646,18 @@
         "category": "04｜使命"
       },
       "scripture_evidence": {
-        "references": [],
-        "review_status": "no_exact_match_pending_semantic_search"
+        "references": [
+          "撒迦利亞書 8:16",
+          "馬太福音 5:9",
+          "創世記 34:21",
+          "創世記 37:4",
+          "申命記 2:26"
+        ],
+        "review_status": "related_text_match_candidates_pending_semantic_review",
+        "matched_terms": [
+          "使人和睦",
+          "和睦"
+        ]
       },
       "palette_id": "B159",
       "palette": [
@@ -9063,8 +9708,18 @@
         "category": "04｜使命"
       },
       "scripture_evidence": {
-        "references": [],
-        "review_status": "no_exact_match_pending_semantic_search"
+        "references": [
+          "撒母耳記上 17:20",
+          "撒母耳記上 17:28",
+          "詩篇 10:14",
+          "出埃及記 4:15",
+          "出埃及記 25:22"
+        ],
+        "review_status": "related_text_match_candidates_pending_semantic_review",
+        "matched_terms": [
+          "交託",
+          "傳給"
+        ]
       },
       "palette_id": "B160",
       "palette": [
@@ -9122,7 +9777,10 @@
           "使徒行傳 10:3",
           "使徒行傳 10:17"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review"
+        "review_status": "exact_text_match_candidates_pending_semantic_review",
+        "matched_terms": [
+          "異象"
+        ]
       },
       "palette_id": "B161",
       "palette": [
@@ -9173,8 +9831,18 @@
         "category": "04｜使命"
       },
       "scripture_evidence": {
-        "references": [],
-        "review_status": "no_exact_match_pending_semantic_search"
+        "references": [
+          "創世記 15:1",
+          "創世記 46:2",
+          "出埃及記 3:3",
+          "創世記 20:3",
+          "創世記 20:6"
+        ],
+        "review_status": "related_text_match_candidates_pending_semantic_review",
+        "matched_terms": [
+          "異象",
+          "夢"
+        ]
       },
       "palette_id": "B162",
       "palette": [
@@ -9231,7 +9899,10 @@
           "耶利米書 2:35",
           "耶利米書 11:5"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review"
+        "review_status": "exact_text_match_candidates_pending_semantic_review",
+        "matched_terms": [
+          "定向"
+        ]
       },
       "palette_id": "B163",
       "palette": [
@@ -9289,7 +9960,10 @@
           "但以理書 12:4",
           "申命記 32:15"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review"
+        "review_status": "exact_text_match_candidates_pending_semantic_review",
+        "matched_terms": [
+          "奔跑"
+        ]
       },
       "palette_id": "B164",
       "palette": [
@@ -9347,7 +10021,10 @@
           "歷代志上 10:1",
           "歷代志上 12:19"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review"
+        "review_status": "exact_text_match_candidates_pending_semantic_review",
+        "matched_terms": [
+          "爭戰"
+        ]
       },
       "palette_id": "B165",
       "palette": [
@@ -9398,8 +10075,18 @@
         "category": "04｜使命"
       },
       "scripture_evidence": {
-        "references": [],
-        "review_status": "no_exact_match_pending_semantic_search"
+        "references": [
+          "創世記 28:15",
+          "列王紀上 5:9",
+          "詩篇 37:5",
+          "創世記 18:7",
+          "創世記 18:8"
+        ],
+        "review_status": "related_text_match_candidates_pending_semantic_review",
+        "matched_terms": [
+          "成全",
+          "預備"
+        ]
       },
       "palette_id": "B166",
       "palette": [
@@ -9455,7 +10142,10 @@
           "以賽亞書 22:10",
           "那鴻書 3:14"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review"
+        "review_status": "exact_text_match_candidates_pending_semantic_review",
+        "matched_terms": [
+          "修補"
+        ]
       },
       "palette_id": "B167",
       "palette": [
@@ -9506,8 +10196,18 @@
         "category": "04｜使命"
       },
       "scripture_evidence": {
-        "references": [],
-        "review_status": "no_exact_match_pending_semantic_search"
+        "references": [
+          "約伯記 38:25",
+          "箴言 18:16",
+          "以賽亞書 43:16",
+          "創世記 16:2",
+          "創世記 30:3"
+        ],
+        "review_status": "related_text_match_candidates_pending_semantic_review",
+        "matched_terms": [
+          "開路",
+          "建立"
+        ]
       },
       "palette_id": "B168",
       "palette": [
@@ -9565,7 +10265,10 @@
           "以賽亞書 60:1",
           "以賽亞書 60:2"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review"
+        "review_status": "exact_text_match_candidates_pending_semantic_review",
+        "matched_terms": [
+          "照耀"
+        ]
       },
       "palette_id": "B169",
       "palette": [
@@ -9623,7 +10326,10 @@
           "歌羅西書 1:10",
           "申命記 20:20"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review"
+        "review_status": "exact_text_match_candidates_pending_semantic_review",
+        "matched_terms": [
+          "結果"
+        ]
       },
       "palette_id": "B170",
       "palette": [
@@ -9674,8 +10380,18 @@
         "category": "05｜生命"
       },
       "scripture_evidence": {
-        "references": [],
-        "review_status": "no_exact_match_pending_semantic_search"
+        "references": [
+          "創世記 17:12",
+          "創世記 21:4",
+          "創世記 25:26",
+          "創世記 3:16",
+          "創世記 25:24"
+        ],
+        "review_status": "related_text_match_candidates_pending_semantic_review",
+        "matched_terms": [
+          "生下",
+          "生產"
+        ]
       },
       "palette_id": "B171",
       "palette": [
@@ -9726,8 +10442,18 @@
         "category": "05｜生命"
       },
       "scripture_evidence": {
-        "references": [],
-        "review_status": "no_exact_match_pending_semantic_search"
+        "references": [
+          "創世記 25:27",
+          "創世記 38:11",
+          "創世記 38:14",
+          "馬太福音 8:5",
+          "加拉太書 1:14"
+        ],
+        "review_status": "related_text_match_candidates_pending_semantic_review",
+        "matched_terms": [
+          "長大",
+          "長進"
+        ]
       },
       "palette_id": "B172",
       "palette": [
@@ -9783,7 +10509,10 @@
           "路加福音 8:14",
           "雅歌 2:13"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review"
+        "review_status": "exact_text_match_candidates_pending_semantic_review",
+        "matched_terms": [
+          "成熟"
+        ]
       },
       "palette_id": "B173",
       "palette": [
@@ -9841,7 +10570,10 @@
           "以賽亞書 37:31",
           "耶利米書 17:8"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review"
+        "review_status": "exact_text_match_candidates_pending_semantic_review",
+        "matched_terms": [
+          "扎根"
+        ]
       },
       "palette_id": "B174",
       "palette": [
@@ -9892,8 +10624,18 @@
         "category": "05｜生命"
       },
       "scripture_evidence": {
-        "references": [],
-        "review_status": "no_exact_match_pending_semantic_search"
+        "references": [
+          "民數記 17:5",
+          "約伯記 14:7",
+          "約伯記 14:9",
+          "創世記 10:15",
+          "創世記 19:25"
+        ],
+        "review_status": "related_text_match_candidates_pending_semantic_review",
+        "matched_terms": [
+          "發芽",
+          "生長"
+        ]
       },
       "palette_id": "B175",
       "palette": [
@@ -9951,7 +10693,10 @@
           "以賽亞書 17:11",
           "以賽亞書 27:6"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review"
+        "review_status": "exact_text_match_candidates_pending_semantic_review",
+        "matched_terms": [
+          "開花"
+        ]
       },
       "palette_id": "B176",
       "palette": [
@@ -10002,8 +10747,19 @@
         "category": "05｜生命"
       },
       "scripture_evidence": {
-        "references": [],
-        "review_status": "no_exact_match_pending_semantic_search"
+        "references": [
+          "羅馬書 12:2",
+          "歌羅西書 3:10",
+          "提多書 3:5",
+          "羅馬書 12:2",
+          "撒母耳記上 21:13"
+        ],
+        "review_status": "related_text_match_candidates_pending_semantic_review",
+        "matched_terms": [
+          "更新",
+          "變化",
+          "改變"
+        ]
       },
       "palette_id": "B177",
       "palette": [
@@ -10054,8 +10810,18 @@
         "category": "05｜生命"
       },
       "scripture_evidence": {
-        "references": [],
-        "review_status": "no_exact_match_pending_semantic_search"
+        "references": [
+          "創世記 9:24",
+          "創世記 28:16",
+          "創世記 41:4",
+          "創世記 2:5",
+          "創世記 2:21"
+        ],
+        "review_status": "related_text_match_candidates_pending_semantic_review",
+        "matched_terms": [
+          "醒",
+          "起來"
+        ]
       },
       "palette_id": "B178",
       "palette": [
@@ -10113,7 +10879,10 @@
           "約翰福音 3:4",
           "約翰福音 3:7"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review"
+        "review_status": "exact_text_match_candidates_pending_semantic_review",
+        "matched_terms": [
+          "重生"
+        ]
       },
       "palette_id": "B179",
       "palette": [
@@ -10171,7 +10940,10 @@
           "歷代志上 28:8",
           "歷代志上 28:9"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review"
+        "review_status": "exact_text_match_candidates_pending_semantic_review",
+        "matched_terms": [
+          "尋求"
+        ]
       },
       "palette_id": "B180",
       "palette": [
@@ -10229,7 +11001,10 @@
           "撒母耳記上 10:8",
           "撒母耳記上 20:19"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review"
+        "review_status": "exact_text_match_candidates_pending_semantic_review",
+        "matched_terms": [
+          "等候"
+        ]
       },
       "palette_id": "B181",
       "palette": [
@@ -10287,7 +11062,10 @@
           "列王紀上 8:44",
           "列王紀上 8:48"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review"
+        "review_status": "exact_text_match_candidates_pending_semantic_review",
+        "matched_terms": [
+          "選擇"
+        ]
       },
       "palette_id": "B182",
       "palette": [
@@ -10338,8 +11116,18 @@
         "category": "05｜生命"
       },
       "scripture_evidence": {
-        "references": [],
-        "review_status": "no_exact_match_pending_semantic_search"
+        "references": [
+          "詩篇 17:3",
+          "但以理書 1:8",
+          "約翰福音 7:17",
+          "路得記 1:18",
+          "撒母耳記下 13:32"
+        ],
+        "review_status": "related_text_match_candidates_pending_semantic_review",
+        "matched_terms": [
+          "立志",
+          "定意"
+        ]
       },
       "palette_id": "B183",
       "palette": [
@@ -10397,7 +11185,10 @@
           "撒母耳記下 2:21",
           "使徒行傳 13:46"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review"
+        "review_status": "exact_text_match_candidates_pending_semantic_review",
+        "matched_terms": [
+          "轉向"
+        ]
       },
       "palette_id": "B184",
       "palette": [
@@ -10455,7 +11246,10 @@
           "希伯來書 12:1",
           "路加福音 19:21"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review"
+        "review_status": "exact_text_match_candidates_pending_semantic_review",
+        "matched_terms": [
+          "放下"
+        ]
       },
       "palette_id": "B185",
       "palette": [
@@ -10513,7 +11307,10 @@
           "提摩太前書 1:11",
           "提摩太前書 1:18"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review"
+        "review_status": "exact_text_match_candidates_pending_semantic_review",
+        "matched_terms": [
+          "交託"
+        ]
       },
       "palette_id": "B186",
       "palette": [
@@ -10564,8 +11361,18 @@
         "category": "05｜生命"
       },
       "scripture_evidence": {
-        "references": [],
-        "review_status": "no_exact_match_pending_semantic_search"
+        "references": [
+          "創世記 27:40",
+          "申命記 28:52",
+          "撒母耳記上 23:16",
+          "撒母耳記下 22:42",
+          "列王紀上 1:20"
+        ],
+        "review_status": "related_text_match_candidates_pending_semantic_review",
+        "matched_terms": [
+          "倚靠",
+          "仰望"
+        ]
       },
       "palette_id": "B187",
       "palette": [
@@ -10616,8 +11423,18 @@
         "category": "05｜生命"
       },
       "scripture_evidence": {
-        "references": [],
-        "review_status": "no_exact_match_pending_semantic_search"
+        "references": [
+          "創世記 49:6",
+          "約書亞記 23:12",
+          "約伯記 10:11",
+          "創世記 44:30",
+          "出埃及記 26:3"
+        ],
+        "review_status": "related_text_match_candidates_pending_semantic_review",
+        "matched_terms": [
+          "聯絡",
+          "相連"
+        ]
       },
       "palette_id": "B188",
       "palette": [
@@ -10672,7 +11489,10 @@
           "但以理書 2:43",
           "以西結書 11:19"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review"
+        "review_status": "exact_text_match_candidates_pending_semantic_review",
+        "matched_terms": [
+          "合一"
+        ]
       },
       "palette_id": "B189",
       "palette": [
@@ -10730,7 +11550,10 @@
           "約翰一書 4:7",
           "約翰一書 4:11"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review"
+        "review_status": "exact_text_match_candidates_pending_semantic_review",
+        "matched_terms": [
+          "相愛"
+        ]
       },
       "palette_id": "B190",
       "palette": [
@@ -10788,7 +11611,10 @@
           "約翰一書 1:3",
           "約翰一書 1:6"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review"
+        "review_status": "exact_text_match_candidates_pending_semantic_review",
+        "matched_terms": [
+          "相交"
+        ]
       },
       "palette_id": "B191",
       "palette": [
@@ -10846,7 +11672,10 @@
           "士師記 14:20",
           "士師記 15:2"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review"
+        "review_status": "exact_text_match_candidates_pending_semantic_review",
+        "matched_terms": [
+          "陪伴"
+        ]
       },
       "palette_id": "B192",
       "palette": [
@@ -10904,7 +11733,10 @@
           "撒母耳記上 21:4",
           "撒母耳記上 21:5"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review"
+        "review_status": "exact_text_match_candidates_pending_semantic_review",
+        "matched_terms": [
+          "親近"
+        ]
       },
       "palette_id": "B193",
       "palette": [
@@ -10959,7 +11791,10 @@
           "馬太福音 5:6",
           "詩篇 107:9"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review"
+        "review_status": "exact_text_match_candidates_pending_semantic_review",
+        "matched_terms": [
+          "渴慕"
+        ]
       },
       "palette_id": "B194",
       "palette": [
@@ -11017,7 +11852,10 @@
           "詩篇 39:3",
           "詩篇 119:15"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review"
+        "review_status": "exact_text_match_candidates_pending_semantic_review",
+        "matched_terms": [
+          "默想"
+        ]
       },
       "palette_id": "B195",
       "palette": [
@@ -11075,7 +11913,10 @@
           "哥林多前書 11:4",
           "哥林多前書 11:5"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review"
+        "review_status": "exact_text_match_candidates_pending_semantic_review",
+        "matched_terms": [
+          "禱告"
+        ]
       },
       "palette_id": "B196",
       "palette": [
@@ -11133,7 +11974,10 @@
           "列王紀上 9:9",
           "列王紀上 11:33"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review"
+        "review_status": "exact_text_match_candidates_pending_semantic_review",
+        "matched_terms": [
+          "敬拜"
+        ]
       },
       "palette_id": "B197",
       "palette": [
@@ -11191,7 +12035,10 @@
           "歷代志上 16:36",
           "歷代志上 23:30"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review"
+        "review_status": "exact_text_match_candidates_pending_semantic_review",
+        "matched_terms": [
+          "讚美"
+        ]
       },
       "palette_id": "B198",
       "palette": [
@@ -11249,7 +12096,10 @@
           "列王紀上 21:27",
           "撒母耳記上 7:6"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review"
+        "review_status": "exact_text_match_candidates_pending_semantic_review",
+        "matched_terms": [
+          "禁食"
+        ]
       },
       "palette_id": "B199",
       "palette": [
@@ -11307,7 +12157,10 @@
           "以斯拉記 10:11",
           "雅各書 5:16"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review"
+        "review_status": "exact_text_match_candidates_pending_semantic_review",
+        "matched_terms": [
+          "認罪"
+        ]
       },
       "palette_id": "B200",
       "palette": [
@@ -11365,7 +12218,10 @@
           "哥林多前書 11:2",
           "哥林多前書 11:24"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review"
+        "review_status": "exact_text_match_candidates_pending_semantic_review",
+        "matched_terms": [
+          "記念"
+        ]
       },
       "palette_id": "B201",
       "palette": [
@@ -11423,7 +12279,10 @@
           "列王紀上 15:19",
           "列王紀上 20:34"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review"
+        "review_status": "exact_text_match_candidates_pending_semantic_review",
+        "matched_terms": [
+          "立約"
+        ]
       },
       "palette_id": "B202",
       "palette": [
@@ -11481,7 +12340,10 @@
           "歷代志上 26:28",
           "列王紀上 7:51"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review"
+        "review_status": "exact_text_match_candidates_pending_semantic_review",
+        "matched_terms": [
+          "分別為聖"
+        ]
       },
       "palette_id": "B203",
       "palette": [
@@ -11539,7 +12401,10 @@
           "彼得前書 1:22",
           "撒母耳記上 21:5"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review"
+        "review_status": "exact_text_match_candidates_pending_semantic_review",
+        "matched_terms": [
+          "潔淨"
+        ]
       },
       "palette_id": "B204",
       "palette": [
@@ -11597,7 +12462,10 @@
           "加拉太書 4:14",
           "雅各書 1:2"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review"
+        "review_status": "exact_text_match_candidates_pending_semantic_review",
+        "matched_terms": [
+          "試煉"
+        ]
       },
       "palette_id": "B205",
       "palette": [
@@ -11655,7 +12523,10 @@
           "耶利米書 9:7",
           "瑪拉基書 3:3"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review"
+        "review_status": "exact_text_match_candidates_pending_semantic_review",
+        "matched_terms": [
+          "熬煉"
+        ]
       },
       "palette_id": "B206",
       "palette": [
@@ -11706,8 +12577,15 @@
         "category": "05｜生命"
       },
       "scripture_evidence": {
-        "references": [],
-        "review_status": "no_exact_match_pending_semantic_search"
+        "references": [
+          "出埃及記 22:9",
+          "約伯記 10:8",
+          "以賽亞書 44:2"
+        ],
+        "review_status": "related_text_match_candidates_pending_semantic_review",
+        "matched_terms": [
+          "造就"
+        ]
       },
       "palette_id": "B207",
       "palette": [
@@ -11761,7 +12639,10 @@
         "references": [
           "詩篇 31:12"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review"
+        "review_status": "exact_text_match_candidates_pending_semantic_review",
+        "matched_terms": [
+          "破碎"
+        ]
       },
       "palette_id": "B208",
       "palette": [
@@ -11819,7 +12700,10 @@
           "以斯拉記 9:9",
           "瑪拉基書 1:4"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review"
+        "review_status": "exact_text_match_candidates_pending_semantic_review",
+        "matched_terms": [
+          "重建"
+        ]
       },
       "palette_id": "B209",
       "palette": [
@@ -11870,8 +12754,18 @@
         "category": "05｜生命"
       },
       "scripture_evidence": {
-        "references": [],
-        "review_status": "no_exact_match_pending_semantic_search"
+        "references": [
+          "創世記 49:26",
+          "民數記 12:3",
+          "申命記 7:14",
+          "申命記 26:19",
+          "申命記 28:1"
+        ],
+        "review_status": "related_text_match_candidates_pending_semantic_review",
+        "matched_terms": [
+          "勝過",
+          "超乎"
+        ]
       },
       "palette_id": "B210",
       "palette": [
@@ -11922,8 +12816,18 @@
         "category": "05｜生命"
       },
       "scripture_evidence": {
-        "references": [],
-        "review_status": "no_exact_match_pending_semantic_search"
+        "references": [
+          "申命記 4:29",
+          "歷代志上 16:10",
+          "歷代志上 16:11",
+          "傳道書 8:9",
+          "以賽亞書 34:16"
+        ],
+        "review_status": "related_text_match_candidates_pending_semantic_review",
+        "matched_terms": [
+          "尋求",
+          "查考"
+        ]
       },
       "palette_id": "B211",
       "palette": [
@@ -11981,7 +12885,10 @@
           "以賽亞書 58:8",
           "以賽亞書 58:10"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review"
+        "review_status": "exact_text_match_candidates_pending_semantic_review",
+        "matched_terms": [
+          "發現"
+        ]
       },
       "palette_id": "B212",
       "palette": [
@@ -12039,7 +12946,10 @@
           "哥林多前書 11:23",
           "哥林多前書 15:1"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review"
+        "review_status": "exact_text_match_candidates_pending_semantic_review",
+        "matched_terms": [
+          "領受"
+        ]
       },
       "palette_id": "B213",
       "palette": [
@@ -12097,7 +13007,10 @@
           "哥林多前書 13:2",
           "哥林多前書 14:9"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review"
+        "review_status": "exact_text_match_candidates_pending_semantic_review",
+        "matched_terms": [
+          "明白"
+        ]
       },
       "palette_id": "B214",
       "palette": [
@@ -12155,7 +13068,10 @@
           "提摩太後書 3:14",
           "申命記 4:10"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review"
+        "review_status": "exact_text_match_candidates_pending_semantic_review",
+        "matched_terms": [
+          "學習"
+        ]
       },
       "palette_id": "B215",
       "palette": [
@@ -12210,7 +13126,10 @@
           "提摩太前書 4:7",
           "提摩太前書 4:8"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review"
+        "review_status": "exact_text_match_candidates_pending_semantic_review",
+        "matched_terms": [
+          "操練"
+        ]
       },
       "palette_id": "B216",
       "palette": [
@@ -12268,7 +13187,10 @@
           "歷代志上 12:39",
           "歷代志上 15:1"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review"
+        "review_status": "exact_text_match_candidates_pending_semantic_review",
+        "matched_terms": [
+          "預備"
+        ]
       },
       "palette_id": "B217",
       "palette": [
@@ -12326,7 +13248,10 @@
           "傳道書 9:10",
           "以賽亞書 49:4"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review"
+        "review_status": "exact_text_match_candidates_pending_semantic_review",
+        "matched_terms": [
+          "盡力"
+        ]
       },
       "palette_id": "B218",
       "palette": [
@@ -12384,7 +13309,10 @@
           "創世記 18:4",
           "以賽亞書 62:6"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review"
+        "review_status": "exact_text_match_candidates_pending_semantic_review",
+        "matched_terms": [
+          "歇息"
+        ]
       },
       "palette_id": "B219",
       "palette": [
@@ -12439,7 +13367,10 @@
           "尼希米記 6:16",
           "撒迦利亞書 4:9"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review"
+        "review_status": "exact_text_match_candidates_pending_semantic_review",
+        "matched_terms": [
+          "完成"
+        ]
       },
       "palette_id": "B220",
       "palette": [
@@ -12490,8 +13421,18 @@
         "category": "06｜情感與經歷"
       },
       "scripture_evidence": {
-        "references": [],
-        "review_status": "no_exact_match_pending_semantic_search"
+        "references": [
+          "創世記 6:6",
+          "撒母耳記上 2:33",
+          "撒母耳記下 12:18",
+          "創世記 37:34",
+          "創世記 37:35"
+        ],
+        "review_status": "related_text_match_candidates_pending_semantic_review",
+        "matched_terms": [
+          "憂傷",
+          "悲哀"
+        ]
       },
       "palette_id": "B221",
       "palette": [
@@ -12549,7 +13490,10 @@
           "以賽亞書 16:9",
           "以賽亞書 25:8"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review"
+        "review_status": "exact_text_match_candidates_pending_semantic_review",
+        "matched_terms": [
+          "眼淚"
+        ]
       },
       "palette_id": "B222",
       "palette": [
@@ -12605,7 +13549,10 @@
           "詩篇 25:16",
           "詩篇 68:6"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review"
+        "review_status": "exact_text_match_candidates_pending_semantic_review",
+        "matched_terms": [
+          "孤獨"
+        ]
       },
       "palette_id": "B223",
       "palette": [
@@ -12663,7 +13610,10 @@
           "歷代志下 20:17",
           "歷代志下 32:7"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review"
+        "review_status": "exact_text_match_candidates_pending_semantic_review",
+        "matched_terms": [
+          "恐懼"
+        ]
       },
       "palette_id": "B224",
       "palette": [
@@ -12721,7 +13671,10 @@
           "傳道書 2:23",
           "以西結書 4:16"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review"
+        "review_status": "exact_text_match_candidates_pending_semantic_review",
+        "matched_terms": [
+          "憂慮"
+        ]
       },
       "palette_id": "B225",
       "palette": [
@@ -12779,7 +13732,10 @@
           "撒母耳記上 30:21",
           "撒母耳記下 16:2"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review"
+        "review_status": "exact_text_match_candidates_pending_semantic_review",
+        "matched_terms": [
+          "疲乏"
+        ]
       },
       "palette_id": "B226",
       "palette": [
@@ -12830,8 +13786,18 @@
         "category": "06｜情感與經歷"
       },
       "scripture_evidence": {
-        "references": [],
-        "review_status": "no_exact_match_pending_semantic_search"
+        "references": [
+          "申命記 11:16",
+          "約伯記 31:9",
+          "以賽亞書 19:13",
+          "列王紀上 10:3",
+          "歷代志下 9:2"
+        ],
+        "review_status": "related_text_match_candidates_pending_semantic_review",
+        "matched_terms": [
+          "迷惑",
+          "不明白"
+        ]
       },
       "palette_id": "B227",
       "palette": [
@@ -12889,7 +13855,10 @@
           "撒母耳記上 30:19",
           "申命記 22:3"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review"
+        "review_status": "exact_text_match_candidates_pending_semantic_review",
+        "matched_terms": [
+          "失落"
+        ]
       },
       "palette_id": "B228",
       "palette": [
@@ -12947,7 +13916,10 @@
           "申命記 32:7",
           "申命記 32:29"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review"
+        "review_status": "exact_text_match_candidates_pending_semantic_review",
+        "matched_terms": [
+          "思念"
+        ]
       },
       "palette_id": "B229",
       "palette": [
@@ -13005,7 +13977,10 @@
           "使徒行傳 8:22",
           "希伯來書 6:1"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review"
+        "review_status": "exact_text_match_candidates_pending_semantic_review",
+        "matched_terms": [
+          "懊悔"
+        ]
       },
       "palette_id": "B230",
       "palette": [
@@ -13063,7 +14038,10 @@
           "哥林多前書 11:22",
           "哥林多前書 15:34"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review"
+        "review_status": "exact_text_match_candidates_pending_semantic_review",
+        "matched_terms": [
+          "羞愧"
+        ]
       },
       "palette_id": "B231",
       "palette": [
@@ -13114,8 +14092,18 @@
         "category": "06｜情感與經歷"
       },
       "scripture_evidence": {
-        "references": [],
-        "review_status": "no_exact_match_pending_semantic_search"
+        "references": [
+          "出埃及記 19:18",
+          "士師記 5:5",
+          "撒母耳記上 4:5",
+          "約伯記 17:8",
+          "約伯記 18:20"
+        ],
+        "review_status": "related_text_match_candidates_pending_semantic_review",
+        "matched_terms": [
+          "震動",
+          "驚奇"
+        ]
       },
       "palette_id": "B232",
       "palette": [
@@ -13173,7 +14161,10 @@
           "使徒行傳 9:21",
           "使徒行傳 12:16"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review"
+        "review_status": "exact_text_match_candidates_pending_semantic_review",
+        "matched_terms": [
+          "驚奇"
+        ]
       },
       "palette_id": "B233",
       "palette": [
@@ -13224,8 +14215,19 @@
         "category": "06｜情感與經歷"
       },
       "scripture_evidence": {
-        "references": [],
-        "review_status": "no_exact_match_pending_semantic_search"
+        "references": [
+          "出埃及記 4:14",
+          "出埃及記 18:9",
+          "申命記 33:18",
+          "馬可福音 15:18",
+          "民數記 10:10"
+        ],
+        "review_status": "related_text_match_candidates_pending_semantic_review",
+        "matched_terms": [
+          "歡喜",
+          "慶賀",
+          "快樂"
+        ]
       },
       "palette_id": "B234",
       "palette": [
@@ -13276,8 +14278,18 @@
         "category": "06｜情感與經歷"
       },
       "scripture_evidence": {
-        "references": [],
-        "review_status": "no_exact_match_pending_semantic_search"
+        "references": [
+          "約伯記 39:20",
+          "詩篇 29:6",
+          "以賽亞書 35:6",
+          "撒母耳記下 6:16",
+          "歷代志上 15:29"
+        ],
+        "review_status": "related_text_match_candidates_pending_semantic_review",
+        "matched_terms": [
+          "跳躍",
+          "踴躍"
+        ]
       },
       "palette_id": "B235",
       "palette": [
@@ -13335,7 +14347,10 @@
           "尼希米記 8:10",
           "箴言 13:19"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review"
+        "review_status": "exact_text_match_candidates_pending_semantic_review",
+        "matched_terms": [
+          "甘甜"
+        ]
       },
       "palette_id": "B236",
       "palette": [
@@ -13386,8 +14401,18 @@
         "category": "06｜情感與經歷"
       },
       "scripture_evidence": {
-        "references": [],
-        "review_status": "no_exact_match_pending_semantic_search"
+        "references": [
+          "申命記 32:24",
+          "詩篇 64:3",
+          "羅馬書 3:14",
+          "詩篇 69:21",
+          "耶利米書 8:14"
+        ],
+        "review_status": "related_text_match_candidates_pending_semantic_review",
+        "matched_terms": [
+          "苦毒",
+          "苦膽"
+        ]
       },
       "palette_id": "B237",
       "palette": [
@@ -13438,8 +14463,18 @@
         "category": "06｜情感與經歷"
       },
       "scripture_evidence": {
-        "references": [],
-        "review_status": "no_exact_match_pending_semantic_search"
+        "references": [
+          "出埃及記 14:14",
+          "列王紀下 18:36",
+          "尼希米記 5:8",
+          "創世記 34:5",
+          "利未記 10:3"
+        ],
+        "review_status": "related_text_match_candidates_pending_semantic_review",
+        "matched_terms": [
+          "靜默",
+          "不言"
+        ]
       },
       "palette_id": "B238",
       "palette": [
@@ -13490,8 +14525,18 @@
         "category": "06｜情感與經歷"
       },
       "scripture_evidence": {
-        "references": [],
-        "review_status": "no_exact_match_pending_semantic_search"
+        "references": [
+          "創世記 25:27",
+          "創世記 49:15",
+          "約書亞記 23:1",
+          "創世記 12:13",
+          "創世記 15:15"
+        ],
+        "review_status": "related_text_match_candidates_pending_semantic_review",
+        "matched_terms": [
+          "安靜",
+          "平安"
+        ]
       },
       "palette_id": "B239",
       "palette": [
@@ -13542,8 +14587,18 @@
         "category": "06｜情感與經歷"
       },
       "scripture_evidence": {
-        "references": [],
-        "review_status": "no_exact_match_pending_semantic_search"
+        "references": [
+          "詩篇 107:9",
+          "馬太福音 5:6",
+          "約伯記 7:2",
+          "約伯記 29:23",
+          "約伯記 36:20"
+        ],
+        "review_status": "related_text_match_candidates_pending_semantic_review",
+        "matched_terms": [
+          "渴慕",
+          "切慕"
+        ]
       },
       "palette_id": "B240",
       "palette": [
@@ -13599,7 +14654,10 @@
           "撒母耳記下 17:29",
           "馬太福音 5:6"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review"
+        "review_status": "exact_text_match_candidates_pending_semantic_review",
+        "matched_terms": [
+          "飢渴"
+        ]
       },
       "palette_id": "B241",
       "palette": [
@@ -13657,7 +14715,10 @@
           "哥林多前書 12:3",
           "撒母耳記上 10:6"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review"
+        "review_status": "exact_text_match_candidates_pending_semantic_review",
+        "matched_terms": [
+          "感動"
+        ]
       },
       "palette_id": "B242",
       "palette": [
@@ -13711,7 +14772,10 @@
         "references": [
           "哥林多後書 5:14"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review"
+        "review_status": "exact_text_match_candidates_pending_semantic_review",
+        "matched_terms": [
+          "激勵"
+        ]
       },
       "palette_id": "B243",
       "palette": [
@@ -13762,8 +14826,18 @@
         "category": "06｜情感與經歷"
       },
       "scripture_evidence": {
-        "references": [],
-        "review_status": "no_exact_match_pending_semantic_search"
+        "references": [
+          "申命記 31:6",
+          "申命記 31:7",
+          "申命記 31:23",
+          "士師記 20:22",
+          "撒母耳記上 14:48"
+        ],
+        "review_status": "related_text_match_candidates_pending_semantic_review",
+        "matched_terms": [
+          "剛強",
+          "奮勇"
+        ]
       },
       "palette_id": "B244",
       "palette": [
@@ -13821,7 +14895,10 @@
           "詩篇 19:7",
           "詩篇 23:3"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review"
+        "review_status": "exact_text_match_candidates_pending_semantic_review",
+        "matched_terms": [
+          "甦醒"
+        ]
       },
       "palette_id": "B245",
       "palette": [
@@ -13872,8 +14949,18 @@
         "category": "06｜情感與經歷"
       },
       "scripture_evidence": {
-        "references": [],
-        "review_status": "no_exact_match_pending_semantic_search"
+        "references": [
+          "出埃及記 14:2",
+          "民數記 14:25",
+          "民數記 21:33",
+          "民數記 22:23",
+          "申命記 30:3"
+        ],
+        "review_status": "related_text_match_candidates_pending_semantic_review",
+        "matched_terms": [
+          "轉回",
+          "回轉"
+        ]
       },
       "palette_id": "B246",
       "palette": [
@@ -13924,8 +15011,18 @@
         "category": "06｜情感與經歷"
       },
       "scripture_evidence": {
-        "references": [],
-        "review_status": "no_exact_match_pending_semantic_search"
+        "references": [
+          "出埃及記 25:22",
+          "出埃及記 29:42",
+          "出埃及記 29:43",
+          "創世記 29:3",
+          "創世記 29:7"
+        ],
+        "review_status": "related_text_match_candidates_pending_semantic_review",
+        "matched_terms": [
+          "相會",
+          "聚集"
+        ]
       },
       "palette_id": "B247",
       "palette": [
@@ -13983,7 +15080,10 @@
           "使徒行傳 21:1",
           "創世記 13:14"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review"
+        "review_status": "exact_text_match_candidates_pending_semantic_review",
+        "matched_terms": [
+          "離別"
+        ]
       },
       "palette_id": "B248",
       "palette": [
@@ -14041,7 +15141,10 @@
           "哈巴谷書 3:1",
           "馬太福音 9:36"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review"
+        "review_status": "exact_text_match_candidates_pending_semantic_review",
+        "matched_terms": [
+          "流離"
+        ]
       },
       "palette_id": "B249",
       "palette": [
@@ -14092,8 +15195,18 @@
         "category": "06｜情感與經歷"
       },
       "scripture_evidence": {
-        "references": [],
-        "review_status": "no_exact_match_pending_semantic_search"
+        "references": [
+          "創世記 15:13",
+          "創世記 17:8",
+          "創世記 19:9",
+          "創世記 4:12",
+          "創世記 4:14"
+        ],
+        "review_status": "related_text_match_candidates_pending_semantic_review",
+        "matched_terms": [
+          "寄居",
+          "流離"
+        ]
       },
       "palette_id": "B250",
       "palette": [
@@ -14151,7 +15264,10 @@
           "列王紀上 17:20",
           "彼得前書 1:1"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review"
+        "review_status": "exact_text_match_candidates_pending_semantic_review",
+        "matched_terms": [
+          "寄居"
+        ]
       },
       "palette_id": "B251",
       "palette": [
@@ -14209,7 +15325,10 @@
           "帖撒羅尼迦前書 3:3",
           "帖撒羅尼迦前書 3:4"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review"
+        "review_status": "exact_text_match_candidates_pending_semantic_review",
+        "matched_terms": [
+          "患難"
+        ]
       },
       "palette_id": "B252",
       "palette": [
@@ -14267,7 +15386,10 @@
           "出埃及記 2:11",
           "出埃及記 6:6"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review"
+        "review_status": "exact_text_match_candidates_pending_semantic_review",
+        "matched_terms": [
+          "重擔"
+        ]
       },
       "palette_id": "B253",
       "palette": [
@@ -14325,7 +15447,10 @@
           "使徒行傳 9:2",
           "使徒行傳 9:14"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review"
+        "review_status": "exact_text_match_candidates_pending_semantic_review",
+        "matched_terms": [
+          "捆綁"
+        ]
       },
       "palette_id": "B254",
       "palette": [
@@ -14383,7 +15508,10 @@
           "撒母耳記上 12:8",
           "撒母耳記上 12:10"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review"
+        "review_status": "exact_text_match_candidates_pending_semantic_review",
+        "matched_terms": [
+          "呼求"
+        ]
       },
       "palette_id": "B255",
       "palette": [
@@ -14434,8 +15562,15 @@
         "category": "06｜情感與經歷"
       },
       "scripture_evidence": {
-        "references": [],
-        "review_status": "no_exact_match_pending_semantic_search"
+        "references": [
+          "出埃及記 2:23",
+          "約伯記 3:24",
+          "詩篇 12:5"
+        ],
+        "review_status": "related_text_match_candidates_pending_semantic_review",
+        "matched_terms": [
+          "歎息"
+        ]
       },
       "palette_id": "B256",
       "palette": [
@@ -14486,8 +15621,18 @@
         "category": "06｜情感與經歷"
       },
       "scripture_evidence": {
-        "references": [],
-        "review_status": "no_exact_match_pending_semantic_search"
+        "references": [
+          "民數記 1:53",
+          "民數記 16:46",
+          "民數記 18:5",
+          "創世記 4:5",
+          "創世記 4:6"
+        ],
+        "review_status": "related_text_match_candidates_pending_semantic_review",
+        "matched_terms": [
+          "忿怒",
+          "發怒"
+        ]
       },
       "palette_id": "B257",
       "palette": [
@@ -14545,7 +15690,10 @@
           "提摩太前書 6:4",
           "哥林多後書 12:20"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review"
+        "review_status": "exact_text_match_candidates_pending_semantic_review",
+        "matched_terms": [
+          "嫉妒"
+        ]
       },
       "palette_id": "B258",
       "palette": [
@@ -14596,8 +15744,18 @@
         "category": "06｜情感與經歷"
       },
       "scripture_evidence": {
-        "references": [],
-        "review_status": "no_exact_match_pending_semantic_search"
+        "references": [
+          "出埃及記 1:10",
+          "出埃及記 14:14",
+          "出埃及記 17:8",
+          "出埃及記 2:13",
+          "出埃及記 21:22"
+        ],
+        "review_status": "related_text_match_candidates_pending_semantic_review",
+        "matched_terms": [
+          "爭戰",
+          "爭鬥"
+        ]
       },
       "palette_id": "B259",
       "palette": [
@@ -14648,8 +15806,18 @@
         "category": "06｜情感與經歷"
       },
       "scripture_evidence": {
-        "references": [],
-        "review_status": "no_exact_match_pending_semantic_search"
+        "references": [
+          "以斯帖記 9:1",
+          "約伯記 4:6",
+          "約伯記 6:20",
+          "創世記 22:5",
+          "創世記 43:25"
+        ],
+        "review_status": "related_text_match_candidates_pending_semantic_review",
+        "matched_terms": [
+          "盼望",
+          "等候"
+        ]
       },
       "palette_id": "B260",
       "palette": [
@@ -14707,7 +15875,10 @@
           "創世記 32:24",
           "創世記 32:26"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review"
+        "review_status": "exact_text_match_candidates_pending_semantic_review",
+        "matched_terms": [
+          "黎明"
+        ]
       },
       "palette_id": "B261",
       "palette": [
@@ -14765,7 +15936,10 @@
           "出埃及記 16:12",
           "出埃及記 29:39"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review"
+        "review_status": "exact_text_match_candidates_pending_semantic_review",
+        "matched_terms": [
+          "黃昏"
+        ]
       },
       "palette_id": "B262",
       "palette": [
@@ -14823,7 +15997,10 @@
           "使徒行傳 13:11",
           "傳道書 1:3"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review"
+        "review_status": "exact_text_match_candidates_pending_semantic_review",
+        "matched_terms": [
+          "日光"
+        ]
       },
       "palette_id": "B263",
       "palette": [
@@ -14881,7 +16058,10 @@
           "傳道書 12:2",
           "以西結書 32:7"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review"
+        "review_status": "exact_text_match_candidates_pending_semantic_review",
+        "matched_terms": [
+          "月亮"
+        ]
       },
       "palette_id": "B264",
       "palette": [
@@ -14939,7 +16119,10 @@
           "啟示錄 6:13",
           "啟示錄 8:12"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review"
+        "review_status": "exact_text_match_candidates_pending_semantic_review",
+        "matched_terms": [
+          "星辰"
+        ]
       },
       "palette_id": "B265",
       "palette": [
@@ -14990,8 +16173,15 @@
         "category": "07｜自然與聖經意象"
       },
       "scripture_evidence": {
-        "references": [],
-        "review_status": "no_exact_match_pending_semantic_search"
+        "references": [
+          "創世記 9:13",
+          "創世記 9:14",
+          "創世記 9:16"
+        ],
+        "review_status": "related_text_match_candidates_pending_semantic_review",
+        "matched_terms": [
+          "虹"
+        ]
       },
       "palette_id": "B266",
       "palette": [
@@ -15049,7 +16239,10 @@
           "出埃及記 24:16",
           "出埃及記 40:34"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review"
+        "review_status": "exact_text_match_candidates_pending_semantic_review",
+        "matched_terms": [
+          "雲彩"
+        ]
       },
       "palette_id": "B267",
       "palette": [
@@ -15100,8 +16293,17 @@
         "category": "07｜自然與聖經意象"
       },
       "scripture_evidence": {
-        "references": [],
-        "review_status": "no_exact_match_pending_semantic_search"
+        "references": [
+          "創世記 8:1",
+          "創世記 41:6",
+          "創世記 41:23",
+          "箴言 11:29"
+        ],
+        "review_status": "related_text_match_candidates_pending_semantic_review",
+        "matched_terms": [
+          "風吹",
+          "清風"
+        ]
       },
       "palette_id": "B268",
       "palette": [
@@ -15159,7 +16361,10 @@
           "何西阿書 8:7",
           "以賽亞書 17:13"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review"
+        "review_status": "exact_text_match_candidates_pending_semantic_review",
+        "matched_terms": [
+          "暴風"
+        ]
       },
       "palette_id": "B269",
       "palette": [
@@ -15210,8 +16415,18 @@
         "category": "07｜自然與聖經意象"
       },
       "scripture_evidence": {
-        "references": [],
-        "review_status": "no_exact_match_pending_semantic_search"
+        "references": [
+          "撒母耳記上 7:10",
+          "約伯記 26:14",
+          "約伯記 36:29",
+          "出埃及記 9:28",
+          "出埃及記 19:16"
+        ],
+        "review_status": "related_text_match_candidates_pending_semantic_review",
+        "matched_terms": [
+          "雷聲",
+          "雷轟"
+        ]
       },
       "palette_id": "B270",
       "palette": [
@@ -15269,7 +16484,10 @@
           "出埃及記 20:18",
           "以西結書 1:13"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review"
+        "review_status": "exact_text_match_candidates_pending_semantic_review",
+        "matched_terms": [
+          "閃電"
+        ]
       },
       "palette_id": "B271",
       "palette": [
@@ -15326,7 +16544,10 @@
           "約伯記 38:25",
           "雅歌 2:11"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review"
+        "review_status": "exact_text_match_candidates_pending_semantic_review",
+        "matched_terms": [
+          "雨水"
+        ]
       },
       "palette_id": "B272",
       "palette": [
@@ -15377,8 +16598,15 @@
         "category": "07｜自然與聖經意象"
       },
       "scripture_evidence": {
-        "references": [],
-        "review_status": "no_exact_match_pending_semantic_search"
+        "references": [
+          "創世記 27:42",
+          "出埃及記 4:6",
+          "民數記 12:11"
+        ],
+        "review_status": "related_text_match_candidates_pending_semantic_review",
+        "matched_terms": [
+          "雪"
+        ]
       },
       "palette_id": "B273",
       "palette": [
@@ -15429,8 +16657,18 @@
         "category": "07｜自然與聖經意象"
       },
       "scripture_evidence": {
-        "references": [],
-        "review_status": "no_exact_match_pending_semantic_search"
+        "references": [
+          "創世記 31:40",
+          "出埃及記 16:14",
+          "約伯記 38:29",
+          "創世記 31:40",
+          "耶利米書 36:30"
+        ],
+        "review_status": "related_text_match_candidates_pending_semantic_review",
+        "matched_terms": [
+          "霜",
+          "寒霜"
+        ]
       },
       "palette_id": "B274",
       "palette": [
@@ -15488,7 +16726,10 @@
           "但以理書 3:22",
           "但以理書 7:9"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review"
+        "review_status": "exact_text_match_candidates_pending_semantic_review",
+        "matched_terms": [
+          "火焰"
+        ]
       },
       "palette_id": "B275",
       "palette": [
@@ -15542,7 +16783,10 @@
         "references": [
           "使徒行傳 2:19"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review"
+        "review_status": "exact_text_match_candidates_pending_semantic_review",
+        "matched_terms": [
+          "煙霧"
+        ]
       },
       "palette_id": "B276",
       "palette": [
@@ -15600,7 +16844,10 @@
           "使徒行傳 22:23",
           "傳道書 3:20"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review"
+        "review_status": "exact_text_match_candidates_pending_semantic_review",
+        "matched_terms": [
+          "塵土"
+        ]
       },
       "palette_id": "B277",
       "palette": [
@@ -15658,7 +16905,10 @@
           "彼得前書 2:8",
           "撒母耳記上 2:2"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review"
+        "review_status": "exact_text_match_candidates_pending_semantic_review",
+        "matched_terms": [
+          "磐石"
+        ]
       },
       "palette_id": "B278",
       "palette": [
@@ -15713,7 +16963,10 @@
           "撒母耳記上 14:4",
           "約伯記 39:28"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review"
+        "review_status": "exact_text_match_candidates_pending_semantic_review",
+        "matched_terms": [
+          "山峰"
+        ]
       },
       "palette_id": "B279",
       "palette": [
@@ -15771,7 +17024,10 @@
           "申命記 21:6",
           "以西結書 6:3"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review"
+        "review_status": "exact_text_match_candidates_pending_semantic_review",
+        "matched_terms": [
+          "山谷"
+        ]
       },
       "palette_id": "B280",
       "palette": [
@@ -15829,7 +17085,10 @@
           "列王紀上 7:46",
           "列王紀上 20:23"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review"
+        "review_status": "exact_text_match_candidates_pending_semantic_review",
+        "matched_terms": [
+          "平原"
+        ]
       },
       "palette_id": "B281",
       "palette": [
@@ -15887,7 +17146,10 @@
           "歷代志上 21:29",
           "哥林多前書 10:5"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review"
+        "review_status": "exact_text_match_candidates_pending_semantic_review",
+        "matched_terms": [
+          "曠野"
+        ]
       },
       "palette_id": "B282",
       "palette": [
@@ -15945,7 +17207,10 @@
           "以賽亞書 41:18",
           "以賽亞書 41:19"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review"
+        "review_status": "exact_text_match_candidates_pending_semantic_review",
+        "matched_terms": [
+          "沙漠"
+        ]
       },
       "palette_id": "B283",
       "palette": [
@@ -15999,7 +17264,10 @@
         "references": [
           "詩篇 95:5"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review"
+        "review_status": "exact_text_match_candidates_pending_semantic_review",
+        "matched_terms": [
+          "海洋"
+        ]
       },
       "palette_id": "B284",
       "palette": [
@@ -16053,7 +17321,10 @@
         "references": [
           "以賽亞書 32:2"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review"
+        "review_status": "exact_text_match_candidates_pending_semantic_review",
+        "matched_terms": [
+          "河流"
+        ]
       },
       "palette_id": "B285",
       "palette": [
@@ -16111,7 +17382,10 @@
           "何西阿書 13:15",
           "以賽亞書 12:3"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review"
+        "review_status": "exact_text_match_candidates_pending_semantic_review",
+        "matched_terms": [
+          "泉源"
+        ]
       },
       "palette_id": "B286",
       "palette": [
@@ -16169,7 +17443,10 @@
           "以賽亞書 44:27",
           "以賽亞書 51:10"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review"
+        "review_status": "exact_text_match_candidates_pending_semantic_review",
+        "matched_terms": [
+          "深淵"
+        ]
       },
       "palette_id": "B287",
       "palette": [
@@ -16227,7 +17504,10 @@
           "創世記 1:11",
           "創世記 1:12"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review"
+        "review_status": "exact_text_match_candidates_pending_semantic_review",
+        "matched_terms": [
+          "青草"
+        ]
       },
       "palette_id": "B288",
       "palette": [
@@ -16285,7 +17565,10 @@
           "歷代志下 4:5",
           "何西阿書 14:5"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review"
+        "review_status": "exact_text_match_candidates_pending_semantic_review",
+        "matched_terms": [
+          "百合"
+        ]
       },
       "palette_id": "B289",
       "palette": [
@@ -16343,7 +17626,10 @@
           "歷代志上 22:4",
           "列王紀上 4:33"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review"
+        "review_status": "exact_text_match_candidates_pending_semantic_review",
+        "matched_terms": [
+          "香柏"
+        ]
       },
       "palette_id": "B290",
       "palette": [
@@ -16401,7 +17687,10 @@
           "列王紀上 6:32",
           "列王紀上 6:33"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review"
+        "review_status": "exact_text_match_candidates_pending_semantic_review",
+        "matched_terms": [
+          "橄欖"
+        ]
       },
       "palette_id": "B291",
       "palette": [
@@ -16459,7 +17748,10 @@
           "哥林多前書 9:7",
           "列王紀上 4:25"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review"
+        "review_status": "exact_text_match_candidates_pending_semantic_review",
+        "matched_terms": [
+          "葡萄"
+        ]
       },
       "palette_id": "B292",
       "palette": [
@@ -16517,7 +17809,10 @@
           "撒母耳記上 30:12",
           "列王紀下 18:31"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review"
+        "review_status": "exact_text_match_candidates_pending_semantic_review",
+        "matched_terms": [
+          "無花果"
+        ]
       },
       "palette_id": "B293",
       "palette": [
@@ -16575,7 +17870,10 @@
           "撒母耳記上 14:2",
           "歷代志下 3:16"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review"
+        "review_status": "exact_text_match_candidates_pending_semantic_review",
+        "matched_terms": [
+          "石榴"
+        ]
       },
       "palette_id": "B294",
       "palette": [
@@ -16633,7 +17931,10 @@
           "路得記 2:2",
           "路得記 2:3"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review"
+        "review_status": "exact_text_match_candidates_pending_semantic_review",
+        "matched_terms": [
+          "麥穗"
+        ]
       },
       "palette_id": "B295",
       "palette": [
@@ -16691,7 +17992,10 @@
           "馬太福音 13:31",
           "馬太福音 17:20"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review"
+        "review_status": "exact_text_match_candidates_pending_semantic_review",
+        "matched_terms": [
+          "芥菜種"
+        ]
       },
       "palette_id": "B296",
       "palette": [
@@ -16749,7 +18053,10 @@
           "申命記 33:16",
           "傳道書 7:6"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review"
+        "review_status": "exact_text_match_candidates_pending_semantic_review",
+        "matched_terms": [
+          "荊棘"
+        ]
       },
       "palette_id": "B297",
       "palette": [
@@ -16800,8 +18107,18 @@
         "category": "07｜自然與聖經意象"
       },
       "scripture_evidence": {
-        "references": [],
-        "review_status": "no_exact_match_pending_semantic_search"
+        "references": [
+          "出埃及記 15:27",
+          "利未記 23:40",
+          "民數記 33:9",
+          "以賽亞書 9:14",
+          "以賽亞書 19:15"
+        ],
+        "review_status": "related_text_match_candidates_pending_semantic_review",
+        "matched_terms": [
+          "棕樹",
+          "棕枝"
+        ]
       },
       "palette_id": "B298",
       "palette": [
@@ -16859,7 +18176,10 @@
           "創世記 37:25",
           "創世記 43:11"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review"
+        "review_status": "exact_text_match_candidates_pending_semantic_review",
+        "matched_terms": [
+          "乳香"
+        ]
       },
       "palette_id": "B299",
       "palette": [
@@ -16917,7 +18237,10 @@
           "創世記 43:11",
           "約翰福音 19:39"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review"
+        "review_status": "exact_text_match_candidates_pending_semantic_review",
+        "matched_terms": [
+          "沒藥"
+        ]
       },
       "palette_id": "B300",
       "palette": [
@@ -16975,7 +18298,10 @@
           "以西結書 16:19",
           "創世記 43:11"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review"
+        "review_status": "exact_text_match_candidates_pending_semantic_review",
+        "matched_terms": [
+          "蜂蜜"
+        ]
       },
       "palette_id": "B301",
       "palette": [
@@ -17029,7 +18355,10 @@
         "references": [
           "箴言 30:33"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review"
+        "review_status": "exact_text_match_candidates_pending_semantic_review",
+        "matched_terms": [
+          "牛奶"
+        ]
       },
       "palette_id": "B302",
       "palette": [
@@ -17087,7 +18416,10 @@
           "創世記 8:9",
           "創世記 8:10"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review"
+        "review_status": "exact_text_match_candidates_pending_semantic_review",
+        "matched_terms": [
+          "鴿子"
+        ]
       },
       "palette_id": "B303",
       "palette": [
@@ -17138,8 +18470,18 @@
         "category": "07｜自然與聖經意象"
       },
       "scripture_evidence": {
-        "references": [],
-        "review_status": "no_exact_match_pending_semantic_search"
+        "references": [
+          "出埃及記 19:4",
+          "利未記 11:14",
+          "利未記 11:16",
+          "約伯記 39:27",
+          "耶利米書 48:40"
+        ],
+        "review_status": "related_text_match_candidates_pending_semantic_review",
+        "matched_terms": [
+          "鷹",
+          "大鷹"
+        ]
       },
       "palette_id": "B304",
       "palette": [
@@ -17197,7 +18539,10 @@
           "列王紀上 7:36",
           "列王紀上 10:19"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review"
+        "review_status": "exact_text_match_candidates_pending_semantic_review",
+        "matched_terms": [
+          "獅子"
+        ]
       },
       "palette_id": "B305",
       "palette": [
@@ -17255,7 +18600,10 @@
           "約翰福音 1:36",
           "啟示錄 5:6"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review"
+        "review_status": "exact_text_match_candidates_pending_semantic_review",
+        "matched_terms": [
+          "羔羊"
+        ]
       },
       "palette_id": "B306",
       "palette": [
@@ -17313,7 +18661,10 @@
           "馬太福音 10:31",
           "箴言 26:2"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review"
+        "review_status": "exact_text_match_candidates_pending_semantic_review",
+        "matched_terms": [
+          "麻雀"
+        ]
       },
       "palette_id": "B307",
       "palette": [
@@ -17371,7 +18722,10 @@
           "歷代志上 12:8",
           "列王紀上 4:23"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review"
+        "review_status": "exact_text_match_candidates_pending_semantic_review",
+        "matched_terms": [
+          "鹿"
+        ]
       },
       "palette_id": "B308",
       "palette": [
@@ -17429,7 +18783,10 @@
           "創世記 8:7",
           "以賽亞書 34:11"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review"
+        "review_status": "exact_text_match_candidates_pending_semantic_review",
+        "matched_terms": [
+          "烏鴉"
+        ]
       },
       "palette_id": "B309",
       "palette": [
@@ -17487,7 +18844,10 @@
           "馬太福音 7:6",
           "民數記 11:7"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review"
+        "review_status": "exact_text_match_candidates_pending_semantic_review",
+        "matched_terms": [
+          "珍珠"
+        ]
       },
       "palette_id": "B310",
       "palette": [
@@ -17545,7 +18905,10 @@
           "以西結書 28:13",
           "以賽亞書 60:6"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review"
+        "review_status": "exact_text_match_candidates_pending_semantic_review",
+        "matched_terms": [
+          "黃金"
+        ]
       },
       "palette_id": "B311",
       "palette": [
@@ -17601,7 +18964,10 @@
           "箴言 8:10",
           "詩篇 68:13"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review"
+        "review_status": "exact_text_match_candidates_pending_semantic_review",
+        "matched_terms": [
+          "白銀"
+        ]
       },
       "palette_id": "B312",
       "palette": [
@@ -17659,7 +19025,10 @@
           "啟示錄 4:3",
           "啟示錄 21:11"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review"
+        "review_status": "exact_text_match_candidates_pending_semantic_review",
+        "matched_terms": [
+          "碧玉"
+        ]
       },
       "palette_id": "B313",
       "palette": [
@@ -17717,7 +19086,10 @@
           "以西結書 1:26",
           "以西結書 10:1"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review"
+        "review_status": "exact_text_match_candidates_pending_semantic_review",
+        "matched_terms": [
+          "藍寶石"
+        ]
       },
       "palette_id": "B314",
       "palette": [
@@ -17775,7 +19147,10 @@
           "以西結書 28:13",
           "以賽亞書 54:12"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review"
+        "review_status": "exact_text_match_candidates_pending_semantic_review",
+        "matched_terms": [
+          "紅寶石"
+        ]
       },
       "palette_id": "B315",
       "palette": [
@@ -17833,7 +19208,10 @@
           "撒母耳記上 22:18",
           "歷代志下 2:14"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review"
+        "review_status": "exact_text_match_candidates_pending_semantic_review",
+        "matched_terms": [
+          "細麻"
+        ]
       },
       "palette_id": "B316",
       "palette": [
@@ -17884,8 +19262,18 @@
         "category": "07｜自然與聖經意象"
       },
       "scripture_evidence": {
-        "references": [],
-        "review_status": "no_exact_match_pending_semantic_search"
+        "references": [
+          "撒母耳記下 22:43",
+          "約伯記 27:16",
+          "詩篇 18:42",
+          "利未記 6:28",
+          "利未記 11:33"
+        ],
+        "review_status": "related_text_match_candidates_pending_semantic_review",
+        "matched_terms": [
+          "泥土",
+          "瓦器"
+        ]
       },
       "palette_id": "B317",
       "palette": [
@@ -17943,7 +19331,10 @@
           "約翰福音 12:5",
           "路加福音 7:37"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review"
+        "review_status": "exact_text_match_candidates_pending_semantic_review",
+        "matched_terms": [
+          "香膏"
+        ]
       },
       "palette_id": "B318",
       "palette": [
@@ -18001,7 +19392,10 @@
           "列王紀下 2:20",
           "列王紀下 2:21"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review"
+        "review_status": "exact_text_match_candidates_pending_semantic_review",
+        "matched_terms": [
+          "鹽"
+        ]
       },
       "palette_id": "B319",
       "palette": [
@@ -18059,7 +19453,10 @@
           "歷代志上 23:29",
           "歷代志上 28:16"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review"
+        "review_status": "exact_text_match_candidates_pending_semantic_review",
+        "matched_terms": [
+          "餅"
+        ]
       },
       "palette_id": "B320",
       "palette": [
@@ -18110,8 +19507,18 @@
         "category": "08｜生活、人際與生活智慧（替換稿）"
       },
       "scripture_evidence": {
-        "references": [],
-        "review_status": "no_exact_match_pending_semantic_search"
+        "references": [
+          "創世記 45:20",
+          "撒母耳記上 15:9",
+          "撒母耳記上 15:15",
+          "約伯記 23:12",
+          "約伯記 34:19"
+        ],
+        "review_status": "related_text_match_candidates_pending_semantic_review",
+        "matched_terms": [
+          "愛惜",
+          "看重"
+        ]
       },
       "palette_id": "B321",
       "palette": [
@@ -18168,7 +19575,10 @@
           "羅馬書 14:1",
           "羅馬書 15:7"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review"
+        "review_status": "exact_text_match_candidates_pending_semantic_review",
+        "matched_terms": [
+          "接納"
+        ]
       },
       "palette_id": "B322",
       "palette": [
@@ -18219,8 +19629,18 @@
         "category": "08｜生活、人際與生活智慧（替換稿）"
       },
       "scripture_evidence": {
-        "references": [],
-        "review_status": "no_exact_match_pending_semantic_search"
+        "references": [
+          "申命記 1:45",
+          "申命記 32:1",
+          "約書亞記 19:35",
+          "創世記 3:17",
+          "創世記 16:2"
+        ],
+        "review_status": "related_text_match_candidates_pending_semantic_review",
+        "matched_terms": [
+          "側耳",
+          "聽從"
+        ]
       },
       "palette_id": "B323",
       "palette": [
@@ -18271,8 +19691,18 @@
         "category": "08｜生活、人際與生活智慧（替換稿）"
       },
       "scripture_evidence": {
-        "references": [],
-        "review_status": "no_exact_match_pending_semantic_search"
+        "references": [
+          "創世記 24:33",
+          "民數記 16:30",
+          "民數記 24:16",
+          "創世記 24:21",
+          "創世記 24:40"
+        ],
+        "review_status": "related_text_match_candidates_pending_semantic_review",
+        "matched_terms": [
+          "明白",
+          "通達"
+        ]
       },
       "palette_id": "B324",
       "palette": [
@@ -18330,7 +19760,10 @@
           "撒母耳記上 18:30",
           "帖撒羅尼迦前書 2:6"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review"
+        "review_status": "exact_text_match_candidates_pending_semantic_review",
+        "matched_terms": [
+          "尊重"
+        ]
       },
       "palette_id": "B325",
       "palette": [
@@ -18381,8 +19814,18 @@
         "category": "08｜生活、人際與生活智慧（替換稿）"
       },
       "scripture_evidence": {
-        "references": [],
-        "review_status": "no_exact_match_pending_semantic_search"
+        "references": [
+          "創世記 26:26",
+          "創世記 38:12",
+          "創世記 38:20",
+          "箴言 15:17",
+          "約翰福音 13:34"
+        ],
+        "review_status": "related_text_match_candidates_pending_semantic_review",
+        "matched_terms": [
+          "朋友",
+          "彼此相愛"
+        ]
       },
       "palette_id": "B326",
       "palette": [
@@ -18433,8 +19876,18 @@
         "category": "08｜生活、人際與生活智慧（替換稿）"
       },
       "scripture_evidence": {
-        "references": [],
-        "review_status": "no_exact_match_pending_semantic_search"
+        "references": [
+          "創世記 2:18",
+          "創世記 2:20",
+          "創世記 49:25",
+          "約書亞記 23:12",
+          "士師記 7:22"
+        ],
+        "review_status": "related_text_match_candidates_pending_semantic_review",
+        "matched_terms": [
+          "幫助",
+          "互相"
+        ]
       },
       "palette_id": "B327",
       "palette": [
@@ -18488,7 +19941,10 @@
         "references": [
           "哥林多後書 3:5"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review"
+        "review_status": "exact_text_match_candidates_pending_semantic_review",
+        "matched_terms": [
+          "承擔"
+        ]
       },
       "palette_id": "B328",
       "palette": [
@@ -18539,8 +19995,18 @@
         "category": "08｜生活、人際與生活智慧（替換稿）"
       },
       "scripture_evidence": {
-        "references": [],
-        "review_status": "no_exact_match_pending_semantic_search"
+        "references": [
+          "創世記 2:15",
+          "利未記 25:3",
+          "利未記 25:4",
+          "列王紀上 11:27",
+          "以賽亞書 22:10"
+        ],
+        "review_status": "related_text_match_candidates_pending_semantic_review",
+        "matched_terms": [
+          "修理",
+          "修補"
+        ]
       },
       "palette_id": "B329",
       "palette": [
@@ -18591,8 +20057,18 @@
         "category": "08｜生活、人際與生活智慧（替換稿）"
       },
       "scripture_evidence": {
-        "references": [],
-        "review_status": "no_exact_match_pending_semantic_search"
+        "references": [
+          "使徒行傳 28:7",
+          "羅馬書 14:1",
+          "羅馬書 15:7",
+          "創世記 28:15",
+          "出埃及記 18:23"
+        ],
+        "review_status": "related_text_match_candidates_pending_semantic_review",
+        "matched_terms": [
+          "接納",
+          "歸回"
+        ]
       },
       "palette_id": "B330",
       "palette": [
@@ -18643,8 +20119,18 @@
         "category": "08｜生活、人際與生活智慧（替換稿）"
       },
       "scripture_evidence": {
-        "references": [],
-        "review_status": "no_exact_match_pending_semantic_search"
+        "references": [
+          "士師記 9:26",
+          "約伯記 4:18",
+          "約伯記 15:15",
+          "創世記 27:40",
+          "申命記 28:52"
+        ],
+        "review_status": "related_text_match_candidates_pending_semantic_review",
+        "matched_terms": [
+          "信靠",
+          "倚靠"
+        ]
       },
       "palette_id": "B331",
       "palette": [
@@ -18695,8 +20181,18 @@
         "category": "08｜生活、人際與生活智慧（替換稿）"
       },
       "scripture_evidence": {
-        "references": [],
-        "review_status": "no_exact_match_pending_semantic_search"
+        "references": [
+          "撒母耳記上 13:6",
+          "約伯記 14:13",
+          "約伯記 38:16",
+          "申命記 5:22",
+          "申命記 5:23"
+        ],
+        "review_status": "related_text_match_candidates_pending_semantic_review",
+        "matched_terms": [
+          "隱密",
+          "暗中"
+        ]
       },
       "palette_id": "B332",
       "palette": [
@@ -18747,8 +20243,18 @@
         "category": "08｜生活、人際與生活智慧（替換稿）"
       },
       "scripture_evidence": {
-        "references": [],
-        "review_status": "no_exact_match_pending_semantic_search"
+        "references": [
+          "列王紀下 17:13",
+          "列王紀下 17:15",
+          "歷代志下 25:16",
+          "歷代志下 15:3",
+          "詩篇 32:1"
+        ],
+        "review_status": "related_text_match_candidates_pending_semantic_review",
+        "matched_terms": [
+          "勸戒",
+          "訓誨"
+        ]
       },
       "palette_id": "B333",
       "palette": [
@@ -18806,7 +20312,10 @@
           "歷代志上 21:28",
           "列王紀上 3:12"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review"
+        "review_status": "exact_text_match_candidates_pending_semantic_review",
+        "matched_terms": [
+          "應允"
+        ]
       },
       "palette_id": "B334",
       "palette": [
@@ -18857,8 +20366,18 @@
         "category": "08｜生活、人際與生活智慧（替換稿）"
       },
       "scripture_evidence": {
-        "references": [],
-        "review_status": "no_exact_match_pending_semantic_search"
+        "references": [
+          "創世記 10:19",
+          "創世記 49:13",
+          "出埃及記 16:35",
+          "創世記 49:26",
+          "出埃及記 19:12"
+        ],
+        "review_status": "related_text_match_candidates_pending_semantic_review",
+        "matched_terms": [
+          "境界",
+          "邊界"
+        ]
       },
       "palette_id": "B335",
       "palette": [
@@ -18916,7 +20435,10 @@
           "出埃及記 28:10",
           "創世記 43:33"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review"
+        "review_status": "exact_text_match_candidates_pending_semantic_review",
+        "matched_terms": [
+          "次序"
+        ]
       },
       "palette_id": "B336",
       "palette": [
@@ -18967,8 +20489,18 @@
         "category": "08｜生活、人際與生活智慧（替換稿）"
       },
       "scripture_evidence": {
-        "references": [],
-        "review_status": "no_exact_match_pending_semantic_search"
+        "references": [
+          "創世記 4:26",
+          "創世記 6:1",
+          "創世記 6:4",
+          "創世記 18:14",
+          "創世記 21:2"
+        ],
+        "review_status": "related_text_match_candidates_pending_semantic_review",
+        "matched_terms": [
+          "時候",
+          "日期"
+        ]
       },
       "palette_id": "B337",
       "palette": [
@@ -19025,7 +20557,10 @@
           "箴言 21:2",
           "箴言 24:12"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review"
+        "review_status": "exact_text_match_candidates_pending_semantic_review",
+        "matched_terms": [
+          "衡量"
+        ]
       },
       "palette_id": "B338",
       "palette": [
@@ -19076,8 +20611,18 @@
         "category": "08｜生活、人際與生活智慧（替換稿）"
       },
       "scripture_evidence": {
-        "references": [],
-        "review_status": "no_exact_match_pending_semantic_search"
+        "references": [
+          "創世記 13:11",
+          "申命記 12:5",
+          "申命記 12:11",
+          "創世記 44:20",
+          "出埃及記 2:20"
+        ],
+        "review_status": "related_text_match_candidates_pending_semantic_review",
+        "matched_terms": [
+          "選擇",
+          "撇下"
+        ]
       },
       "palette_id": "B339",
       "palette": [
@@ -19128,8 +20673,18 @@
         "category": "08｜生活、人際與生活智慧（替換稿）"
       },
       "scripture_evidence": {
-        "references": [],
-        "review_status": "no_exact_match_pending_semantic_search"
+        "references": [
+          "使徒行傳 24:25",
+          "哥林多前書 9:25",
+          "加拉太書 5:23",
+          "哥林多前書 9:25",
+          "提摩太前書 3:2"
+        ],
+        "review_status": "related_text_match_candidates_pending_semantic_review",
+        "matched_terms": [
+          "節制",
+          "有節"
+        ]
       },
       "palette_id": "B340",
       "palette": [
@@ -19180,8 +20735,18 @@
         "category": "08｜生活、人際與生活智慧（替換稿）"
       },
       "scripture_evidence": {
-        "references": [],
-        "review_status": "no_exact_match_pending_semantic_search"
+        "references": [
+          "民數記 32:11",
+          "民數記 32:12",
+          "申命記 1:36",
+          "創世記 24:21",
+          "撒母耳記上 1:12"
+        ],
+        "review_status": "related_text_match_candidates_pending_semantic_review",
+        "matched_terms": [
+          "專心",
+          "定睛"
+        ]
       },
       "palette_id": "B341",
       "palette": [
@@ -19232,8 +20797,18 @@
         "category": "08｜生活、人際與生活智慧（替換稿）"
       },
       "scripture_evidence": {
-        "references": [],
-        "review_status": "no_exact_match_pending_semantic_search"
+        "references": [
+          "創世記 24:63",
+          "列王紀上 18:27",
+          "詩篇 39:3",
+          "創世記 6:5",
+          "申命記 8:5"
+        ],
+        "review_status": "related_text_match_candidates_pending_semantic_review",
+        "matched_terms": [
+          "默想",
+          "思想"
+        ]
       },
       "palette_id": "B342",
       "palette": [
@@ -19288,7 +20863,10 @@
           "箴言 15:14",
           "箴言 18:15"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review"
+        "review_status": "exact_text_match_candidates_pending_semantic_review",
+        "matched_terms": [
+          "求知"
+        ]
       },
       "palette_id": "B343",
       "palette": [
@@ -19339,8 +20917,18 @@
         "category": "08｜生活、人際與生活智慧（替換稿）"
       },
       "scripture_evidence": {
-        "references": [],
-        "review_status": "no_exact_match_pending_semantic_search"
+        "references": [
+          "使徒行傳 17:29",
+          "使徒行傳 19:24",
+          "啟示录 18:22",
+          "出埃及記 28:8",
+          "出埃及記 28:27"
+        ],
+        "review_status": "related_text_match_candidates_pending_semantic_review",
+        "matched_terms": [
+          "手藝",
+          "巧工"
+        ]
       },
       "palette_id": "B344",
       "palette": [
@@ -19391,8 +20979,18 @@
         "category": "08｜生活、人際與生活智慧（替換稿）"
       },
       "scripture_evidence": {
-        "references": [],
-        "review_status": "no_exact_match_pending_semantic_search"
+        "references": [
+          "出埃及記 28:8",
+          "出埃及記 28:27",
+          "出埃及記 28:28",
+          "創世記 3:6",
+          "創世記 41:33"
+        ],
+        "review_status": "related_text_match_candidates_pending_semantic_review",
+        "matched_terms": [
+          "巧工",
+          "智慧"
+        ]
       },
       "palette_id": "B345",
       "palette": [
@@ -19443,8 +21041,18 @@
         "category": "08｜生活、人際與生活智慧（替換稿）"
       },
       "scripture_evidence": {
-        "references": [],
-        "review_status": "no_exact_match_pending_semantic_search"
+        "references": [
+          "以斯拉記 4:5",
+          "約伯記 17:11",
+          "約伯記 33:17",
+          "詩篇 13:2",
+          "詩篇 20:4"
+        ],
+        "review_status": "related_text_match_candidates_pending_semantic_review",
+        "matched_terms": [
+          "謀算",
+          "籌算"
+        ]
       },
       "palette_id": "B346",
       "palette": [
@@ -19502,7 +21110,10 @@
           "哥林多前書 7:36",
           "哥林多前書 11:13"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review"
+        "review_status": "exact_text_match_candidates_pending_semantic_review",
+        "matched_terms": [
+          "合宜"
+        ]
       },
       "palette_id": "B347",
       "palette": [
@@ -19553,8 +21164,18 @@
         "category": "08｜生活、人際與生活智慧（替換稿）"
       },
       "scripture_evidence": {
-        "references": [],
-        "review_status": "no_exact_match_pending_semantic_search"
+        "references": [
+          "創世記 41:5",
+          "創世記 41:22",
+          "創世記 41:24",
+          "雅歌 1:5",
+          "雅歌 1:10"
+        ],
+        "review_status": "related_text_match_candidates_pending_semantic_review",
+        "matched_terms": [
+          "佳美",
+          "秀美"
+        ]
       },
       "palette_id": "B348",
       "palette": [
@@ -19605,8 +21226,15 @@
         "category": "08｜生活、人際與生活智慧（替換稿）"
       },
       "scripture_evidence": {
-        "references": [],
-        "review_status": "no_exact_match_pending_semantic_search"
+        "references": [
+          "士師記 9:11",
+          "啟示录 14:2"
+        ],
+        "review_status": "related_text_match_candidates_pending_semantic_review",
+        "matched_terms": [
+          "甜美",
+          "琴聲"
+        ]
       },
       "palette_id": "B349",
       "palette": [
@@ -19657,8 +21285,18 @@
         "category": "08｜生活、人際與生活智慧（替換稿）"
       },
       "scripture_evidence": {
-        "references": [],
-        "review_status": "no_exact_match_pending_semantic_search"
+        "references": [
+          "創世記 27:27",
+          "利未記 26:31",
+          "詩篇 45:8",
+          "創世記 37:25",
+          "創世記 43:11"
+        ],
+        "review_status": "related_text_match_candidates_pending_semantic_review",
+        "matched_terms": [
+          "香氣",
+          "香料"
+        ]
       },
       "palette_id": "B350",
       "palette": [
@@ -19709,8 +21347,18 @@
         "category": "08｜生活、人際與生活智慧（替換稿）"
       },
       "scripture_evidence": {
-        "references": [],
-        "review_status": "no_exact_match_pending_semantic_search"
+        "references": [
+          "創世記 4:20",
+          "創世記 30:36",
+          "創世記 48:15",
+          "民數記 11:12",
+          "尼希米記 9:21"
+        ],
+        "review_status": "related_text_match_candidates_pending_semantic_review",
+        "matched_terms": [
+          "牧養",
+          "養育"
+        ]
       },
       "palette_id": "B351",
       "palette": [
@@ -19761,8 +21409,18 @@
         "category": "08｜生活、人際與生活智慧（替換稿）"
       },
       "scripture_evidence": {
-        "references": [],
-        "review_status": "no_exact_match_pending_semantic_search"
+        "references": [
+          "創世記 6:17",
+          "創世記 7:15",
+          "創世記 7:22",
+          "創世記 1:20",
+          "創世記 1:21"
+        ],
+        "review_status": "related_text_match_candidates_pending_semantic_review",
+        "matched_terms": [
+          "氣息",
+          "生命"
+        ]
       },
       "palette_id": "B352",
       "palette": [
@@ -19813,8 +21471,18 @@
         "category": "08｜生活、人際與生活智慧（替換稿）"
       },
       "scripture_evidence": {
-        "references": [],
-        "review_status": "no_exact_match_pending_semantic_search"
+        "references": [
+          "以斯拉記 10:13",
+          "耶利米書 8:7",
+          "利未記 23:2",
+          "利未記 23:4",
+          "利未記 23:37"
+        ],
+        "review_status": "related_text_match_candidates_pending_semantic_review",
+        "matched_terms": [
+          "時令",
+          "節期"
+        ]
       },
       "palette_id": "B353",
       "palette": [
@@ -19865,8 +21533,18 @@
         "category": "08｜生活、人際與生活智慧（替換稿）"
       },
       "scripture_evidence": {
-        "references": [],
-        "review_status": "no_exact_match_pending_semantic_search"
+        "references": [
+          "申命記 12:5",
+          "申命記 12:11",
+          "申命記 14:23",
+          "士師記 5:17",
+          "士師記 18:7"
+        ],
+        "review_status": "related_text_match_candidates_pending_semantic_review",
+        "matched_terms": [
+          "居所",
+          "安居"
+        ]
       },
       "palette_id": "B354",
       "palette": [
@@ -19917,8 +21595,15 @@
         "category": "08｜生活、人際與生活智慧（替換稿）"
       },
       "scripture_evidence": {
-        "references": [],
-        "review_status": "no_exact_match_pending_semantic_search"
+        "references": [
+          "創世記 3:24",
+          "創世記 24:21",
+          "創世記 24:40"
+        ],
+        "review_status": "related_text_match_candidates_pending_semantic_review",
+        "matched_terms": [
+          "道路"
+        ]
       },
       "palette_id": "B355",
       "palette": [
@@ -19969,8 +21654,18 @@
         "category": "08｜生活、人際與生活智慧（替換稿）"
       },
       "scripture_evidence": {
-        "references": [],
-        "review_status": "no_exact_match_pending_semantic_search"
+        "references": [
+          "創世記 30:30",
+          "撒母耳記上 2:9",
+          "撒母耳記下 5:24",
+          "約伯記 19:8",
+          "詩篇 17:5"
+        ],
+        "review_status": "related_text_match_candidates_pending_semantic_review",
+        "matched_terms": [
+          "腳步",
+          "路徑"
+        ]
       },
       "palette_id": "B356",
       "palette": [
@@ -20028,7 +21723,10 @@
           "列王紀下 20:14",
           "使徒行傳 2:39"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review"
+        "review_status": "exact_text_match_candidates_pending_semantic_review",
+        "matched_terms": [
+          "遠方"
+        ]
       },
       "palette_id": "B357",
       "palette": [
@@ -20079,8 +21777,18 @@
         "category": "08｜生活、人際與生活智慧（替換稿）"
       },
       "scripture_evidence": {
-        "references": [],
-        "review_status": "no_exact_match_pending_semantic_search"
+        "references": [
+          "申命記 28:49",
+          "申命記 33:17",
+          "撒母耳記上 2:10",
+          "民數記 2:3",
+          "民數記 3:38"
+        ],
+        "review_status": "related_text_match_candidates_pending_semantic_review",
+        "matched_terms": [
+          "地極",
+          "日出"
+        ]
       },
       "palette_id": "B358",
       "palette": [
@@ -20131,8 +21839,18 @@
         "category": "08｜生活、人際與生活智慧（替換稿）"
       },
       "scripture_evidence": {
-        "references": [],
-        "review_status": "no_exact_match_pending_semantic_search"
+        "references": [
+          "出埃及記 15:5",
+          "撒母耳記上 24:3",
+          "詩篇 71:20",
+          "約伯記 28:14",
+          "約伯記 38:16"
+        ],
+        "review_status": "related_text_match_candidates_pending_semantic_review",
+        "matched_terms": [
+          "深處",
+          "深淵"
+        ]
       },
       "palette_id": "B359",
       "palette": [
@@ -20187,7 +21905,10 @@
           "詩篇 4:1",
           "詩篇 119:96"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review"
+        "review_status": "exact_text_match_candidates_pending_semantic_review",
+        "matched_terms": [
+          "寬廣"
+        ]
       },
       "palette_id": "B360",
       "palette": [
@@ -20238,8 +21959,18 @@
         "category": "08｜生活、人際與生活智慧（替換稿）"
       },
       "scripture_evidence": {
-        "references": [],
-        "review_status": "no_exact_match_pending_semantic_search"
+        "references": [
+          "哥林多後書 5:17",
+          "加拉太書 6:15",
+          "羅馬書 12:2",
+          "歌羅西書 3:10",
+          "提多書 3:5"
+        ],
+        "review_status": "related_text_match_candidates_pending_semantic_review",
+        "matched_terms": [
+          "新造",
+          "更新"
+        ]
       },
       "palette_id": "B361",
       "palette": [
@@ -20290,8 +22021,18 @@
         "category": "08｜生活、人際與生活智慧（替換稿）"
       },
       "scripture_evidence": {
-        "references": [],
-        "review_status": "no_exact_match_pending_semantic_search"
+        "references": [
+          "出埃及記 18:22",
+          "馬太福音 11:30",
+          "哥林多後書 8:13",
+          "創世記 2:2",
+          "創世記 2:3"
+        ],
+        "review_status": "related_text_match_candidates_pending_semantic_review",
+        "matched_terms": [
+          "輕省",
+          "安息"
+        ]
       },
       "palette_id": "B362",
       "palette": [
@@ -20345,7 +22086,10 @@
         "references": [
           "約伯記 39:14"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review"
+        "review_status": "exact_text_match_candidates_pending_semantic_review",
+        "matched_terms": [
+          "溫暖"
+        ]
       },
       "palette_id": "B363",
       "palette": [
@@ -20396,8 +22140,18 @@
         "category": "08｜生活、人際與生活智慧（替換稿）"
       },
       "scripture_evidence": {
-        "references": [],
-        "review_status": "no_exact_match_pending_semantic_search"
+        "references": [
+          "創世記 21:8",
+          "出埃及記 34:6",
+          "民數記 14:18",
+          "創世記 35:29",
+          "撒母耳記上 1:20"
+        ],
+        "review_status": "related_text_match_candidates_pending_semantic_review",
+        "matched_terms": [
+          "豐盛",
+          "滿足"
+        ]
       },
       "palette_id": "B364",
       "palette": [
@@ -20448,8 +22202,17 @@
         "category": "08｜生活、人際與生活智慧（替換稿）"
       },
       "scripture_evidence": {
-        "references": [],
-        "review_status": "no_exact_match_pending_semantic_search"
+        "references": [
+          "出埃及記 34:10",
+          "士師記 6:13",
+          "士師記 13:18",
+          "哥林多前書 2:9"
+        ],
+        "review_status": "related_text_match_candidates_pending_semantic_review",
+        "matched_terms": [
+          "奇妙",
+          "未曾想到"
+        ]
       },
       "palette_id": "B365",
       "palette": [
@@ -20500,8 +22263,17 @@
         "category": "08｜生活、人際與生活智慧（替換稿）"
       },
       "scripture_evidence": {
-        "references": [],
-        "review_status": "no_exact_match_pending_semantic_search"
+        "references": [
+          "啟示录 2:4",
+          "創世記 1:1",
+          "約伯記 8:7",
+          "詩篇 102:25"
+        ],
+        "review_status": "related_text_match_candidates_pending_semantic_review",
+        "matched_terms": [
+          "起初的愛",
+          "起初"
+        ]
       },
       "palette_id": "B366",
       "palette": [
