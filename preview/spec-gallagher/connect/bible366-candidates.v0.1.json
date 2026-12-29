@@ -18,7 +18,8 @@
     "D121–D160 已依繁體中文和合本核對候選經文。D159「傳承」在既有候選中無直接跨代傳遞表述，採申命記 4:9 的相關語境並明標待詞義審查；其他相關詞及特定信仰主體亦以 selection_note 說明。",
     "2026-12-29: D161–D200 已依繁體中文和合本逐條核對並擇定主經節；D166、D168、D178、D182 等已標明語境關係；D165 採哥林多後書 10:4 的非屬血氣爭戰。經文依據審閱不等於色票語意審核。",
     "2026-12-29: D201–D240 已逐條核對繁體中文和合本並擇定主經節；保留哀傷、破碎等詞的艱難原境，也標明 D207 塑造、D210 超越、D211 探索、D227 困惑等相關詞面或概念。色票語意仍待審核。",
-    "2026-12-29: D241–D280 已逐條核對繁體中文和合本並擇定主經節。對 D250 漂泊、D262 黃昏、D269 暴風、D276 煙霧、D277 塵土等保留其艱難或啟示語境；相關詞面與新增參考均有註記。色票語意仍待審核。"
+    "2026-12-29: D241–D280 已逐條核對繁體中文和合本並擇定主經節。對 D250 漂泊、D262 黃昏、D269 暴風、D276 煙霧、D277 塵土等保留其艱難或啟示語境；相關詞面與新增參考均有註記。色票語意仍待審核。",
+    "2026-12-29: D281–D320 已逐條核對繁體中文和合本並擇定主經節。新增創世記 8:11 橄欖葉、彼得前書 2:2 靈奶、耶利米書 18:6 窯匠與泥等較貼合參考；聖經象徵性的信仰主體與末世背景均有註記。色票語意仍待審核。"
   ],
   "source_status": {
     "requested": [
@@ -18498,17 +18499,21 @@
       },
       "scripture_evidence": {
         "references": [
+          "歷代志上 4:39"
+        ],
+        "review_status": "context_reviewed_pending_palette_review",
+        "matched_terms": [
+          "平原"
+        ],
+        "match_type": "exact_text",
+        "candidate_references": [
           "歷代志上 4:39",
           "歷代志上 10:7",
           "歷代志上 12:15",
           "列王紀上 7:46",
           "列王紀上 20:23"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review",
-        "matched_terms": [
-          "平原"
-        ],
-        "match_type": "exact_text"
+        "selection_note": "往平原尋找牧羊草場，屬具體地貌與生活用途。"
       },
       "palette_id": "B281",
       "palette": [
@@ -18560,17 +18565,21 @@
       },
       "scripture_evidence": {
         "references": [
+          "歷代志上 12:8"
+        ],
+        "review_status": "context_reviewed_pending_palette_review",
+        "matched_terms": [
+          "曠野"
+        ],
+        "match_type": "exact_text",
+        "candidate_references": [
           "歷代志上 5:9",
           "歷代志上 6:78",
           "歷代志上 12:8",
           "歷代志上 21:29",
           "哥林多前書 10:5"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review",
-        "matched_terms": [
-          "曠野"
-        ],
-        "match_type": "exact_text"
+        "selection_note": "曠野山寨成為大衛與勇士的避難據點；兼具地景與處境。"
       },
       "palette_id": "B282",
       "palette": [
@@ -18622,17 +18631,21 @@
       },
       "scripture_evidence": {
         "references": [
+          "以賽亞書 35:1"
+        ],
+        "review_status": "context_reviewed_pending_palette_review",
+        "matched_terms": [
+          "沙漠"
+        ],
+        "match_type": "exact_text",
+        "candidate_references": [
           "以賽亞書 35:1",
           "以賽亞書 35:6",
           "以賽亞書 40:3",
           "以賽亞書 41:18",
           "以賽亞書 41:19"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review",
-        "matched_terms": [
-          "沙漠"
-        ],
-        "match_type": "exact_text"
+        "selection_note": "沙漠也要歡喜並像玫瑰開花，意象由荒蕪轉向復甦。"
       },
       "palette_id": "B283",
       "palette": [
@@ -18686,11 +18699,15 @@
         "references": [
           "詩篇 95:5"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review",
+        "review_status": "context_reviewed_pending_palette_review",
         "matched_terms": [
           "海洋"
         ],
-        "match_type": "exact_text"
+        "match_type": "exact_text",
+        "candidate_references": [
+          "詩篇 95:5"
+        ],
+        "selection_note": "海洋屬於創造主，與旱地並列。"
       },
       "palette_id": "B284",
       "palette": [
@@ -18744,11 +18761,15 @@
         "references": [
           "以賽亞書 32:2"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review",
+        "review_status": "context_reviewed_pending_palette_review",
         "matched_terms": [
           "河流"
         ],
-        "match_type": "exact_text"
+        "match_type": "exact_text",
+        "candidate_references": [
+          "以賽亞書 32:2"
+        ],
+        "selection_note": "以河流比喻乾旱地的遮蔽與供應，具安慰功能。"
       },
       "palette_id": "B285",
       "palette": [
@@ -18800,17 +18821,21 @@
       },
       "scripture_evidence": {
         "references": [
+          "以賽亞書 12:3"
+        ],
+        "review_status": "context_reviewed_pending_palette_review",
+        "matched_terms": [
+          "泉源"
+        ],
+        "match_type": "exact_text",
+        "candidate_references": [
           "歷代志下 32:3",
           "歷代志下 32:4",
           "創世記 7:11",
           "何西阿書 13:15",
           "以賽亞書 12:3"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review",
-        "matched_terms": [
-          "泉源"
-        ],
-        "match_type": "exact_text"
+        "selection_note": "從救恩的泉源歡然取水，為清楚的盼望意象。"
       },
       "palette_id": "B286",
       "palette": [
@@ -18862,17 +18887,21 @@
       },
       "scripture_evidence": {
         "references": [
+          "以賽亞書 51:10"
+        ],
+        "review_status": "context_reviewed_pending_palette_review",
+        "matched_terms": [
+          "深淵"
+        ],
+        "match_type": "exact_text",
+        "candidate_references": [
           "阿摩司書 7:4",
           "以西結書 31:15",
           "哈巴谷書 3:10",
           "以賽亞書 44:27",
           "以賽亞書 51:10"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review",
-        "matched_terms": [
-          "深淵"
-        ],
-        "match_type": "exact_text"
+        "selection_note": "深海成為贖民經過的路，連到出埃及拯救記憶。"
       },
       "palette_id": "B287",
       "palette": [
@@ -18924,17 +18953,21 @@
       },
       "scripture_evidence": {
         "references": [
+          "創世記 1:12"
+        ],
+        "review_status": "context_reviewed_pending_palette_review",
+        "matched_terms": [
+          "青草"
+        ],
+        "match_type": "exact_text",
+        "candidate_references": [
           "列王紀上 18:5",
           "但以理書 4:15",
           "但以理書 4:23",
           "創世記 1:11",
           "創世記 1:12"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review",
-        "matched_terms": [
-          "青草"
-        ],
-        "match_type": "exact_text"
+        "selection_note": "青草與植物受造後，神看為好；是創造敘事。"
       },
       "palette_id": "B288",
       "palette": [
@@ -18986,17 +19019,21 @@
       },
       "scripture_evidence": {
         "references": [
+          "何西阿書 14:5"
+        ],
+        "review_status": "context_reviewed_pending_palette_review",
+        "matched_terms": [
+          "百合"
+        ],
+        "match_type": "exact_text",
+        "candidate_references": [
           "列王紀上 7:19",
           "列王紀上 7:22",
           "列王紀上 7:26",
           "歷代志下 4:5",
           "何西阿書 14:5"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review",
-        "matched_terms": [
-          "百合"
-        ],
-        "match_type": "exact_text"
+        "selection_note": "以色列如百合花開放，置於復興的比喻中。"
       },
       "palette_id": "B289",
       "palette": [
@@ -19048,17 +19085,21 @@
       },
       "scripture_evidence": {
         "references": [
+          "列王紀上 4:33"
+        ],
+        "review_status": "context_reviewed_pending_palette_review",
+        "matched_terms": [
+          "香柏"
+        ],
+        "match_type": "exact_text",
+        "candidate_references": [
           "歷代志上 14:1",
           "歷代志上 17:1",
           "歷代志上 17:6",
           "歷代志上 22:4",
           "列王紀上 4:33"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review",
-        "matched_terms": [
-          "香柏"
-        ],
-        "match_type": "exact_text"
+        "selection_note": "所羅門論植物，從香柏到牆邊草木；呈現自然廣度與知識。"
       },
       "palette_id": "B290",
       "palette": [
@@ -19110,17 +19151,22 @@
       },
       "scripture_evidence": {
         "references": [
+          "創世記 8:11"
+        ],
+        "review_status": "context_reviewed_pending_palette_review",
+        "matched_terms": [
+          "橄欖"
+        ],
+        "match_type": "contextual_selection",
+        "candidate_references": [
+          "創世記 8:11",
           "歷代志上 27:28",
           "列王紀上 6:23",
           "列王紀上 6:31",
           "列王紀上 6:32",
           "列王紀上 6:33"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review",
-        "matched_terms": [
-          "橄欖"
-        ],
-        "match_type": "exact_text"
+        "selection_note": "鴿子帶回新摘的橄欖葉，挪亞由此知道洪水退去；重返陸地的訊號。"
       },
       "palette_id": "B291",
       "palette": [
@@ -19172,17 +19218,21 @@
       },
       "scripture_evidence": {
         "references": [
+          "列王紀上 4:25"
+        ],
+        "review_status": "context_reviewed_pending_palette_review",
+        "matched_terms": [
+          "葡萄"
+        ],
+        "match_type": "exact_text",
+        "candidate_references": [
           "歷代志上 12:40",
           "歷代志上 16:3",
           "歷代志上 27:27",
           "哥林多前書 9:7",
           "列王紀上 4:25"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review",
-        "matched_terms": [
-          "葡萄"
-        ],
-        "match_type": "exact_text"
+        "selection_note": "葡萄樹與無花果樹下安然居住，描寫安定生活。"
       },
       "palette_id": "B292",
       "palette": [
@@ -19234,17 +19284,21 @@
       },
       "scripture_evidence": {
         "references": [
+          "列王紀上 4:25"
+        ],
+        "review_status": "context_reviewed_pending_palette_review",
+        "matched_terms": [
+          "無花果"
+        ],
+        "match_type": "exact_text",
+        "candidate_references": [
           "歷代志上 12:40",
           "列王紀上 4:25",
           "撒母耳記上 25:18",
           "撒母耳記上 30:12",
           "列王紀下 18:31"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review",
-        "matched_terms": [
-          "無花果"
-        ],
-        "match_type": "exact_text"
+        "selection_note": "無花果樹與葡萄樹下安居，為平安家園意象。"
       },
       "palette_id": "B293",
       "palette": [
@@ -19296,17 +19350,21 @@
       },
       "scripture_evidence": {
         "references": [
+          "列王紀上 7:18"
+        ],
+        "review_status": "context_reviewed_pending_palette_review",
+        "matched_terms": [
+          "石榴"
+        ],
+        "match_type": "exact_text",
+        "candidate_references": [
           "列王紀上 7:18",
           "列王紀上 7:20",
           "列王紀上 7:42",
           "撒母耳記上 14:2",
           "歷代志下 3:16"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review",
-        "matched_terms": [
-          "石榴"
-        ],
-        "match_type": "exact_text"
+        "selection_note": "石榴圖樣裝飾聖殿柱頂，屬工藝與建築敘事。"
       },
       "palette_id": "B294",
       "palette": [
@@ -19358,17 +19416,21 @@
       },
       "scripture_evidence": {
         "references": [
+          "路得記 2:2"
+        ],
+        "review_status": "context_reviewed_pending_palette_review",
+        "matched_terms": [
+          "麥穗"
+        ],
+        "match_type": "exact_text",
+        "candidate_references": [
           "路加福音 6:1",
           "馬可福音 2:23",
           "馬太福音 12:1",
           "路得記 2:2",
           "路得記 2:3"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review",
-        "matched_terms": [
-          "麥穗"
-        ],
-        "match_type": "exact_text"
+        "selection_note": "路得前往田間拾麥穗，展開自助與接納的故事。"
       },
       "palette_id": "B295",
       "palette": [
@@ -19420,17 +19482,21 @@
       },
       "scripture_evidence": {
         "references": [
+          "路加福音 13:19"
+        ],
+        "review_status": "context_reviewed_pending_palette_review",
+        "matched_terms": [
+          "芥菜種"
+        ],
+        "match_type": "exact_text",
+        "candidate_references": [
           "路加福音 13:19",
           "路加福音 17:6",
           "馬可福音 4:31",
           "馬太福音 13:31",
           "馬太福音 17:20"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review",
-        "matched_terms": [
-          "芥菜種"
-        ],
-        "match_type": "exact_text"
+        "selection_note": "芥菜種長大成樹，使飛鳥得以棲宿；微小而長成的比喻。"
       },
       "palette_id": "B296",
       "palette": [
@@ -19482,17 +19548,21 @@
       },
       "scripture_evidence": {
         "references": [
+          "使徒行傳 7:30"
+        ],
+        "review_status": "context_reviewed_pending_palette_review",
+        "matched_terms": [
+          "荊棘"
+        ],
+        "match_type": "exact_text",
+        "candidate_references": [
           "撒母耳記下 23:6",
           "使徒行傳 7:30",
           "使徒行傳 7:35",
           "申命記 33:16",
           "傳道書 7:6"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review",
-        "matched_terms": [
-          "荊棘"
-        ],
-        "match_type": "exact_text"
+        "selection_note": "摩西在曠野看見荊棘火焰中的使者，隨後領受差派。"
       },
       "palette_id": "B297",
       "palette": [
@@ -19544,18 +19614,22 @@
       },
       "scripture_evidence": {
         "references": [
+          "出埃及記 15:27"
+        ],
+        "review_status": "context_reviewed_pending_palette_review",
+        "matched_terms": [
+          "棕樹",
+          "棕枝"
+        ],
+        "match_type": "related_phrase",
+        "candidate_references": [
           "出埃及記 15:27",
           "利未記 23:40",
           "民數記 33:9",
           "以賽亞書 9:14",
           "以賽亞書 19:15"
         ],
-        "review_status": "related_text_match_candidates_pending_semantic_review",
-        "matched_terms": [
-          "棕樹",
-          "棕枝"
-        ],
-        "match_type": "related_phrase"
+        "selection_note": "以琳有水泉和棕樹，百姓在水邊安營；是旅途中的歇息地。"
       },
       "palette_id": "B298",
       "palette": [
@@ -19607,17 +19681,21 @@
       },
       "scripture_evidence": {
         "references": [
+          "出埃及記 30:34"
+        ],
+        "review_status": "context_reviewed_pending_palette_review",
+        "matched_terms": [
+          "乳香"
+        ],
+        "match_type": "exact_text",
+        "candidate_references": [
           "歷代志上 9:29",
           "出埃及記 30:34",
           "以西結書 27:17",
           "創世記 37:25",
           "創世記 43:11"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review",
-        "matched_terms": [
-          "乳香"
-        ],
-        "match_type": "exact_text"
+        "selection_note": "乳香列在聖所香料配方中，屬敬拜儀式用物。"
       },
       "palette_id": "B299",
       "palette": [
@@ -19669,17 +19747,21 @@
       },
       "scripture_evidence": {
         "references": [
+          "以斯帖記 2:12"
+        ],
+        "review_status": "context_reviewed_pending_palette_review",
+        "matched_terms": [
+          "沒藥"
+        ],
+        "match_type": "exact_text",
+        "candidate_references": [
           "以斯帖記 2:12",
           "出埃及記 30:23",
           "創世記 37:25",
           "創世記 43:11",
           "約翰福音 19:39"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review",
-        "matched_terms": [
-          "沒藥"
-        ],
-        "match_type": "exact_text"
+        "selection_note": "沒藥油列入女子潔身預備程序；是古代宮廷情境。"
       },
       "palette_id": "B300",
       "palette": [
@@ -19731,17 +19813,21 @@
       },
       "scripture_evidence": {
         "references": [
+          "撒母耳記下 17:29"
+        ],
+        "review_status": "context_reviewed_pending_palette_review",
+        "matched_terms": [
+          "蜂蜜"
+        ],
+        "match_type": "exact_text",
+        "candidate_references": [
           "列王紀下 18:32",
           "撒母耳記下 17:29",
           "以西結書 16:13",
           "以西結書 16:19",
           "創世記 43:11"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review",
-        "matched_terms": [
-          "蜂蜜"
-        ],
-        "match_type": "exact_text"
+        "selection_note": "蜂蜜和其他食物供應在曠野飢渴困乏的大衛及隨從。"
       },
       "palette_id": "B301",
       "palette": [
@@ -19793,13 +19879,18 @@
       },
       "scripture_evidence": {
         "references": [
-          "箴言 30:33"
+          "彼得前書 2:2"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review",
+        "review_status": "context_reviewed_pending_palette_review",
         "matched_terms": [
           "牛奶"
         ],
-        "match_type": "exact_text"
+        "match_type": "related_phrase",
+        "candidate_references": [
+          "彼得前書 2:2",
+          "箴言 30:33"
+        ],
+        "selection_note": "以靈奶比喻嬰孩愛慕養分，並連到生命漸長；為比喻用法。"
       },
       "palette_id": "B302",
       "palette": [
@@ -19851,17 +19942,22 @@
       },
       "scripture_evidence": {
         "references": [
+          "創世記 8:11"
+        ],
+        "review_status": "context_reviewed_pending_palette_review",
+        "matched_terms": [
+          "鴿子"
+        ],
+        "match_type": "contextual_selection",
+        "candidate_references": [
+          "創世記 8:11",
           "列王紀下 6:25",
           "以西結書 7:16",
           "創世記 8:8",
           "創世記 8:9",
           "創世記 8:10"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review",
-        "matched_terms": [
-          "鴿子"
-        ],
-        "match_type": "exact_text"
+        "selection_note": "鴿子帶回橄欖葉，成為洪水退去、新生活可重新開始的信號。"
       },
       "palette_id": "B303",
       "palette": [
@@ -19913,18 +20009,22 @@
       },
       "scripture_evidence": {
         "references": [
+          "出埃及記 19:4"
+        ],
+        "review_status": "context_reviewed_pending_palette_review",
+        "matched_terms": [
+          "鷹",
+          "大鷹"
+        ],
+        "match_type": "related_phrase",
+        "candidate_references": [
           "出埃及記 19:4",
           "利未記 11:14",
           "利未記 11:16",
           "約伯記 39:27",
           "耶利米書 48:40"
         ],
-        "review_status": "related_text_match_candidates_pending_semantic_review",
-        "matched_terms": [
-          "鷹",
-          "大鷹"
-        ],
-        "match_type": "related_phrase"
+        "selection_note": "以鷹背負雛鳥比喻神帶領以色列脫離埃及；保護意象。"
       },
       "palette_id": "B304",
       "palette": [
@@ -19976,17 +20076,21 @@
       },
       "scripture_evidence": {
         "references": [
+          "歷代志上 12:8"
+        ],
+        "review_status": "context_reviewed_pending_palette_review",
+        "matched_terms": [
+          "獅子"
+        ],
+        "match_type": "exact_text",
+        "candidate_references": [
           "歷代志上 11:22",
           "歷代志上 12:8",
           "列王紀上 7:29",
           "列王紀上 7:36",
           "列王紀上 10:19"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review",
-        "matched_terms": [
-          "獅子"
-        ],
-        "match_type": "exact_text"
+        "selection_note": "勇士面貌如獅子，象徵膽識與力量；是群體軍事語境。"
       },
       "palette_id": "B305",
       "palette": [
@@ -20038,17 +20142,21 @@
       },
       "scripture_evidence": {
         "references": [
+          "約翰福音 1:29"
+        ],
+        "review_status": "context_reviewed_pending_palette_review",
+        "matched_terms": [
+          "羔羊"
+        ],
+        "match_type": "exact_text",
+        "candidate_references": [
           "哥林多前書 5:7",
           "彼得前書 1:19",
           "約翰福音 1:29",
           "約翰福音 1:36",
           "啟示錄 5:6"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review",
-        "matched_terms": [
-          "羔羊"
-        ],
-        "match_type": "exact_text"
+        "selection_note": "施洗約翰稱耶穌為神的羔羊，帶有明確基督信仰含義。"
       },
       "palette_id": "B306",
       "palette": [
@@ -20100,17 +20208,21 @@
       },
       "scripture_evidence": {
         "references": [
+          "路加福音 12:6"
+        ],
+        "review_status": "context_reviewed_pending_palette_review",
+        "matched_terms": [
+          "麻雀"
+        ],
+        "match_type": "exact_text",
+        "candidate_references": [
           "路加福音 12:6",
           "路加福音 12:7",
           "馬太福音 10:29",
           "馬太福音 10:31",
           "箴言 26:2"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review",
-        "matched_terms": [
-          "麻雀"
-        ],
-        "match_type": "exact_text"
+        "selection_note": "麻雀不被神忘記，接續以人比麻雀更貴重作安慰。"
       },
       "palette_id": "B307",
       "palette": [
@@ -20162,17 +20274,21 @@
       },
       "scripture_evidence": {
         "references": [
+          "歷代志上 12:8"
+        ],
+        "review_status": "context_reviewed_pending_palette_review",
+        "matched_terms": [
+          "鹿"
+        ],
+        "match_type": "exact_text",
+        "candidate_references": [
           "歷代志上 1:26",
           "歷代志上 6:44",
           "歷代志上 6:45",
           "歷代志上 12:8",
           "列王紀上 4:23"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review",
-        "matched_terms": [
-          "鹿"
-        ],
-        "match_type": "exact_text"
+        "selection_note": "以山鹿快跑比喻迦得勇士，呈現速度與活力。"
       },
       "palette_id": "B308",
       "palette": [
@@ -20224,17 +20340,21 @@
       },
       "scripture_evidence": {
         "references": [
+          "列王紀上 17:6"
+        ],
+        "review_status": "context_reviewed_pending_palette_review",
+        "matched_terms": [
+          "烏鴉"
+        ],
+        "match_type": "exact_text",
+        "candidate_references": [
           "列王紀上 17:4",
           "列王紀上 17:6",
           "申命記 14:14",
           "創世記 8:7",
           "以賽亞書 34:11"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review",
-        "matched_terms": [
-          "烏鴉"
-        ],
-        "match_type": "exact_text"
+        "selection_note": "烏鴉按早晚供應食物給先知以利亞；是供養奇事。"
       },
       "palette_id": "B309",
       "palette": [
@@ -20286,17 +20406,21 @@
       },
       "scripture_evidence": {
         "references": [
+          "約伯記 28:18"
+        ],
+        "review_status": "context_reviewed_pending_palette_review",
+        "matched_terms": [
+          "珍珠"
+        ],
+        "match_type": "exact_text",
+        "candidate_references": [
           "提摩太前書 2:9",
           "創世記 2:12",
           "約伯記 28:18",
           "馬太福音 7:6",
           "民數記 11:7"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review",
-        "matched_terms": [
-          "珍珠"
-        ],
-        "match_type": "exact_text"
+        "selection_note": "智慧的價值勝過珍珠，將寶物引向內在智慧。"
       },
       "palette_id": "B310",
       "palette": [
@@ -20348,17 +20472,21 @@
       },
       "scripture_evidence": {
         "references": [
+          "以賽亞書 60:6"
+        ],
+        "review_status": "context_reviewed_pending_palette_review",
+        "matched_terms": [
+          "黃金"
+        ],
+        "match_type": "exact_text",
+        "candidate_references": [
           "提摩太前書 2:9",
           "撒母耳記下 1:24",
           "以西結書 27:22",
           "以西結書 28:13",
           "以賽亞書 60:6"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review",
-        "matched_terms": [
-          "黃金"
-        ],
-        "match_type": "exact_text"
+        "selection_note": "遠方來者帶黃金乳香並傳揚讚美，屬復興與敬拜意象。"
       },
       "palette_id": "B311",
       "palette": [
@@ -20410,15 +20538,19 @@
       },
       "scripture_evidence": {
         "references": [
+          "箴言 8:10"
+        ],
+        "review_status": "context_reviewed_pending_palette_review",
+        "matched_terms": [
+          "白銀"
+        ],
+        "match_type": "exact_text",
+        "candidate_references": [
           "約伯記 28:15",
           "箴言 8:10",
           "詩篇 68:13"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review",
-        "matched_terms": [
-          "白銀"
-        ],
-        "match_type": "exact_text"
+        "selection_note": "勸人選擇知識勝過白銀，強調智慧價值。"
       },
       "palette_id": "B312",
       "palette": [
@@ -20470,17 +20602,21 @@
       },
       "scripture_evidence": {
         "references": [
+          "啟示錄 21:11"
+        ],
+        "review_status": "context_reviewed_pending_palette_review",
+        "matched_terms": [
+          "碧玉"
+        ],
+        "match_type": "exact_text",
+        "candidate_references": [
           "出埃及記 28:20",
           "出埃及記 39:13",
           "以西結書 28:13",
           "啟示錄 4:3",
           "啟示錄 21:11"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review",
-        "matched_terms": [
-          "碧玉"
-        ],
-        "match_type": "exact_text"
+        "selection_note": "新耶路撒冷的光輝如碧玉，屬末世城市異象。"
       },
       "palette_id": "B313",
       "palette": [
@@ -20532,17 +20668,21 @@
       },
       "scripture_evidence": {
         "references": [
+          "出埃及記 24:10"
+        ],
+        "review_status": "context_reviewed_pending_palette_review",
+        "matched_terms": [
+          "藍寶石"
+        ],
+        "match_type": "exact_text",
+        "candidate_references": [
           "出埃及記 24:10",
           "出埃及記 28:18",
           "出埃及記 39:11",
           "以西結書 1:26",
           "以西結書 10:1"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review",
-        "matched_terms": [
-          "藍寶石"
-        ],
-        "match_type": "exact_text"
+        "selection_note": "藍寶石鋪地如明淨天色，屬神顯現的異象場景。"
       },
       "palette_id": "B314",
       "palette": [
@@ -20594,17 +20734,21 @@
       },
       "scripture_evidence": {
         "references": [
+          "以賽亞書 54:12"
+        ],
+        "review_status": "context_reviewed_pending_palette_review",
+        "matched_terms": [
+          "紅寶石"
+        ],
+        "match_type": "exact_text",
+        "candidate_references": [
           "出埃及記 28:17",
           "出埃及記 39:10",
           "以西結書 27:16",
           "以西結書 28:13",
           "以賽亞書 54:12"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review",
-        "matched_terms": [
-          "紅寶石"
-        ],
-        "match_type": "exact_text"
+        "selection_note": "以寶石描述重建的城門與邊界，連到復興應許。"
       },
       "palette_id": "B315",
       "palette": [
@@ -20656,17 +20800,21 @@
       },
       "scripture_evidence": {
         "references": [
+          "歷代志下 2:14"
+        ],
+        "review_status": "context_reviewed_pending_palette_review",
+        "matched_terms": [
+          "細麻"
+        ],
+        "match_type": "exact_text",
+        "candidate_references": [
           "歷代志上 4:21",
           "歷代志上 15:27",
           "撒母耳記上 2:18",
           "撒母耳記上 22:18",
           "歷代志下 2:14"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review",
-        "matched_terms": [
-          "細麻"
-        ],
-        "match_type": "exact_text"
+        "selection_note": "細麻列在建殿巧工材料中，並稱工匠善於各樣巧工。"
       },
       "palette_id": "B316",
       "palette": [
@@ -20718,18 +20866,23 @@
       },
       "scripture_evidence": {
         "references": [
+          "耶利米書 18:6"
+        ],
+        "review_status": "context_reviewed_pending_palette_review",
+        "matched_terms": [
+          "泥土",
+          "瓦器"
+        ],
+        "match_type": "related_phrase",
+        "candidate_references": [
+          "耶利米書 18:6",
           "撒母耳記下 22:43",
           "約伯記 27:16",
           "詩篇 18:42",
           "利未記 6:28",
           "利未記 11:33"
         ],
-        "review_status": "related_text_match_candidates_pending_semantic_review",
-        "matched_terms": [
-          "泥土",
-          "瓦器"
-        ],
-        "match_type": "related_phrase"
+        "selection_note": "泥在窯匠手中作比喻，指向塑形與重作；不是日常陶土描述。"
       },
       "palette_id": "B317",
       "palette": [
@@ -20781,17 +20934,21 @@
       },
       "scripture_evidence": {
         "references": [
+          "約翰福音 12:3"
+        ],
+        "review_status": "context_reviewed_pending_palette_review",
+        "matched_terms": [
+          "香膏"
+        ],
+        "match_type": "exact_text",
+        "candidate_references": [
           "撒母耳記上 8:13",
           "約翰福音 11:2",
           "約翰福音 12:3",
           "約翰福音 12:5",
           "路加福音 7:37"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review",
-        "matched_terms": [
-          "香膏"
-        ],
-        "match_type": "exact_text"
+        "selection_note": "馬利亞用昂貴香膏抹耶穌並使屋裡充滿香氣；帶有奉獻與哀傷前景。"
       },
       "palette_id": "B318",
       "palette": [
@@ -20843,17 +21000,21 @@
       },
       "scripture_evidence": {
         "references": [
+          "列王紀下 2:21"
+        ],
+        "review_status": "context_reviewed_pending_palette_review",
+        "matched_terms": [
+          "鹽"
+        ],
+        "match_type": "exact_text",
+        "candidate_references": [
           "歷代志上 18:12",
           "歷代志下 13:5",
           "歷代志下 25:11",
           "列王紀下 2:20",
           "列王紀下 2:21"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review",
-        "matched_terms": [
-          "鹽"
-        ],
-        "match_type": "exact_text"
+        "selection_note": "以利沙用鹽作治水記號，宣告水得醫治、土地不再不產。"
       },
       "palette_id": "B319",
       "palette": [
@@ -20905,17 +21066,21 @@
       },
       "scripture_evidence": {
         "references": [
+          "歷代志上 12:40"
+        ],
+        "review_status": "context_reviewed_pending_palette_review",
+        "matched_terms": [
+          "餅"
+        ],
+        "match_type": "exact_text",
+        "candidate_references": [
           "歷代志上 9:32",
           "歷代志上 12:40",
           "歷代志上 16:3",
           "歷代志上 23:29",
           "歷代志上 28:16"
         ],
-        "review_status": "exact_text_match_candidates_pending_semantic_review",
-        "matched_terms": [
-          "餅"
-        ],
-        "match_type": "exact_text"
+        "selection_note": "眾人預備餅等食物與大衛同歡，呈現供應和群體歡樂。"
       },
       "palette_id": "B320",
       "palette": [
@@ -23823,9 +23988,9 @@
     }
   ],
   "audit": {
-    "context_reviewed_through": "D280",
-    "context_reviewed_count": 280,
-    "last_context_review_batch": "D241-D280",
+    "context_reviewed_through": "D320",
+    "context_reviewed_count": 320,
+    "last_context_review_batch": "D281-D320",
     "reviewed_on": "2026-12-29",
     "palette_semantic_review": "pending"
   }
