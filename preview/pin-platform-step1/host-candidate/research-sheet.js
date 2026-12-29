@@ -509,7 +509,9 @@
   function oauthReady() {
     return !!window.google?.accounts?.oauth2?.initTokenClient;
   }
-  connectButton.addEventListener("click", () => {
+  function openResearchConnection() {
+    if (connected()) { if (canRefresh()) load(); return; }
+    showAuthenticated(false);
     const clientId = clientInput.value.trim();
     const accountHint = accountInput.value.trim();
     if (accountHint && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(accountHint)) {
@@ -561,7 +563,9 @@
       setStatus(accountHint ? "正在使用常用 Google 帳號提示恢復授權；必要時仍需在 Google 確認。" : "正在恢復 Google 存取授權；必要時請在彈出視窗確認帳號。");
       oauthClient.requestAccessToken(accountHint ? {prompt: "", login_hint: accountHint} : {prompt: ""});
     } catch (error) { setStatus("登入設定失敗：" + error.message, "error"); }
-  });
+  }
+  connectButton.addEventListener("click", openResearchConnection);
+  window.addEventListener("pin:open-research", openResearchConnection);
   logoutButton.addEventListener("click", () => {
     if (pending || unsaved()) {
       setStatus("仍有未完成儲存的欄位，請先處理。", "warning");
