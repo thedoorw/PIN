@@ -4,6 +4,7 @@ const validHex=value=>/^#[0-9a-f]{6}$/i.test(String(value??""));
 export function bible366Module({dataUrl=new URL("./bible366-candidates.v0.1.json",import.meta.url)}={}){
   let dataPromise;
   let lastMatch=null;
+  let selectedPaletteId="";
 
   async function load(){
     dataPromise??=fetch(dataUrl).then(response=>{
@@ -55,8 +56,9 @@ export function bible366Module({dataUrl=new URL("./bible366-candidates.v0.1.json
     async run(query,parameters={}){
       const record=await this.find(query);
       const alternatives=allPalettes(record);
-      const requested=String(parameters.paletteId??"");
+      const requested=String(selectedPaletteId||parameters.paletteId||"");
       const candidate=alternatives.find(item=>String(item.palette_id)===requested)||alternatives[0];
+      selectedPaletteId=String(candidate?.palette_id??record.palette_id??record.term_id);
       const raw=candidate?.colors??candidate?.palette;
       if(!Array.isArray(raw)||raw.length<2)throw new Error(`BIBLE 366 ${record.term_id} 沒有可用色票。`);
       const colors=raw.map((item,index)=>{
@@ -71,6 +73,7 @@ export function bible366Module({dataUrl=new URL("./bible366-candidates.v0.1.json
       lastMatch={termId:record.term_id,word:{...record.word},reference:record.scripture_evidence?.references?.[0]??"",excerpt:record.scripture_evidence?.excerpt??"",matchType:record.scripture_evidence?.match_type??"",paletteId:candidate.palette_id??record.palette_id??record.term_id,paletteCount:alternatives.length,colors:colors.map(color=>({...color,share:color.share/total}))};
       return lastMatch.colors;
     },
+    selectPalette(id){selectedPaletteId=String(id??"");},
     async listPalettes(query){
       const record=await this.find(query);
       return allPalettes(record).map((item,index)=>({id:String(item.palette_id??record.palette_id??record.term_id),label:String(item.label??(index===0?"原始候選":"備選色票 "+index)),count:(item.colors??item.palette??[]).length}));
@@ -91,6 +94,7 @@ export function bible366Module({dataUrl=new URL("./bible366-candidates.v0.1.json
       const id=`${record.palette_id??record.term_id}-A${existing.length+1}`;
       const alternate={palette_id:id,label:`自訂備選 ${existing.length+1}`,palette:normalized};
       localStorage.setItem(`spec.bible366.alternates.${record.term_id}`,JSON.stringify([...existing,alternate]));
+      selectedPaletteId=id;
       return alternate;
     },
     getLastMatch(){return lastMatch?structuredClone(lastMatch):null;}
