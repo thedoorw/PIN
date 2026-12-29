@@ -47,7 +47,7 @@
         for (let i = 0; i < 2; i++) {
           const unit = document.createElement('section');
           unit.style.cssText = 'position:absolute;left:0;right:0;top:' + (i * unitHeight) + 'px;height:' + unitHeight + 'px';
-          unit.innerHTML = `<div aria-label="大圖位置" style="position:absolute;left:6px;top:0;width:628px;height:453px;border:1px solid currentColor"></div><div style="position:absolute;left:6px;top:469px;width:300px">Project Name 0${i+1}</div><div style="position:absolute;left:320px;top:469px;width:314px">CARGO G937<br>橫向大圖與雙欄文字配置。<br>Layout study / 0${i+1}</div><div style="position:absolute;left:6px;top:677px;width:628px;border-top:1px solid currentColor"></div>`;
+          unit.innerHTML = `<div aria-label="大圖位置" style="position:absolute;left:6px;top:0;width:628px;height:453px;border:1px solid currentColor"></div><div style="position:absolute;left:6px;top:469px;width:300px">Project Name 0${i+1}</div><div style="position:absolute;left:320px;top:469px;width:314px">CARGO G937<br>橫向大圖與雙欄文字配置。<br>Layout study / 0${i+1}</div>`;
           study.append(unit);
         }
         sheet.append(study);
