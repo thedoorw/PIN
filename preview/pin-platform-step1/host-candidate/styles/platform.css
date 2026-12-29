@@ -61,3 +61,9 @@ body.pin-research-open #pin-private-research .pin-overlay-close { margin-bottom:
 
 /* Shared PAD viewport contract for host content surfaces. */
 :root { --pad-header-height: 52px; --pad-footer-height: 32px; }
+
+/* Reveal the PAD menu above the host content without changing the selected page. */
+html.pad-menu-open body.pin-research-open #pin-private-research,
+html.pad-menu-open body.pin-settings-open #site-settings-panel {
+  clip-path: polygon(0 0, var(--pad-menu-left) 0, var(--pad-menu-left) var(--pad-menu-bottom), 100% var(--pad-menu-bottom), 100% 100%, 0 100%);
+}
