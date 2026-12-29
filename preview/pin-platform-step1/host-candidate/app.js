@@ -146,6 +146,8 @@ function closeResearchOverlay() {
 }
 const thinkMenuActions = Object.freeze({
   onSource(id) {
+    closeResearchOverlay();
+    closeHostSettings();
     if (id === sourceId) return;
     sourceId = id;
     visibleLimit = 40;
@@ -154,6 +156,8 @@ const thinkMenuActions = Object.freeze({
     render();
   },
   onCategory(id) {
+    closeHostSettings();
+    if (id !== "RESEARCH") closeResearchOverlay();
     if (sourceId === "opendesign-136") { odCategory = id; }
     else if (id === "RESEARCH") { openResearchOverlay(); return; }
     else { type = id; }
@@ -161,7 +165,7 @@ const thinkMenuActions = Object.freeze({
     render();
   },
   onSearch(value) { applySearch(value); },
-  onOpenSettings() { openHostSettings(); }
+  onOpenSettings() { closeResearchOverlay(); openHostSettings(); }
 });
 window.addEventListener("resize", syncHostControlsHeight);
 mountTemplate(currentTemplateId);
@@ -675,9 +679,6 @@ search.addEventListener("keydown",e=>{if(e.key==="Escape"){setPinSearchOpen(fals
     closeHostSettings();
     closeResearchOverlay();
   });
-  window.addEventListener("pad:chrome-activate", () => {
-    closeHostSettings();
-    closeResearchOverlay();
-  });
+
   syncHostControlsHeight();
 })();
