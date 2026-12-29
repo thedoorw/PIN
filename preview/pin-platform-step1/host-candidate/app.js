@@ -137,6 +137,7 @@ function openResearchOverlay() {
   document.body.append(section);
   section.hidden = false;
   document.body.classList.add("pin-research-view", "pin-research-open");
+  window.dispatchEvent(new Event("pin:open-research"));
 }
 function closeResearchOverlay() {
   const section = document.getElementById("pin-private-research");
