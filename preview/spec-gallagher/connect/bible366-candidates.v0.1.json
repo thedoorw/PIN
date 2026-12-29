@@ -11,7 +11,8 @@
     "The compact export retains the source palette count, transform mode, derived color count, and per-color origin, but not provider-specific raw palette lineage.",
     "Scripture references are retained as present in the source dictionary and remain pending; palette/word semantic fit has not been reviewed or approved.",
     "D310 uses a documented OKLab lightness ramp from its single returned source color to reach five distinct swatches.",
-    "WordPalette and PaletteLab are batch-level observed sources; provider-specific contribution for each term/color was not retained."
+    "WordPalette and PaletteLab are batch-level observed sources; provider-specific contribution for each term/color was not retained.",
+    "2026-12-29: Exact Chinese-string matches were searched against text_trad in the user-provided bible-cuv-dataset-main dataset. Matches are candidate references only; semantic suitability and word sense are not approved. No-match terms require synonym/semantic review."
   ],
   "source_status": {
     "requested": [
@@ -25,7 +26,8 @@
       "PaletteLab"
     ],
     "txt2pal": "runtime was not loaded in this batch",
-    "matt": "provider unavailable in this batch"
+    "matt": "provider unavailable in this batch",
+    "scripture_text": "user-supplied CUV dataset; exact-string candidates only, semantic review pending"
   },
   "method_legend": {
     "native": "five-color source palette returned without count adjustment",
@@ -42,8 +44,14 @@
         "category": "01｜神性"
       },
       "scripture_evidence": {
-        "references": [],
-        "review_status": "pending"
+        "references": [
+          "历代志上 16:29",
+          "哥林多前书 1:30",
+          "哥林多前书 7:14",
+          "哥林多前书 7:34",
+          "哥林多前书 16:20"
+        ],
+        "review_status": "exact_text_match_candidates_pending_semantic_review"
       },
       "palette_id": "B001",
       "palette": [
@@ -94,8 +102,14 @@
         "category": "01｜神性"
       },
       "scripture_evidence": {
-        "references": [],
-        "review_status": "pending"
+        "references": [
+          "历代志上 16:24",
+          "历代志上 16:28",
+          "历代志上 16:29",
+          "历代志上 22:5",
+          "历代志上 29:11"
+        ],
+        "review_status": "exact_text_match_candidates_pending_semantic_review"
       },
       "palette_id": "B002",
       "palette": [
@@ -147,7 +161,7 @@
       },
       "scripture_evidence": {
         "references": [],
-        "review_status": "pending"
+        "review_status": "no_exact_match_pending_semantic_search"
       },
       "palette_id": "B003",
       "palette": [
@@ -198,8 +212,14 @@
         "category": "01｜神性"
       },
       "scripture_evidence": {
-        "references": [],
-        "review_status": "pending"
+        "references": [
+          "哥林多后书 6:18",
+          "出埃及记 6:3",
+          "以西结书 1:24",
+          "以西结书 10:5",
+          "创世记 17:1"
+        ],
+        "review_status": "exact_text_match_candidates_pending_semantic_review"
       },
       "palette_id": "B004",
       "palette": [
@@ -250,8 +270,12 @@
         "category": "01｜神性"
       },
       "scripture_evidence": {
-        "references": [],
-        "review_status": "pending"
+        "references": [
+          "哥林多前书 13:12",
+          "约伯记 36:26",
+          "约伯记 38:18"
+        ],
+        "review_status": "exact_text_match_candidates_pending_semantic_review"
       },
       "palette_id": "B005",
       "palette": [
@@ -303,7 +327,7 @@
       },
       "scripture_evidence": {
         "references": [],
-        "review_status": "pending"
+        "review_status": "no_exact_match_pending_semantic_search"
       },
       "palette_id": "B006",
       "palette": [
@@ -354,8 +378,14 @@
         "category": "01｜神性"
       },
       "scripture_evidence": {
-        "references": [],
-        "review_status": "pending"
+        "references": [
+          "哥林多前书 1:30",
+          "约翰一书 1:9",
+          "约翰一书 2:29",
+          "列王纪上 3:6",
+          "彼得前书 2:23"
+        ],
+        "review_status": "exact_text_match_candidates_pending_semantic_review"
       },
       "palette_id": "B007",
       "palette": [
@@ -406,8 +436,14 @@
         "category": "01｜神性"
       },
       "scripture_evidence": {
-        "references": [],
-        "review_status": "pending"
+        "references": [
+          "历代志上 16:34",
+          "历代志上 16:41",
+          "历代志上 17:13",
+          "哥林多前书 4:21",
+          "约翰一书 3:1"
+        ],
+        "review_status": "exact_text_match_candidates_pending_semantic_review"
       },
       "palette_id": "B008",
       "palette": [
@@ -458,8 +494,14 @@
         "category": "01｜神性"
       },
       "scripture_evidence": {
-        "references": [],
-        "review_status": "pending"
+        "references": [
+          "哥林多前书 1:9",
+          "哥林多前书 10:13",
+          "约翰一书 1:9",
+          "彼得前书 4:19",
+          "帖撒罗尼迦前书 5:24"
+        ],
+        "review_status": "exact_text_match_candidates_pending_semantic_review"
       },
       "palette_id": "B009",
       "palette": [
@@ -510,8 +552,14 @@
         "category": "01｜神性"
       },
       "scripture_evidence": {
-        "references": [],
-        "review_status": "pending"
+        "references": [
+          "历代志上 21:13",
+          "彼得前书 1:3",
+          "提摩太前书 1:2",
+          "提摩太前书 1:13",
+          "提摩太前书 1:16"
+        ],
+        "review_status": "exact_text_match_candidates_pending_semantic_review"
       },
       "palette_id": "B010",
       "palette": [
@@ -562,8 +610,14 @@
         "category": "01｜神性"
       },
       "scripture_evidence": {
-        "references": [],
-        "review_status": "pending"
+        "references": [
+          "历代志上 19:2",
+          "列王纪上 3:6",
+          "列王纪上 13:6",
+          "彼得前书 1:10",
+          "彼得前书 5:10"
+        ],
+        "review_status": "exact_text_match_candidates_pending_semantic_review"
       },
       "palette_id": "B011",
       "palette": [
@@ -614,8 +668,14 @@
         "category": "01｜神性"
       },
       "scripture_evidence": {
-        "references": [],
-        "review_status": "pending"
+        "references": [
+          "历代志上 22:12",
+          "历代志上 27:32",
+          "哥林多前书 1:17",
+          "哥林多前书 1:19",
+          "哥林多前书 1:20"
+        ],
+        "review_status": "exact_text_match_candidates_pending_semantic_review"
       },
       "palette_id": "B012",
       "palette": [
@@ -666,8 +726,14 @@
         "category": "01｜神性"
       },
       "scripture_evidence": {
-        "references": [],
-        "review_status": "pending"
+        "references": [
+          "帖撒罗尼迦前书 5:15",
+          "帖撒罗尼迦后书 1:11",
+          "提摩太后书 3:3",
+          "以弗所书 5:9",
+          "加拉太书 5:22"
+        ],
+        "review_status": "exact_text_match_candidates_pending_semantic_review"
       },
       "palette_id": "B013",
       "palette": [
@@ -719,7 +785,7 @@
       },
       "scripture_evidence": {
         "references": [],
-        "review_status": "pending"
+        "review_status": "no_exact_match_pending_semantic_search"
       },
       "palette_id": "B014",
       "palette": [
@@ -770,8 +836,14 @@
         "category": "01｜神性"
       },
       "scripture_evidence": {
-        "references": [],
-        "review_status": "pending"
+        "references": [
+          "历代志上 16:27",
+          "历代志上 29:11",
+          "历代志上 29:25",
+          "但以理书 4:30",
+          "但以理书 4:36"
+        ],
+        "review_status": "exact_text_match_candidates_pending_semantic_review"
       },
       "palette_id": "B015",
       "palette": [
@@ -822,8 +894,14 @@
         "category": "01｜神性"
       },
       "scripture_evidence": {
-        "references": [],
-        "review_status": "pending"
+        "references": [
+          "历代志上 4:9",
+          "历代志上 11:21",
+          "历代志上 11:25",
+          "哥林多前书 1:26",
+          "彼得前书 1:7"
+        ],
+        "review_status": "exact_text_match_candidates_pending_semantic_review"
       },
       "palette_id": "B016",
       "palette": [
@@ -874,8 +952,14 @@
         "category": "01｜神性"
       },
       "scripture_evidence": {
-        "references": [],
-        "review_status": "pending"
+        "references": [
+          "哥林多前书 2:6",
+          "哥林多前书 13:10",
+          "约翰一书 2:5",
+          "约翰一书 4:12",
+          "约翰一书 4:17"
+        ],
+        "review_status": "exact_text_match_candidates_pending_semantic_review"
       },
       "palette_id": "B017",
       "palette": [
@@ -927,7 +1011,7 @@
       },
       "scripture_evidence": {
         "references": [],
-        "review_status": "pending"
+        "review_status": "no_exact_match_pending_semantic_search"
       },
       "palette_id": "B018",
       "palette": [
@@ -978,8 +1062,14 @@
         "category": "01｜神性"
       },
       "scripture_evidence": {
-        "references": [],
-        "review_status": "pending"
+        "references": [
+          "哥林多前书 13:6",
+          "约翰一书 1:6",
+          "约翰一书 1:8",
+          "约翰一书 2:4",
+          "约翰一书 2:21"
+        ],
+        "review_status": "exact_text_match_candidates_pending_semantic_review"
       },
       "palette_id": "B019",
       "palette": [
@@ -1030,8 +1120,14 @@
         "category": "01｜神性"
       },
       "scripture_evidence": {
-        "references": [],
-        "review_status": "pending"
+        "references": [
+          "哥林多前书 15:40",
+          "哥林多前书 15:41",
+          "约翰一书 1:5",
+          "约翰一书 1:7",
+          "约翰一书 2:8"
+        ],
+        "review_status": "exact_text_match_candidates_pending_semantic_review"
       },
       "palette_id": "B020",
       "palette": [
@@ -1082,8 +1178,14 @@
         "category": "01｜神性"
       },
       "scripture_evidence": {
-        "references": [],
-        "review_status": "pending"
+        "references": [
+          "历代志上 16:26",
+          "历代志下 2:12",
+          "列王纪下 19:15",
+          "彼得后书 3:4",
+          "使徒行传 14:15"
+        ],
+        "review_status": "exact_text_match_candidates_pending_semantic_review"
       },
       "palette_id": "B021",
       "palette": [
@@ -1134,8 +1236,14 @@
         "category": "01｜神性"
       },
       "scripture_evidence": {
-        "references": [],
-        "review_status": "pending"
+        "references": [
+          "历代志上 17:25",
+          "哥林多前书 14:6",
+          "哥林多前书 14:26",
+          "哥林多前书 14:30",
+          "彼得前书 1:12"
+        ],
+        "review_status": "exact_text_match_candidates_pending_semantic_review"
       },
       "palette_id": "B022",
       "palette": [
@@ -1186,8 +1294,14 @@
         "category": "01｜神性"
       },
       "scripture_evidence": {
-        "references": [],
-        "review_status": "pending"
+        "references": [
+          "历代志上 4:10",
+          "历代志上 9:20",
+          "历代志上 11:9",
+          "历代志上 17:2",
+          "历代志上 17:8"
+        ],
+        "review_status": "exact_text_match_candidates_pending_semantic_review"
       },
       "palette_id": "B023",
       "palette": [
@@ -1238,8 +1352,14 @@
         "category": "01｜神性"
       },
       "scripture_evidence": {
-        "references": [],
-        "review_status": "pending"
+        "references": [
+          "彼得前书 2:12",
+          "撒母耳记上 2:21",
+          "撒母耳记上 9:16",
+          "列王纪下 13:23",
+          "撒母耳记下 9:8"
+        ],
+        "review_status": "exact_text_match_candidates_pending_semantic_review"
       },
       "palette_id": "B024",
       "palette": [
@@ -1290,8 +1410,10 @@
         "category": "01｜神性"
       },
       "scripture_evidence": {
-        "references": [],
-        "review_status": "pending"
+        "references": [
+          "传道书 5:9"
+        ],
+        "review_status": "exact_text_match_candidates_pending_semantic_review"
       },
       "palette_id": "B025",
       "palette": [
@@ -1342,8 +1464,14 @@
         "category": "01｜神性"
       },
       "scripture_evidence": {
-        "references": [],
-        "review_status": "pending"
+        "references": [
+          "约翰一书 5:18",
+          "彼得前书 1:5",
+          "帖撒罗尼迦前书 5:23",
+          "提摩太前书 5:22",
+          "提摩太前书 6:20"
+        ],
+        "review_status": "exact_text_match_candidates_pending_semantic_review"
       },
       "palette_id": "B026",
       "palette": [
@@ -1394,8 +1522,14 @@
         "category": "01｜神性"
       },
       "scripture_evidence": {
-        "references": [],
-        "review_status": "pending"
+        "references": [
+          "哥林多前书 3:5",
+          "历代志下 19:4",
+          "历代志下 24:19",
+          "撒母耳记下 22:33",
+          "帖撒罗尼迦后书 3:5"
+        ],
+        "review_status": "exact_text_match_candidates_pending_semantic_review"
       },
       "palette_id": "B027",
       "palette": [
@@ -1446,8 +1580,14 @@
         "category": "01｜神性"
       },
       "scripture_evidence": {
-        "references": [],
-        "review_status": "pending"
+        "references": [
+          "彼得前书 2:24",
+          "历代志下 7:14",
+          "历代志下 21:18",
+          "历代志下 22:6",
+          "历代志下 30:20"
+        ],
+        "review_status": "exact_text_match_candidates_pending_semantic_review"
       },
       "palette_id": "B028",
       "palette": [
@@ -1498,8 +1638,14 @@
         "category": "01｜神性"
       },
       "scripture_evidence": {
-        "references": [],
-        "review_status": "pending"
+        "references": [
+          "历代志上 16:35",
+          "哥林多前书 1:21",
+          "彼得前书 3:21",
+          "撒母耳记上 11:13",
+          "撒母耳记上 14:45"
+        ],
+        "review_status": "exact_text_match_candidates_pending_semantic_review"
       },
       "palette_id": "B029",
       "palette": [
@@ -1550,8 +1696,14 @@
         "category": "01｜神性"
       },
       "scripture_evidence": {
-        "references": [],
-        "review_status": "pending"
+        "references": [
+          "历代志上 16:33",
+          "哥林多前书 5:12",
+          "哥林多前书 5:13",
+          "哥林多前书 6:2",
+          "哥林多前书 6:3"
+        ],
+        "review_status": "exact_text_match_candidates_pending_semantic_review"
       },
       "palette_id": "B030",
       "palette": [
@@ -1602,8 +1754,14 @@
         "category": "01｜神性"
       },
       "scripture_evidence": {
-        "references": [],
-        "review_status": "pending"
+        "references": [
+          "历代志上 28:9",
+          "彼得前书 2:12",
+          "撒母耳记上 24:15",
+          "历代志下 24:22",
+          "使徒行传 4:29"
+        ],
+        "review_status": "exact_text_match_candidates_pending_semantic_review"
       },
       "palette_id": "B031",
       "palette": [
@@ -1654,8 +1812,14 @@
         "category": "01｜神性"
       },
       "scripture_evidence": {
-        "references": [],
-        "review_status": "pending"
+        "references": [
+          "申命记 8:5",
+          "申命记 11:2",
+          "希伯来书 12:5",
+          "希伯来书 12:6",
+          "希伯来书 12:7"
+        ],
+        "review_status": "exact_text_match_candidates_pending_semantic_review"
       },
       "palette_id": "B032",
       "palette": [
@@ -1706,8 +1870,14 @@
         "category": "01｜神性"
       },
       "scripture_evidence": {
-        "references": [],
-        "review_status": "pending"
+        "references": [
+          "约翰一书 1:9",
+          "约翰一书 2:12",
+          "列王纪上 8:30",
+          "列王纪上 8:34",
+          "列王纪上 8:36"
+        ],
+        "review_status": "exact_text_match_candidates_pending_semantic_review"
       },
       "palette_id": "B033",
       "palette": [
@@ -1758,8 +1928,14 @@
         "category": "01｜神性"
       },
       "scripture_evidence": {
-        "references": [],
-        "review_status": "pending"
+        "references": [
+          "历代志上 15:2",
+          "历代志上 16:12",
+          "历代志上 28:4",
+          "历代志上 28:5",
+          "历代志上 28:6"
+        ],
+        "review_status": "exact_text_match_candidates_pending_semantic_review"
       },
       "palette_id": "B034",
       "palette": [
@@ -1810,8 +1986,14 @@
         "category": "01｜神性"
       },
       "scripture_evidence": {
-        "references": [],
-        "review_status": "pending"
+        "references": [
+          "历代志下 28:15",
+          "撒母耳记下 14:2",
+          "出埃及记 29:36",
+          "约翰福音 11:2",
+          "路加福音 7:38"
+        ],
+        "review_status": "exact_text_match_candidates_pending_semantic_review"
       },
       "palette_id": "B035",
       "palette": [
@@ -1862,8 +2044,14 @@
         "category": "01｜神性"
       },
       "scripture_evidence": {
-        "references": [],
-        "review_status": "pending"
+        "references": [
+          "历代志上 16:2",
+          "历代志上 16:43",
+          "历代志上 18:10",
+          "历代志上 23:13",
+          "哥林多前书 4:12"
+        ],
+        "review_status": "exact_text_match_candidates_pending_semantic_review"
       },
       "palette_id": "B036",
       "palette": [
@@ -1914,8 +2102,14 @@
         "category": "01｜神性"
       },
       "scripture_evidence": {
-        "references": [],
-        "review_status": "pending"
+        "references": [
+          "哥林多前书 1:22",
+          "哥林多后书 12:12",
+          "帖撒罗尼迦后书 2:9",
+          "使徒行传 2:19",
+          "使徒行传 2:22"
+        ],
+        "review_status": "exact_text_match_candidates_pending_semantic_review"
       },
       "palette_id": "B037",
       "palette": [
@@ -1966,8 +2160,14 @@
         "category": "01｜神性"
       },
       "scripture_evidence": {
-        "references": [],
-        "review_status": "pending"
+        "references": [
+          "提摩太前书 2:1",
+          "以赛亚书 53:12",
+          "以赛亚书 59:16",
+          "雅各书 5:16",
+          "耶利米书 15:1"
+        ],
+        "review_status": "exact_text_match_candidates_pending_semantic_review"
       },
       "palette_id": "B038",
       "palette": [
@@ -2018,8 +2218,14 @@
         "category": "01｜神性"
       },
       "scripture_evidence": {
-        "references": [],
-        "review_status": "pending"
+        "references": [
+          "历代志上 17:21",
+          "哥林多前书 1:30",
+          "撒母耳记下 7:23",
+          "使徒行传 7:35",
+          "使徒行传 20:28"
+        ],
+        "review_status": "exact_text_match_candidates_pending_semantic_review"
       },
       "palette_id": "B039",
       "palette": [
@@ -2070,8 +2276,14 @@
         "category": "01｜神性"
       },
       "scripture_evidence": {
-        "references": [],
-        "review_status": "pending"
+        "references": [
+          "哥林多前书 6:14",
+          "哥林多前书 15:4",
+          "哥林多前书 15:12",
+          "哥林多前书 15:13",
+          "哥林多前书 15:14"
+        ],
+        "review_status": "exact_text_match_candidates_pending_semantic_review"
       },
       "palette_id": "B040",
       "palette": [
@@ -2122,8 +2334,14 @@
         "category": "02｜應許"
       },
       "scripture_evidence": {
-        "references": [],
-        "review_status": "pending"
+        "references": [
+          "哥林多前书 13:7",
+          "彼得前书 1:3",
+          "彼得前书 1:13",
+          "彼得前书 1:21",
+          "彼得前书 3:15"
+        ],
+        "review_status": "exact_text_match_candidates_pending_semantic_review"
       },
       "palette_id": "B041",
       "palette": [
@@ -2174,8 +2392,14 @@
         "category": "02｜應許"
       },
       "scripture_evidence": {
-        "references": [],
-        "review_status": "pending"
+        "references": [
+          "历代志上 12:18",
+          "历代志上 16:1",
+          "历代志上 16:2",
+          "历代志上 21:26",
+          "历代志上 22:9"
+        ],
+        "review_status": "exact_text_match_candidates_pending_semantic_review"
       },
       "palette_id": "B042",
       "palette": [
@@ -2226,8 +2450,14 @@
         "category": "02｜應許"
       },
       "scripture_evidence": {
-        "references": [],
-        "review_status": "pending"
+        "references": [
+          "历代志上 16:27",
+          "约翰一书 1:4",
+          "列王纪上 8:66",
+          "彼得前书 1:6",
+          "彼得前书 1:8"
+        ],
+        "review_status": "exact_text_match_candidates_pending_semantic_review"
       },
       "palette_id": "B043",
       "palette": [
@@ -2278,8 +2508,14 @@
         "category": "02｜應許"
       },
       "scripture_evidence": {
-        "references": [],
-        "review_status": "pending"
+        "references": [
+          "历代志上 9:32",
+          "历代志上 23:31",
+          "历代志下 2:4",
+          "历代志下 6:41",
+          "历代志下 8:13"
+        ],
+        "review_status": "exact_text_match_candidates_pending_semantic_review"
       },
       "palette_id": "B044",
       "palette": [
@@ -2330,8 +2566,14 @@
         "category": "02｜應許"
       },
       "scripture_evidence": {
-        "references": [],
-        "review_status": "pending"
+        "references": [
+          "哥林多前书 7:21",
+          "哥林多前书 7:22",
+          "哥林多前书 7:39",
+          "哥林多前书 8:9",
+          "哥林多前书 9:1"
+        ],
+        "review_status": "exact_text_match_candidates_pending_semantic_review"
       },
       "palette_id": "B045",
       "palette": [
@@ -2382,8 +2624,14 @@
         "category": "02｜應許"
       },
       "scripture_evidence": {
-        "references": [],
-        "review_status": "pending"
+        "references": [
+          "历代志上 21:13",
+          "提摩太前书 1:14",
+          "历代志下 31:10",
+          "撒母耳记下 24:14",
+          "歌罗西书 1:19"
+        ],
+        "review_status": "exact_text_match_candidates_pending_semantic_review"
       },
       "palette_id": "B046",
       "palette": [
@@ -2434,8 +2682,14 @@
         "category": "02｜應許"
       },
       "scripture_evidence": {
-        "references": [],
-        "review_status": "pending"
+        "references": [
+          "历代志上 18:6",
+          "历代志上 18:13",
+          "哥林多前书 15:54",
+          "哥林多前书 15:55",
+          "哥林多前书 15:57"
+        ],
+        "review_status": "exact_text_match_candidates_pending_semantic_review"
       },
       "palette_id": "B047",
       "palette": [
@@ -2486,8 +2740,14 @@
         "category": "02｜應許"
       },
       "scripture_evidence": {
-        "references": [],
-        "review_status": "pending"
+        "references": [
+          "历代志上 7:22",
+          "历代志上 19:2",
+          "历代志上 19:3",
+          "哥林多前书 14:3",
+          "帖撒罗尼迦前书 2:11"
+        ],
+        "review_status": "exact_text_match_candidates_pending_semantic_review"
       },
       "palette_id": "B048",
       "palette": [
@@ -2538,8 +2798,14 @@
         "category": "02｜應許"
       },
       "scripture_evidence": {
-        "references": [],
-        "review_status": "pending"
+        "references": [
+          "彼得前书 4:11",
+          "彼得前书 5:10",
+          "撒母耳记上 2:4",
+          "撒母耳记上 2:9",
+          "撒母耳记上 2:10"
+        ],
+        "review_status": "exact_text_match_candidates_pending_semantic_review"
       },
       "palette_id": "B049",
       "palette": [
@@ -2590,8 +2856,14 @@
         "category": "02｜應許"
       },
       "scripture_evidence": {
-        "references": [],
-        "review_status": "pending"
+        "references": [
+          "历代志上 11:5",
+          "历代志上 11:7",
+          "历代志上 27:25",
+          "撒母耳记上 25:16",
+          "历代志下 8:5"
+        ],
+        "review_status": "exact_text_match_candidates_pending_semantic_review"
       },
       "palette_id": "B050",
       "palette": [
@@ -2642,8 +2914,14 @@
         "category": "02｜應許"
       },
       "scripture_evidence": {
-        "references": [],
-        "review_status": "pending"
+        "references": [
+          "撒母耳记下 22:3",
+          "希伯来书 6:18",
+          "耶利米书 16:19",
+          "耶利米书 17:17",
+          "约珥书 3:16"
+        ],
+        "review_status": "exact_text_match_candidates_pending_semantic_review"
       },
       "palette_id": "B051",
       "palette": [
@@ -2694,8 +2972,14 @@
         "category": "02｜應許"
       },
       "scripture_evidence": {
-        "references": [],
-        "review_status": "pending"
+        "references": [
+          "历代志上 16:18",
+          "历代志上 27:31",
+          "历代志上 28:1",
+          "列王纪上 8:51",
+          "列王纪上 8:53"
+        ],
+        "review_status": "exact_text_match_candidates_pending_semantic_review"
       },
       "palette_id": "B052",
       "palette": [
@@ -2746,8 +3030,14 @@
         "category": "02｜應許"
       },
       "scripture_evidence": {
-        "references": [],
-        "review_status": "pending"
+        "references": [
+          "历代志上 20:2",
+          "哥林多前书 9:25",
+          "彼得前书 5:4",
+          "帖撒罗尼迦前书 2:19",
+          "历代志下 23:11"
+        ],
+        "review_status": "exact_text_match_candidates_pending_semantic_review"
       },
       "palette_id": "B053",
       "palette": [
@@ -2798,8 +3088,14 @@
         "category": "02｜應許"
       },
       "scripture_evidence": {
-        "references": [],
-        "review_status": "pending"
+        "references": [
+          "约翰一书 2:25",
+          "约翰一书 3:15",
+          "约翰一书 5:11",
+          "约翰一书 5:13",
+          "约翰一书 5:20"
+        ],
+        "review_status": "exact_text_match_candidates_pending_semantic_review"
       },
       "palette_id": "B054",
       "palette": [
@@ -2850,8 +3146,10 @@
         "category": "02｜應許"
       },
       "scripture_evidence": {
-        "references": [],
-        "review_status": "pending"
+        "references": [
+          "罗马书 6:4"
+        ],
+        "review_status": "exact_text_match_candidates_pending_semantic_review"
       },
       "palette_id": "B055",
       "palette": [
@@ -2902,8 +3200,14 @@
         "category": "02｜應許"
       },
       "scripture_evidence": {
-        "references": [],
-        "review_status": "pending"
+        "references": [
+          "历代志上 19:19",
+          "哥林多前书 7:11",
+          "列王纪上 5:12",
+          "列王纪上 22:44",
+          "撒母耳记上 7:14"
+        ],
+        "review_status": "exact_text_match_candidates_pending_semantic_review"
       },
       "palette_id": "B056",
       "palette": [
@@ -2954,8 +3258,14 @@
         "category": "02｜應許"
       },
       "scripture_evidence": {
-        "references": [],
-        "review_status": "pending"
+        "references": [
+          "使徒行传 1:6",
+          "使徒行传 3:21",
+          "以斯拉记 9:8",
+          "以斯拉记 9:9",
+          "哈巴谷书 3:2"
+        ],
+        "review_status": "exact_text_match_candidates_pending_semantic_review"
       },
       "palette_id": "B057",
       "palette": [
@@ -3007,7 +3317,7 @@
       },
       "scripture_evidence": {
         "references": [],
-        "review_status": "pending"
+        "review_status": "no_exact_match_pending_semantic_search"
       },
       "palette_id": "B058",
       "palette": [
@@ -3058,8 +3368,13 @@
         "category": "02｜應許"
       },
       "scripture_evidence": {
-        "references": [],
-        "review_status": "pending"
+        "references": [
+          "歌罗西书 3:10",
+          "启示录 21:5",
+          "罗马书 12:2",
+          "提多书 3:5"
+        ],
+        "review_status": "exact_text_match_candidates_pending_semantic_review"
       },
       "palette_id": "B059",
       "palette": [
@@ -3110,8 +3425,14 @@
         "category": "02｜應許"
       },
       "scripture_evidence": {
-        "references": [],
-        "review_status": "pending"
+        "references": [
+          "哥林多前书 7:22",
+          "撒母耳记上 6:6",
+          "历代志下 28:11",
+          "使徒行传 3:13",
+          "使徒行传 3:14"
+        ],
+        "review_status": "exact_text_match_candidates_pending_semantic_review"
       },
       "palette_id": "B060",
       "palette": [
@@ -3162,8 +3483,10 @@
         "category": "02｜應許"
       },
       "scripture_evidence": {
-        "references": [],
-        "review_status": "pending"
+        "references": [
+          "哥林多前书 10:13"
+        ],
+        "review_status": "exact_text_match_candidates_pending_semantic_review"
       },
       "palette_id": "B061",
       "palette": [
@@ -3214,8 +3537,14 @@
         "category": "02｜應許"
       },
       "scripture_evidence": {
-        "references": [],
-        "review_status": "pending"
+        "references": [
+          "历代志上 9:27",
+          "列王纪下 9:3",
+          "列王纪下 9:10",
+          "使徒行传 12:14",
+          "约翰福音 10:3"
+        ],
+        "review_status": "exact_text_match_candidates_pending_semantic_review"
       },
       "palette_id": "B062",
       "palette": [
@@ -3266,8 +3595,14 @@
         "category": "02｜應許"
       },
       "scripture_evidence": {
-        "references": [],
-        "review_status": "pending"
+        "references": [
+          "列王纪上 5:9",
+          "彼得前书 5:10",
+          "以弗所书 4:12",
+          "以西结书 27:11",
+          "加拉太书 3:3"
+        ],
+        "review_status": "exact_text_match_candidates_pending_semantic_review"
       },
       "palette_id": "B063",
       "palette": [
@@ -3318,8 +3653,14 @@
         "category": "02｜應許"
       },
       "scripture_evidence": {
-        "references": [],
-        "review_status": "pending"
+        "references": [
+          "历代志上 14:2",
+          "历代志上 17:14",
+          "历代志上 17:24",
+          "列王纪上 2:24",
+          "列王纪上 15:4"
+        ],
+        "review_status": "exact_text_match_candidates_pending_semantic_review"
       },
       "palette_id": "B064",
       "palette": [
@@ -3370,8 +3711,14 @@
         "category": "02｜應許"
       },
       "scripture_evidence": {
-        "references": [],
-        "review_status": "pending"
+        "references": [
+          "哥林多前书 1:6",
+          "哥林多前书 1:8",
+          "哥林多前书 15:58",
+          "列王纪上 2:12",
+          "列王纪上 9:5"
+        ],
+        "review_status": "exact_text_match_candidates_pending_semantic_review"
       },
       "palette_id": "B065",
       "palette": [
@@ -3422,8 +3769,14 @@
         "category": "02｜應許"
       },
       "scripture_evidence": {
-        "references": [],
-        "review_status": "pending"
+        "references": [
+          "哥林多前书 4:8",
+          "撒母耳记上 2:5",
+          "使徒行传 14:17",
+          "申命记 6:11",
+          "申命记 8:10"
+        ],
+        "review_status": "exact_text_match_candidates_pending_semantic_review"
       },
       "palette_id": "B066",
       "palette": [
@@ -3474,8 +3827,14 @@
         "category": "02｜應許"
       },
       "scripture_evidence": {
-        "references": [],
-        "review_status": "pending"
+        "references": [
+          "申命记 33:13",
+          "申命记 33:28",
+          "创世记 27:28",
+          "创世记 27:39",
+          "哈该书 1:10"
+        ],
+        "review_status": "exact_text_match_candidates_pending_semantic_review"
       },
       "palette_id": "B067",
       "palette": [
@@ -3526,8 +3885,14 @@
         "category": "02｜應許"
       },
       "scripture_evidence": {
-        "references": [],
-        "review_status": "pending"
+        "references": [
+          "创世记 26:19",
+          "耶利米书 2:13",
+          "耶利米书 17:13",
+          "约翰福音 4:10",
+          "约翰福音 4:11"
+        ],
+        "review_status": "exact_text_match_candidates_pending_semantic_review"
       },
       "palette_id": "B068",
       "palette": [
@@ -3578,8 +3943,14 @@
         "category": "02｜應許"
       },
       "scripture_evidence": {
-        "references": [],
-        "review_status": "pending"
+        "references": [
+          "创世记 2:9",
+          "创世记 3:22",
+          "创世记 3:24",
+          "箴言 3:18",
+          "箴言 11:30"
+        ],
+        "review_status": "exact_text_match_candidates_pending_semantic_review"
       },
       "palette_id": "B069",
       "palette": [
@@ -3630,8 +4001,13 @@
         "category": "02｜應許"
       },
       "scripture_evidence": {
-        "references": [],
-        "review_status": "pending"
+        "references": [
+          "彼得后书 1:19",
+          "约伯记 38:7",
+          "启示录 2:28",
+          "启示录 22:16"
+        ],
+        "review_status": "exact_text_match_candidates_pending_semantic_review"
       },
       "palette_id": "B070",
       "palette": [
@@ -3682,8 +4058,13 @@
         "category": "02｜應許"
       },
       "scripture_evidence": {
-        "references": [],
-        "review_status": "pending"
+        "references": [
+          "彼得后书 3:13",
+          "以赛亚书 65:17",
+          "以赛亚书 66:22",
+          "启示录 21:1"
+        ],
+        "review_status": "exact_text_match_candidates_pending_semantic_review"
       },
       "palette_id": "B071",
       "palette": [
@@ -3734,8 +4115,14 @@
         "category": "02｜應許"
       },
       "scripture_evidence": {
-        "references": [],
-        "review_status": "pending"
+        "references": [
+          "哥林多前书 4:20",
+          "哥林多前书 6:9",
+          "哥林多前书 6:10",
+          "哥林多前书 15:50",
+          "帖撒罗尼迦后书 1:5"
+        ],
+        "review_status": "exact_text_match_candidates_pending_semantic_review"
       },
       "palette_id": "B072",
       "palette": [
@@ -3786,8 +4173,14 @@
         "category": "02｜應許"
       },
       "scripture_evidence": {
-        "references": [],
-        "review_status": "pending"
+        "references": [
+          "哥林多前书 11:25",
+          "哥林多后书 3:6",
+          "希伯来书 8:8",
+          "希伯来书 8:13",
+          "希伯来书 9:15"
+        ],
+        "review_status": "exact_text_match_candidates_pending_semantic_review"
       },
       "palette_id": "B073",
       "palette": [
@@ -3838,8 +4231,14 @@
         "category": "02｜應許"
       },
       "scripture_evidence": {
-        "references": [],
-        "review_status": "pending"
+        "references": [
+          "提摩太后书 2:19",
+          "以弗所书 1:13",
+          "以弗所书 4:30",
+          "加拉太书 6:17",
+          "启示录 9:4"
+        ],
+        "review_status": "exact_text_match_candidates_pending_semantic_review"
       },
       "palette_id": "B074",
       "palette": [
@@ -3890,8 +4289,14 @@
         "category": "02｜應許"
       },
       "scripture_evidence": {
-        "references": [],
-        "review_status": "pending"
+        "references": [
+          "哥林多前书 3:8",
+          "哥林多前书 3:14",
+          "哥林多前书 9:17",
+          "哥林多前书 9:18",
+          "列王纪上 8:32"
+        ],
+        "review_status": "exact_text_match_candidates_pending_semantic_review"
       },
       "palette_id": "B075",
       "palette": [
@@ -3942,8 +4347,14 @@
         "category": "02｜應許"
       },
       "scripture_evidence": {
-        "references": [],
-        "review_status": "pending"
+        "references": [
+          "历代志下 25:19",
+          "列王纪下 4:13",
+          "列王纪下 13:5",
+          "列王纪下 14:10",
+          "使徒行传 2:26"
+        ],
+        "review_status": "exact_text_match_candidates_pending_semantic_review"
       },
       "palette_id": "B076",
       "palette": [
@@ -3995,7 +4406,7 @@
       },
       "scripture_evidence": {
         "references": [],
-        "review_status": "pending"
+        "review_status": "no_exact_match_pending_semantic_search"
       },
       "palette_id": "B077",
       "palette": [
@@ -4046,8 +4457,14 @@
         "category": "02｜應許"
       },
       "scripture_evidence": {
-        "references": [],
-        "review_status": "pending"
+        "references": [
+          "列王纪上 8:34",
+          "历代志下 6:25",
+          "历代志下 11:4",
+          "历代志下 30:9",
+          "历代志下 33:13"
+        ],
+        "review_status": "exact_text_match_candidates_pending_semantic_review"
       },
       "palette_id": "B078",
       "palette": [
@@ -4099,7 +4516,7 @@
       },
       "scripture_evidence": {
         "references": [],
-        "review_status": "pending"
+        "review_status": "no_exact_match_pending_semantic_search"
       },
       "palette_id": "B079",
       "palette": [
@@ -4150,8 +4567,10 @@
         "category": "02｜應許"
       },
       "scripture_evidence": {
-        "references": [],
-        "review_status": "pending"
+        "references": [
+          "以赛亚书 28:5"
+        ],
+        "review_status": "exact_text_match_candidates_pending_semantic_review"
       },
       "palette_id": "B080",
       "palette": [
@@ -4202,8 +4621,14 @@
         "category": "03｜品格"
       },
       "scripture_evidence": {
-        "references": [],
-        "review_status": "pending"
+        "references": [
+          "彼得前书 3:8",
+          "彼得前书 5:5",
+          "哥林多后书 10:1",
+          "使徒行传 20:19",
+          "阿摩司书 2:7"
+        ],
+        "review_status": "exact_text_match_candidates_pending_semantic_review"
       },
       "palette_id": "B081",
       "palette": [
@@ -4254,8 +4679,14 @@
         "category": "03｜品格"
       },
       "scripture_evidence": {
-        "references": [],
-        "review_status": "pending"
+        "references": [
+          "哥林多前书 4:21",
+          "彼得前书 3:4",
+          "彼得前书 3:15",
+          "帖撒罗尼迦前书 2:7",
+          "提摩太前书 6:11"
+        ],
+        "review_status": "exact_text_match_candidates_pending_semantic_review"
       },
       "palette_id": "B082",
       "palette": [
@@ -4306,8 +4737,14 @@
         "category": "03｜品格"
       },
       "scripture_evidence": {
-        "references": [],
-        "review_status": "pending"
+        "references": [
+          "哥林多前书 13:4",
+          "哥林多前书 13:7",
+          "彼得前书 2:20",
+          "帖撒罗尼迦前书 1:3",
+          "帖撒罗尼迦前书 5:14"
+        ],
+        "review_status": "exact_text_match_candidates_pending_semantic_review"
       },
       "palette_id": "B083",
       "palette": [
@@ -4358,8 +4795,14 @@
         "category": "03｜品格"
       },
       "scripture_evidence": {
-        "references": [],
-        "review_status": "pending"
+        "references": [
+          "哥林多前书 9:25",
+          "提摩太前书 3:2",
+          "提摩太前书 3:11",
+          "彼得后书 1:6",
+          "使徒行传 24:25"
+        ],
+        "review_status": "exact_text_match_candidates_pending_semantic_review"
       },
       "palette_id": "B084",
       "palette": [
@@ -4410,8 +4853,14 @@
         "category": "03｜品格"
       },
       "scripture_evidence": {
-        "references": [],
-        "review_status": "pending"
+        "references": [
+          "撒母耳记上 16:18",
+          "历代志下 13:3",
+          "历代志下 26:17",
+          "历代志下 33:14",
+          "哥林多后书 10:1"
+        ],
+        "review_status": "exact_text_match_candidates_pending_semantic_review"
       },
       "palette_id": "B085",
       "palette": [
@@ -4462,8 +4911,14 @@
         "category": "03｜品格"
       },
       "scripture_evidence": {
-        "references": [],
-        "review_status": "pending"
+        "references": [
+          "历代志上 29:19",
+          "哥林多前书 5:8",
+          "约翰一书 3:18",
+          "列王纪上 2:4",
+          "列王纪上 3:6"
+        ],
+        "review_status": "exact_text_match_candidates_pending_semantic_review"
       },
       "palette_id": "B086",
       "palette": [
@@ -4514,8 +4969,14 @@
         "category": "03｜品格"
       },
       "scripture_evidence": {
-        "references": [],
-        "review_status": "pending"
+        "references": [
+          "历代志上 29:17",
+          "列王纪上 3:6",
+          "列王纪上 9:4",
+          "撒母耳记上 8:3",
+          "撒母耳记上 29:6"
+        ],
+        "review_status": "exact_text_match_candidates_pending_semantic_review"
       },
       "palette_id": "B087",
       "palette": [
@@ -4567,7 +5028,7 @@
       },
       "scripture_evidence": {
         "references": [],
-        "review_status": "pending"
+        "review_status": "no_exact_match_pending_semantic_search"
       },
       "palette_id": "B088",
       "palette": [
@@ -4619,7 +5080,7 @@
       },
       "scripture_evidence": {
         "references": [],
-        "review_status": "pending"
+        "review_status": "no_exact_match_pending_semantic_search"
       },
       "palette_id": "B089",
       "palette": [
@@ -4670,8 +5131,14 @@
         "category": "03｜品格"
       },
       "scripture_evidence": {
-        "references": [],
-        "review_status": "pending"
+        "references": [
+          "历代志上 28:10",
+          "哥林多前书 3:10",
+          "哥林多前书 8:9",
+          "哥林多前书 10:12",
+          "列王纪上 2:4"
+        ],
+        "review_status": "exact_text_match_candidates_pending_semantic_review"
       },
       "palette_id": "B090",
       "palette": [
@@ -4722,8 +5189,14 @@
         "category": "03｜品格"
       },
       "scripture_evidence": {
-        "references": [],
-        "review_status": "pending"
+        "references": [
+          "彼得前书 1:22",
+          "提摩太前书 1:5",
+          "提摩太前书 3:9",
+          "提摩太前书 4:12",
+          "提摩太前书 5:2"
+        ],
+        "review_status": "exact_text_match_candidates_pending_semantic_review"
       },
       "palette_id": "B091",
       "palette": [
@@ -4775,7 +5248,7 @@
       },
       "scripture_evidence": {
         "references": [],
-        "review_status": "pending"
+        "review_status": "no_exact_match_pending_semantic_search"
       },
       "palette_id": "B092",
       "palette": [
@@ -4826,8 +5299,14 @@
         "category": "03｜品格"
       },
       "scripture_evidence": {
-        "references": [],
-        "review_status": "pending"
+        "references": [
+          "哥林多前书 4:2",
+          "哥林多前书 4:17",
+          "哥林多前书 7:25",
+          "彼得前书 5:12",
+          "撒母耳记上 2:35"
+        ],
+        "review_status": "exact_text_match_candidates_pending_semantic_review"
       },
       "palette_id": "B093",
       "palette": [
@@ -4878,8 +5357,14 @@
         "category": "03｜品格"
       },
       "scripture_evidence": {
-        "references": [],
-        "review_status": "pending"
+        "references": [
+          "历代志上 29:24",
+          "哥林多前书 14:32",
+          "哥林多前书 14:34",
+          "哥林多前书 16:16",
+          "列王纪上 11:4"
+        ],
+        "review_status": "exact_text_match_candidates_pending_semantic_review"
       },
       "palette_id": "B094",
       "palette": [
@@ -4930,8 +5415,11 @@
         "category": "03｜品格"
       },
       "scripture_evidence": {
-        "references": [],
-        "review_status": "pending"
+        "references": [
+          "歌罗西书 4:2",
+          "希伯来书 12:28"
+        ],
+        "review_status": "exact_text_match_candidates_pending_semantic_review"
       },
       "palette_id": "B095",
       "palette": [
@@ -4982,8 +5470,14 @@
         "category": "03｜品格"
       },
       "scripture_evidence": {
-        "references": [],
-        "review_status": "pending"
+        "references": [
+          "提摩太前书 6:6",
+          "提摩太前书 6:8",
+          "传道书 5:10",
+          "传道书 6:7",
+          "以西结书 7:19"
+        ],
+        "review_status": "exact_text_match_candidates_pending_semantic_review"
       },
       "palette_id": "B096",
       "palette": [
@@ -5034,8 +5528,14 @@
         "category": "03｜品格"
       },
       "scripture_evidence": {
-        "references": [],
-        "review_status": "pending"
+        "references": [
+          "历代志上 16:25",
+          "列王纪上 3:28",
+          "列王纪上 8:40",
+          "列王纪上 8:43",
+          "列王纪上 18:3"
+        ],
+        "review_status": "exact_text_match_candidates_pending_semantic_review"
       },
       "palette_id": "B097",
       "palette": [
@@ -5086,8 +5586,14 @@
         "category": "03｜品格"
       },
       "scripture_evidence": {
-        "references": [],
-        "review_status": "pending"
+        "references": [
+          "彼得前书 2:6",
+          "使徒行传 13:39",
+          "使徒行传 20:21",
+          "但以理书 6:23",
+          "希伯来书 6:1"
+        ],
+        "review_status": "exact_text_match_candidates_pending_semantic_review"
       },
       "palette_id": "B098",
       "palette": [
@@ -5139,7 +5645,7 @@
       },
       "scripture_evidence": {
         "references": [],
-        "review_status": "pending"
+        "review_status": "no_exact_match_pending_semantic_search"
       },
       "palette_id": "B099",
       "palette": [
@@ -5190,8 +5696,14 @@
         "category": "03｜品格"
       },
       "scripture_evidence": {
-        "references": [],
-        "review_status": "pending"
+        "references": [
+          "撒母耳记上 11:3",
+          "哥林多后书 1:23",
+          "哥林多后书 11:1",
+          "哥林多后书 13:2",
+          "哥林多后书 13:3"
+        ],
+        "review_status": "exact_text_match_candidates_pending_semantic_review"
       },
       "palette_id": "B100",
       "palette": [
@@ -5242,8 +5754,13 @@
         "category": "03｜品格"
       },
       "scripture_evidence": {
-        "references": [],
-        "review_status": "pending"
+        "references": [
+          "彼得前书 3:8",
+          "希伯来书 4:15",
+          "希伯来书 10:34",
+          "诗篇 69:20"
+        ],
+        "review_status": "exact_text_match_candidates_pending_semantic_review"
       },
       "palette_id": "B101",
       "palette": [
@@ -5294,8 +5811,14 @@
         "category": "03｜品格"
       },
       "scripture_evidence": {
-        "references": [],
-        "review_status": "pending"
+        "references": [
+          "列王纪上 20:31",
+          "箴言 11:17",
+          "箴言 19:22",
+          "箴言 20:6",
+          "箴言 20:28"
+        ],
+        "review_status": "exact_text_match_candidates_pending_semantic_review"
       },
       "palette_id": "B102",
       "palette": [
@@ -5346,8 +5869,14 @@
         "category": "03｜品格"
       },
       "scripture_evidence": {
-        "references": [],
-        "review_status": "pending"
+        "references": [
+          "阿摩司书 5:7",
+          "阿摩司书 5:24",
+          "阿摩司书 6:12",
+          "歌罗西书 4:1",
+          "但以理书 4:37"
+        ],
+        "review_status": "exact_text_match_candidates_pending_semantic_review"
       },
       "palette_id": "B103",
       "palette": [
@@ -5399,7 +5928,7 @@
       },
       "scripture_evidence": {
         "references": [],
-        "review_status": "pending"
+        "review_status": "no_exact_match_pending_semantic_search"
       },
       "palette_id": "B104",
       "palette": [
@@ -5450,8 +5979,14 @@
         "category": "03｜品格"
       },
       "scripture_evidence": {
-        "references": [],
-        "review_status": "pending"
+        "references": [
+          "哥林多前书 13:3",
+          "以弗所书 5:25",
+          "加拉太书 1:4",
+          "加拉太书 2:20",
+          "路加福音 9:23"
+        ],
+        "review_status": "exact_text_match_candidates_pending_semantic_review"
       },
       "palette_id": "B105",
       "palette": [
@@ -5502,8 +6037,14 @@
         "category": "03｜品格"
       },
       "scripture_evidence": {
-        "references": [],
-        "review_status": "pending"
+        "references": [
+          "哥林多前书 16:13",
+          "彼得前书 4:7",
+          "彼得前书 5:8",
+          "帖撒罗尼迦前书 5:6",
+          "哥林多后书 6:5"
+        ],
+        "review_status": "exact_text_match_candidates_pending_semantic_review"
       },
       "palette_id": "B106",
       "palette": [
@@ -5554,8 +6095,14 @@
         "category": "03｜品格"
       },
       "scripture_evidence": {
-        "references": [],
-        "review_status": "pending"
+        "references": [
+          "哥林多前书 11:29",
+          "哥林多前书 11:31",
+          "以西结书 22:26",
+          "以西结书 44:23",
+          "以斯拉记 3:13"
+        ],
+        "review_status": "exact_text_match_candidates_pending_semantic_review"
       },
       "palette_id": "B107",
       "palette": [
@@ -5607,7 +6154,7 @@
       },
       "scripture_evidence": {
         "references": [],
-        "review_status": "pending"
+        "review_status": "no_exact_match_pending_semantic_search"
       },
       "palette_id": "B108",
       "palette": [
@@ -5658,8 +6205,14 @@
         "category": "03｜品格"
       },
       "scripture_evidence": {
-        "references": [],
-        "review_status": "pending"
+        "references": [
+          "哥林多后书 12:21",
+          "彼得后书 3:9",
+          "提摩太后书 2:25",
+          "使徒行传 2:38",
+          "使徒行传 3:19"
+        ],
+        "review_status": "exact_text_match_candidates_pending_semantic_review"
       },
       "palette_id": "B109",
       "palette": [
@@ -5710,8 +6263,14 @@
         "category": "03｜品格"
       },
       "scripture_evidence": {
-        "references": [],
-        "review_status": "pending"
+        "references": [
+          "使徒行传 22:3",
+          "加拉太书 6:6",
+          "以赛亚书 50:4",
+          "耶利米书 6:8",
+          "耶利米书 7:28"
+        ],
+        "review_status": "exact_text_match_candidates_pending_semantic_review"
       },
       "palette_id": "B110",
       "palette": [
@@ -5762,8 +6321,14 @@
         "category": "03｜品格"
       },
       "scripture_evidence": {
-        "references": [],
-        "review_status": "pending"
+        "references": [
+          "传道书 10:4",
+          "以赛亚书 30:10",
+          "约伯记 41:3",
+          "马太福音 11:29",
+          "箴言 15:1"
+        ],
+        "review_status": "exact_text_match_candidates_pending_semantic_review"
       },
       "palette_id": "B111",
       "palette": [
@@ -5814,8 +6379,12 @@
         "category": "03｜品格"
       },
       "scripture_evidence": {
-        "references": [],
-        "review_status": "pending"
+        "references": [
+          "民数记 14:24",
+          "罗马书 12:7",
+          "罗马书 12:8"
+        ],
+        "review_status": "exact_text_match_candidates_pending_semantic_review"
       },
       "palette_id": "B112",
       "palette": [
@@ -5867,7 +6436,7 @@
       },
       "scripture_evidence": {
         "references": [],
-        "review_status": "pending"
+        "review_status": "no_exact_match_pending_semantic_search"
       },
       "palette_id": "B113",
       "palette": [
@@ -5919,7 +6488,7 @@
       },
       "scripture_evidence": {
         "references": [],
-        "review_status": "pending"
+        "review_status": "no_exact_match_pending_semantic_search"
       },
       "palette_id": "B114",
       "palette": [
@@ -5970,8 +6539,11 @@
         "category": "03｜品格"
       },
       "scripture_evidence": {
-        "references": [],
-        "review_status": "pending"
+        "references": [
+          "哥林多后书 6:11",
+          "哥林多后书 6:13"
+        ],
+        "review_status": "exact_text_match_candidates_pending_semantic_review"
       },
       "palette_id": "B115",
       "palette": [
@@ -6022,8 +6594,14 @@
         "category": "03｜品格"
       },
       "scripture_evidence": {
-        "references": [],
-        "review_status": "pending"
+        "references": [
+          "列王纪上 8:23",
+          "历代志下 6:14",
+          "但以理书 9:4",
+          "申命记 7:9",
+          "申命记 7:12"
+        ],
+        "review_status": "exact_text_match_candidates_pending_semantic_review"
       },
       "palette_id": "B116",
       "palette": [
@@ -6074,8 +6652,10 @@
         "category": "03｜品格"
       },
       "scripture_evidence": {
-        "references": [],
-        "review_status": "pending"
+        "references": [
+          "哥林多后书 6:6"
+        ],
+        "review_status": "exact_text_match_candidates_pending_semantic_review"
       },
       "palette_id": "B117",
       "palette": [
@@ -6126,8 +6706,14 @@
         "category": "03｜品格"
       },
       "scripture_evidence": {
-        "references": [],
-        "review_status": "pending"
+        "references": [
+          "提摩太前书 3:4",
+          "提摩太前书 3:8",
+          "提摩太前书 3:11",
+          "提多书 2:2",
+          "提多书 2:7"
+        ],
+        "review_status": "exact_text_match_candidates_pending_semantic_review"
       },
       "palette_id": "B118",
       "palette": [
@@ -6179,7 +6765,7 @@
       },
       "scripture_evidence": {
         "references": [],
-        "review_status": "pending"
+        "review_status": "no_exact_match_pending_semantic_search"
       },
       "palette_id": "B119",
       "palette": [
@@ -6230,8 +6816,14 @@
         "category": "03｜品格"
       },
       "scripture_evidence": {
-        "references": [],
-        "review_status": "pending"
+        "references": [
+          "哥林多前书 7:15",
+          "彼得前书 3:11",
+          "帖撒罗尼迦前书 5:13",
+          "哥林多后书 13:11",
+          "使徒行传 7:26"
+        ],
+        "review_status": "exact_text_match_candidates_pending_semantic_review"
       },
       "palette_id": "B120",
       "palette": [
@@ -6282,8 +6874,10 @@
         "category": "03｜品格"
       },
       "scripture_evidence": {
-        "references": [],
-        "review_status": "pending"
+        "references": [
+          "腓立比书 4:5"
+        ],
+        "review_status": "exact_text_match_candidates_pending_semantic_review"
       },
       "palette_id": "B121",
       "palette": [
@@ -6335,7 +6929,7 @@
       },
       "scripture_evidence": {
         "references": [],
-        "review_status": "pending"
+        "review_status": "no_exact_match_pending_semantic_search"
       },
       "palette_id": "B122",
       "palette": [
@@ -6386,8 +6980,14 @@
         "category": "03｜品格"
       },
       "scripture_evidence": {
-        "references": [],
-        "review_status": "pending"
+        "references": [
+          "提摩太前书 1:5",
+          "哥林多后书 6:6",
+          "提摩太后书 1:5",
+          "申命记 32:4",
+          "腓立比书 2:15"
+        ],
+        "review_status": "exact_text_match_candidates_pending_semantic_review"
       },
       "palette_id": "B123",
       "palette": [
@@ -6438,8 +7038,14 @@
         "category": "03｜品格"
       },
       "scripture_evidence": {
-        "references": [],
-        "review_status": "pending"
+        "references": [
+          "约翰一书 2:28",
+          "约翰一书 3:21",
+          "约翰一书 4:17",
+          "约翰一书 5:14",
+          "历代志下 32:8"
+        ],
+        "review_status": "exact_text_match_candidates_pending_semantic_review"
       },
       "palette_id": "B124",
       "palette": [
@@ -6490,8 +7096,10 @@
         "category": "03｜品格"
       },
       "scripture_evidence": {
-        "references": [],
-        "review_status": "pending"
+        "references": [
+          "哥林多前书 9:27"
+        ],
+        "review_status": "exact_text_match_candidates_pending_semantic_review"
       },
       "palette_id": "B125",
       "palette": [
@@ -6542,8 +7150,14 @@
         "category": "03｜品格"
       },
       "scripture_evidence": {
-        "references": [],
-        "review_status": "pending"
+        "references": [
+          "使徒行传 13:34",
+          "以赛亚书 30:12",
+          "以赛亚书 55:3",
+          "耶利米书 17:7",
+          "约伯记 13:12"
+        ],
+        "review_status": "exact_text_match_candidates_pending_semantic_review"
       },
       "palette_id": "B126",
       "palette": [
@@ -6594,8 +7208,13 @@
         "category": "03｜品格"
       },
       "scripture_evidence": {
-        "references": [],
-        "review_status": "pending"
+        "references": [
+          "阿摩司书 7:8",
+          "阿摩司书 8:2",
+          "希伯来书 8:12",
+          "箴言 19:11"
+        ],
+        "review_status": "exact_text_match_candidates_pending_semantic_review"
       },
       "palette_id": "B127",
       "palette": [
@@ -6647,7 +7266,7 @@
       },
       "scripture_evidence": {
         "references": [],
-        "review_status": "pending"
+        "review_status": "no_exact_match_pending_semantic_search"
       },
       "palette_id": "B128",
       "palette": [
@@ -6698,8 +7317,14 @@
         "category": "03｜品格"
       },
       "scripture_evidence": {
-        "references": [],
-        "review_status": "pending"
+        "references": [
+          "彼得前书 3:2",
+          "哥林多后书 11:2",
+          "申命记 22:14",
+          "申命记 22:15",
+          "申命记 22:17"
+        ],
+        "review_status": "exact_text_match_candidates_pending_semantic_review"
       },
       "palette_id": "B129",
       "palette": [
@@ -6751,7 +7376,7 @@
       },
       "scripture_evidence": {
         "references": [],
-        "review_status": "pending"
+        "review_status": "no_exact_match_pending_semantic_search"
       },
       "palette_id": "B130",
       "palette": [
@@ -6803,7 +7428,7 @@
       },
       "scripture_evidence": {
         "references": [],
-        "review_status": "pending"
+        "review_status": "no_exact_match_pending_semantic_search"
       },
       "palette_id": "B131",
       "palette": [
@@ -6854,8 +7479,14 @@
         "category": "04｜使命"
       },
       "scripture_evidence": {
-        "references": [],
-        "review_status": "pending"
+        "references": [
+          "哥林多前书 9:17",
+          "彼得前书 5:3",
+          "撒母耳记上 11:7",
+          "帖撒罗尼迦前书 2:4",
+          "提摩太前书 6:20"
+        ],
+        "review_status": "exact_text_match_candidates_pending_semantic_review"
       },
       "palette_id": "B132",
       "palette": [
@@ -6906,8 +7537,14 @@
         "category": "04｜使命"
       },
       "scripture_evidence": {
-        "references": [],
-        "review_status": "pending"
+        "references": [
+          "历代志上 23:28",
+          "历代志上 27:1",
+          "历代志上 28:1",
+          "哥林多前书 7:35",
+          "哥林多前书 12:2"
+        ],
+        "review_status": "exact_text_match_candidates_pending_semantic_review"
       },
       "palette_id": "B133",
       "palette": [
@@ -6958,8 +7595,14 @@
         "category": "04｜使命"
       },
       "scripture_evidence": {
-        "references": [],
-        "review_status": "pending"
+        "references": [
+          "哥林多前书 1:6",
+          "哥林多前书 15:15",
+          "约翰一书 1:2",
+          "约翰一书 4:14",
+          "约翰一书 5:7"
+        ],
+        "review_status": "exact_text_match_candidates_pending_semantic_review"
       },
       "palette_id": "B134",
       "palette": [
@@ -7010,8 +7653,14 @@
         "category": "04｜使命"
       },
       "scripture_evidence": {
-        "references": [],
-        "review_status": "pending"
+        "references": [
+          "彼得前书 2:9",
+          "使徒行传 9:15",
+          "但以理书 4:2",
+          "以赛亚书 48:20",
+          "路加福音 12:3"
+        ],
+        "review_status": "exact_text_match_candidates_pending_semantic_review"
       },
       "palette_id": "B135",
       "palette": [
@@ -7062,8 +7711,14 @@
         "category": "04｜使命"
       },
       "scripture_evidence": {
-        "references": [],
-        "review_status": "pending"
+        "references": [
+          "哥林多前书 2:16",
+          "哥林多前书 4:17",
+          "哥林多前书 14:19",
+          "提摩太前书 2:7",
+          "提摩太前书 3:2"
+        ],
+        "review_status": "exact_text_match_candidates_pending_semantic_review"
       },
       "palette_id": "B136",
       "palette": [
@@ -7114,8 +7769,14 @@
         "category": "04｜使命"
       },
       "scripture_evidence": {
-        "references": [],
-        "review_status": "pending"
+        "references": [
+          "历代志上 11:2",
+          "历代志上 17:6",
+          "历代志上 27:29",
+          "哥林多前书 9:7",
+          "彼得前书 5:2"
+        ],
+        "review_status": "exact_text_match_candidates_pending_semantic_review"
       },
       "palette_id": "B137",
       "palette": [
@@ -7166,8 +7827,14 @@
         "category": "04｜使命"
       },
       "scripture_evidence": {
-        "references": [],
-        "review_status": "pending"
+        "references": [
+          "历代志上 6:10",
+          "历代志上 6:32",
+          "历代志上 14:1",
+          "历代志上 15:1",
+          "历代志上 17:4"
+        ],
+        "review_status": "exact_text_match_candidates_pending_semantic_review"
       },
       "palette_id": "B138",
       "palette": [
@@ -7218,8 +7885,14 @@
         "category": "04｜使命"
       },
       "scripture_evidence": {
-        "references": [],
-        "review_status": "pending"
+        "references": [
+          "哥林多后书 9:10",
+          "阿摩司书 9:13",
+          "申命记 11:10",
+          "申命记 14:22",
+          "申命记 22:9"
+        ],
+        "review_status": "exact_text_match_candidates_pending_semantic_review"
       },
       "palette_id": "B139",
       "palette": [
@@ -7270,8 +7943,14 @@
         "category": "04｜使命"
       },
       "scripture_evidence": {
-        "references": [],
-        "review_status": "pending"
+        "references": [
+          "哥林多前书 9:11",
+          "撒母耳记上 6:13",
+          "撒母耳记上 8:12",
+          "列王纪下 4:18",
+          "列王纪下 19:29"
+        ],
+        "review_status": "exact_text_match_candidates_pending_semantic_review"
       },
       "palette_id": "B140",
       "palette": [
@@ -7323,7 +8002,7 @@
       },
       "scripture_evidence": {
         "references": [],
-        "review_status": "pending"
+        "review_status": "no_exact_match_pending_semantic_search"
       },
       "palette_id": "B141",
       "palette": [
@@ -7375,7 +8054,7 @@
       },
       "scripture_evidence": {
         "references": [],
-        "review_status": "pending"
+        "review_status": "no_exact_match_pending_semantic_search"
       },
       "palette_id": "B142",
       "palette": [
@@ -7426,8 +8105,14 @@
         "category": "04｜使命"
       },
       "scripture_evidence": {
-        "references": [],
-        "review_status": "pending"
+        "references": [
+          "撒母耳记上 14:16",
+          "列王纪下 9:17",
+          "列王纪下 9:18",
+          "列王纪下 9:20",
+          "撒母耳记下 13:34"
+        ],
+        "review_status": "exact_text_match_candidates_pending_semantic_review"
       },
       "palette_id": "B143",
       "palette": [
@@ -7478,8 +8163,14 @@
         "category": "04｜使命"
       },
       "scripture_evidence": {
-        "references": [],
-        "review_status": "pending"
+        "references": [
+          "历代志上 29:14",
+          "历代志上 29:17",
+          "列王纪上 8:63",
+          "彼得前书 2:5",
+          "历代志下 7:5"
+        ],
+        "review_status": "exact_text_match_candidates_pending_semantic_review"
       },
       "palette_id": "B144",
       "palette": [
@@ -7530,8 +8221,14 @@
         "category": "04｜使命"
       },
       "scripture_evidence": {
-        "references": [],
-        "review_status": "pending"
+        "references": [
+          "历代志上 13:2",
+          "历代志上 14:1",
+          "历代志上 19:2",
+          "历代志上 21:15",
+          "哥林多前书 1:17"
+        ],
+        "review_status": "exact_text_match_candidates_pending_semantic_review"
       },
       "palette_id": "B145",
       "palette": [
@@ -7582,8 +8279,14 @@
         "category": "04｜使命"
       },
       "scripture_evidence": {
-        "references": [],
-        "review_status": "pending"
+        "references": [
+          "历代志上 5:20",
+          "历代志上 11:10",
+          "历代志上 19:14",
+          "列王纪上 1:35",
+          "列王纪上 1:40"
+        ],
+        "review_status": "exact_text_match_candidates_pending_semantic_review"
       },
       "palette_id": "B146",
       "palette": [
@@ -7634,8 +8337,14 @@
         "category": "04｜使命"
       },
       "scripture_evidence": {
-        "references": [],
-        "review_status": "pending"
+        "references": [
+          "列王纪上 20:35",
+          "列王纪上 20:37",
+          "列王纪下 2:3",
+          "列王纪下 2:5",
+          "列王纪下 2:7"
+        ],
+        "review_status": "exact_text_match_candidates_pending_semantic_review"
       },
       "palette_id": "B147",
       "palette": [
@@ -7686,8 +8395,14 @@
         "category": "04｜使命"
       },
       "scripture_evidence": {
-        "references": [],
-        "review_status": "pending"
+        "references": [
+          "哥林多前书 4:1",
+          "哥林多前书 4:2",
+          "彼得前书 4:10",
+          "加拉太书 4:2",
+          "路加福音 12:42"
+        ],
+        "review_status": "exact_text_match_candidates_pending_semantic_review"
       },
       "palette_id": "B148",
       "palette": [
@@ -7738,8 +8453,14 @@
         "category": "04｜使命"
       },
       "scripture_evidence": {
-        "references": [],
-        "review_status": "pending"
+        "references": [
+          "哥林多前书 1:7",
+          "哥林多前书 2:12",
+          "哥林多前书 7:7",
+          "哥林多前书 12:1",
+          "哥林多前书 12:4"
+        ],
+        "review_status": "exact_text_match_candidates_pending_semantic_review"
       },
       "palette_id": "B149",
       "palette": [
@@ -7790,8 +8511,10 @@
         "category": "04｜使命"
       },
       "scripture_evidence": {
-        "references": [],
-        "review_status": "pending"
+        "references": [
+          "马太福音 25:15"
+        ],
+        "review_status": "exact_text_match_candidates_pending_semantic_review"
       },
       "palette_id": "B150",
       "palette": [
@@ -7842,8 +8565,14 @@
         "category": "04｜使命"
       },
       "scripture_evidence": {
-        "references": [],
-        "review_status": "pending"
+        "references": [
+          "哥林多前书 4:12",
+          "哥林多前书 15:10",
+          "哥林多前书 15:58",
+          "帖撒罗尼迦前书 1:3",
+          "帖撒罗尼迦前书 3:5"
+        ],
+        "review_status": "exact_text_match_candidates_pending_semantic_review"
       },
       "palette_id": "B151",
       "palette": [
@@ -7894,8 +8623,14 @@
         "category": "04｜使命"
       },
       "scripture_evidence": {
-        "references": [],
-        "review_status": "pending"
+        "references": [
+          "哥林多前书 3:9",
+          "哥林多前书 16:16",
+          "帖撒罗尼迦前书 3:2",
+          "历代志下 2:8",
+          "哥林多后书 6:1"
+        ],
+        "review_status": "exact_text_match_candidates_pending_semantic_review"
       },
       "palette_id": "B152",
       "palette": [
@@ -7946,8 +8681,14 @@
         "category": "04｜使命"
       },
       "scripture_evidence": {
-        "references": [],
-        "review_status": "pending"
+        "references": [
+          "哥林多前书 14:3",
+          "哥林多前书 14:31",
+          "彼得前书 5:12",
+          "帖撒罗尼迦前书 2:3",
+          "帖撒罗尼迦前书 2:11"
+        ],
+        "review_status": "exact_text_match_candidates_pending_semantic_review"
       },
       "palette_id": "B153",
       "palette": [
@@ -7998,8 +8739,14 @@
         "category": "04｜使命"
       },
       "scripture_evidence": {
-        "references": [],
-        "review_status": "pending"
+        "references": [
+          "以西结书 30:25",
+          "以赛亚书 41:10",
+          "以赛亚书 42:1",
+          "以赛亚书 59:16",
+          "以赛亚书 63:5"
+        ],
+        "review_status": "exact_text_match_candidates_pending_semantic_review"
       },
       "palette_id": "B154",
       "palette": [
@@ -8050,8 +8797,14 @@
         "category": "04｜使命"
       },
       "scripture_evidence": {
-        "references": [],
-        "review_status": "pending"
+        "references": [
+          "提摩太前书 3:2",
+          "提摩太前书 5:10",
+          "哥林多后书 7:15",
+          "约翰三书 1:8",
+          "约翰三书 1:9"
+        ],
+        "review_status": "exact_text_match_candidates_pending_semantic_review"
       },
       "palette_id": "B155",
       "palette": [
@@ -8103,7 +8856,7 @@
       },
       "scripture_evidence": {
         "references": [],
-        "review_status": "pending"
+        "review_status": "no_exact_match_pending_semantic_search"
       },
       "palette_id": "B156",
       "palette": [
@@ -8155,7 +8908,7 @@
       },
       "scripture_evidence": {
         "references": [],
-        "review_status": "pending"
+        "review_status": "no_exact_match_pending_semantic_search"
       },
       "palette_id": "B157",
       "palette": [
@@ -8207,7 +8960,7 @@
       },
       "scripture_evidence": {
         "references": [],
-        "review_status": "pending"
+        "review_status": "no_exact_match_pending_semantic_search"
       },
       "palette_id": "B158",
       "palette": [
@@ -8259,7 +9012,7 @@
       },
       "scripture_evidence": {
         "references": [],
-        "review_status": "pending"
+        "review_status": "no_exact_match_pending_semantic_search"
       },
       "palette_id": "B159",
       "palette": [
@@ -8311,7 +9064,7 @@
       },
       "scripture_evidence": {
         "references": [],
-        "review_status": "pending"
+        "review_status": "no_exact_match_pending_semantic_search"
       },
       "palette_id": "B160",
       "palette": [
@@ -8362,8 +9115,14 @@
         "category": "04｜使命"
       },
       "scripture_evidence": {
-        "references": [],
-        "review_status": "pending"
+        "references": [
+          "使徒行传 2:17",
+          "使徒行传 7:31",
+          "使徒行传 9:10",
+          "使徒行传 10:3",
+          "使徒行传 10:17"
+        ],
+        "review_status": "exact_text_match_candidates_pending_semantic_review"
       },
       "palette_id": "B161",
       "palette": [
@@ -8415,7 +9174,7 @@
       },
       "scripture_evidence": {
         "references": [],
-        "review_status": "pending"
+        "review_status": "no_exact_match_pending_semantic_search"
       },
       "palette_id": "B162",
       "palette": [
@@ -8466,8 +9225,13 @@
         "category": "04｜使命"
       },
       "scripture_evidence": {
-        "references": [],
-        "review_status": "pending"
+        "references": [
+          "哥林多前书 9:26",
+          "申命记 23:21",
+          "耶利米书 2:35",
+          "耶利米书 11:5"
+        ],
+        "review_status": "exact_text_match_candidates_pending_semantic_review"
       },
       "palette_id": "B163",
       "palette": [
@@ -8518,8 +9282,14 @@
         "category": "04｜使命"
       },
       "scripture_evidence": {
-        "references": [],
-        "review_status": "pending"
+        "references": [
+          "哥林多前书 9:26",
+          "阿摩司书 6:12",
+          "阿摩司书 8:12",
+          "但以理书 12:4",
+          "申命记 32:15"
+        ],
+        "review_status": "exact_text_match_candidates_pending_semantic_review"
       },
       "palette_id": "B164",
       "palette": [
@@ -8570,8 +9340,14 @@
         "category": "04｜使命"
       },
       "scripture_evidence": {
-        "references": [],
-        "review_status": "pending"
+        "references": [
+          "历代志上 5:10",
+          "历代志上 5:19",
+          "历代志上 5:22",
+          "历代志上 10:1",
+          "历代志上 12:19"
+        ],
+        "review_status": "exact_text_match_candidates_pending_semantic_review"
       },
       "palette_id": "B165",
       "palette": [
@@ -8623,7 +9399,7 @@
       },
       "scripture_evidence": {
         "references": [],
-        "review_status": "pending"
+        "review_status": "no_exact_match_pending_semantic_search"
       },
       "palette_id": "B166",
       "palette": [
@@ -8674,8 +9450,12 @@
         "category": "04｜使命"
       },
       "scripture_evidence": {
-        "references": [],
-        "review_status": "pending"
+        "references": [
+          "列王纪上 11:27",
+          "以赛亚书 22:10",
+          "那鸿书 3:14"
+        ],
+        "review_status": "exact_text_match_candidates_pending_semantic_review"
       },
       "palette_id": "B167",
       "palette": [
@@ -8727,7 +9507,7 @@
       },
       "scripture_evidence": {
         "references": [],
-        "review_status": "pending"
+        "review_status": "no_exact_match_pending_semantic_search"
       },
       "palette_id": "B168",
       "palette": [
@@ -8778,8 +9558,14 @@
         "category": "04｜使命"
       },
       "scripture_evidence": {
-        "references": [],
-        "review_status": "pending"
+        "references": [
+          "约翰一书 2:8",
+          "使徒行传 12:7",
+          "以赛亚书 9:2",
+          "以赛亚书 60:1",
+          "以赛亚书 60:2"
+        ],
+        "review_status": "exact_text_match_candidates_pending_semantic_review"
       },
       "palette_id": "B169",
       "palette": [
@@ -8830,8 +9616,14 @@
         "category": "04｜使命"
       },
       "scripture_evidence": {
-        "references": [],
-        "review_status": "pending"
+        "references": [
+          "列王纪下 19:30",
+          "彼得后书 1:8",
+          "歌罗西书 1:6",
+          "歌罗西书 1:10",
+          "申命记 20:20"
+        ],
+        "review_status": "exact_text_match_candidates_pending_semantic_review"
       },
       "palette_id": "B170",
       "palette": [
@@ -8883,7 +9675,7 @@
       },
       "scripture_evidence": {
         "references": [],
-        "review_status": "pending"
+        "review_status": "no_exact_match_pending_semantic_search"
       },
       "palette_id": "B171",
       "palette": [
@@ -8935,7 +9727,7 @@
       },
       "scripture_evidence": {
         "references": [],
-        "review_status": "pending"
+        "review_status": "no_exact_match_pending_semantic_search"
       },
       "palette_id": "B172",
       "palette": [
@@ -8986,8 +9778,12 @@
         "category": "05｜生命"
       },
       "scripture_evidence": {
-        "references": [],
-        "review_status": "pending"
+        "references": [
+          "创世记 40:10",
+          "路加福音 8:14",
+          "雅歌 2:13"
+        ],
+        "review_status": "exact_text_match_candidates_pending_semantic_review"
       },
       "palette_id": "B173",
       "palette": [
@@ -9038,8 +9834,14 @@
         "category": "05｜生命"
       },
       "scripture_evidence": {
-        "references": [],
-        "review_status": "pending"
+        "references": [
+          "列王纪下 19:30",
+          "何西阿书 14:5",
+          "以赛亚书 27:6",
+          "以赛亚书 37:31",
+          "耶利米书 17:8"
+        ],
+        "review_status": "exact_text_match_candidates_pending_semantic_review"
       },
       "palette_id": "B174",
       "palette": [
@@ -9091,7 +9893,7 @@
       },
       "scripture_evidence": {
         "references": [],
-        "review_status": "pending"
+        "review_status": "no_exact_match_pending_semantic_search"
       },
       "palette_id": "B175",
       "palette": [
@@ -9142,8 +9944,14 @@
         "category": "05｜生命"
       },
       "scripture_evidence": {
-        "references": [],
-        "review_status": "pending"
+        "references": [
+          "传道书 12:5",
+          "以西结书 7:10",
+          "何西阿书 14:7",
+          "以赛亚书 17:11",
+          "以赛亚书 27:6"
+        ],
+        "review_status": "exact_text_match_candidates_pending_semantic_review"
       },
       "palette_id": "B176",
       "palette": [
@@ -9195,7 +10003,7 @@
       },
       "scripture_evidence": {
         "references": [],
-        "review_status": "pending"
+        "review_status": "no_exact_match_pending_semantic_search"
       },
       "palette_id": "B177",
       "palette": [
@@ -9247,7 +10055,7 @@
       },
       "scripture_evidence": {
         "references": [],
-        "review_status": "pending"
+        "review_status": "no_exact_match_pending_semantic_search"
       },
       "palette_id": "B178",
       "palette": [
@@ -9298,8 +10106,14 @@
         "category": "05｜生命"
       },
       "scripture_evidence": {
-        "references": [],
-        "review_status": "pending"
+        "references": [
+          "彼得前书 1:3",
+          "彼得前书 1:23",
+          "约翰福音 3:3",
+          "约翰福音 3:4",
+          "约翰福音 3:7"
+        ],
+        "review_status": "exact_text_match_candidates_pending_semantic_review"
       },
       "palette_id": "B179",
       "palette": [
@@ -9350,8 +10164,14 @@
         "category": "05｜生命"
       },
       "scripture_evidence": {
-        "references": [],
-        "review_status": "pending"
+        "references": [
+          "历代志上 16:10",
+          "历代志上 16:11",
+          "历代志上 22:19",
+          "历代志上 28:8",
+          "历代志上 28:9"
+        ],
+        "review_status": "exact_text_match_candidates_pending_semantic_review"
       },
       "palette_id": "B180",
       "palette": [
@@ -9402,8 +10222,14 @@
         "category": "05｜生命"
       },
       "scripture_evidence": {
-        "references": [],
-        "review_status": "pending"
+        "references": [
+          "哥林多前书 1:7",
+          "列王纪上 20:38",
+          "列王纪上 22:27",
+          "撒母耳记上 10:8",
+          "撒母耳记上 20:19"
+        ],
+        "review_status": "exact_text_match_candidates_pending_semantic_review"
       },
       "palette_id": "B181",
       "palette": [
@@ -9454,8 +10280,14 @@
         "category": "05｜生命"
       },
       "scripture_evidence": {
-        "references": [],
-        "review_status": "pending"
+        "references": [
+          "历代志上 21:10",
+          "历代志上 21:11",
+          "列王纪上 8:16",
+          "列王纪上 8:44",
+          "列王纪上 8:48"
+        ],
+        "review_status": "exact_text_match_candidates_pending_semantic_review"
       },
       "palette_id": "B182",
       "palette": [
@@ -9507,7 +10339,7 @@
       },
       "scripture_evidence": {
         "references": [],
-        "review_status": "pending"
+        "review_status": "no_exact_match_pending_semantic_search"
       },
       "palette_id": "B183",
       "palette": [
@@ -9558,8 +10390,14 @@
         "category": "05｜生命"
       },
       "scripture_evidence": {
-        "references": [],
-        "review_status": "pending"
+        "references": [
+          "撒母耳记上 17:30",
+          "历代志下 30:6",
+          "历代志下 30:9",
+          "撒母耳记下 2:21",
+          "使徒行传 13:46"
+        ],
+        "review_status": "exact_text_match_candidates_pending_semantic_review"
       },
       "palette_id": "B184",
       "palette": [
@@ -9610,8 +10448,14 @@
         "category": "05｜生命"
       },
       "scripture_evidence": {
-        "references": [],
-        "review_status": "pending"
+        "references": [
+          "撒母耳记下 15:24",
+          "使徒行传 27:36",
+          "以西结书 42:14",
+          "希伯来书 12:1",
+          "路加福音 19:21"
+        ],
+        "review_status": "exact_text_match_candidates_pending_semantic_review"
       },
       "palette_id": "B185",
       "palette": [
@@ -9662,8 +10506,14 @@
         "category": "05｜生命"
       },
       "scripture_evidence": {
-        "references": [],
-        "review_status": "pending"
+        "references": [
+          "彼得前书 2:23",
+          "撒母耳记上 17:20",
+          "撒母耳记上 17:28",
+          "提摩太前书 1:11",
+          "提摩太前书 1:18"
+        ],
+        "review_status": "exact_text_match_candidates_pending_semantic_review"
       },
       "palette_id": "B186",
       "palette": [
@@ -9715,7 +10565,7 @@
       },
       "scripture_evidence": {
         "references": [],
-        "review_status": "pending"
+        "review_status": "no_exact_match_pending_semantic_search"
       },
       "palette_id": "B187",
       "palette": [
@@ -9767,7 +10617,7 @@
       },
       "scripture_evidence": {
         "references": [],
-        "review_status": "pending"
+        "review_status": "no_exact_match_pending_semantic_search"
       },
       "palette_id": "B188",
       "palette": [
@@ -9818,8 +10668,11 @@
         "category": "05｜生命"
       },
       "scripture_evidence": {
-        "references": [],
-        "review_status": "pending"
+        "references": [
+          "但以理书 2:43",
+          "以西结书 11:19"
+        ],
+        "review_status": "exact_text_match_candidates_pending_semantic_review"
       },
       "palette_id": "B189",
       "palette": [
@@ -9870,8 +10723,14 @@
         "category": "05｜生命"
       },
       "scripture_evidence": {
-        "references": [],
-        "review_status": "pending"
+        "references": [
+          "约翰一书 3:11",
+          "约翰一书 3:18",
+          "约翰一书 3:23",
+          "约翰一书 4:7",
+          "约翰一书 4:11"
+        ],
+        "review_status": "exact_text_match_candidates_pending_semantic_review"
       },
       "palette_id": "B190",
       "palette": [
@@ -9922,8 +10781,14 @@
         "category": "05｜生命"
       },
       "scripture_evidence": {
-        "references": [],
-        "review_status": "pending"
+        "references": [
+          "哥林多前书 5:9",
+          "哥林多前书 5:11",
+          "哥林多前书 10:20",
+          "约翰一书 1:3",
+          "约翰一书 1:6"
+        ],
+        "review_status": "exact_text_match_candidates_pending_semantic_review"
       },
       "palette_id": "B191",
       "palette": [
@@ -9974,8 +10839,14 @@
         "category": "05｜生命"
       },
       "scripture_evidence": {
-        "references": [],
-        "review_status": "pending"
+        "references": [
+          "历代志上 27:33",
+          "希伯来书 10:33",
+          "士师记 14:11",
+          "士师记 14:20",
+          "士师记 15:2"
+        ],
+        "review_status": "exact_text_match_candidates_pending_semantic_review"
       },
       "palette_id": "B192",
       "palette": [
@@ -10026,8 +10897,14 @@
         "category": "05｜生命"
       },
       "scripture_evidence": {
-        "references": [],
-        "review_status": "pending"
+        "references": [
+          "列王纪上 1:4",
+          "列王纪上 9:9",
+          "撒母耳记上 14:36",
+          "撒母耳记上 21:4",
+          "撒母耳记上 21:5"
+        ],
+        "review_status": "exact_text_match_candidates_pending_semantic_review"
       },
       "palette_id": "B193",
       "palette": [
@@ -10078,8 +10955,11 @@
         "category": "05｜生命"
       },
       "scripture_evidence": {
-        "references": [],
-        "review_status": "pending"
+        "references": [
+          "马太福音 5:6",
+          "诗篇 107:9"
+        ],
+        "review_status": "exact_text_match_candidates_pending_semantic_review"
       },
       "palette_id": "B194",
       "palette": [
@@ -10130,8 +11010,14 @@
         "category": "05｜生命"
       },
       "scripture_evidence": {
-        "references": [],
-        "review_status": "pending"
+        "references": [
+          "列王纪上 18:27",
+          "传道书 12:9",
+          "创世记 24:63",
+          "诗篇 39:3",
+          "诗篇 119:15"
+        ],
+        "review_status": "exact_text_match_candidates_pending_semantic_review"
       },
       "palette_id": "B195",
       "palette": [
@@ -10182,8 +11068,14 @@
         "category": "05｜生命"
       },
       "scripture_evidence": {
-        "references": [],
-        "review_status": "pending"
+        "references": [
+          "历代志上 21:8",
+          "历代志上 21:17",
+          "哥林多前书 7:5",
+          "哥林多前书 11:4",
+          "哥林多前书 11:5"
+        ],
+        "review_status": "exact_text_match_candidates_pending_semantic_review"
       },
       "palette_id": "B196",
       "palette": [
@@ -10234,8 +11126,14 @@
         "category": "05｜生命"
       },
       "scripture_evidence": {
-        "references": [],
-        "review_status": "pending"
+        "references": [
+          "历代志上 16:29",
+          "哥林多前书 14:25",
+          "列王纪上 9:6",
+          "列王纪上 9:9",
+          "列王纪上 11:33"
+        ],
+        "review_status": "exact_text_match_candidates_pending_semantic_review"
       },
       "palette_id": "B197",
       "palette": [
@@ -10286,8 +11184,14 @@
         "category": "05｜生命"
       },
       "scripture_evidence": {
-        "references": [],
-        "review_status": "pending"
+        "references": [
+          "历代志上 16:4",
+          "历代志上 16:25",
+          "历代志上 16:35",
+          "历代志上 16:36",
+          "历代志上 23:30"
+        ],
+        "review_status": "exact_text_match_candidates_pending_semantic_review"
       },
       "palette_id": "B198",
       "palette": [
@@ -10338,8 +11242,14 @@
         "category": "05｜生命"
       },
       "scripture_evidence": {
-        "references": [],
-        "review_status": "pending"
+        "references": [
+          "历代志上 10:12",
+          "列王纪上 21:9",
+          "列王纪上 21:12",
+          "列王纪上 21:27",
+          "撒母耳记上 7:6"
+        ],
+        "review_status": "exact_text_match_candidates_pending_semantic_review"
       },
       "palette_id": "B199",
       "palette": [
@@ -10390,8 +11300,14 @@
         "category": "05｜生命"
       },
       "scripture_evidence": {
-        "references": [],
-        "review_status": "pending"
+        "references": [
+          "历代志下 30:22",
+          "但以理书 9:4",
+          "以斯拉记 10:1",
+          "以斯拉记 10:11",
+          "雅各书 5:16"
+        ],
+        "review_status": "exact_text_match_candidates_pending_semantic_review"
       },
       "palette_id": "B200",
       "palette": [
@@ -10442,8 +11358,14 @@
         "category": "05｜生命"
       },
       "scripture_evidence": {
-        "references": [],
-        "review_status": "pending"
+        "references": [
+          "历代志上 16:12",
+          "历代志上 16:15",
+          "哥林多前书 4:17",
+          "哥林多前书 11:2",
+          "哥林多前书 11:24"
+        ],
+        "review_status": "exact_text_match_candidates_pending_semantic_review"
       },
       "palette_id": "B201",
       "palette": [
@@ -10494,8 +11416,14 @@
         "category": "05｜生命"
       },
       "scripture_evidence": {
-        "references": [],
-        "review_status": "pending"
+        "references": [
+          "历代志上 11:3",
+          "列王纪上 5:12",
+          "列王纪上 8:9",
+          "列王纪上 15:19",
+          "列王纪上 20:34"
+        ],
+        "review_status": "exact_text_match_candidates_pending_semantic_review"
       },
       "palette_id": "B202",
       "palette": [
@@ -10546,8 +11474,14 @@
         "category": "05｜生命"
       },
       "scripture_evidence": {
-        "references": [],
-        "review_status": "pending"
+        "references": [
+          "历代志上 18:11",
+          "历代志上 26:26",
+          "历代志上 26:27",
+          "历代志上 26:28",
+          "列王纪上 7:51"
+        ],
+        "review_status": "exact_text_match_candidates_pending_semantic_review"
       },
       "palette_id": "B203",
       "palette": [
@@ -10598,8 +11532,14 @@
         "category": "05｜生命"
       },
       "scripture_evidence": {
-        "references": [],
-        "review_status": "pending"
+        "references": [
+          "历代志上 23:28",
+          "哥林多前书 7:14",
+          "约翰一书 3:3",
+          "彼得前书 1:22",
+          "撒母耳记上 21:5"
+        ],
+        "review_status": "exact_text_match_candidates_pending_semantic_review"
       },
       "palette_id": "B204",
       "palette": [
@@ -10650,8 +11590,14 @@
         "category": "05｜生命"
       },
       "scripture_evidence": {
-        "references": [],
-        "review_status": "pending"
+        "references": [
+          "彼得前书 1:6",
+          "哥林多后书 8:2",
+          "使徒行传 20:19",
+          "加拉太书 4:14",
+          "雅各书 1:2"
+        ],
+        "review_status": "exact_text_match_candidates_pending_semantic_review"
       },
       "palette_id": "B205",
       "palette": [
@@ -10702,8 +11648,14 @@
         "category": "05｜生命"
       },
       "scripture_evidence": {
-        "references": [],
-        "review_status": "pending"
+        "references": [
+          "但以理书 11:35",
+          "但以理书 12:10",
+          "以赛亚书 48:10",
+          "耶利米书 9:7",
+          "玛拉基书 3:3"
+        ],
+        "review_status": "exact_text_match_candidates_pending_semantic_review"
       },
       "palette_id": "B206",
       "palette": [
@@ -10755,7 +11707,7 @@
       },
       "scripture_evidence": {
         "references": [],
-        "review_status": "pending"
+        "review_status": "no_exact_match_pending_semantic_search"
       },
       "palette_id": "B207",
       "palette": [
@@ -10806,8 +11758,10 @@
         "category": "05｜生命"
       },
       "scripture_evidence": {
-        "references": [],
-        "review_status": "pending"
+        "references": [
+          "诗篇 31:12"
+        ],
+        "review_status": "exact_text_match_candidates_pending_semantic_review"
       },
       "palette_id": "B208",
       "palette": [
@@ -10858,8 +11812,14 @@
         "category": "05｜生命"
       },
       "scripture_evidence": {
-        "references": [],
-        "review_status": "pending"
+        "references": [
+          "以斯拉记 1:3",
+          "以斯拉记 4:12",
+          "以斯拉记 5:11",
+          "以斯拉记 9:9",
+          "玛拉基书 1:4"
+        ],
+        "review_status": "exact_text_match_candidates_pending_semantic_review"
       },
       "palette_id": "B209",
       "palette": [
@@ -10911,7 +11871,7 @@
       },
       "scripture_evidence": {
         "references": [],
-        "review_status": "pending"
+        "review_status": "no_exact_match_pending_semantic_search"
       },
       "palette_id": "B210",
       "palette": [
@@ -10963,7 +11923,7 @@
       },
       "scripture_evidence": {
         "references": [],
-        "review_status": "pending"
+        "review_status": "no_exact_match_pending_semantic_search"
       },
       "palette_id": "B211",
       "palette": [
@@ -11014,8 +11974,14 @@
         "category": "05｜生命"
       },
       "scripture_evidence": {
-        "references": [],
-        "review_status": "pending"
+        "references": [
+          "哥林多前书 3:13",
+          "以赛亚书 43:19",
+          "以赛亚书 47:11",
+          "以赛亚书 58:8",
+          "以赛亚书 58:10"
+        ],
+        "review_status": "exact_text_match_candidates_pending_semantic_review"
       },
       "palette_id": "B212",
       "palette": [
@@ -11066,8 +12032,14 @@
         "category": "05｜生命"
       },
       "scripture_evidence": {
-        "references": [],
-        "review_status": "pending"
+        "references": [
+          "哥林多前书 2:12",
+          "哥林多前书 4:7",
+          "哥林多前书 7:7",
+          "哥林多前书 11:23",
+          "哥林多前书 15:1"
+        ],
+        "review_status": "exact_text_match_candidates_pending_semantic_review"
       },
       "palette_id": "B213",
       "palette": [
@@ -11118,8 +12090,14 @@
         "category": "05｜生命"
       },
       "scripture_evidence": {
-        "references": [],
-        "review_status": "pending"
+        "references": [
+          "历代志上 28:19",
+          "哥林多前书 10:15",
+          "哥林多前书 12:1",
+          "哥林多前书 13:2",
+          "哥林多前书 14:9"
+        ],
+        "review_status": "exact_text_match_candidates_pending_semantic_review"
       },
       "palette_id": "B214",
       "palette": [
@@ -11170,8 +12148,14 @@
         "category": "05｜生命"
       },
       "scripture_evidence": {
-        "references": [],
-        "review_status": "pending"
+        "references": [
+          "历代志上 25:7",
+          "提摩太前书 2:7",
+          "提摩太后书 3:7",
+          "提摩太后书 3:14",
+          "申命记 4:10"
+        ],
+        "review_status": "exact_text_match_candidates_pending_semantic_review"
       },
       "palette_id": "B215",
       "palette": [
@@ -11222,8 +12206,11 @@
         "category": "05｜生命"
       },
       "scripture_evidence": {
-        "references": [],
-        "review_status": "pending"
+        "references": [
+          "提摩太前书 4:7",
+          "提摩太前书 4:8"
+        ],
+        "review_status": "exact_text_match_candidates_pending_semantic_review"
       },
       "palette_id": "B216",
       "palette": [
@@ -11274,8 +12261,14 @@
         "category": "05｜生命"
       },
       "scripture_evidence": {
-        "references": [],
-        "review_status": "pending"
+        "references": [
+          "历代志上 9:32",
+          "历代志上 12:23",
+          "历代志上 12:24",
+          "历代志上 12:39",
+          "历代志上 15:1"
+        ],
+        "review_status": "exact_text_match_candidates_pending_semantic_review"
       },
       "palette_id": "B217",
       "palette": [
@@ -11326,8 +12319,14 @@
         "category": "05｜生命"
       },
       "scripture_evidence": {
-        "references": [],
-        "review_status": "pending"
+        "references": [
+          "历代志上 29:2",
+          "列王纪下 23:25",
+          "申命记 6:5",
+          "传道书 9:10",
+          "以赛亚书 49:4"
+        ],
+        "review_status": "exact_text_match_candidates_pending_semantic_review"
       },
       "palette_id": "B218",
       "palette": [
@@ -11378,8 +12377,14 @@
         "category": "05｜生命"
       },
       "scripture_evidence": {
-        "references": [],
-        "review_status": "pending"
+        "references": [
+          "撒母耳记下 16:14",
+          "出埃及记 23:11",
+          "出埃及记 23:12",
+          "创世记 18:4",
+          "以赛亚书 62:6"
+        ],
+        "review_status": "exact_text_match_candidates_pending_semantic_review"
       },
       "palette_id": "B219",
       "palette": [
@@ -11430,8 +12435,11 @@
         "category": "05｜生命"
       },
       "scripture_evidence": {
-        "references": [],
-        "review_status": "pending"
+        "references": [
+          "尼希米记 6:16",
+          "撒迦利亚书 4:9"
+        ],
+        "review_status": "exact_text_match_candidates_pending_semantic_review"
       },
       "palette_id": "B220",
       "palette": [
@@ -11483,7 +12491,7 @@
       },
       "scripture_evidence": {
         "references": [],
-        "review_status": "pending"
+        "review_status": "no_exact_match_pending_semantic_search"
       },
       "palette_id": "B221",
       "palette": [
@@ -11534,8 +12542,14 @@
         "category": "06｜情感與經歷"
       },
       "scripture_evidence": {
-        "references": [],
-        "review_status": "pending"
+        "references": [
+          "列王纪下 20:5",
+          "提摩太后书 1:4",
+          "以赛亚书 15:3",
+          "以赛亚书 16:9",
+          "以赛亚书 25:8"
+        ],
+        "review_status": "exact_text_match_candidates_pending_semantic_review"
       },
       "palette_id": "B222",
       "palette": [
@@ -11586,8 +12600,12 @@
         "category": "06｜情感與經歷"
       },
       "scripture_evidence": {
-        "references": [],
-        "review_status": "pending"
+        "references": [
+          "箴言 31:8",
+          "诗篇 25:16",
+          "诗篇 68:6"
+        ],
+        "review_status": "exact_text_match_candidates_pending_semantic_review"
       },
       "palette_id": "B223",
       "palette": [
@@ -11638,8 +12656,14 @@
         "category": "06｜情感與經歷"
       },
       "scripture_evidence": {
-        "references": [],
-        "review_status": "pending"
+        "references": [
+          "历代志下 14:14",
+          "历代志下 17:10",
+          "历代志下 20:15",
+          "历代志下 20:17",
+          "历代志下 32:7"
+        ],
+        "review_status": "exact_text_match_candidates_pending_semantic_review"
       },
       "palette_id": "B224",
       "palette": [
@@ -11690,8 +12714,14 @@
         "category": "06｜情感與經歷"
       },
       "scripture_evidence": {
-        "references": [],
-        "review_status": "pending"
+        "references": [
+          "哥林多前书 7:21",
+          "彼得前书 5:7",
+          "撒母耳记上 22:8",
+          "传道书 2:23",
+          "以西结书 4:16"
+        ],
+        "review_status": "exact_text_match_candidates_pending_semantic_review"
       },
       "palette_id": "B225",
       "palette": [
@@ -11742,8 +12772,14 @@
         "category": "06｜情感與經歷"
       },
       "scripture_evidence": {
-        "references": [],
-        "review_status": "pending"
+        "references": [
+          "撒母耳记上 14:28",
+          "撒母耳记上 14:31",
+          "撒母耳记上 30:10",
+          "撒母耳记上 30:21",
+          "撒母耳记下 16:2"
+        ],
+        "review_status": "exact_text_match_candidates_pending_semantic_review"
       },
       "palette_id": "B226",
       "palette": [
@@ -11795,7 +12831,7 @@
       },
       "scripture_evidence": {
         "references": [],
-        "review_status": "pending"
+        "review_status": "no_exact_match_pending_semantic_search"
       },
       "palette_id": "B227",
       "palette": [
@@ -11846,8 +12882,14 @@
         "category": "06｜情感與經歷"
       },
       "scripture_evidence": {
-        "references": [],
-        "review_status": "pending"
+        "references": [
+          "撒母耳记上 25:7",
+          "撒母耳记上 25:15",
+          "撒母耳记上 25:21",
+          "撒母耳记上 30:19",
+          "申命记 22:3"
+        ],
+        "review_status": "exact_text_match_candidates_pending_semantic_review"
       },
       "palette_id": "B228",
       "palette": [
@@ -11898,8 +12940,14 @@
         "category": "06｜情感與經歷"
       },
       "scripture_evidence": {
-        "references": [],
-        "review_status": "pending"
+        "references": [
+          "歌罗西书 3:2",
+          "但以理书 2:30",
+          "但以理书 4:5",
+          "申命记 32:7",
+          "申命记 32:29"
+        ],
+        "review_status": "exact_text_match_candidates_pending_semantic_review"
       },
       "palette_id": "B229",
       "palette": [
@@ -11950,8 +12998,14 @@
         "category": "06｜情感與經歷"
       },
       "scripture_evidence": {
-        "references": [],
-        "review_status": "pending"
+        "references": [
+          "哥林多后书 7:8",
+          "哥林多后书 7:9",
+          "哥林多后书 7:10",
+          "使徒行传 8:22",
+          "希伯来书 6:1"
+        ],
+        "review_status": "exact_text_match_candidates_pending_semantic_review"
       },
       "palette_id": "B230",
       "palette": [
@@ -12002,8 +13056,14 @@
         "category": "06｜情感與經歷"
       },
       "scripture_evidence": {
-        "references": [],
-        "review_status": "pending"
+        "references": [
+          "哥林多前书 1:27",
+          "哥林多前书 4:14",
+          "哥林多前书 11:6",
+          "哥林多前书 11:22",
+          "哥林多前书 15:34"
+        ],
+        "review_status": "exact_text_match_candidates_pending_semantic_review"
       },
       "palette_id": "B231",
       "palette": [
@@ -12055,7 +13115,7 @@
       },
       "scripture_evidence": {
         "references": [],
-        "review_status": "pending"
+        "review_status": "no_exact_match_pending_semantic_search"
       },
       "palette_id": "B232",
       "palette": [
@@ -12106,8 +13166,14 @@
         "category": "06｜情感與經歷"
       },
       "scripture_evidence": {
-        "references": [],
-        "review_status": "pending"
+        "references": [
+          "使徒行传 8:9",
+          "使徒行传 8:11",
+          "使徒行传 8:13",
+          "使徒行传 9:21",
+          "使徒行传 12:16"
+        ],
+        "review_status": "exact_text_match_candidates_pending_semantic_review"
       },
       "palette_id": "B233",
       "palette": [
@@ -12159,7 +13225,7 @@
       },
       "scripture_evidence": {
         "references": [],
-        "review_status": "pending"
+        "review_status": "no_exact_match_pending_semantic_search"
       },
       "palette_id": "B234",
       "palette": [
@@ -12211,7 +13277,7 @@
       },
       "scripture_evidence": {
         "references": [],
-        "review_status": "pending"
+        "review_status": "no_exact_match_pending_semantic_search"
       },
       "palette_id": "B235",
       "palette": [
@@ -12262,8 +13328,14 @@
         "category": "06｜情感與經歷"
       },
       "scripture_evidence": {
-        "references": [],
-        "review_status": "pending"
+        "references": [
+          "约伯记 20:12",
+          "约伯记 21:33",
+          "约伯记 24:20",
+          "尼希米记 8:10",
+          "箴言 13:19"
+        ],
+        "review_status": "exact_text_match_candidates_pending_semantic_review"
       },
       "palette_id": "B236",
       "palette": [
@@ -12315,7 +13387,7 @@
       },
       "scripture_evidence": {
         "references": [],
-        "review_status": "pending"
+        "review_status": "no_exact_match_pending_semantic_search"
       },
       "palette_id": "B237",
       "palette": [
@@ -12367,7 +13439,7 @@
       },
       "scripture_evidence": {
         "references": [],
-        "review_status": "pending"
+        "review_status": "no_exact_match_pending_semantic_search"
       },
       "palette_id": "B238",
       "palette": [
@@ -12419,7 +13491,7 @@
       },
       "scripture_evidence": {
         "references": [],
-        "review_status": "pending"
+        "review_status": "no_exact_match_pending_semantic_search"
       },
       "palette_id": "B239",
       "palette": [
@@ -12471,7 +13543,7 @@
       },
       "scripture_evidence": {
         "references": [],
-        "review_status": "pending"
+        "review_status": "no_exact_match_pending_semantic_search"
       },
       "palette_id": "B240",
       "palette": [
@@ -12522,8 +13594,12 @@
         "category": "06｜情感與經歷"
       },
       "scripture_evidence": {
-        "references": [],
-        "review_status": "pending"
+        "references": [
+          "历代志下 32:11",
+          "撒母耳记下 17:29",
+          "马太福音 5:6"
+        ],
+        "review_status": "exact_text_match_candidates_pending_semantic_review"
       },
       "palette_id": "B241",
       "palette": [
@@ -12574,8 +13650,14 @@
         "category": "06｜情感與經歷"
       },
       "scripture_evidence": {
-        "references": [],
-        "review_status": "pending"
+        "references": [
+          "历代志上 12:18",
+          "历代志上 28:12",
+          "哥林多前书 7:40",
+          "哥林多前书 12:3",
+          "撒母耳记上 10:6"
+        ],
+        "review_status": "exact_text_match_candidates_pending_semantic_review"
       },
       "palette_id": "B242",
       "palette": [
@@ -12626,8 +13708,10 @@
         "category": "06｜情感與經歷"
       },
       "scripture_evidence": {
-        "references": [],
-        "review_status": "pending"
+        "references": [
+          "哥林多后书 5:14"
+        ],
+        "review_status": "exact_text_match_candidates_pending_semantic_review"
       },
       "palette_id": "B243",
       "palette": [
@@ -12679,7 +13763,7 @@
       },
       "scripture_evidence": {
         "references": [],
-        "review_status": "pending"
+        "review_status": "no_exact_match_pending_semantic_search"
       },
       "palette_id": "B244",
       "palette": [
@@ -12730,8 +13814,14 @@
         "category": "06｜情感與經歷"
       },
       "scripture_evidence": {
-        "references": [],
-        "review_status": "pending"
+        "references": [
+          "创世记 45:27",
+          "何西阿书 6:2",
+          "以赛亚书 57:15",
+          "诗篇 19:7",
+          "诗篇 23:3"
+        ],
+        "review_status": "exact_text_match_candidates_pending_semantic_review"
       },
       "palette_id": "B245",
       "palette": [
@@ -12783,7 +13873,7 @@
       },
       "scripture_evidence": {
         "references": [],
-        "review_status": "pending"
+        "review_status": "no_exact_match_pending_semantic_search"
       },
       "palette_id": "B246",
       "palette": [
@@ -12835,7 +13925,7 @@
       },
       "scripture_evidence": {
         "references": [],
-        "review_status": "pending"
+        "review_status": "no_exact_match_pending_semantic_search"
       },
       "palette_id": "B247",
       "palette": [
@@ -12886,8 +13976,14 @@
         "category": "06｜情感與經歷"
       },
       "scripture_evidence": {
-        "references": [],
-        "review_status": "pending"
+        "references": [
+          "撒母耳记上 10:2",
+          "撒母耳记上 10:9",
+          "帖撒罗尼迦前书 2:17",
+          "使徒行传 21:1",
+          "创世记 13:14"
+        ],
+        "review_status": "exact_text_match_candidates_pending_semantic_review"
       },
       "palette_id": "B248",
       "palette": [
@@ -12938,8 +14034,14 @@
         "category": "06｜情感與經歷"
       },
       "scripture_evidence": {
-        "references": [],
-        "review_status": "pending"
+        "references": [
+          "以西结书 34:6",
+          "创世记 4:12",
+          "创世记 4:14",
+          "哈巴谷书 3:1",
+          "马太福音 9:36"
+        ],
+        "review_status": "exact_text_match_candidates_pending_semantic_review"
       },
       "palette_id": "B249",
       "palette": [
@@ -12991,7 +14093,7 @@
       },
       "scripture_evidence": {
         "references": [],
-        "review_status": "pending"
+        "review_status": "no_exact_match_pending_semantic_search"
       },
       "palette_id": "B250",
       "palette": [
@@ -13042,8 +14144,14 @@
         "category": "06｜情感與經歷"
       },
       "scripture_evidence": {
-        "references": [],
-        "review_status": "pending"
+        "references": [
+          "历代志上 16:19",
+          "历代志上 29:15",
+          "列王纪上 17:1",
+          "列王纪上 17:20",
+          "彼得前书 1:1"
+        ],
+        "review_status": "exact_text_match_candidates_pending_semantic_review"
       },
       "palette_id": "B251",
       "palette": [
@@ -13094,8 +14202,14 @@
         "category": "06｜情感與經歷"
       },
       "scripture_evidence": {
-        "references": [],
-        "review_status": "pending"
+        "references": [
+          "历代志上 4:10",
+          "列王纪上 11:39",
+          "撒母耳记上 26:24",
+          "帖撒罗尼迦前书 3:3",
+          "帖撒罗尼迦前书 3:4"
+        ],
+        "review_status": "exact_text_match_candidates_pending_semantic_review"
       },
       "palette_id": "B252",
       "palette": [
@@ -13146,8 +14260,14 @@
         "category": "06｜情感與經歷"
       },
       "scripture_evidence": {
-        "references": [],
-        "review_status": "pending"
+        "references": [
+          "使徒行传 15:28",
+          "传道书 12:5",
+          "出埃及记 1:11",
+          "出埃及记 2:11",
+          "出埃及记 6:6"
+        ],
+        "review_status": "exact_text_match_candidates_pending_semantic_review"
       },
       "palette_id": "B253",
       "palette": [
@@ -13198,8 +14318,14 @@
         "category": "06｜情感與經歷"
       },
       "scripture_evidence": {
-        "references": [],
-        "review_status": "pending"
+        "references": [
+          "撒母耳记下 3:34",
+          "提摩太后书 2:9",
+          "使徒行传 8:23",
+          "使徒行传 9:2",
+          "使徒行传 9:14"
+        ],
+        "review_status": "exact_text_match_candidates_pending_semantic_review"
       },
       "palette_id": "B254",
       "palette": [
@@ -13250,8 +14376,14 @@
         "category": "06｜情感與經歷"
       },
       "scripture_evidence": {
-        "references": [],
-        "review_status": "pending"
+        "references": [
+          "历代志上 5:20",
+          "撒母耳记上 7:8",
+          "撒母耳记上 7:9",
+          "撒母耳记上 12:8",
+          "撒母耳记上 12:10"
+        ],
+        "review_status": "exact_text_match_candidates_pending_semantic_review"
       },
       "palette_id": "B255",
       "palette": [
@@ -13303,7 +14435,7 @@
       },
       "scripture_evidence": {
         "references": [],
-        "review_status": "pending"
+        "review_status": "no_exact_match_pending_semantic_search"
       },
       "palette_id": "B256",
       "palette": [
@@ -13355,7 +14487,7 @@
       },
       "scripture_evidence": {
         "references": [],
-        "review_status": "pending"
+        "review_status": "no_exact_match_pending_semantic_search"
       },
       "palette_id": "B257",
       "palette": [
@@ -13406,8 +14538,14 @@
         "category": "06｜情感與經歷"
       },
       "scripture_evidence": {
-        "references": [],
-        "review_status": "pending"
+        "references": [
+          "哥林多前书 3:3",
+          "哥林多前书 13:4",
+          "彼得前书 2:1",
+          "提摩太前书 6:4",
+          "哥林多后书 12:20"
+        ],
+        "review_status": "exact_text_match_candidates_pending_semantic_review"
       },
       "palette_id": "B258",
       "palette": [
@@ -13459,7 +14597,7 @@
       },
       "scripture_evidence": {
         "references": [],
-        "review_status": "pending"
+        "review_status": "no_exact_match_pending_semantic_search"
       },
       "palette_id": "B259",
       "palette": [
@@ -13511,7 +14649,7 @@
       },
       "scripture_evidence": {
         "references": [],
-        "review_status": "pending"
+        "review_status": "no_exact_match_pending_semantic_search"
       },
       "palette_id": "B260",
       "palette": [
@@ -13562,8 +14700,14 @@
         "category": "07｜自然與聖經意象"
       },
       "scripture_evidence": {
-        "references": [],
-        "review_status": "pending"
+        "references": [
+          "撒母耳记上 9:26",
+          "撒母耳记上 30:17",
+          "但以理书 6:19",
+          "创世记 32:24",
+          "创世记 32:26"
+        ],
+        "review_status": "exact_text_match_candidates_pending_semantic_review"
       },
       "palette_id": "B261",
       "palette": [
@@ -13614,8 +14758,14 @@
         "category": "07｜自然與聖經意象"
       },
       "scripture_evidence": {
-        "references": [],
-        "review_status": "pending"
+        "references": [
+          "列王纪下 7:5",
+          "列王纪下 7:7",
+          "出埃及记 12:6",
+          "出埃及记 16:12",
+          "出埃及记 29:39"
+        ],
+        "review_status": "exact_text_match_candidates_pending_semantic_review"
       },
       "palette_id": "B262",
       "palette": [
@@ -13666,8 +14816,14 @@
         "category": "07｜自然與聖經意象"
       },
       "scripture_evidence": {
-        "references": [],
-        "review_status": "pending"
+        "references": [
+          "列王纪下 3:22",
+          "撒母耳记下 12:11",
+          "撒母耳记下 12:12",
+          "使徒行传 13:11",
+          "传道书 1:3"
+        ],
+        "review_status": "exact_text_match_candidates_pending_semantic_review"
       },
       "palette_id": "B263",
       "palette": [
@@ -13718,8 +14874,14 @@
         "category": "07｜自然與聖經意象"
       },
       "scripture_evidence": {
-        "references": [],
-        "review_status": "pending"
+        "references": [
+          "使徒行传 2:20",
+          "申命记 17:3",
+          "申命记 33:14",
+          "传道书 12:2",
+          "以西结书 32:7"
+        ],
+        "review_status": "exact_text_match_candidates_pending_semantic_review"
       },
       "palette_id": "B264",
       "palette": [
@@ -13770,8 +14932,14 @@
         "category": "07｜自然與聖經意象"
       },
       "scripture_evidence": {
-        "references": [],
-        "review_status": "pending"
+        "references": [
+          "使徒行传 7:42",
+          "使徒行传 27:20",
+          "路加福音 21:25",
+          "启示录 6:13",
+          "启示录 8:12"
+        ],
+        "review_status": "exact_text_match_candidates_pending_semantic_review"
       },
       "palette_id": "B265",
       "palette": [
@@ -13823,7 +14991,7 @@
       },
       "scripture_evidence": {
         "references": [],
-        "review_status": "pending"
+        "review_status": "no_exact_match_pending_semantic_search"
       },
       "palette_id": "B266",
       "palette": [
@@ -13874,8 +15042,14 @@
         "category": "07｜自然與聖經意象"
       },
       "scripture_evidence": {
-        "references": [],
-        "review_status": "pending"
+        "references": [
+          "使徒行传 1:9",
+          "传道书 12:2",
+          "出埃及记 24:15",
+          "出埃及记 24:16",
+          "出埃及记 40:34"
+        ],
+        "review_status": "exact_text_match_candidates_pending_semantic_review"
       },
       "palette_id": "B267",
       "palette": [
@@ -13927,7 +15101,7 @@
       },
       "scripture_evidence": {
         "references": [],
-        "review_status": "pending"
+        "review_status": "no_exact_match_pending_semantic_search"
       },
       "palette_id": "B268",
       "palette": [
@@ -13978,8 +15152,14 @@
         "category": "07｜自然與聖經意象"
       },
       "scripture_evidence": {
-        "references": [],
-        "review_status": "pending"
+        "references": [
+          "但以理书 11:40",
+          "以西结书 38:9",
+          "希伯来书 12:18",
+          "何西阿书 8:7",
+          "以赛亚书 17:13"
+        ],
+        "review_status": "exact_text_match_candidates_pending_semantic_review"
       },
       "palette_id": "B269",
       "palette": [
@@ -14031,7 +15211,7 @@
       },
       "scripture_evidence": {
         "references": [],
-        "review_status": "pending"
+        "review_status": "no_exact_match_pending_semantic_search"
       },
       "palette_id": "B270",
       "palette": [
@@ -14082,8 +15262,14 @@
         "category": "07｜自然與聖經意象"
       },
       "scripture_evidence": {
-        "references": [],
-        "review_status": "pending"
+        "references": [
+          "撒母耳记下 22:15",
+          "但以理书 10:6",
+          "出埃及记 19:16",
+          "出埃及记 20:18",
+          "以西结书 1:13"
+        ],
+        "review_status": "exact_text_match_candidates_pending_semantic_review"
       },
       "palette_id": "B271",
       "palette": [
@@ -14134,8 +15320,13 @@
         "category": "07｜自然與聖經意象"
       },
       "scripture_evidence": {
-        "references": [],
-        "review_status": "pending"
+        "references": [
+          "申命记 11:11",
+          "希伯来书 6:7",
+          "约伯记 38:25",
+          "雅歌 2:11"
+        ],
+        "review_status": "exact_text_match_candidates_pending_semantic_review"
       },
       "palette_id": "B272",
       "palette": [
@@ -14187,7 +15378,7 @@
       },
       "scripture_evidence": {
         "references": [],
-        "review_status": "pending"
+        "review_status": "no_exact_match_pending_semantic_search"
       },
       "palette_id": "B273",
       "palette": [
@@ -14239,7 +15430,7 @@
       },
       "scripture_evidence": {
         "references": [],
-        "review_status": "pending"
+        "review_status": "no_exact_match_pending_semantic_search"
       },
       "palette_id": "B274",
       "palette": [
@@ -14290,8 +15481,14 @@
         "category": "07｜自然與聖經意象"
       },
       "scripture_evidence": {
-        "references": [],
-        "review_status": "pending"
+        "references": [
+          "帖撒罗尼迦后书 1:7",
+          "使徒行传 2:3",
+          "使徒行传 7:30",
+          "但以理书 3:22",
+          "但以理书 7:9"
+        ],
+        "review_status": "exact_text_match_candidates_pending_semantic_review"
       },
       "palette_id": "B275",
       "palette": [
@@ -14342,8 +15539,10 @@
         "category": "07｜自然與聖經意象"
       },
       "scripture_evidence": {
-        "references": [],
-        "review_status": "pending"
+        "references": [
+          "使徒行传 2:19"
+        ],
+        "review_status": "exact_text_match_candidates_pending_semantic_review"
       },
       "palette_id": "B276",
       "palette": [
@@ -14394,8 +15593,14 @@
         "category": "07｜自然與聖經意象"
       },
       "scripture_evidence": {
-        "references": [],
-        "review_status": "pending"
+        "references": [
+          "列王纪上 18:38",
+          "列王纪上 20:10",
+          "使徒行传 13:51",
+          "使徒行传 22:23",
+          "传道书 3:20"
+        ],
+        "review_status": "exact_text_match_candidates_pending_semantic_review"
       },
       "palette_id": "B277",
       "palette": [
@@ -14446,8 +15651,14 @@
         "category": "07｜自然與聖經意象"
       },
       "scripture_evidence": {
-        "references": [],
-        "review_status": "pending"
+        "references": [
+          "历代志上 11:15",
+          "哥林多前书 10:4",
+          "列王纪上 1:9",
+          "彼得前书 2:8",
+          "撒母耳记上 2:2"
+        ],
+        "review_status": "exact_text_match_candidates_pending_semantic_review"
       },
       "palette_id": "B278",
       "palette": [
@@ -14498,8 +15709,11 @@
         "category": "07｜自然與聖經意象"
       },
       "scripture_evidence": {
-        "references": [],
-        "review_status": "pending"
+        "references": [
+          "撒母耳记上 14:4",
+          "约伯记 39:28"
+        ],
+        "review_status": "exact_text_match_candidates_pending_semantic_review"
       },
       "palette_id": "B279",
       "palette": [
@@ -14550,8 +15764,14 @@
         "category": "07｜自然與聖經意象"
       },
       "scripture_evidence": {
-        "references": [],
-        "review_status": "pending"
+        "references": [
+          "历代志上 27:29",
+          "申命记 8:7",
+          "申命记 21:4",
+          "申命记 21:6",
+          "以西结书 6:3"
+        ],
+        "review_status": "exact_text_match_candidates_pending_semantic_review"
       },
       "palette_id": "B280",
       "palette": [
@@ -14602,8 +15822,14 @@
         "category": "07｜自然與聖經意象"
       },
       "scripture_evidence": {
-        "references": [],
-        "review_status": "pending"
+        "references": [
+          "历代志上 4:39",
+          "历代志上 10:7",
+          "历代志上 12:15",
+          "列王纪上 7:46",
+          "列王纪上 20:23"
+        ],
+        "review_status": "exact_text_match_candidates_pending_semantic_review"
       },
       "palette_id": "B281",
       "palette": [
@@ -14654,8 +15880,14 @@
         "category": "07｜自然與聖經意象"
       },
       "scripture_evidence": {
-        "references": [],
-        "review_status": "pending"
+        "references": [
+          "历代志上 5:9",
+          "历代志上 6:78",
+          "历代志上 12:8",
+          "历代志上 21:29",
+          "哥林多前书 10:5"
+        ],
+        "review_status": "exact_text_match_candidates_pending_semantic_review"
       },
       "palette_id": "B282",
       "palette": [
@@ -14706,8 +15938,14 @@
         "category": "07｜自然與聖經意象"
       },
       "scripture_evidence": {
-        "references": [],
-        "review_status": "pending"
+        "references": [
+          "以赛亚书 35:1",
+          "以赛亚书 35:6",
+          "以赛亚书 40:3",
+          "以赛亚书 41:18",
+          "以赛亚书 41:19"
+        ],
+        "review_status": "exact_text_match_candidates_pending_semantic_review"
       },
       "palette_id": "B283",
       "palette": [
@@ -14758,8 +15996,10 @@
         "category": "07｜自然與聖經意象"
       },
       "scripture_evidence": {
-        "references": [],
-        "review_status": "pending"
+        "references": [
+          "诗篇 95:5"
+        ],
+        "review_status": "exact_text_match_candidates_pending_semantic_review"
       },
       "palette_id": "B284",
       "palette": [
@@ -14810,8 +16050,10 @@
         "category": "07｜自然與聖經意象"
       },
       "scripture_evidence": {
-        "references": [],
-        "review_status": "pending"
+        "references": [
+          "以赛亚书 32:2"
+        ],
+        "review_status": "exact_text_match_candidates_pending_semantic_review"
       },
       "palette_id": "B285",
       "palette": [
@@ -14862,8 +16104,14 @@
         "category": "07｜自然與聖經意象"
       },
       "scripture_evidence": {
-        "references": [],
-        "review_status": "pending"
+        "references": [
+          "历代志下 32:3",
+          "历代志下 32:4",
+          "创世记 7:11",
+          "何西阿书 13:15",
+          "以赛亚书 12:3"
+        ],
+        "review_status": "exact_text_match_candidates_pending_semantic_review"
       },
       "palette_id": "B286",
       "palette": [
@@ -14914,8 +16162,14 @@
         "category": "07｜自然與聖經意象"
       },
       "scripture_evidence": {
-        "references": [],
-        "review_status": "pending"
+        "references": [
+          "阿摩司书 7:4",
+          "以西结书 31:15",
+          "哈巴谷书 3:10",
+          "以赛亚书 44:27",
+          "以赛亚书 51:10"
+        ],
+        "review_status": "exact_text_match_candidates_pending_semantic_review"
       },
       "palette_id": "B287",
       "palette": [
@@ -14966,8 +16220,14 @@
         "category": "07｜自然與聖經意象"
       },
       "scripture_evidence": {
-        "references": [],
-        "review_status": "pending"
+        "references": [
+          "列王纪上 18:5",
+          "但以理书 4:15",
+          "但以理书 4:23",
+          "创世记 1:11",
+          "创世记 1:12"
+        ],
+        "review_status": "exact_text_match_candidates_pending_semantic_review"
       },
       "palette_id": "B288",
       "palette": [
@@ -15018,8 +16278,14 @@
         "category": "07｜自然與聖經意象"
       },
       "scripture_evidence": {
-        "references": [],
-        "review_status": "pending"
+        "references": [
+          "列王纪上 7:19",
+          "列王纪上 7:22",
+          "列王纪上 7:26",
+          "历代志下 4:5",
+          "何西阿书 14:5"
+        ],
+        "review_status": "exact_text_match_candidates_pending_semantic_review"
       },
       "palette_id": "B289",
       "palette": [
@@ -15070,8 +16336,14 @@
         "category": "07｜自然與聖經意象"
       },
       "scripture_evidence": {
-        "references": [],
-        "review_status": "pending"
+        "references": [
+          "历代志上 14:1",
+          "历代志上 17:1",
+          "历代志上 17:6",
+          "历代志上 22:4",
+          "列王纪上 4:33"
+        ],
+        "review_status": "exact_text_match_candidates_pending_semantic_review"
       },
       "palette_id": "B290",
       "palette": [
@@ -15122,8 +16394,14 @@
         "category": "07｜自然與聖經意象"
       },
       "scripture_evidence": {
-        "references": [],
-        "review_status": "pending"
+        "references": [
+          "历代志上 27:28",
+          "列王纪上 6:23",
+          "列王纪上 6:31",
+          "列王纪上 6:32",
+          "列王纪上 6:33"
+        ],
+        "review_status": "exact_text_match_candidates_pending_semantic_review"
       },
       "palette_id": "B291",
       "palette": [
@@ -15174,8 +16452,14 @@
         "category": "07｜自然與聖經意象"
       },
       "scripture_evidence": {
-        "references": [],
-        "review_status": "pending"
+        "references": [
+          "历代志上 12:40",
+          "历代志上 16:3",
+          "历代志上 27:27",
+          "哥林多前书 9:7",
+          "列王纪上 4:25"
+        ],
+        "review_status": "exact_text_match_candidates_pending_semantic_review"
       },
       "palette_id": "B292",
       "palette": [
@@ -15226,8 +16510,14 @@
         "category": "07｜自然與聖經意象"
       },
       "scripture_evidence": {
-        "references": [],
-        "review_status": "pending"
+        "references": [
+          "历代志上 12:40",
+          "列王纪上 4:25",
+          "撒母耳记上 25:18",
+          "撒母耳记上 30:12",
+          "列王纪下 18:31"
+        ],
+        "review_status": "exact_text_match_candidates_pending_semantic_review"
       },
       "palette_id": "B293",
       "palette": [
@@ -15278,8 +16568,14 @@
         "category": "07｜自然與聖經意象"
       },
       "scripture_evidence": {
-        "references": [],
-        "review_status": "pending"
+        "references": [
+          "列王纪上 7:18",
+          "列王纪上 7:20",
+          "列王纪上 7:42",
+          "撒母耳记上 14:2",
+          "历代志下 3:16"
+        ],
+        "review_status": "exact_text_match_candidates_pending_semantic_review"
       },
       "palette_id": "B294",
       "palette": [
@@ -15330,8 +16626,14 @@
         "category": "07｜自然與聖經意象"
       },
       "scripture_evidence": {
-        "references": [],
-        "review_status": "pending"
+        "references": [
+          "路加福音 6:1",
+          "马可福音 2:23",
+          "马太福音 12:1",
+          "路得记 2:2",
+          "路得记 2:3"
+        ],
+        "review_status": "exact_text_match_candidates_pending_semantic_review"
       },
       "palette_id": "B295",
       "palette": [
@@ -15382,8 +16684,14 @@
         "category": "07｜自然與聖經意象"
       },
       "scripture_evidence": {
-        "references": [],
-        "review_status": "pending"
+        "references": [
+          "路加福音 13:19",
+          "路加福音 17:6",
+          "马可福音 4:31",
+          "马太福音 13:31",
+          "马太福音 17:20"
+        ],
+        "review_status": "exact_text_match_candidates_pending_semantic_review"
       },
       "palette_id": "B296",
       "palette": [
@@ -15434,8 +16742,14 @@
         "category": "07｜自然與聖經意象"
       },
       "scripture_evidence": {
-        "references": [],
-        "review_status": "pending"
+        "references": [
+          "撒母耳记下 23:6",
+          "使徒行传 7:30",
+          "使徒行传 7:35",
+          "申命记 33:16",
+          "传道书 7:6"
+        ],
+        "review_status": "exact_text_match_candidates_pending_semantic_review"
       },
       "palette_id": "B297",
       "palette": [
@@ -15487,7 +16801,7 @@
       },
       "scripture_evidence": {
         "references": [],
-        "review_status": "pending"
+        "review_status": "no_exact_match_pending_semantic_search"
       },
       "palette_id": "B298",
       "palette": [
@@ -15538,8 +16852,14 @@
         "category": "07｜自然與聖經意象"
       },
       "scripture_evidence": {
-        "references": [],
-        "review_status": "pending"
+        "references": [
+          "历代志上 9:29",
+          "出埃及记 30:34",
+          "以西结书 27:17",
+          "创世记 37:25",
+          "创世记 43:11"
+        ],
+        "review_status": "exact_text_match_candidates_pending_semantic_review"
       },
       "palette_id": "B299",
       "palette": [
@@ -15590,8 +16910,14 @@
         "category": "07｜自然與聖經意象"
       },
       "scripture_evidence": {
-        "references": [],
-        "review_status": "pending"
+        "references": [
+          "以斯帖记 2:12",
+          "出埃及记 30:23",
+          "创世记 37:25",
+          "创世记 43:11",
+          "约翰福音 19:39"
+        ],
+        "review_status": "exact_text_match_candidates_pending_semantic_review"
       },
       "palette_id": "B300",
       "palette": [
@@ -15642,8 +16968,14 @@
         "category": "07｜自然與聖經意象"
       },
       "scripture_evidence": {
-        "references": [],
-        "review_status": "pending"
+        "references": [
+          "列王纪下 18:32",
+          "撒母耳记下 17:29",
+          "以西结书 16:13",
+          "以西结书 16:19",
+          "创世记 43:11"
+        ],
+        "review_status": "exact_text_match_candidates_pending_semantic_review"
       },
       "palette_id": "B301",
       "palette": [
@@ -15694,8 +17026,10 @@
         "category": "07｜自然與聖經意象"
       },
       "scripture_evidence": {
-        "references": [],
-        "review_status": "pending"
+        "references": [
+          "箴言 30:33"
+        ],
+        "review_status": "exact_text_match_candidates_pending_semantic_review"
       },
       "palette_id": "B302",
       "palette": [
@@ -15746,8 +17080,14 @@
         "category": "07｜自然與聖經意象"
       },
       "scripture_evidence": {
-        "references": [],
-        "review_status": "pending"
+        "references": [
+          "列王纪下 6:25",
+          "以西结书 7:16",
+          "创世记 8:8",
+          "创世记 8:9",
+          "创世记 8:10"
+        ],
+        "review_status": "exact_text_match_candidates_pending_semantic_review"
       },
       "palette_id": "B303",
       "palette": [
@@ -15799,7 +17139,7 @@
       },
       "scripture_evidence": {
         "references": [],
-        "review_status": "pending"
+        "review_status": "no_exact_match_pending_semantic_search"
       },
       "palette_id": "B304",
       "palette": [
@@ -15850,8 +17190,14 @@
         "category": "07｜自然與聖經意象"
       },
       "scripture_evidence": {
-        "references": [],
-        "review_status": "pending"
+        "references": [
+          "历代志上 11:22",
+          "历代志上 12:8",
+          "列王纪上 7:29",
+          "列王纪上 7:36",
+          "列王纪上 10:19"
+        ],
+        "review_status": "exact_text_match_candidates_pending_semantic_review"
       },
       "palette_id": "B305",
       "palette": [
@@ -15902,8 +17248,14 @@
         "category": "07｜自然與聖經意象"
       },
       "scripture_evidence": {
-        "references": [],
-        "review_status": "pending"
+        "references": [
+          "哥林多前书 5:7",
+          "彼得前书 1:19",
+          "约翰福音 1:29",
+          "约翰福音 1:36",
+          "启示录 5:6"
+        ],
+        "review_status": "exact_text_match_candidates_pending_semantic_review"
       },
       "palette_id": "B306",
       "palette": [
@@ -15954,8 +17306,14 @@
         "category": "07｜自然與聖經意象"
       },
       "scripture_evidence": {
-        "references": [],
-        "review_status": "pending"
+        "references": [
+          "路加福音 12:6",
+          "路加福音 12:7",
+          "马太福音 10:29",
+          "马太福音 10:31",
+          "箴言 26:2"
+        ],
+        "review_status": "exact_text_match_candidates_pending_semantic_review"
       },
       "palette_id": "B307",
       "palette": [
@@ -16006,8 +17364,14 @@
         "category": "07｜自然與聖經意象"
       },
       "scripture_evidence": {
-        "references": [],
-        "review_status": "pending"
+        "references": [
+          "历代志上 1:26",
+          "历代志上 6:44",
+          "历代志上 6:45",
+          "历代志上 12:8",
+          "列王纪上 4:23"
+        ],
+        "review_status": "exact_text_match_candidates_pending_semantic_review"
       },
       "palette_id": "B308",
       "palette": [
@@ -16058,8 +17422,14 @@
         "category": "07｜自然與聖經意象"
       },
       "scripture_evidence": {
-        "references": [],
-        "review_status": "pending"
+        "references": [
+          "列王纪上 17:4",
+          "列王纪上 17:6",
+          "申命记 14:14",
+          "创世记 8:7",
+          "以赛亚书 34:11"
+        ],
+        "review_status": "exact_text_match_candidates_pending_semantic_review"
       },
       "palette_id": "B309",
       "palette": [
@@ -16110,8 +17480,14 @@
         "category": "07｜自然與聖經意象"
       },
       "scripture_evidence": {
-        "references": [],
-        "review_status": "pending"
+        "references": [
+          "提摩太前书 2:9",
+          "创世记 2:12",
+          "约伯记 28:18",
+          "马太福音 7:6",
+          "民数记 11:7"
+        ],
+        "review_status": "exact_text_match_candidates_pending_semantic_review"
       },
       "palette_id": "B310",
       "palette": [
@@ -16162,8 +17538,14 @@
         "category": "07｜自然與聖經意象"
       },
       "scripture_evidence": {
-        "references": [],
-        "review_status": "pending"
+        "references": [
+          "提摩太前书 2:9",
+          "撒母耳记下 1:24",
+          "以西结书 27:22",
+          "以西结书 28:13",
+          "以赛亚书 60:6"
+        ],
+        "review_status": "exact_text_match_candidates_pending_semantic_review"
       },
       "palette_id": "B311",
       "palette": [
@@ -16214,8 +17596,12 @@
         "category": "07｜自然與聖經意象"
       },
       "scripture_evidence": {
-        "references": [],
-        "review_status": "pending"
+        "references": [
+          "约伯记 28:15",
+          "箴言 8:10",
+          "诗篇 68:13"
+        ],
+        "review_status": "exact_text_match_candidates_pending_semantic_review"
       },
       "palette_id": "B312",
       "palette": [
@@ -16266,8 +17652,14 @@
         "category": "07｜自然與聖經意象"
       },
       "scripture_evidence": {
-        "references": [],
-        "review_status": "pending"
+        "references": [
+          "出埃及记 28:20",
+          "出埃及记 39:13",
+          "以西结书 28:13",
+          "启示录 4:3",
+          "启示录 21:11"
+        ],
+        "review_status": "exact_text_match_candidates_pending_semantic_review"
       },
       "palette_id": "B313",
       "palette": [
@@ -16318,8 +17710,14 @@
         "category": "07｜自然與聖經意象"
       },
       "scripture_evidence": {
-        "references": [],
-        "review_status": "pending"
+        "references": [
+          "出埃及记 24:10",
+          "出埃及记 28:18",
+          "出埃及记 39:11",
+          "以西结书 1:26",
+          "以西结书 10:1"
+        ],
+        "review_status": "exact_text_match_candidates_pending_semantic_review"
       },
       "palette_id": "B314",
       "palette": [
@@ -16370,8 +17768,14 @@
         "category": "07｜自然與聖經意象"
       },
       "scripture_evidence": {
-        "references": [],
-        "review_status": "pending"
+        "references": [
+          "出埃及记 28:17",
+          "出埃及记 39:10",
+          "以西结书 27:16",
+          "以西结书 28:13",
+          "以赛亚书 54:12"
+        ],
+        "review_status": "exact_text_match_candidates_pending_semantic_review"
       },
       "palette_id": "B315",
       "palette": [
@@ -16422,8 +17826,14 @@
         "category": "07｜自然與聖經意象"
       },
       "scripture_evidence": {
-        "references": [],
-        "review_status": "pending"
+        "references": [
+          "历代志上 4:21",
+          "历代志上 15:27",
+          "撒母耳记上 2:18",
+          "撒母耳记上 22:18",
+          "历代志下 2:14"
+        ],
+        "review_status": "exact_text_match_candidates_pending_semantic_review"
       },
       "palette_id": "B316",
       "palette": [
@@ -16475,7 +17885,7 @@
       },
       "scripture_evidence": {
         "references": [],
-        "review_status": "pending"
+        "review_status": "no_exact_match_pending_semantic_search"
       },
       "palette_id": "B317",
       "palette": [
@@ -16526,8 +17936,14 @@
         "category": "07｜自然與聖經意象"
       },
       "scripture_evidence": {
-        "references": [],
-        "review_status": "pending"
+        "references": [
+          "撒母耳记上 8:13",
+          "约翰福音 11:2",
+          "约翰福音 12:3",
+          "约翰福音 12:5",
+          "路加福音 7:37"
+        ],
+        "review_status": "exact_text_match_candidates_pending_semantic_review"
       },
       "palette_id": "B318",
       "palette": [
@@ -16578,8 +17994,14 @@
         "category": "07｜自然與聖經意象"
       },
       "scripture_evidence": {
-        "references": [],
-        "review_status": "pending"
+        "references": [
+          "历代志上 18:12",
+          "历代志下 13:5",
+          "历代志下 25:11",
+          "列王纪下 2:20",
+          "列王纪下 2:21"
+        ],
+        "review_status": "exact_text_match_candidates_pending_semantic_review"
       },
       "palette_id": "B319",
       "palette": [
@@ -16630,8 +18052,14 @@
         "category": "07｜自然與聖經意象"
       },
       "scripture_evidence": {
-        "references": [],
-        "review_status": "pending"
+        "references": [
+          "历代志上 9:32",
+          "历代志上 12:40",
+          "历代志上 16:3",
+          "历代志上 23:29",
+          "历代志上 28:16"
+        ],
+        "review_status": "exact_text_match_candidates_pending_semantic_review"
       },
       "palette_id": "B320",
       "palette": [
@@ -16682,10 +18110,8 @@
         "category": "08｜生活、人際與生活智慧（替換稿）"
       },
       "scripture_evidence": {
-        "references": [
-          "Ephesians 5:29"
-        ],
-        "review_status": "verified_location"
+        "references": [],
+        "review_status": "no_exact_match_pending_semantic_search"
       },
       "palette_id": "B321",
       "palette": [
@@ -16737,9 +18163,12 @@
       },
       "scripture_evidence": {
         "references": [
-          "Romans 15:7"
+          "哥林多后书 11:16",
+          "使徒行传 28:7",
+          "罗马书 14:1",
+          "罗马书 15:7"
         ],
-        "review_status": "verified_location"
+        "review_status": "exact_text_match_candidates_pending_semantic_review"
       },
       "palette_id": "B322",
       "palette": [
@@ -16790,10 +18219,8 @@
         "category": "08｜生活、人際與生活智慧（替換稿）"
       },
       "scripture_evidence": {
-        "references": [
-          "James 1:19"
-        ],
-        "review_status": "verified_location"
+        "references": [],
+        "review_status": "no_exact_match_pending_semantic_search"
       },
       "palette_id": "B323",
       "palette": [
@@ -16844,10 +18271,8 @@
         "category": "08｜生活、人際與生活智慧（替換稿）"
       },
       "scripture_evidence": {
-        "references": [
-          "Romans 12:15"
-        ],
-        "review_status": "verified_location"
+        "references": [],
+        "review_status": "no_exact_match_pending_semantic_search"
       },
       "palette_id": "B324",
       "palette": [
@@ -16899,9 +18324,13 @@
       },
       "scripture_evidence": {
         "references": [
-          "1 Peter 2:17"
+          "撒母耳记上 2:29",
+          "撒母耳记上 2:30",
+          "撒母耳记上 9:6",
+          "撒母耳记上 18:30",
+          "帖撒罗尼迦前书 2:6"
         ],
-        "review_status": "verified_location"
+        "review_status": "exact_text_match_candidates_pending_semantic_review"
       },
       "palette_id": "B325",
       "palette": [
@@ -16952,10 +18381,8 @@
         "category": "08｜生活、人際與生活智慧（替換稿）"
       },
       "scripture_evidence": {
-        "references": [
-          "Proverbs 17:17"
-        ],
-        "review_status": "verified_location"
+        "references": [],
+        "review_status": "no_exact_match_pending_semantic_search"
       },
       "palette_id": "B326",
       "palette": [
@@ -17006,10 +18433,8 @@
         "category": "08｜生活、人際與生活智慧（替換稿）"
       },
       "scripture_evidence": {
-        "references": [
-          "Ecclesiastes 4:9-10"
-        ],
-        "review_status": "verified_location"
+        "references": [],
+        "review_status": "no_exact_match_pending_semantic_search"
       },
       "palette_id": "B327",
       "palette": [
@@ -17061,9 +18486,9 @@
       },
       "scripture_evidence": {
         "references": [
-          "Galatians 6:5"
+          "哥林多后书 3:5"
         ],
-        "review_status": "verified_location"
+        "review_status": "exact_text_match_candidates_pending_semantic_review"
       },
       "palette_id": "B328",
       "palette": [
@@ -17114,10 +18539,8 @@
         "category": "08｜生活、人際與生活智慧（替換稿）"
       },
       "scripture_evidence": {
-        "references": [
-          "Isaiah 58:12"
-        ],
-        "review_status": "verified_location"
+        "references": [],
+        "review_status": "no_exact_match_pending_semantic_search"
       },
       "palette_id": "B329",
       "palette": [
@@ -17168,10 +18591,8 @@
         "category": "08｜生活、人際與生活智慧（替換稿）"
       },
       "scripture_evidence": {
-        "references": [
-          "Ephesians 2:19"
-        ],
-        "review_status": "verified_location"
+        "references": [],
+        "review_status": "no_exact_match_pending_semantic_search"
       },
       "palette_id": "B330",
       "palette": [
@@ -17222,10 +18643,8 @@
         "category": "08｜生活、人際與生活智慧（替換稿）"
       },
       "scripture_evidence": {
-        "references": [
-          "1 Corinthians 13:7"
-        ],
-        "review_status": "verified_location"
+        "references": [],
+        "review_status": "no_exact_match_pending_semantic_search"
       },
       "palette_id": "B331",
       "palette": [
@@ -17276,10 +18695,8 @@
         "category": "08｜生活、人際與生活智慧（替換稿）"
       },
       "scripture_evidence": {
-        "references": [
-          "Proverbs 11:13"
-        ],
-        "review_status": "verified_location"
+        "references": [],
+        "review_status": "no_exact_match_pending_semantic_search"
       },
       "palette_id": "B332",
       "palette": [
@@ -17330,10 +18747,8 @@
         "category": "08｜生活、人際與生活智慧（替換稿）"
       },
       "scripture_evidence": {
-        "references": [
-          "Proverbs 27:9"
-        ],
-        "review_status": "verified_location"
+        "references": [],
+        "review_status": "no_exact_match_pending_semantic_search"
       },
       "palette_id": "B333",
       "palette": [
@@ -17385,9 +18800,13 @@
       },
       "scripture_evidence": {
         "references": [
-          "Philemon 1:14"
+          "历代志上 4:10",
+          "历代志上 5:20",
+          "历代志上 21:26",
+          "历代志上 21:28",
+          "列王纪上 3:12"
         ],
-        "review_status": "verified_location"
+        "review_status": "exact_text_match_candidates_pending_semantic_review"
       },
       "palette_id": "B334",
       "palette": [
@@ -17438,10 +18857,8 @@
         "category": "08｜生活、人際與生活智慧（替換稿）"
       },
       "scripture_evidence": {
-        "references": [
-          "Proverbs 4:23"
-        ],
-        "review_status": "verified_location"
+        "references": [],
+        "review_status": "no_exact_match_pending_semantic_search"
       },
       "palette_id": "B335",
       "palette": [
@@ -17493,9 +18910,13 @@
       },
       "scripture_evidence": {
         "references": [
-          "1 Corinthians 14:40"
+          "哥林多前书 14:40",
+          "哥林多前书 15:23",
+          "以斯帖记 2:15",
+          "出埃及记 28:10",
+          "创世记 43:33"
         ],
-        "review_status": "verified_location"
+        "review_status": "exact_text_match_candidates_pending_semantic_review"
       },
       "palette_id": "B336",
       "palette": [
@@ -17546,10 +18967,8 @@
         "category": "08｜生活、人際與生活智慧（替換稿）"
       },
       "scripture_evidence": {
-        "references": [
-          "Ecclesiastes 3:1"
-        ],
-        "review_status": "verified_location"
+        "references": [],
+        "review_status": "no_exact_match_pending_semantic_search"
       },
       "palette_id": "B337",
       "palette": [
@@ -17601,9 +19020,12 @@
       },
       "scripture_evidence": {
         "references": [
-          "Luke 14:28"
+          "撒母耳记上 2:3",
+          "箴言 16:2",
+          "箴言 21:2",
+          "箴言 24:12"
         ],
-        "review_status": "verified_location"
+        "review_status": "exact_text_match_candidates_pending_semantic_review"
       },
       "palette_id": "B338",
       "palette": [
@@ -17654,10 +19076,8 @@
         "category": "08｜生活、人際與生活智慧（替換稿）"
       },
       "scripture_evidence": {
-        "references": [
-          "Philippians 1:10"
-        ],
-        "review_status": "verified_location"
+        "references": [],
+        "review_status": "no_exact_match_pending_semantic_search"
       },
       "palette_id": "B339",
       "palette": [
@@ -17708,10 +19128,8 @@
         "category": "08｜生活、人際與生活智慧（替換稿）"
       },
       "scripture_evidence": {
-        "references": [
-          "Proverbs 25:16"
-        ],
-        "review_status": "verified_location"
+        "references": [],
+        "review_status": "no_exact_match_pending_semantic_search"
       },
       "palette_id": "B340",
       "palette": [
@@ -17762,10 +19180,8 @@
         "category": "08｜生活、人際與生活智慧（替換稿）"
       },
       "scripture_evidence": {
-        "references": [
-          "Proverbs 4:25"
-        ],
-        "review_status": "verified_location"
+        "references": [],
+        "review_status": "no_exact_match_pending_semantic_search"
       },
       "palette_id": "B341",
       "palette": [
@@ -17816,10 +19232,8 @@
         "category": "08｜生活、人際與生活智慧（替換稿）"
       },
       "scripture_evidence": {
-        "references": [
-          "Proverbs 14:15"
-        ],
-        "review_status": "verified_location"
+        "references": [],
+        "review_status": "no_exact_match_pending_semantic_search"
       },
       "palette_id": "B342",
       "palette": [
@@ -17871,9 +19285,10 @@
       },
       "scripture_evidence": {
         "references": [
-          "Proverbs 18:15"
+          "箴言 15:14",
+          "箴言 18:15"
         ],
-        "review_status": "verified_location"
+        "review_status": "exact_text_match_candidates_pending_semantic_review"
       },
       "palette_id": "B343",
       "palette": [
@@ -17924,10 +19339,8 @@
         "category": "08｜生活、人際與生活智慧（替換稿）"
       },
       "scripture_evidence": {
-        "references": [
-          "Exodus 31:3-5"
-        ],
-        "review_status": "verified_location"
+        "references": [],
+        "review_status": "no_exact_match_pending_semantic_search"
       },
       "palette_id": "B344",
       "palette": [
@@ -17978,10 +19391,8 @@
         "category": "08｜生活、人際與生活智慧（替換稿）"
       },
       "scripture_evidence": {
-        "references": [
-          "Exodus 35:35"
-        ],
-        "review_status": "verified_location"
+        "references": [],
+        "review_status": "no_exact_match_pending_semantic_search"
       },
       "palette_id": "B345",
       "palette": [
@@ -18032,10 +19443,8 @@
         "category": "08｜生活、人際與生活智慧（替換稿）"
       },
       "scripture_evidence": {
-        "references": [
-          "Proverbs 21:5"
-        ],
-        "review_status": "verified_location"
+        "references": [],
+        "review_status": "no_exact_match_pending_semantic_search"
       },
       "palette_id": "B346",
       "palette": [
@@ -18087,9 +19496,13 @@
       },
       "scripture_evidence": {
         "references": [
-          "Proverbs 15:23"
+          "历代志上 28:15",
+          "哥林多前书 7:3",
+          "哥林多前书 7:35",
+          "哥林多前书 7:36",
+          "哥林多前书 11:13"
         ],
-        "review_status": "verified_location"
+        "review_status": "exact_text_match_candidates_pending_semantic_review"
       },
       "palette_id": "B347",
       "palette": [
@@ -18140,10 +19553,8 @@
         "category": "08｜生活、人際與生活智慧（替換稿）"
       },
       "scripture_evidence": {
-        "references": [
-          "Ecclesiastes 3:11"
-        ],
-        "review_status": "verified_location"
+        "references": [],
+        "review_status": "no_exact_match_pending_semantic_search"
       },
       "palette_id": "B348",
       "palette": [
@@ -18194,10 +19605,8 @@
         "category": "08｜生活、人際與生活智慧（替換稿）"
       },
       "scripture_evidence": {
-        "references": [
-          "Proverbs 16:24"
-        ],
-        "review_status": "verified_location"
+        "references": [],
+        "review_status": "no_exact_match_pending_semantic_search"
       },
       "palette_id": "B349",
       "palette": [
@@ -18248,10 +19657,8 @@
         "category": "08｜生活、人際與生活智慧（替換稿）"
       },
       "scripture_evidence": {
-        "references": [
-          "Song of Solomon 4:10"
-        ],
-        "review_status": "verified_location"
+        "references": [],
+        "review_status": "no_exact_match_pending_semantic_search"
       },
       "palette_id": "B350",
       "palette": [
@@ -18302,10 +19709,8 @@
         "category": "08｜生活、人際與生活智慧（替換稿）"
       },
       "scripture_evidence": {
-        "references": [
-          "Psalms 104:14-15"
-        ],
-        "review_status": "verified_location"
+        "references": [],
+        "review_status": "no_exact_match_pending_semantic_search"
       },
       "palette_id": "B351",
       "palette": [
@@ -18356,10 +19761,8 @@
         "category": "08｜生活、人際與生活智慧（替換稿）"
       },
       "scripture_evidence": {
-        "references": [
-          "Ezekiel 47:9"
-        ],
-        "review_status": "verified_location"
+        "references": [],
+        "review_status": "no_exact_match_pending_semantic_search"
       },
       "palette_id": "B352",
       "palette": [
@@ -18410,10 +19813,8 @@
         "category": "08｜生活、人際與生活智慧（替換稿）"
       },
       "scripture_evidence": {
-        "references": [
-          "Genesis 8:22"
-        ],
-        "review_status": "verified_location"
+        "references": [],
+        "review_status": "no_exact_match_pending_semantic_search"
       },
       "palette_id": "B353",
       "palette": [
@@ -18464,10 +19865,8 @@
         "category": "08｜生活、人際與生活智慧（替換稿）"
       },
       "scripture_evidence": {
-        "references": [
-          "Psalms 84:3"
-        ],
-        "review_status": "verified_location"
+        "references": [],
+        "review_status": "no_exact_match_pending_semantic_search"
       },
       "palette_id": "B354",
       "palette": [
@@ -18518,10 +19917,8 @@
         "category": "08｜生活、人際與生活智慧（替換稿）"
       },
       "scripture_evidence": {
-        "references": [
-          "Genesis 12:1"
-        ],
-        "review_status": "verified_location"
+        "references": [],
+        "review_status": "no_exact_match_pending_semantic_search"
       },
       "palette_id": "B355",
       "palette": [
@@ -18572,10 +19969,8 @@
         "category": "08｜生活、人際與生活智慧（替換稿）"
       },
       "scripture_evidence": {
-        "references": [
-          "Psalms 37:23"
-        ],
-        "review_status": "verified_location"
+        "references": [],
+        "review_status": "no_exact_match_pending_semantic_search"
       },
       "palette_id": "B356",
       "palette": [
@@ -18627,9 +20022,13 @@
       },
       "scripture_evidence": {
         "references": [
-          "Hebrews 11:13"
+          "列王纪上 8:41",
+          "历代志下 6:32",
+          "历代志下 26:15",
+          "列王纪下 20:14",
+          "使徒行传 2:39"
         ],
-        "review_status": "verified_location"
+        "review_status": "exact_text_match_candidates_pending_semantic_review"
       },
       "palette_id": "B357",
       "palette": [
@@ -18680,10 +20079,8 @@
         "category": "08｜生活、人際與生活智慧（替換稿）"
       },
       "scripture_evidence": {
-        "references": [
-          "Job 26:10"
-        ],
-        "review_status": "verified_location"
+        "references": [],
+        "review_status": "no_exact_match_pending_semantic_search"
       },
       "palette_id": "B358",
       "palette": [
@@ -18734,10 +20131,8 @@
         "category": "08｜生活、人際與生活智慧（替換稿）"
       },
       "scripture_evidence": {
-        "references": [
-          "Ephesians 3:18"
-        ],
-        "review_status": "verified_location"
+        "references": [],
+        "review_status": "no_exact_match_pending_semantic_search"
       },
       "palette_id": "B359",
       "palette": [
@@ -18789,9 +20184,10 @@
       },
       "scripture_evidence": {
         "references": [
-          "Psalms 18:19"
+          "诗篇 4:1",
+          "诗篇 119:96"
         ],
-        "review_status": "verified_location"
+        "review_status": "exact_text_match_candidates_pending_semantic_review"
       },
       "palette_id": "B360",
       "palette": [
@@ -18842,10 +20238,8 @@
         "category": "08｜生活、人際與生活智慧（替換稿）"
       },
       "scripture_evidence": {
-        "references": [
-          "Psalms 92:14"
-        ],
-        "review_status": "verified_location"
+        "references": [],
+        "review_status": "no_exact_match_pending_semantic_search"
       },
       "palette_id": "B361",
       "palette": [
@@ -18896,10 +20290,8 @@
         "category": "08｜生活、人際與生活智慧（替換稿）"
       },
       "scripture_evidence": {
-        "references": [
-          "Matthew 11:30"
-        ],
-        "review_status": "verified_location"
+        "references": [],
+        "review_status": "no_exact_match_pending_semantic_search"
       },
       "palette_id": "B362",
       "palette": [
@@ -18951,9 +20343,9 @@
       },
       "scripture_evidence": {
         "references": [
-          "Ecclesiastes 4:11"
+          "约伯记 39:14"
         ],
-        "review_status": "verified_location"
+        "review_status": "exact_text_match_candidates_pending_semantic_review"
       },
       "palette_id": "B363",
       "palette": [
@@ -19004,10 +20396,8 @@
         "category": "08｜生活、人際與生活智慧（替換稿）"
       },
       "scripture_evidence": {
-        "references": [
-          "Psalms 16:11"
-        ],
-        "review_status": "verified_location"
+        "references": [],
+        "review_status": "no_exact_match_pending_semantic_search"
       },
       "palette_id": "B364",
       "palette": [
@@ -19058,10 +20448,8 @@
         "category": "08｜生活、人際與生活智慧（替換稿）"
       },
       "scripture_evidence": {
-        "references": [
-          "Ephesians 3:20"
-        ],
-        "review_status": "verified_location"
+        "references": [],
+        "review_status": "no_exact_match_pending_semantic_search"
       },
       "palette_id": "B365",
       "palette": [
@@ -19112,10 +20500,8 @@
         "category": "08｜生活、人際與生活智慧（替換稿）"
       },
       "scripture_evidence": {
-        "references": [
-          "Revelation 2:4"
-        ],
-        "review_status": "verified_location"
+        "references": [],
+        "review_status": "no_exact_match_pending_semantic_search"
       },
       "palette_id": "B366",
       "palette": [
