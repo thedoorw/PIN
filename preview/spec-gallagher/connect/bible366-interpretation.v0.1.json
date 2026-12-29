@@ -1,0 +1,4083 @@
+{
+  "dataset_id": "SPEC-BIBLE-366-PALETTE-INTERPRETATION-REVIEW-v0.1",
+  "schema_version": "palette-interpretation-review-0.1",
+  "created_date": "2026-12-29",
+  "status": "draft_interpretation_for_collaborative_review",
+  "source_dictionary": "../../../KNOW/data/bible/BIBLE_366_CANDIDATE_WORDS_v0.1.json",
+  "source_palette_candidates": "palette-candidates.v0.1.json",
+  "method": {
+    "scope": "First 40 records in canonical scripture display order, plus D367 as the format pilot.",
+    "principle": "Keep candidate HEX values and shares unchanged. Separate observed color appearance, interpretive story, and source provenance.",
+    "roles": "Roles are per-palette review proposals derived from relative color appearance and share; they are not universal fixed roles.",
+    "ordering": "Preserve candidate order in batch 1. Do not claim source positions encode a verse sequence.",
+    "ratios": "Store candidate shares as received; explain the visible weight distribution without inferring why a provider chose it.",
+    "provider_lineage": "The batch returned WordPalette and PaletteLab, but did not preserve provider assignment per palette or per color. Never infer a per-color source.",
+    "multiple_palettes": "Each term uses palette_candidates[] so later alternatives can be added without overwriting earlier candidates."
+  },
+  "audit": {
+    "active_terms": 366,
+    "canonical_batch": {
+      "display_order_from": 1,
+      "display_order_to": 40,
+      "record_count": 40
+    },
+    "pilot_term": "D367",
+    "review_records": 41,
+    "remaining_active_terms_without_interpretation": 325,
+    "palette_values_modified": 0,
+    "all_reviews_pending_user": true
+  },
+  "records": [
+    {
+      "term_id": "D021",
+      "display_order": 1,
+      "word": {
+        "zh": "創造",
+        "en": "Creation",
+        "category": "01｜神性"
+      },
+      "scripture": {
+        "reference": "創世記 1:1",
+        "match_type": "contextual_selection",
+        "context_summary": "創世記 1:1 只有天地初始的概括，不指名後來的景物。現有紫、土色與淺綠可讀作由未知、土地到新生的層次；這是視覺敘事，不是經文色彩。"
+      },
+      "palette_candidates": [
+        {
+          "palette_id": "B021",
+          "palette_version": "v0.1",
+          "colors": [
+            {
+              "position": 1,
+              "hex": "#653E86",
+              "share_percent": 18.6,
+              "visual_observation": "中柔和藍紫",
+              "proposed_compositional_role": "暗部支撐",
+              "source_origin_type": "source"
+            },
+            {
+              "position": 2,
+              "hex": "#985877",
+              "share_percent": 15.4,
+              "visual_observation": "中柔和紅紫",
+              "proposed_compositional_role": "過渡／連結色",
+              "source_origin_type": "interpolated"
+            },
+            {
+              "position": 3,
+              "hex": "#D06D5D",
+              "share_percent": 12.3,
+              "visual_observation": "淺鮮明紅",
+              "proposed_compositional_role": "過渡／連結色",
+              "source_origin_type": "source"
+            },
+            {
+              "position": 4,
+              "hex": "#B69B89",
+              "share_percent": 25.4,
+              "visual_observation": "淺柔和橘紅",
+              "proposed_compositional_role": "過渡／連結色",
+              "source_origin_type": "fused"
+            },
+            {
+              "position": 5,
+              "hex": "#D0D7A9",
+              "share_percent": 28.3,
+              "visual_observation": "淺柔和黃",
+              "proposed_compositional_role": "份量主色；亮部／留白",
+              "source_origin_type": "fused"
+            }
+          ],
+          "selection_and_story": "創世記 1:1 只有天地初始的概括，不指名後來的景物。現有紫、土色與淺綠可讀作由未知、土地到新生的層次；這是視覺敘事，不是經文色彩。",
+          "arrangement": {
+            "status": "preserve_candidate_order_for_first_review",
+            "reason": "先保留匯入候選的色序，避免把位置誤說成經文規定；若重排，須另列原序、替代序及閱讀差異。"
+          },
+          "proportion": {
+            "status": "preserve_candidate_weights",
+            "dominant_color": "#D0D7A9",
+            "dominant_share_percent": 28.3,
+            "interpretive_reading": "主導淺橄欖綠與暖土色形成柔和底盤；紫與珊瑚紅作小面積起始張力。是否適合「起初」仍需比較較空曠、低資訊量方案。",
+            "reason": "原始份量來自候選匯出；本輪只解讀其視覺重心，沒有重算或宣稱模型比例的原始意圖。"
+          },
+          "semantic_fit": "mixed",
+          "review_status": "proposal_pending_user_review"
+        }
+      ],
+      "source_lineage": {
+        "batch_returned_providers": [
+          "WordPalette",
+          "PaletteLab"
+        ],
+        "provider_assignment_per_palette": "not_preserved",
+        "provider_assignment_per_color": "not_preserved",
+        "generation_method": "oklab-interpolation",
+        "source_palette_count": 4,
+        "derived_color_count": 3,
+        "origin_types_preserved": [
+          "source",
+          "interpolated",
+          "source",
+          "fused",
+          "fused"
+        ]
+      },
+      "caution": [
+        "候選色票的色值與權重先原樣保留。",
+        "色彩角色及經文聯想是審閱提案，不是模型產色來源證明。",
+        "本詞與色票尚未 USER 核准。"
+      ]
+    },
+    {
+      "term_id": "D288",
+      "display_order": 2,
+      "word": {
+        "zh": "青草",
+        "en": "Green grass",
+        "category": "07｜自然與聖經意象"
+      },
+      "scripture": {
+        "reference": "創世記 1:12",
+        "match_type": "exact_text",
+        "context_summary": "青草與植物受造後，神看為好；是創造敘事。"
+      },
+      "palette_candidates": [
+        {
+          "palette_id": "B288",
+          "palette_version": "v0.1",
+          "colors": [
+            {
+              "position": 1,
+              "hex": "#984A4A",
+              "share_percent": 4.8,
+              "visual_observation": "中柔和紅",
+              "proposed_compositional_role": "暗部支撐",
+              "source_origin_type": "source"
+            },
+            {
+              "position": 2,
+              "hex": "#C8AC60",
+              "share_percent": 5.2,
+              "visual_observation": "淺鮮明橙黃",
+              "proposed_compositional_role": "過渡／連結色",
+              "source_origin_type": "source"
+            },
+            {
+              "position": 3,
+              "hex": "#AACC46",
+              "share_percent": 6.2,
+              "visual_observation": "中鮮明黃",
+              "proposed_compositional_role": "過渡／連結色",
+              "source_origin_type": "source"
+            },
+            {
+              "position": 4,
+              "hex": "#60B650",
+              "share_percent": 69,
+              "visual_observation": "中柔和黃綠／綠",
+              "proposed_compositional_role": "份量主色",
+              "source_origin_type": "fused"
+            },
+            {
+              "position": 5,
+              "hex": "#A5C4A6",
+              "share_percent": 14.7,
+              "visual_observation": "淺柔和黃綠／綠",
+              "proposed_compositional_role": "亮部／留白",
+              "source_origin_type": "source"
+            }
+          ],
+          "selection_and_story": "創世記 1:12 明寫青草、菜蔬和結果子的樹。69% 綠色是清楚的植物主色，少量紅、金、黃可能帶來成熟果實，也可能使青草主題分散。",
+          "arrangement": {
+            "status": "preserve_candidate_order_for_first_review",
+            "reason": "先保留匯入候選的色序，避免把位置誤說成經文規定；若重排，須另列原序、替代序及閱讀差異。"
+          },
+          "proportion": {
+            "status": "preserve_candidate_weights",
+            "dominant_color": "#60B650",
+            "dominant_share_percent": 69,
+            "interpretive_reading": "綠色佔 69%，主題非常明確；紅金黃只作果實提示。下一輪要檢查色彩是否過度鮮亮或把植物解讀成成熟收成。",
+            "reason": "原始份量來自候選匯出；本輪只解讀其視覺重心，沒有重算或宣稱模型比例的原始意圖。"
+          },
+          "semantic_fit": "plausible",
+          "review_status": "proposal_pending_user_review"
+        }
+      ],
+      "source_lineage": {
+        "batch_returned_providers": [
+          "WordPalette",
+          "PaletteLab"
+        ],
+        "provider_assignment_per_palette": "not_preserved",
+        "provider_assignment_per_color": "not_preserved",
+        "generation_method": "native",
+        "source_palette_count": 5,
+        "derived_color_count": 1,
+        "origin_types_preserved": [
+          "source",
+          "source",
+          "source",
+          "fused",
+          "source"
+        ]
+      },
+      "caution": [
+        "候選色票的色值與權重先原樣保留。",
+        "色彩角色及經文聯想是審閱提案，不是模型產色來源證明。",
+        "本詞與色票尚未 USER 核准。"
+      ]
+    },
+    {
+      "term_id": "D352",
+      "display_order": 3,
+      "word": {
+        "zh": "生機",
+        "en": "Vitality",
+        "category": "08｜生活、人際與生活智慧（替換稿）"
+      },
+      "scripture": {
+        "reference": "創世記 1:20",
+        "match_type": "related_phrase",
+        "context_summary": "水要滋生有生命的物，並有鳥飛在地面以上；呈現生命繁生。"
+      },
+      "palette_candidates": [
+        {
+          "palette_id": "B352",
+          "palette_version": "v0.1",
+          "colors": [
+            {
+              "position": 1,
+              "hex": "#805470",
+              "share_percent": 6.9,
+              "visual_observation": "中柔和紅紫",
+              "proposed_compositional_role": "暗部支撐",
+              "source_origin_type": "source"
+            },
+            {
+              "position": 2,
+              "hex": "#DA7932",
+              "share_percent": 11.6,
+              "visual_observation": "中鮮明橘紅",
+              "proposed_compositional_role": "高彩提示",
+              "source_origin_type": "source"
+            },
+            {
+              "position": 3,
+              "hex": "#DEAD78",
+              "share_percent": 17.2,
+              "visual_observation": "淺鮮明橘紅",
+              "proposed_compositional_role": "高彩提示",
+              "source_origin_type": "interpolated"
+            },
+            {
+              "position": 4,
+              "hex": "#DBDEB6",
+              "share_percent": 22.9,
+              "visual_observation": "亮柔和橙黃",
+              "proposed_compositional_role": "亮部／留白",
+              "source_origin_type": "source"
+            },
+            {
+              "position": 5,
+              "hex": "#90A07D",
+              "share_percent": 41.4,
+              "visual_observation": "中灰調黃",
+              "proposed_compositional_role": "份量主色",
+              "source_origin_type": "fused"
+            }
+          ],
+          "selection_and_story": "創世記 1:20 描寫水中生命繁生與鳥飛翔。鼠尾草綠 41.4% 承接生命感，米色與橙色可作生長暖度，紫色提供少量深度。",
+          "arrangement": {
+            "status": "preserve_candidate_order_for_first_review",
+            "reason": "先保留匯入候選的色序，避免把位置誤說成經文規定；若重排，須另列原序、替代序及閱讀差異。"
+          },
+          "proportion": {
+            "status": "preserve_candidate_weights",
+            "dominant_color": "#90A07D",
+            "dominant_share_percent": 41.4,
+            "interpretive_reading": "綠色是主色，暖色在中低比例形成生命活力；目前色序不是由水到鳥的經文順序，而是保留來源輸出順序。",
+            "reason": "原始份量來自候選匯出；本輪只解讀其視覺重心，沒有重算或宣稱模型比例的原始意圖。"
+          },
+          "semantic_fit": "plausible",
+          "review_status": "proposal_pending_user_review"
+        }
+      ],
+      "source_lineage": {
+        "batch_returned_providers": [
+          "WordPalette",
+          "PaletteLab"
+        ],
+        "provider_assignment_per_palette": "not_preserved",
+        "provider_assignment_per_color": "not_preserved",
+        "generation_method": "oklab-interpolation",
+        "source_palette_count": 4,
+        "derived_color_count": 2,
+        "origin_types_preserved": [
+          "source",
+          "source",
+          "interpolated",
+          "source",
+          "fused"
+        ]
+      },
+      "caution": [
+        "候選色票的色值與權重先原樣保留。",
+        "色彩角色及經文聯想是審閱提案，不是模型產色來源證明。",
+        "本詞與色票尚未 USER 核准。"
+      ]
+    },
+    {
+      "term_id": "D327",
+      "display_order": 4,
+      "word": {
+        "zh": "互助",
+        "en": "Mutual aid",
+        "category": "08｜生活、人際與生活智慧（替換稿）"
+      },
+      "scripture": {
+        "reference": "創世記 2:18",
+        "match_type": "related_phrase",
+        "context_summary": "神說人獨居不好，要為他造配偶幫助他；是互助的起點敘事。"
+      },
+      "palette_candidates": [
+        {
+          "palette_id": "B327",
+          "palette_version": "v0.1",
+          "colors": [
+            {
+              "position": 1,
+              "hex": "#584264",
+              "share_percent": 11.8,
+              "visual_observation": "深柔和藍紫",
+              "proposed_compositional_role": "暗部支撐",
+              "source_origin_type": "source"
+            },
+            {
+              "position": 2,
+              "hex": "#86473C",
+              "share_percent": 8.6,
+              "visual_observation": "中柔和紅",
+              "proposed_compositional_role": "過渡／連結色",
+              "source_origin_type": "source"
+            },
+            {
+              "position": 3,
+              "hex": "#976D5B",
+              "share_percent": 23.4,
+              "visual_observation": "中柔和橘紅",
+              "proposed_compositional_role": "過渡／連結色",
+              "source_origin_type": "interpolated"
+            },
+            {
+              "position": 4,
+              "hex": "#A6937B",
+              "share_percent": 38.3,
+              "visual_observation": "中灰調橘紅",
+              "proposed_compositional_role": "份量主色",
+              "source_origin_type": "fused"
+            },
+            {
+              "position": 5,
+              "hex": "#B7B79D",
+              "share_percent": 17.9,
+              "visual_observation": "淺灰調橙黃",
+              "proposed_compositional_role": "亮部／留白",
+              "source_origin_type": "fused"
+            }
+          ],
+          "selection_and_story": "創世記 2:18 由「獨居不好」轉向有人相助。土褐和灰褐佔主體，讀起來安穩而親近；深紫與磚紅提供人際關係的差異。",
+          "arrangement": {
+            "status": "preserve_candidate_order_for_first_review",
+            "reason": "先保留匯入候選的色序，避免把位置誤說成經文規定；若重排，須另列原序、替代序及閱讀差異。"
+          },
+          "proportion": {
+            "status": "preserve_candidate_weights",
+            "dominant_color": "#A6937B",
+            "dominant_share_percent": 38.3,
+            "interpretive_reading": "暖灰褐 38.3% 作主要共同空間，褐色 23.4% 承接，兩個深色低比例拉出個體差異；不能把「配偶」縮成一般合作。",
+            "reason": "原始份量來自候選匯出；本輪只解讀其視覺重心，沒有重算或宣稱模型比例的原始意圖。"
+          },
+          "semantic_fit": "plausible",
+          "review_status": "proposal_pending_user_review"
+        }
+      ],
+      "source_lineage": {
+        "batch_returned_providers": [
+          "WordPalette",
+          "PaletteLab"
+        ],
+        "provider_assignment_per_palette": "not_preserved",
+        "provider_assignment_per_color": "not_preserved",
+        "generation_method": "oklab-interpolation",
+        "source_palette_count": 4,
+        "derived_color_count": 3,
+        "origin_types_preserved": [
+          "source",
+          "source",
+          "interpolated",
+          "fused",
+          "fused"
+        ]
+      },
+      "caution": [
+        "候選色票的色值與權重先原樣保留。",
+        "色彩角色及經文聯想是審閱提案，不是模型產色來源證明。",
+        "本詞與色票尚未 USER 核准。"
+      ]
+    },
+    {
+      "term_id": "D257",
+      "display_order": 5,
+      "word": {
+        "zh": "憤怒",
+        "en": "Anger",
+        "category": "06｜情感與經歷"
+      },
+      "scripture": {
+        "reference": "創世記 4:6",
+        "match_type": "related_phrase",
+        "context_summary": "神問該隱為何發怒，呈現憤怒情緒及自我省察的邀請。"
+      },
+      "palette_candidates": [
+        {
+          "palette_id": "B257",
+          "palette_version": "v0.1",
+          "colors": [
+            {
+              "position": 1,
+              "hex": "#D14C41",
+              "share_percent": 20.7,
+              "visual_observation": "中鮮明紅",
+              "proposed_compositional_role": "高彩提示",
+              "source_origin_type": "source"
+            },
+            {
+              "position": 2,
+              "hex": "#834C34",
+              "share_percent": 6.4,
+              "visual_observation": "中柔和橘紅",
+              "proposed_compositional_role": "暗部支撐",
+              "source_origin_type": "source"
+            },
+            {
+              "position": 3,
+              "hex": "#976B4B",
+              "share_percent": 37.9,
+              "visual_observation": "中柔和橘紅",
+              "proposed_compositional_role": "份量主色",
+              "source_origin_type": "fused"
+            },
+            {
+              "position": 4,
+              "hex": "#BCA28A",
+              "share_percent": 24.3,
+              "visual_observation": "淺柔和橘紅",
+              "proposed_compositional_role": "過渡／連結色",
+              "source_origin_type": "interpolated"
+            },
+            {
+              "position": 5,
+              "hex": "#E1DBCC",
+              "share_percent": 10.7,
+              "visual_observation": "亮柔和橙黃",
+              "proposed_compositional_role": "亮部／留白",
+              "source_origin_type": "source"
+            }
+          ],
+          "selection_and_story": "創世記 4:6 是神對該隱發怒與變臉的提問，保留情緒警醒。紅色與棕色形成熱度，淺米色降低整組的侵略性。",
+          "arrangement": {
+            "status": "preserve_candidate_order_for_first_review",
+            "reason": "先保留匯入候選的色序，避免把位置誤說成經文規定；若重排，須另列原序、替代序及閱讀差異。"
+          },
+          "proportion": {
+            "status": "preserve_candidate_weights",
+            "dominant_color": "#976B4B",
+            "dominant_share_percent": 37.9,
+            "interpretive_reading": "棕色 37.9% 主導、紅色 20.7% 提醒情緒正在升高；米色只作緩衝。此比例沒有把怒氣簡化成單一紅色。",
+            "reason": "原始份量來自候選匯出；本輪只解讀其視覺重心，沒有重算或宣稱模型比例的原始意圖。"
+          },
+          "semantic_fit": "plausible",
+          "review_status": "proposal_pending_user_review"
+        }
+      ],
+      "source_lineage": {
+        "batch_returned_providers": [
+          "WordPalette",
+          "PaletteLab"
+        ],
+        "provider_assignment_per_palette": "not_preserved",
+        "provider_assignment_per_color": "not_preserved",
+        "generation_method": "oklab-interpolation",
+        "source_palette_count": 4,
+        "derived_color_count": 2,
+        "origin_types_preserved": [
+          "source",
+          "source",
+          "fused",
+          "interpolated",
+          "source"
+        ]
+      },
+      "caution": [
+        "候選色票的色值與權重先原樣保留。",
+        "色彩角色及經文聯想是審閱提案，不是模型產色來源證明。",
+        "本詞與色票尚未 USER 核准。"
+      ]
+    },
+    {
+      "term_id": "D250",
+      "display_order": 6,
+      "word": {
+        "zh": "漂泊",
+        "en": "Wandering",
+        "category": "06｜情感與經歷"
+      },
+      "scripture": {
+        "reference": "創世記 4:12",
+        "match_type": "related_phrase",
+        "context_summary": "該隱被描述為流離飄蕩；是受審判的艱難處境，不美化漂泊。"
+      },
+      "palette_candidates": [
+        {
+          "palette_id": "B250",
+          "palette_version": "v0.1",
+          "colors": [
+            {
+              "position": 1,
+              "hex": "#505253",
+              "share_percent": 17.9,
+              "visual_observation": "深灰調中性灰",
+              "proposed_compositional_role": "暗部支撐",
+              "source_origin_type": "source"
+            },
+            {
+              "position": 2,
+              "hex": "#A7927D",
+              "share_percent": 40,
+              "visual_observation": "淺灰調橘紅",
+              "proposed_compositional_role": "份量主色",
+              "source_origin_type": "fused"
+            },
+            {
+              "position": 3,
+              "hex": "#BEC9B3",
+              "share_percent": 10.9,
+              "visual_observation": "淺灰調黃",
+              "proposed_compositional_role": "亮部／留白",
+              "source_origin_type": "source"
+            },
+            {
+              "position": 4,
+              "hex": "#94A486",
+              "share_percent": 14.1,
+              "visual_observation": "淺灰調黃綠／綠",
+              "proposed_compositional_role": "過渡／連結色",
+              "source_origin_type": "interpolated"
+            },
+            {
+              "position": 5,
+              "hex": "#6D815C",
+              "share_percent": 17.2,
+              "visual_observation": "中灰調黃綠／綠",
+              "proposed_compositional_role": "過渡／連結色",
+              "source_origin_type": "fused"
+            }
+          ],
+          "selection_and_story": "創世記 4:12 將漂泊放在受審判的艱難處境。灰色與土色構成沉重主體，綠色仍在但不是安全或希望的承諾。",
+          "arrangement": {
+            "status": "preserve_candidate_order_for_first_review",
+            "reason": "先保留匯入候選的色序，避免把位置誤說成經文規定；若重排，須另列原序、替代序及閱讀差異。"
+          },
+          "proportion": {
+            "status": "preserve_candidate_weights",
+            "dominant_color": "#A7927D",
+            "dominant_share_percent": 40,
+            "interpretive_reading": "土色 40% 作主要地景，灰色與綠色低量分散；須避免將受苦處境美化成浪漫旅程。",
+            "reason": "原始份量來自候選匯出；本輪只解讀其視覺重心，沒有重算或宣稱模型比例的原始意圖。"
+          },
+          "semantic_fit": "plausible",
+          "review_status": "proposal_pending_user_review"
+        }
+      ],
+      "source_lineage": {
+        "batch_returned_providers": [
+          "WordPalette",
+          "PaletteLab"
+        ],
+        "provider_assignment_per_palette": "not_preserved",
+        "provider_assignment_per_color": "not_preserved",
+        "generation_method": "oklab-interpolation",
+        "source_palette_count": 4,
+        "derived_color_count": 3,
+        "origin_types_preserved": [
+          "source",
+          "fused",
+          "source",
+          "interpolated",
+          "fused"
+        ]
+      },
+      "caution": [
+        "候選色票的色值與權重先原樣保留。",
+        "色彩角色及經文聯想是審閱提案，不是模型產色來源證明。",
+        "本詞與色票尚未 USER 核准。"
+      ]
+    },
+    {
+      "term_id": "D268",
+      "display_order": 7,
+      "word": {
+        "zh": "微風",
+        "en": "Breeze",
+        "category": "07｜自然與聖經意象"
+      },
+      "scripture": {
+        "reference": "創世記 8:1",
+        "match_type": "related_phrase",
+        "context_summary": "神使風掠過地面，洪水漸退；屬風與自然變化語境。"
+      },
+      "palette_candidates": [
+        {
+          "palette_id": "B268",
+          "palette_version": "v0.1",
+          "colors": [
+            {
+              "position": 1,
+              "hex": "#ABB2BA",
+              "share_percent": 16,
+              "visual_observation": "淺灰調中性灰",
+              "proposed_compositional_role": "暗部支撐",
+              "source_origin_type": "fused"
+            },
+            {
+              "position": 2,
+              "hex": "#B8BCC6",
+              "share_percent": 18,
+              "visual_observation": "淺灰調中性灰",
+              "proposed_compositional_role": "過渡／連結色",
+              "source_origin_type": "interpolated"
+            },
+            {
+              "position": 3,
+              "hex": "#C4C6D2",
+              "share_percent": 20,
+              "visual_observation": "亮灰調藍",
+              "proposed_compositional_role": "過渡／連結色",
+              "source_origin_type": "interpolated"
+            },
+            {
+              "position": 4,
+              "hex": "#D1D1DE",
+              "share_percent": 22,
+              "visual_observation": "亮灰調藍",
+              "proposed_compositional_role": "過渡／連結色",
+              "source_origin_type": "interpolated"
+            },
+            {
+              "position": 5,
+              "hex": "#DEDBEB",
+              "share_percent": 24,
+              "visual_observation": "亮柔和藍紫",
+              "proposed_compositional_role": "份量主色；亮部／留白",
+              "source_origin_type": "fused"
+            }
+          ],
+          "selection_and_story": "創世記 8:1 說神使風吹地、水勢漸落。五個相近藍灰色、權重由 16% 遞增至 24%，可讀作風與水面逐步舒展；這個順序是候選色序的漸層效果，不是經文敘事時間。",
+          "arrangement": {
+            "status": "preserve_candidate_order_for_first_review",
+            "reason": "先保留匯入候選的色序，避免把位置誤說成經文規定；若重排，須另列原序、替代序及閱讀差異。"
+          },
+          "proportion": {
+            "status": "preserve_candidate_weights",
+            "dominant_color": "#DEDBEB",
+            "dominant_share_percent": 24,
+            "interpretive_reading": "近似明度與色相的均勻漸層，適合輕風；它缺少明顯對照，若縮圖後層次消失需重排或加差異。",
+            "reason": "原始份量來自候選匯出；本輪只解讀其視覺重心，沒有重算或宣稱模型比例的原始意圖。"
+          },
+          "semantic_fit": "plausible",
+          "review_status": "proposal_pending_user_review"
+        }
+      ],
+      "source_lineage": {
+        "batch_returned_providers": [
+          "WordPalette",
+          "PaletteLab"
+        ],
+        "provider_assignment_per_palette": "not_preserved",
+        "provider_assignment_per_color": "not_preserved",
+        "generation_method": "oklab-interpolation",
+        "source_palette_count": 2,
+        "derived_color_count": 5,
+        "origin_types_preserved": [
+          "fused",
+          "interpolated",
+          "interpolated",
+          "interpolated",
+          "fused"
+        ]
+      },
+      "caution": [
+        "候選色票的色值與權重先原樣保留。",
+        "色彩角色及經文聯想是審閱提案，不是模型產色來源證明。",
+        "本詞與色票尚未 USER 核准。"
+      ]
+    },
+    {
+      "term_id": "D291",
+      "display_order": 8,
+      "word": {
+        "zh": "橄欖",
+        "en": "Olive",
+        "category": "07｜自然與聖經意象"
+      },
+      "scripture": {
+        "reference": "創世記 8:11",
+        "match_type": "exact_text",
+        "context_summary": "鴿子帶回新摘的橄欖葉，挪亞由此知道洪水退去；重返陸地的訊號。"
+      },
+      "palette_candidates": [
+        {
+          "palette_id": "B291",
+          "palette_version": "v0.1",
+          "colors": [
+            {
+              "position": 1,
+              "hex": "#5C4A31",
+              "share_percent": 18.2,
+              "visual_observation": "深柔和橘紅",
+              "proposed_compositional_role": "暗部支撐",
+              "source_origin_type": "source"
+            },
+            {
+              "position": 2,
+              "hex": "#9B8551",
+              "share_percent": 13.4,
+              "visual_observation": "中柔和橙黃",
+              "proposed_compositional_role": "過渡／連結色",
+              "source_origin_type": "interpolated"
+            },
+            {
+              "position": 3,
+              "hex": "#DFC672",
+              "share_percent": 8.7,
+              "visual_observation": "淺鮮明橙黃",
+              "proposed_compositional_role": "亮部／留白；高彩提示",
+              "source_origin_type": "source"
+            },
+            {
+              "position": 4,
+              "hex": "#888944",
+              "share_percent": 22.1,
+              "visual_observation": "中柔和橙黃",
+              "proposed_compositional_role": "過渡／連結色",
+              "source_origin_type": "fused"
+            },
+            {
+              "position": 5,
+              "hex": "#AFB26A",
+              "share_percent": 37.7,
+              "visual_observation": "中柔和橙黃",
+              "proposed_compositional_role": "份量主色",
+              "source_origin_type": "fused"
+            }
+          ],
+          "selection_and_story": "創世記 8:11 有新摘的橄欖葉作洪水退去的實物訊號。綠、橄欖與金黃直接支援植物辨識，深棕提供枝葉陰影。",
+          "arrangement": {
+            "status": "preserve_candidate_order_for_first_review",
+            "reason": "先保留匯入候選的色序，避免把位置誤說成經文規定；若重排，須另列原序、替代序及閱讀差異。"
+          },
+          "proportion": {
+            "status": "preserve_candidate_weights",
+            "dominant_color": "#AFB26A",
+            "dominant_share_percent": 37.7,
+            "interpretive_reading": "灰綠 37.7% 與橄欖 22.1% 主導；土褐和金黃是葉片成熟度的輔助讀法。直接用色與經文中的植物意象相鄰，但不是經文指定的葉色比例。",
+            "reason": "原始份量來自候選匯出；本輪只解讀其視覺重心，沒有重算或宣稱模型比例的原始意圖。"
+          },
+          "semantic_fit": "plausible",
+          "review_status": "proposal_pending_user_review"
+        }
+      ],
+      "source_lineage": {
+        "batch_returned_providers": [
+          "WordPalette",
+          "PaletteLab"
+        ],
+        "provider_assignment_per_palette": "not_preserved",
+        "provider_assignment_per_color": "not_preserved",
+        "generation_method": "oklab-interpolation",
+        "source_palette_count": 4,
+        "derived_color_count": 3,
+        "origin_types_preserved": [
+          "source",
+          "interpolated",
+          "source",
+          "fused",
+          "fused"
+        ]
+      },
+      "caution": [
+        "候選色票的色值與權重先原樣保留。",
+        "色彩角色及經文聯想是審閱提案，不是模型產色來源證明。",
+        "本詞與色票尚未 USER 核准。"
+      ]
+    },
+    {
+      "term_id": "D303",
+      "display_order": 9,
+      "word": {
+        "zh": "鴿子",
+        "en": "Dove",
+        "category": "07｜自然與聖經意象"
+      },
+      "scripture": {
+        "reference": "創世記 8:11",
+        "match_type": "exact_text",
+        "context_summary": "鴿子帶回橄欖葉，成為洪水退去、新生活可重新開始的信號。"
+      },
+      "palette_candidates": [
+        {
+          "palette_id": "B303",
+          "palette_version": "v0.1",
+          "colors": [
+            {
+              "position": 1,
+              "hex": "#51474E",
+              "share_percent": 9.5,
+              "visual_observation": "深灰調中性灰",
+              "proposed_compositional_role": "暗部支撐",
+              "source_origin_type": "source"
+            },
+            {
+              "position": 2,
+              "hex": "#8A6353",
+              "share_percent": 8.6,
+              "visual_observation": "中柔和橘紅",
+              "proposed_compositional_role": "過渡／連結色",
+              "source_origin_type": "interpolated"
+            },
+            {
+              "position": 3,
+              "hex": "#C77E53",
+              "share_percent": 7.7,
+              "visual_observation": "中鮮明橘紅",
+              "proposed_compositional_role": "過渡／連結色",
+              "source_origin_type": "source"
+            },
+            {
+              "position": 4,
+              "hex": "#C9A088",
+              "share_percent": 27.3,
+              "visual_observation": "淺柔和橘紅",
+              "proposed_compositional_role": "過渡／連結色",
+              "source_origin_type": "interpolated"
+            },
+            {
+              "position": 5,
+              "hex": "#C8C1BA",
+              "share_percent": 46.9,
+              "visual_observation": "淺灰調中性灰",
+              "proposed_compositional_role": "份量主色；亮部／留白",
+              "source_origin_type": "fused"
+            }
+          ],
+          "selection_and_story": "創世記 8:11 的鴿子帶回葉子，讓挪亞得知水退。淺灰色佔 46.9%，呈現鳥羽的安靜亮面；暖土色可作黃昏與落地感。",
+          "arrangement": {
+            "status": "preserve_candidate_order_for_first_review",
+            "reason": "先保留匯入候選的色序，避免把位置誤說成經文規定；若重排，須另列原序、替代序及閱讀差異。"
+          },
+          "proportion": {
+            "status": "preserve_candidate_weights",
+            "dominant_color": "#C8C1BA",
+            "dominant_share_percent": 46.9,
+            "interpretive_reading": "淺灰 46.9% 明確主導，土色及暖色分層支撐場景；此處的暖色不是經文直接描述的夕陽。",
+            "reason": "原始份量來自候選匯出；本輪只解讀其視覺重心，沒有重算或宣稱模型比例的原始意圖。"
+          },
+          "semantic_fit": "plausible",
+          "review_status": "proposal_pending_user_review"
+        }
+      ],
+      "source_lineage": {
+        "batch_returned_providers": [
+          "WordPalette",
+          "PaletteLab"
+        ],
+        "provider_assignment_per_palette": "not_preserved",
+        "provider_assignment_per_color": "not_preserved",
+        "generation_method": "oklab-interpolation",
+        "source_palette_count": 3,
+        "derived_color_count": 3,
+        "origin_types_preserved": [
+          "source",
+          "interpolated",
+          "source",
+          "interpolated",
+          "fused"
+        ]
+      },
+      "caution": [
+        "候選色票的色值與權重先原樣保留。",
+        "色彩角色及經文聯想是審閱提案，不是模型產色來源證明。",
+        "本詞與色票尚未 USER 核准。"
+      ]
+    },
+    {
+      "term_id": "D266",
+      "display_order": 10,
+      "word": {
+        "zh": "彩虹",
+        "en": "Rainbow",
+        "category": "07｜自然與聖經意象"
+      },
+      "scripture": {
+        "reference": "創世記 9:13",
+        "match_type": "related_phrase",
+        "context_summary": "虹作為神與地立約的記號，經文意義明確。"
+      },
+      "palette_candidates": [
+        {
+          "palette_id": "B266",
+          "palette_version": "v0.1",
+          "colors": [
+            {
+              "position": 1,
+              "hex": "#63A8FF",
+              "share_percent": 10,
+              "visual_observation": "淺鮮明藍",
+              "proposed_compositional_role": "亮部／留白；高彩提示",
+              "source_origin_type": "source"
+            },
+            {
+              "position": 2,
+              "hex": "#862BFF",
+              "share_percent": 10,
+              "visual_observation": "淺鮮明藍紫",
+              "proposed_compositional_role": "高彩提示",
+              "source_origin_type": "source"
+            },
+            {
+              "position": 3,
+              "hex": "#8F4280",
+              "share_percent": 28.1,
+              "visual_observation": "中柔和紫／洋紅",
+              "proposed_compositional_role": "暗部支撐",
+              "source_origin_type": "source"
+            },
+            {
+              "position": 4,
+              "hex": "#F0896D",
+              "share_percent": 31.9,
+              "visual_observation": "淺鮮明紅",
+              "proposed_compositional_role": "份量主色；高彩提示",
+              "source_origin_type": "clustered"
+            },
+            {
+              "position": 5,
+              "hex": "#CEF239",
+              "share_percent": 20,
+              "visual_observation": "淺鮮明黃",
+              "proposed_compositional_role": "高彩提示",
+              "source_origin_type": "clustered"
+            }
+          ],
+          "selection_and_story": "創世記 9:13 把虹明確立為立約記號。現有藍、紫、玫瑰與黃綠是多色聯想，但不是完整七色光譜，也未呈現逐色經文依據。",
+          "arrangement": {
+            "status": "preserve_candidate_order_for_first_review",
+            "reason": "先保留匯入候選的色序，避免把位置誤說成經文規定；若重排，須另列原序、替代序及閱讀差異。"
+          },
+          "proportion": {
+            "status": "preserve_candidate_weights",
+            "dominant_color": "#F0896D",
+            "dominant_share_percent": 31.9,
+            "interpretive_reading": "橘粉色 31.9% 與紫紅色 28.1% 集中；需要和更接近可辨虹帶的色序比較。此稿不能以「彩虹」名義宣稱顏色完整。",
+            "reason": "原始份量來自候選匯出；本輪只解讀其視覺重心，沒有重算或宣稱模型比例的原始意圖。"
+          },
+          "semantic_fit": "mixed",
+          "review_status": "proposal_pending_user_review"
+        }
+      ],
+      "source_lineage": {
+        "batch_returned_providers": [
+          "WordPalette",
+          "PaletteLab"
+        ],
+        "provider_assignment_per_palette": "not_preserved",
+        "provider_assignment_per_color": "not_preserved",
+        "generation_method": "weighted-ward-reduction",
+        "source_palette_count": 7,
+        "derived_color_count": 2,
+        "origin_types_preserved": [
+          "source",
+          "source",
+          "source",
+          "clustered",
+          "clustered"
+        ]
+      },
+      "caution": [
+        "候選色票的色值與權重先原樣保留。",
+        "色彩角色及經文聯想是審閱提案，不是模型產色來源證明。",
+        "本詞與色票尚未 USER 核准。"
+      ]
+    },
+    {
+      "term_id": "D265",
+      "display_order": 11,
+      "word": {
+        "zh": "星辰",
+        "en": "Stars",
+        "category": "07｜自然與聖經意象"
+      },
+      "scripture": {
+        "reference": "創世記 15:5",
+        "match_type": "exact_text",
+        "context_summary": "神指向眾星，以此比喻亞伯蘭後裔眾多；應許語境。"
+      },
+      "palette_candidates": [
+        {
+          "palette_id": "B265",
+          "palette_version": "v0.1",
+          "colors": [
+            {
+              "position": 1,
+              "hex": "#CDD1D0",
+              "share_percent": 31.1,
+              "visual_observation": "亮灰調中性灰",
+              "proposed_compositional_role": "份量主色；亮部／留白",
+              "source_origin_type": "fused"
+            },
+            {
+              "position": 2,
+              "hex": "#57456F",
+              "share_percent": 18.9,
+              "visual_observation": "中柔和藍紫",
+              "proposed_compositional_role": "暗部支撐",
+              "source_origin_type": "source"
+            },
+            {
+              "position": 3,
+              "hex": "#B6A2AF",
+              "share_percent": 10,
+              "visual_observation": "淺灰調紅紫",
+              "proposed_compositional_role": "過渡／連結色",
+              "source_origin_type": "source"
+            },
+            {
+              "position": 4,
+              "hex": "#A67F87",
+              "share_percent": 30,
+              "visual_observation": "淺灰調紅",
+              "proposed_compositional_role": "過渡／連結色",
+              "source_origin_type": "fused"
+            },
+            {
+              "position": 5,
+              "hex": "#BF944A",
+              "share_percent": 10,
+              "visual_observation": "中柔和橘紅",
+              "proposed_compositional_role": "過渡／連結色",
+              "source_origin_type": "source"
+            }
+          ],
+          "selection_and_story": "創世記 15:5 用眾星比喻後裔繁多。淡灰 31.1% 作天空亮面，深紫與金色提供夜空深度與微光。",
+          "arrangement": {
+            "status": "preserve_candidate_order_for_first_review",
+            "reason": "先保留匯入候選的色序，避免把位置誤說成經文規定；若重排，須另列原序、替代序及閱讀差異。"
+          },
+          "proportion": {
+            "status": "preserve_candidate_weights",
+            "dominant_color": "#CDD1D0",
+            "dominant_share_percent": 31.1,
+            "interpretive_reading": "淡灰 31.1% 為主亮面、紫色 18.9% 建立夜色；金色僅 10%，可作少量星點。",
+            "reason": "原始份量來自候選匯出；本輪只解讀其視覺重心，沒有重算或宣稱模型比例的原始意圖。"
+          },
+          "semantic_fit": "plausible",
+          "review_status": "proposal_pending_user_review"
+        }
+      ],
+      "source_lineage": {
+        "batch_returned_providers": [
+          "WordPalette",
+          "PaletteLab"
+        ],
+        "provider_assignment_per_palette": "not_preserved",
+        "provider_assignment_per_color": "not_preserved",
+        "generation_method": "native",
+        "source_palette_count": 5,
+        "derived_color_count": 2,
+        "origin_types_preserved": [
+          "fused",
+          "source",
+          "source",
+          "fused",
+          "source"
+        ]
+      },
+      "caution": [
+        "候選色票的色值與權重先原樣保留。",
+        "色彩角色及經文聯想是審閱提案，不是模型產色來源證明。",
+        "本詞與色票尚未 USER 核准。"
+      ]
+    },
+    {
+      "term_id": "D004",
+      "display_order": 12,
+      "word": {
+        "zh": "全能",
+        "en": "Omnipotence",
+        "category": "01｜神性"
+      },
+      "scripture": {
+        "reference": "創世記 17:1",
+        "match_type": "contextual_selection",
+        "context_summary": "創世記 17:1 是神自稱全能並呼召亞伯蘭行在面前。棕褐色主導，給出穩固與重量；經文沒有指定王權或金色象徵，因此不額外套用固定宗教色碼。"
+      },
+      "palette_candidates": [
+        {
+          "palette_id": "B004",
+          "palette_version": "v0.1",
+          "colors": [
+            {
+              "position": 1,
+              "hex": "#B5A8B2",
+              "share_percent": 8,
+              "visual_observation": "淺灰調中性灰",
+              "proposed_compositional_role": "過渡／連結色",
+              "source_origin_type": "source"
+            },
+            {
+              "position": 2,
+              "hex": "#A8837C",
+              "share_percent": 32,
+              "visual_observation": "淺柔和紅",
+              "proposed_compositional_role": "過渡／連結色",
+              "source_origin_type": "fused"
+            },
+            {
+              "position": 3,
+              "hex": "#78574A",
+              "share_percent": 33.1,
+              "visual_observation": "中柔和橘紅",
+              "proposed_compositional_role": "份量主色；暗部支撐",
+              "source_origin_type": "source"
+            },
+            {
+              "position": 4,
+              "hex": "#B67E5D",
+              "share_percent": 20,
+              "visual_observation": "中柔和橘紅",
+              "proposed_compositional_role": "過渡／連結色",
+              "source_origin_type": "interpolated"
+            },
+            {
+              "position": 5,
+              "hex": "#F9A870",
+              "share_percent": 6.9,
+              "visual_observation": "淺鮮明橘紅",
+              "proposed_compositional_role": "亮部／留白；高彩提示",
+              "source_origin_type": "source"
+            }
+          ],
+          "selection_and_story": "創世記 17:1 是神自稱全能並呼召亞伯蘭行在面前。棕褐色主導，給出穩固與重量；經文沒有指定王權或金色象徵，因此不額外套用固定宗教色碼。",
+          "arrangement": {
+            "status": "preserve_candidate_order_for_first_review",
+            "reason": "先保留匯入候選的色序，避免把位置誤說成經文規定；若重排，須另列原序、替代序及閱讀差異。"
+          },
+          "proportion": {
+            "status": "preserve_candidate_weights",
+            "dominant_color": "#78574A",
+            "dominant_share_percent": 33.1,
+            "interpretive_reading": "棕色 33.1% 和暖褐 32% 形成重心，橘色低量提亮。整組較接地，是否能承載「全能」而不過度沉悶需驗收。",
+            "reason": "原始份量來自候選匯出；本輪只解讀其視覺重心，沒有重算或宣稱模型比例的原始意圖。"
+          },
+          "semantic_fit": "mixed",
+          "review_status": "proposal_pending_user_review"
+        }
+      ],
+      "source_lineage": {
+        "batch_returned_providers": [
+          "WordPalette",
+          "PaletteLab"
+        ],
+        "provider_assignment_per_palette": "not_preserved",
+        "provider_assignment_per_color": "not_preserved",
+        "generation_method": "oklab-interpolation",
+        "source_palette_count": 4,
+        "derived_color_count": 2,
+        "origin_types_preserved": [
+          "source",
+          "fused",
+          "source",
+          "interpolated",
+          "source"
+        ]
+      },
+      "caution": [
+        "候選色票的色值與權重先原樣保留。",
+        "色彩角色及經文聯想是審閱提案，不是模型產色來源證明。",
+        "本詞與色票尚未 USER 核准。"
+      ]
+    },
+    {
+      "term_id": "D130",
+      "display_order": 13,
+      "word": {
+        "zh": "篤定",
+        "en": "Conviction",
+        "category": "03｜品格"
+      },
+      "scripture": {
+        "reference": "創世記 17:19",
+        "match_type": "related_phrase",
+        "context_summary": "「堅定所立的約」呈現穩固確定；主體是神對約的堅定，不是個人心理狀態。"
+      },
+      "palette_candidates": [
+        {
+          "palette_id": "B130",
+          "palette_version": "v0.1",
+          "colors": [
+            {
+              "position": 1,
+              "hex": "#674762",
+              "share_percent": 11.5,
+              "visual_observation": "中灰調紫／洋紅",
+              "proposed_compositional_role": "暗部支撐",
+              "source_origin_type": "source"
+            },
+            {
+              "position": 2,
+              "hex": "#C16C4C",
+              "share_percent": 20,
+              "visual_observation": "中鮮明橘紅",
+              "proposed_compositional_role": "過渡／連結色",
+              "source_origin_type": "source"
+            },
+            {
+              "position": 3,
+              "hex": "#908E86",
+              "share_percent": 40,
+              "visual_observation": "中灰調中性灰",
+              "proposed_compositional_role": "份量主色",
+              "source_origin_type": "clustered"
+            },
+            {
+              "position": 4,
+              "hex": "#B2CC41",
+              "share_percent": 18.5,
+              "visual_observation": "中鮮明黃",
+              "proposed_compositional_role": "過渡／連結色",
+              "source_origin_type": "source"
+            },
+            {
+              "position": 5,
+              "hex": "#B2D1AC",
+              "share_percent": 10,
+              "visual_observation": "淺柔和黃綠／綠",
+              "proposed_compositional_role": "亮部／留白",
+              "source_origin_type": "source"
+            }
+          ],
+          "selection_and_story": "創世記 17:19 說神堅定所立的約；此處「篤定」主體是神對約的堅定，不是個人心理狀態。灰色 40% 穩住全組，紅與黃綠形成對照。",
+          "arrangement": {
+            "status": "preserve_candidate_order_for_first_review",
+            "reason": "先保留匯入候選的色序，避免把位置誤說成經文規定；若重排，須另列原序、替代序及閱讀差異。"
+          },
+          "proportion": {
+            "status": "preserve_candidate_weights",
+            "dominant_color": "#908E86",
+            "dominant_share_percent": 40,
+            "interpretive_reading": "灰色 40% 是穩定錨點，暖紅和黃綠皆較醒目；對照可能表現承諾中的張力，也可能分散安定感。",
+            "reason": "原始份量來自候選匯出；本輪只解讀其視覺重心，沒有重算或宣稱模型比例的原始意圖。"
+          },
+          "semantic_fit": "mixed",
+          "review_status": "proposal_pending_user_review"
+        }
+      ],
+      "source_lineage": {
+        "batch_returned_providers": [
+          "WordPalette",
+          "PaletteLab"
+        ],
+        "provider_assignment_per_palette": "not_preserved",
+        "provider_assignment_per_color": "not_preserved",
+        "generation_method": "weighted-ward-reduction",
+        "source_palette_count": 6,
+        "derived_color_count": 1,
+        "origin_types_preserved": [
+          "source",
+          "source",
+          "clustered",
+          "source",
+          "source"
+        ]
+      },
+      "caution": [
+        "候選色票的色值與權重先原樣保留。",
+        "色彩角色及經文聯想是審閱提案，不是模型產色來源證明。",
+        "本詞與色票尚未 USER 核准。"
+      ]
+    },
+    {
+      "term_id": "D337",
+      "display_order": 14,
+      "word": {
+        "zh": "時機",
+        "en": "Timing",
+        "category": "08｜生活、人際與生活智慧（替換稿）"
+      },
+      "scripture": {
+        "reference": "創世記 18:14",
+        "match_type": "related_phrase",
+        "context_summary": "指出所定的時候，撒拉將要生子；對應時機與應許。"
+      },
+      "palette_candidates": [
+        {
+          "palette_id": "B337",
+          "palette_version": "v0.1",
+          "colors": [
+            {
+              "position": 1,
+              "hex": "#6E505D",
+              "share_percent": 9.6,
+              "visual_observation": "中灰調紅紫",
+              "proposed_compositional_role": "暗部支撐",
+              "source_origin_type": "source"
+            },
+            {
+              "position": 2,
+              "hex": "#A9938A",
+              "share_percent": 40,
+              "visual_observation": "淺灰調橘紅",
+              "proposed_compositional_role": "份量主色",
+              "source_origin_type": "fused"
+            },
+            {
+              "position": 3,
+              "hex": "#DA8A56",
+              "share_percent": 22.1,
+              "visual_observation": "淺鮮明橘紅",
+              "proposed_compositional_role": "高彩提示",
+              "source_origin_type": "source"
+            },
+            {
+              "position": 4,
+              "hex": "#C4B8A0",
+              "share_percent": 10,
+              "visual_observation": "淺柔和橘紅",
+              "proposed_compositional_role": "過渡／連結色",
+              "source_origin_type": "source"
+            },
+            {
+              "position": 5,
+              "hex": "#DDD9A9",
+              "share_percent": 18.3,
+              "visual_observation": "亮柔和橙黃",
+              "proposed_compositional_role": "亮部／留白",
+              "source_origin_type": "source"
+            }
+          ],
+          "selection_and_story": "創世記 18:14 把撒拉生子放在「到了日期」的應許中。暖褐 40%、橙色 22.1% 與米黃可讀作時間將至的暖光。",
+          "arrangement": {
+            "status": "preserve_candidate_order_for_first_review",
+            "reason": "先保留匯入候選的色序，避免把位置誤說成經文規定；若重排，須另列原序、替代序及閱讀差異。"
+          },
+          "proportion": {
+            "status": "preserve_candidate_weights",
+            "dominant_color": "#A9938A",
+            "dominant_share_percent": 40,
+            "interpretive_reading": "暖褐 40% 主導、橙色 22.1% 提供次主色；份量向暖色集中。這是對等待與日期的視覺讀法，非日曆或季節的字面配色。",
+            "reason": "原始份量來自候選匯出；本輪只解讀其視覺重心，沒有重算或宣稱模型比例的原始意圖。"
+          },
+          "semantic_fit": "plausible",
+          "review_status": "proposal_pending_user_review"
+        }
+      ],
+      "source_lineage": {
+        "batch_returned_providers": [
+          "WordPalette",
+          "PaletteLab"
+        ],
+        "provider_assignment_per_palette": "not_preserved",
+        "provider_assignment_per_color": "not_preserved",
+        "generation_method": "native",
+        "source_palette_count": 5,
+        "derived_color_count": 1,
+        "origin_types_preserved": [
+          "source",
+          "fused",
+          "source",
+          "source",
+          "source"
+        ]
+      },
+      "caution": [
+        "候選色票的色值與權重先原樣保留。",
+        "色彩角色及經文聯想是審閱提案，不是模型產色來源證明。",
+        "本詞與色票尚未 USER 核准。"
+      ]
+    },
+    {
+      "term_id": "D324",
+      "display_order": 15,
+      "word": {
+        "zh": "理解",
+        "en": "Empathy",
+        "category": "08｜生活、人際與生活智慧（替換稿）"
+      },
+      "scripture": {
+        "reference": "創世記 24:40",
+        "match_type": "related_phrase",
+        "context_summary": "僕人轉述神使他道路通達的帶領；理解需結合敘事脈絡。"
+      },
+      "palette_candidates": [
+        {
+          "palette_id": "B324",
+          "palette_version": "v0.1",
+          "colors": [
+            {
+              "position": 1,
+              "hex": "#B47D7D",
+              "share_percent": 41.5,
+              "visual_observation": "淺柔和紅",
+              "proposed_compositional_role": "份量主色",
+              "source_origin_type": "fused"
+            },
+            {
+              "position": 2,
+              "hex": "#BFA591",
+              "share_percent": 26.4,
+              "visual_observation": "淺柔和橘紅",
+              "proposed_compositional_role": "過渡／連結色",
+              "source_origin_type": "interpolated"
+            },
+            {
+              "position": 3,
+              "hex": "#C7CDA5",
+              "share_percent": 11.4,
+              "visual_observation": "淺柔和黃",
+              "proposed_compositional_role": "亮部／留白",
+              "source_origin_type": "source"
+            },
+            {
+              "position": 4,
+              "hex": "#C3D579",
+              "share_percent": 10.7,
+              "visual_observation": "淺鮮明黃",
+              "proposed_compositional_role": "過渡／連結色",
+              "source_origin_type": "interpolated"
+            },
+            {
+              "position": 5,
+              "hex": "#BFDC36",
+              "share_percent": 10,
+              "visual_observation": "中鮮明黃",
+              "proposed_compositional_role": "暗部支撐；高彩提示",
+              "source_origin_type": "source"
+            }
+          ],
+          "selection_and_story": "創世記 24:40 是僕人轉述道路蒙帶領、旅途通達。玫瑰色 41.5% 主導，灰褐承接，亮黃綠作少量路途變化；「理解」與本節的關係仍較間接。",
+          "arrangement": {
+            "status": "preserve_candidate_order_for_first_review",
+            "reason": "先保留匯入候選的色序，避免把位置誤說成經文規定；若重排，須另列原序、替代序及閱讀差異。"
+          },
+          "proportion": {
+            "status": "preserve_candidate_weights",
+            "dominant_color": "#B47D7D",
+            "dominant_share_percent": 41.5,
+            "interpretive_reading": "玫瑰 41.5% 加暖灰褐 26.4% 佔大半；明亮黃綠只作提示。經文錨點偏「道路通達」，需再判斷是否足以支持「理解／Empathy」。",
+            "reason": "原始份量來自候選匯出；本輪只解讀其視覺重心，沒有重算或宣稱模型比例的原始意圖。"
+          },
+          "semantic_fit": "mixed",
+          "review_status": "proposal_pending_user_review"
+        }
+      ],
+      "source_lineage": {
+        "batch_returned_providers": [
+          "WordPalette",
+          "PaletteLab"
+        ],
+        "provider_assignment_per_palette": "not_preserved",
+        "provider_assignment_per_color": "not_preserved",
+        "generation_method": "oklab-interpolation",
+        "source_palette_count": 3,
+        "derived_color_count": 3,
+        "origin_types_preserved": [
+          "fused",
+          "interpolated",
+          "source",
+          "interpolated",
+          "source"
+        ]
+      },
+      "caution": [
+        "候選色票的色值與權重先原樣保留。",
+        "色彩角色及經文聯想是審閱提案，不是模型產色來源證明。",
+        "本詞與色票尚未 USER 核准。"
+      ]
+    },
+    {
+      "term_id": "D355",
+      "display_order": 16,
+      "word": {
+        "zh": "旅程",
+        "en": "Journey",
+        "category": "08｜生活、人際與生活智慧（替換稿）"
+      },
+      "scripture": {
+        "reference": "創世記 24:40",
+        "match_type": "related_phrase",
+        "context_summary": "亞伯拉罕談神使旅程道路通達；是受差遣者的旅途語境。"
+      },
+      "palette_candidates": [
+        {
+          "palette_id": "B355",
+          "palette_version": "v0.1",
+          "colors": [
+            {
+              "position": 1,
+              "hex": "#7C5363",
+              "share_percent": 4.9,
+              "visual_observation": "中灰調紅紫",
+              "proposed_compositional_role": "暗部支撐",
+              "source_origin_type": "source"
+            },
+            {
+              "position": 2,
+              "hex": "#967778",
+              "share_percent": 19.1,
+              "visual_observation": "中灰調紅",
+              "proposed_compositional_role": "過渡／連結色",
+              "source_origin_type": "interpolated"
+            },
+            {
+              "position": 3,
+              "hex": "#B19C8D",
+              "share_percent": 33.3,
+              "visual_observation": "淺灰調橘紅",
+              "proposed_compositional_role": "份量主色",
+              "source_origin_type": "fused"
+            },
+            {
+              "position": 4,
+              "hex": "#C2B995",
+              "share_percent": 25.3,
+              "visual_observation": "淺柔和橙黃",
+              "proposed_compositional_role": "過渡／連結色",
+              "source_origin_type": "interpolated"
+            },
+            {
+              "position": 5,
+              "hex": "#D3D89D",
+              "share_percent": 17.3,
+              "visual_observation": "淺柔和黃",
+              "proposed_compositional_role": "亮部／留白",
+              "source_origin_type": "source"
+            }
+          ],
+          "selection_and_story": "創世記 24:40 談受差遣者的實際旅途。褐色 33.3% 和金灰 25.3% 建立道路感，深紫和淺綠形成起點、遠景的少量差異。",
+          "arrangement": {
+            "status": "preserve_candidate_order_for_first_review",
+            "reason": "先保留匯入候選的色序，避免把位置誤說成經文規定；若重排，須另列原序、替代序及閱讀差異。"
+          },
+          "proportion": {
+            "status": "preserve_candidate_weights",
+            "dominant_color": "#B19C8D",
+            "dominant_share_percent": 33.3,
+            "interpretive_reading": "褐色與金灰合計 58.6% 作主體，整體偏大地而不戲劇化；候選原始色序保留，不假設每一格代表旅程階段。",
+            "reason": "原始份量來自候選匯出；本輪只解讀其視覺重心，沒有重算或宣稱模型比例的原始意圖。"
+          },
+          "semantic_fit": "plausible",
+          "review_status": "proposal_pending_user_review"
+        }
+      ],
+      "source_lineage": {
+        "batch_returned_providers": [
+          "WordPalette",
+          "PaletteLab"
+        ],
+        "provider_assignment_per_palette": "not_preserved",
+        "provider_assignment_per_color": "not_preserved",
+        "generation_method": "oklab-interpolation",
+        "source_palette_count": 3,
+        "derived_color_count": 3,
+        "origin_types_preserved": [
+          "source",
+          "interpolated",
+          "fused",
+          "interpolated",
+          "source"
+        ]
+      },
+      "caution": [
+        "候選色票的色值與權重先原樣保留。",
+        "色彩角色及經文聯想是審閱提案，不是模型產色來源證明。",
+        "本詞與色票尚未 USER 核准。"
+      ]
+    },
+    {
+      "term_id": "D342",
+      "display_order": 17,
+      "word": {
+        "zh": "深思",
+        "en": "Reflection",
+        "category": "08｜生活、人際與生活智慧（替換稿）"
+      },
+      "scripture": {
+        "reference": "創世記 24:63",
+        "match_type": "related_phrase",
+        "context_summary": "以撒在田間默想，符合沉靜深思。"
+      },
+      "palette_candidates": [
+        {
+          "palette_id": "B342",
+          "palette_version": "v0.1",
+          "colors": [
+            {
+              "position": 1,
+              "hex": "#B4E5F9",
+              "share_percent": 9.1,
+              "visual_observation": "亮鮮明藍",
+              "proposed_compositional_role": "亮部／留白；高彩提示",
+              "source_origin_type": "source"
+            },
+            {
+              "position": 2,
+              "hex": "#7491BB",
+              "share_percent": 9.1,
+              "visual_observation": "淺柔和藍",
+              "proposed_compositional_role": "過渡／連結色",
+              "source_origin_type": "interpolated"
+            },
+            {
+              "position": 3,
+              "hex": "#3B427E",
+              "share_percent": 9.1,
+              "visual_observation": "中柔和藍",
+              "proposed_compositional_role": "暗部支撐",
+              "source_origin_type": "source"
+            },
+            {
+              "position": 4,
+              "hex": "#989A90",
+              "share_percent": 18.2,
+              "visual_observation": "淺灰調中性灰",
+              "proposed_compositional_role": "過渡／連結色",
+              "source_origin_type": "fused"
+            },
+            {
+              "position": 5,
+              "hex": "#A4C5BB",
+              "share_percent": 54.6,
+              "visual_observation": "淺柔和青綠",
+              "proposed_compositional_role": "份量主色",
+              "source_origin_type": "fused"
+            }
+          ],
+          "selection_and_story": "創世記 24:63 描寫以撒傍晚在田間默想。淺青綠 54.6% 明顯主導，藍色與灰色作安靜襯托，深藍提供思緒的底層。",
+          "arrangement": {
+            "status": "preserve_candidate_order_for_first_review",
+            "reason": "先保留匯入候選的色序，避免把位置誤說成經文規定；若重排，須另列原序、替代序及閱讀差異。"
+          },
+          "proportion": {
+            "status": "preserve_candidate_weights",
+            "dominant_color": "#A4C5BB",
+            "dominant_share_percent": 54.6,
+            "interpretive_reading": "青綠 54.6% 是安定底色；三個藍灰相關色合計約 27.3% 形成冷靜層次。等比例小色不能直接視為不同思想階段。",
+            "reason": "原始份量來自候選匯出；本輪只解讀其視覺重心，沒有重算或宣稱模型比例的原始意圖。"
+          },
+          "semantic_fit": "plausible",
+          "review_status": "proposal_pending_user_review"
+        }
+      ],
+      "source_lineage": {
+        "batch_returned_providers": [
+          "WordPalette",
+          "PaletteLab"
+        ],
+        "provider_assignment_per_palette": "not_preserved",
+        "provider_assignment_per_color": "not_preserved",
+        "generation_method": "oklab-interpolation",
+        "source_palette_count": 4,
+        "derived_color_count": 3,
+        "origin_types_preserved": [
+          "source",
+          "interpolated",
+          "source",
+          "fused",
+          "fused"
+        ]
+      },
+      "caution": [
+        "候選色票的色值與權重先原樣保留。",
+        "色彩角色及經文聯想是審閱提案，不是模型產色來源證明。",
+        "本詞與色票尚未 USER 核准。"
+      ]
+    },
+    {
+      "term_id": "D158",
+      "display_order": 18,
+      "word": {
+        "zh": "分享",
+        "en": "Sharing",
+        "category": "04｜使命"
+      },
+      "scripture": {
+        "reference": "創世記 25:6",
+        "match_type": "related_phrase",
+        "context_summary": "亞伯拉罕把財物分給眾子；這是分配家產，並非平等互享。"
+      },
+      "palette_candidates": [
+        {
+          "palette_id": "B158",
+          "palette_version": "v0.1",
+          "colors": [
+            {
+              "position": 1,
+              "hex": "#504D76",
+              "share_percent": 7.5,
+              "visual_observation": "中柔和藍",
+              "proposed_compositional_role": "暗部支撐",
+              "source_origin_type": "source"
+            },
+            {
+              "position": 2,
+              "hex": "#816F7C",
+              "share_percent": 16.6,
+              "visual_observation": "中灰調中性灰",
+              "proposed_compositional_role": "過渡／連結色",
+              "source_origin_type": "interpolated"
+            },
+            {
+              "position": 3,
+              "hex": "#B7917D",
+              "share_percent": 25.6,
+              "visual_observation": "淺柔和橘紅",
+              "proposed_compositional_role": "過渡／連結色",
+              "source_origin_type": "fused"
+            },
+            {
+              "position": 4,
+              "hex": "#B7D4B5",
+              "share_percent": 33.6,
+              "visual_observation": "亮柔和黃綠／綠",
+              "proposed_compositional_role": "份量主色；亮部／留白",
+              "source_origin_type": "fused"
+            },
+            {
+              "position": 5,
+              "hex": "#9CBEA9",
+              "share_percent": 16.7,
+              "visual_observation": "淺柔和黃綠／綠",
+              "proposed_compositional_role": "過渡／連結色",
+              "source_origin_type": "fused"
+            }
+          ],
+          "selection_and_story": "創世記 25:6 說亞伯拉罕把財物分給庶出的眾子並打發他們離開；它不是公平共享的直接例子。綠色 33.6% 和土色可讀成家產與土地，但人際意義有限。",
+          "arrangement": {
+            "status": "preserve_candidate_order_for_first_review",
+            "reason": "先保留匯入候選的色序，避免把位置誤說成經文規定；若重排，須另列原序、替代序及閱讀差異。"
+          },
+          "proportion": {
+            "status": "preserve_candidate_weights",
+            "dominant_color": "#B7D4B5",
+            "dominant_share_percent": 33.6,
+            "interpretive_reading": "綠色 33.6% 主導、土色 25.6% 承接；比例看似平衡，但經文情境是分產與離開，不應配成無條件的共享歡樂。",
+            "reason": "原始份量來自候選匯出；本輪只解讀其視覺重心，沒有重算或宣稱模型比例的原始意圖。"
+          },
+          "semantic_fit": "needs_caution",
+          "review_status": "proposal_pending_user_review"
+        }
+      ],
+      "source_lineage": {
+        "batch_returned_providers": [
+          "WordPalette",
+          "PaletteLab"
+        ],
+        "provider_assignment_per_palette": "not_preserved",
+        "provider_assignment_per_color": "not_preserved",
+        "generation_method": "oklab-interpolation",
+        "source_palette_count": 4,
+        "derived_color_count": 4,
+        "origin_types_preserved": [
+          "source",
+          "interpolated",
+          "fused",
+          "fused",
+          "fused"
+        ]
+      },
+      "caution": [
+        "候選色票的色值與權重先原樣保留。",
+        "色彩角色及經文聯想是審閱提案，不是模型產色來源證明。",
+        "本詞與色票尚未 USER 核准。"
+      ]
+    },
+    {
+      "term_id": "D171",
+      "display_order": 19,
+      "word": {
+        "zh": "誕生",
+        "en": "Birth",
+        "category": "05｜生命"
+      },
+      "scripture": {
+        "reference": "創世記 25:26",
+        "match_type": "related_phrase",
+        "context_summary": "直接敘述利百加生下雙子，為誕生的具體語境。"
+      },
+      "palette_candidates": [
+        {
+          "palette_id": "B171",
+          "palette_version": "v0.1",
+          "colors": [
+            {
+              "position": 1,
+              "hex": "#674F59",
+              "share_percent": 9.6,
+              "visual_observation": "中灰調紅紫",
+              "proposed_compositional_role": "暗部支撐",
+              "source_origin_type": "source"
+            },
+            {
+              "position": 2,
+              "hex": "#A98A93",
+              "share_percent": 41.9,
+              "visual_observation": "淺灰調紅紫",
+              "proposed_compositional_role": "份量主色",
+              "source_origin_type": "fused"
+            },
+            {
+              "position": 3,
+              "hex": "#D4734D",
+              "share_percent": 11.9,
+              "visual_observation": "中鮮明橘紅",
+              "proposed_compositional_role": "高彩提示",
+              "source_origin_type": "source"
+            },
+            {
+              "position": 4,
+              "hex": "#D1A16F",
+              "share_percent": 16.1,
+              "visual_observation": "淺鮮明橘紅",
+              "proposed_compositional_role": "過渡／連結色",
+              "source_origin_type": "interpolated"
+            },
+            {
+              "position": 5,
+              "hex": "#C7CC92",
+              "share_percent": 20.4,
+              "visual_observation": "淺柔和黃",
+              "proposed_compositional_role": "亮部／留白",
+              "source_origin_type": "source"
+            }
+          ],
+          "selection_and_story": "創世記 25:26 直接敘述利百加生下雙子。粉褐 41.9% 主導，橘色與土金色作生命出現的溫度，淺綠補充環境。",
+          "arrangement": {
+            "status": "preserve_candidate_order_for_first_review",
+            "reason": "先保留匯入候選的色序，避免把位置誤說成經文規定；若重排，須另列原序、替代序及閱讀差異。"
+          },
+          "proportion": {
+            "status": "preserve_candidate_weights",
+            "dominant_color": "#A98A93",
+            "dominant_share_percent": 41.9,
+            "interpretive_reading": "粉褐 41.9% 作主色、其餘暖色分擔亮點；整體暖而不以鮮紅表現出生。",
+            "reason": "原始份量來自候選匯出；本輪只解讀其視覺重心，沒有重算或宣稱模型比例的原始意圖。"
+          },
+          "semantic_fit": "plausible",
+          "review_status": "proposal_pending_user_review"
+        }
+      ],
+      "source_lineage": {
+        "batch_returned_providers": [
+          "WordPalette",
+          "PaletteLab"
+        ],
+        "provider_assignment_per_palette": "not_preserved",
+        "provider_assignment_per_color": "not_preserved",
+        "generation_method": "oklab-interpolation",
+        "source_palette_count": 4,
+        "derived_color_count": 2,
+        "origin_types_preserved": [
+          "source",
+          "fused",
+          "source",
+          "interpolated",
+          "source"
+        ]
+      },
+      "caution": [
+        "候選色票的色值與權重先原樣保留。",
+        "色彩角色及經文聯想是審閱提案，不是模型產色來源證明。",
+        "本詞與色票尚未 USER 核准。"
+      ]
+    },
+    {
+      "term_id": "D172",
+      "display_order": 20,
+      "word": {
+        "zh": "成長",
+        "en": "Growth",
+        "category": "05｜生命"
+      },
+      "scripture": {
+        "reference": "創世記 25:27",
+        "match_type": "related_phrase",
+        "context_summary": "直接說孩子漸漸長大，對應成長過程。"
+      },
+      "palette_candidates": [
+        {
+          "palette_id": "B172",
+          "palette_version": "v0.1",
+          "colors": [
+            {
+              "position": 1,
+              "hex": "#635470",
+              "share_percent": 14.2,
+              "visual_observation": "中灰調藍紫",
+              "proposed_compositional_role": "暗部支撐",
+              "source_origin_type": "source"
+            },
+            {
+              "position": 2,
+              "hex": "#9B6460",
+              "share_percent": 13,
+              "visual_observation": "中柔和紅",
+              "proposed_compositional_role": "過渡／連結色",
+              "source_origin_type": "interpolated"
+            },
+            {
+              "position": 3,
+              "hex": "#D57042",
+              "share_percent": 11.8,
+              "visual_observation": "中鮮明橘紅",
+              "proposed_compositional_role": "高彩提示",
+              "source_origin_type": "source"
+            },
+            {
+              "position": 4,
+              "hex": "#A3A399",
+              "share_percent": 26.1,
+              "visual_observation": "淺灰調中性灰",
+              "proposed_compositional_role": "過渡／連結色",
+              "source_origin_type": "fused"
+            },
+            {
+              "position": 5,
+              "hex": "#D0D8BA",
+              "share_percent": 35,
+              "visual_observation": "亮柔和黃",
+              "proposed_compositional_role": "份量主色；亮部／留白",
+              "source_origin_type": "fused"
+            }
+          ],
+          "selection_and_story": "創世記 25:27 只說兩個孩子漸漸長大，並呈現性情差異。灰綠 35% 與灰色 26.1% 建立成長底盤，紫、紅、橘提供個體變化。",
+          "arrangement": {
+            "status": "preserve_candidate_order_for_first_review",
+            "reason": "先保留匯入候選的色序，避免把位置誤說成經文規定；若重排，須另列原序、替代序及閱讀差異。"
+          },
+          "proportion": {
+            "status": "preserve_candidate_weights",
+            "dominant_color": "#D0D8BA",
+            "dominant_share_percent": 35,
+            "interpretive_reading": "綠灰與灰色合計 61.1% 支撐緩慢成長；暖色各在低比例，讀作變化而非單一方向。",
+            "reason": "原始份量來自候選匯出；本輪只解讀其視覺重心，沒有重算或宣稱模型比例的原始意圖。"
+          },
+          "semantic_fit": "plausible",
+          "review_status": "proposal_pending_user_review"
+        }
+      ],
+      "source_lineage": {
+        "batch_returned_providers": [
+          "WordPalette",
+          "PaletteLab"
+        ],
+        "provider_assignment_per_palette": "not_preserved",
+        "provider_assignment_per_color": "not_preserved",
+        "generation_method": "oklab-interpolation",
+        "source_palette_count": 4,
+        "derived_color_count": 3,
+        "origin_types_preserved": [
+          "source",
+          "interpolated",
+          "source",
+          "fused",
+          "fused"
+        ]
+      },
+      "caution": [
+        "候選色票的色值與權重先原樣保留。",
+        "色彩角色及經文聯想是審閱提案，不是模型產色來源證明。",
+        "本詞與色票尚未 USER 核准。"
+      ]
+    },
+    {
+      "term_id": "D141",
+      "display_order": 21,
+      "word": {
+        "zh": "耕耘",
+        "en": "Cultivation",
+        "category": "04｜使命"
+      },
+      "scripture": {
+        "reference": "創世記 26:12",
+        "match_type": "exact_text",
+        "context_summary": "以撒在那地耕種並有收成，呈現耕作與成果。"
+      },
+      "palette_candidates": [
+        {
+          "palette_id": "B141",
+          "palette_version": "v0.1",
+          "colors": [
+            {
+              "position": 1,
+              "hex": "#6C598A",
+              "share_percent": 20.2,
+              "visual_observation": "中柔和藍紫",
+              "proposed_compositional_role": "暗部支撐",
+              "source_origin_type": "source"
+            },
+            {
+              "position": 2,
+              "hex": "#E29635",
+              "share_percent": 7.8,
+              "visual_observation": "中鮮明橘紅",
+              "proposed_compositional_role": "高彩提示",
+              "source_origin_type": "source"
+            },
+            {
+              "position": 3,
+              "hex": "#A6976B",
+              "share_percent": 40,
+              "visual_observation": "中柔和橙黃",
+              "proposed_compositional_role": "份量主色",
+              "source_origin_type": "fused"
+            },
+            {
+              "position": 4,
+              "hex": "#B6B57A",
+              "share_percent": 10,
+              "visual_observation": "淺柔和橙黃",
+              "proposed_compositional_role": "過渡／連結色",
+              "source_origin_type": "source"
+            },
+            {
+              "position": 5,
+              "hex": "#BEDDC8",
+              "share_percent": 22.1,
+              "visual_observation": "亮柔和黃綠／綠",
+              "proposed_compositional_role": "亮部／留白",
+              "source_origin_type": "source"
+            }
+          ],
+          "selection_and_story": "創世記 26:12 描述以撒耕種並有百倍收成。土金 40% 主導，淺綠 22.1% 和橄欖 10% 對應田地；紫色與橙色作小幅反差。",
+          "arrangement": {
+            "status": "preserve_candidate_order_for_first_review",
+            "reason": "先保留匯入候選的色序，避免把位置誤說成經文規定；若重排，須另列原序、替代序及閱讀差異。"
+          },
+          "proportion": {
+            "status": "preserve_candidate_weights",
+            "dominant_color": "#A6976B",
+            "dominant_share_percent": 40,
+            "interpretive_reading": "土金 40% 是土地與收成的錨點；兩種綠色合計 32.1% 作環境，紫色 20.2% 對主題較突兀，待比較是否保留。",
+            "reason": "原始份量來自候選匯出；本輪只解讀其視覺重心，沒有重算或宣稱模型比例的原始意圖。"
+          },
+          "semantic_fit": "plausible",
+          "review_status": "proposal_pending_user_review"
+        }
+      ],
+      "source_lineage": {
+        "batch_returned_providers": [
+          "WordPalette",
+          "PaletteLab"
+        ],
+        "provider_assignment_per_palette": "not_preserved",
+        "provider_assignment_per_color": "not_preserved",
+        "generation_method": "native",
+        "source_palette_count": 5,
+        "derived_color_count": 1,
+        "origin_types_preserved": [
+          "source",
+          "source",
+          "fused",
+          "source",
+          "source"
+        ]
+      },
+      "caution": [
+        "候選色票的色值與權重先原樣保留。",
+        "色彩角色及經文聯想是審閱提案，不是模型產色來源證明。",
+        "本詞與色票尚未 USER 核准。"
+      ]
+    },
+    {
+      "term_id": "D162",
+      "display_order": 22,
+      "word": {
+        "zh": "夢想",
+        "en": "Dream",
+        "category": "04｜使命"
+      },
+      "scripture": {
+        "reference": "創世記 28:12",
+        "match_type": "related_phrase",
+        "context_summary": "雅各在夢中看見通天的梯子，夢境連結盼望與神同在；不是一般人生計畫的直接同義詞。"
+      },
+      "palette_candidates": [
+        {
+          "palette_id": "B162",
+          "palette_version": "v0.1",
+          "colors": [
+            {
+              "position": 1,
+              "hex": "#D0E5EA",
+              "share_percent": 17.3,
+              "visual_observation": "亮柔和藍",
+              "proposed_compositional_role": "亮部／留白",
+              "source_origin_type": "fused"
+            },
+            {
+              "position": 2,
+              "hex": "#9094AE",
+              "share_percent": 13.5,
+              "visual_observation": "淺灰調藍",
+              "proposed_compositional_role": "過渡／連結色",
+              "source_origin_type": "interpolated"
+            },
+            {
+              "position": 3,
+              "hex": "#554973",
+              "share_percent": 9.6,
+              "visual_observation": "中柔和藍紫",
+              "proposed_compositional_role": "暗部支撐",
+              "source_origin_type": "source"
+            },
+            {
+              "position": 4,
+              "hex": "#BCB5B0",
+              "share_percent": 26,
+              "visual_observation": "淺灰調中性灰",
+              "proposed_compositional_role": "過渡／連結色",
+              "source_origin_type": "fused"
+            },
+            {
+              "position": 5,
+              "hex": "#99C5A6",
+              "share_percent": 33.6,
+              "visual_observation": "淺柔和黃綠／綠",
+              "proposed_compositional_role": "份量主色",
+              "source_origin_type": "source"
+            }
+          ],
+          "selection_and_story": "創世記 28:12 是雅各夢見梯子通天的異象。淡青與灰色形成夢境空氣，深紫補深度；綠色 33.6% 比例偏大，可能使畫面更自然、較不空靈。",
+          "arrangement": {
+            "status": "preserve_candidate_order_for_first_review",
+            "reason": "先保留匯入候選的色序，避免把位置誤說成經文規定；若重排，須另列原序、替代序及閱讀差異。"
+          },
+          "proportion": {
+            "status": "preserve_candidate_weights",
+            "dominant_color": "#99C5A6",
+            "dominant_share_percent": 33.6,
+            "interpretive_reading": "灰色 26% 和綠色 33.6% 合計近六成，冷色雖有但不主導；需驗收「夢」是安靜自然還是異象感不足。",
+            "reason": "原始份量來自候選匯出；本輪只解讀其視覺重心，沒有重算或宣稱模型比例的原始意圖。"
+          },
+          "semantic_fit": "mixed",
+          "review_status": "proposal_pending_user_review"
+        }
+      ],
+      "source_lineage": {
+        "batch_returned_providers": [
+          "WordPalette",
+          "PaletteLab"
+        ],
+        "provider_assignment_per_palette": "not_preserved",
+        "provider_assignment_per_color": "not_preserved",
+        "generation_method": "oklab-interpolation",
+        "source_palette_count": 4,
+        "derived_color_count": 3,
+        "origin_types_preserved": [
+          "fused",
+          "interpolated",
+          "source",
+          "fused",
+          "source"
+        ]
+      },
+      "caution": [
+        "候選色票的色值與權重先原樣保留。",
+        "色彩角色及經文聯想是審閱提案，不是模型產色來源證明。",
+        "本詞與色票尚未 USER 核准。"
+      ]
+    },
+    {
+      "term_id": "D023",
+      "display_order": 23,
+      "word": {
+        "zh": "同在",
+        "en": "Presence",
+        "category": "01｜神性"
+      },
+      "scripture": {
+        "reference": "創世記 28:15",
+        "match_type": "contextual_selection",
+        "context_summary": "創世記 28:15 是「我也與你同在」及保佑、領回的應許。暖灰與淡黃綠作安穩底色，紫、玫瑰、橘形成小面積親近感。"
+      },
+      "palette_candidates": [
+        {
+          "palette_id": "B023",
+          "palette_version": "v0.1",
+          "colors": [
+            {
+              "position": 1,
+              "hex": "#794F7C",
+              "share_percent": 19.7,
+              "visual_observation": "中柔和紫／洋紅",
+              "proposed_compositional_role": "暗部支撐",
+              "source_origin_type": "source"
+            },
+            {
+              "position": 2,
+              "hex": "#AE6A71",
+              "share_percent": 15.1,
+              "visual_observation": "中柔和紅",
+              "proposed_compositional_role": "過渡／連結色",
+              "source_origin_type": "interpolated"
+            },
+            {
+              "position": 3,
+              "hex": "#E7825A",
+              "share_percent": 10.5,
+              "visual_observation": "淺鮮明橘紅",
+              "proposed_compositional_role": "高彩提示",
+              "source_origin_type": "source"
+            },
+            {
+              "position": 4,
+              "hex": "#A2978F",
+              "share_percent": 25.5,
+              "visual_observation": "淺灰調中性灰",
+              "proposed_compositional_role": "過渡／連結色",
+              "source_origin_type": "fused"
+            },
+            {
+              "position": 5,
+              "hex": "#D2D2AB",
+              "share_percent": 29.3,
+              "visual_observation": "淺柔和橙黃",
+              "proposed_compositional_role": "份量主色；亮部／留白",
+              "source_origin_type": "fused"
+            }
+          ],
+          "selection_and_story": "創世記 28:15 是「我也與你同在」及保佑、領回的應許。暖灰與淡黃綠作安穩底色，紫、玫瑰、橘形成小面積親近感。",
+          "arrangement": {
+            "status": "preserve_candidate_order_for_first_review",
+            "reason": "先保留匯入候選的色序，避免把位置誤說成經文規定；若重排，須另列原序、替代序及閱讀差異。"
+          },
+          "proportion": {
+            "status": "preserve_candidate_weights",
+            "dominant_color": "#D2D2AB",
+            "dominant_share_percent": 29.3,
+            "interpretive_reading": "暖灰 25.5% 與淡黃綠 29.3% 合計 54.8%，以低對比作主體；其他色彩比例各自較小，不讓應許成為單一強烈亮色。",
+            "reason": "原始份量來自候選匯出；本輪只解讀其視覺重心，沒有重算或宣稱模型比例的原始意圖。"
+          },
+          "semantic_fit": "plausible",
+          "review_status": "proposal_pending_user_review"
+        }
+      ],
+      "source_lineage": {
+        "batch_returned_providers": [
+          "WordPalette",
+          "PaletteLab"
+        ],
+        "provider_assignment_per_palette": "not_preserved",
+        "provider_assignment_per_color": "not_preserved",
+        "generation_method": "oklab-interpolation",
+        "source_palette_count": 4,
+        "derived_color_count": 3,
+        "origin_types_preserved": [
+          "source",
+          "interpolated",
+          "source",
+          "fused",
+          "fused"
+        ]
+      },
+      "caution": [
+        "候選色票的色值與權重先原樣保留。",
+        "色彩角色及經文聯想是審閱提案，不是模型產色來源證明。",
+        "本詞與色票尚未 USER 核准。"
+      ]
+    },
+    {
+      "term_id": "D178",
+      "display_order": 24,
+      "word": {
+        "zh": "覺醒",
+        "en": "Awakening",
+        "category": "05｜生命"
+      },
+      "scripture": {
+        "reference": "創世記 28:16",
+        "match_type": "related_phrase",
+        "context_summary": "雅各睡醒後意識到神同在；以「醒悟」作覺醒語境，非只指睡醒。"
+      },
+      "palette_candidates": [
+        {
+          "palette_id": "B178",
+          "palette_version": "v0.1",
+          "colors": [
+            {
+              "position": 1,
+              "hex": "#564F5F",
+              "share_percent": 5.8,
+              "visual_observation": "中灰調中性灰",
+              "proposed_compositional_role": "暗部支撐",
+              "source_origin_type": "source"
+            },
+            {
+              "position": 2,
+              "hex": "#968C90",
+              "share_percent": 15.4,
+              "visual_observation": "中灰調中性灰",
+              "proposed_compositional_role": "過渡／連結色",
+              "source_origin_type": "interpolated"
+            },
+            {
+              "position": 3,
+              "hex": "#DBCEC3",
+              "share_percent": 25,
+              "visual_observation": "亮柔和橘紅",
+              "proposed_compositional_role": "亮部／留白",
+              "source_origin_type": "fused"
+            },
+            {
+              "position": 4,
+              "hex": "#C7B29D",
+              "share_percent": 26.2,
+              "visual_observation": "淺柔和橘紅",
+              "proposed_compositional_role": "過渡／連結色",
+              "source_origin_type": "interpolated"
+            },
+            {
+              "position": 5,
+              "hex": "#B39677",
+              "share_percent": 27.4,
+              "visual_observation": "淺柔和橘紅",
+              "proposed_compositional_role": "份量主色",
+              "source_origin_type": "fused"
+            }
+          ],
+          "selection_and_story": "創世記 28:16 是雅各醒後察覺神在那裡。灰褐與暖土色佔多數，帶來由睡夢回到現場的沉靜；沒有明顯「突然亮起」的高光。",
+          "arrangement": {
+            "status": "preserve_candidate_order_for_first_review",
+            "reason": "先保留匯入候選的色序，避免把位置誤說成經文規定；若重排，須另列原序、替代序及閱讀差異。"
+          },
+          "proportion": {
+            "status": "preserve_candidate_weights",
+            "dominant_color": "#B39677",
+            "dominant_share_percent": 27.4,
+            "interpretive_reading": "米褐色系佔約 78.6%，深色只 5.8%；層次安靜但醒悟的轉折不強，可試更明顯的亮暗差。",
+            "reason": "原始份量來自候選匯出；本輪只解讀其視覺重心，沒有重算或宣稱模型比例的原始意圖。"
+          },
+          "semantic_fit": "mixed",
+          "review_status": "proposal_pending_user_review"
+        }
+      ],
+      "source_lineage": {
+        "batch_returned_providers": [
+          "WordPalette",
+          "PaletteLab"
+        ],
+        "provider_assignment_per_palette": "not_preserved",
+        "provider_assignment_per_color": "not_preserved",
+        "generation_method": "oklab-interpolation",
+        "source_palette_count": 3,
+        "derived_color_count": 4,
+        "origin_types_preserved": [
+          "source",
+          "interpolated",
+          "fused",
+          "interpolated",
+          "fused"
+        ]
+      },
+      "caution": [
+        "候選色票的色值與權重先原樣保留。",
+        "色彩角色及經文聯想是審閱提案，不是模型產色來源證明。",
+        "本詞與色票尚未 USER 核准。"
+      ]
+    },
+    {
+      "term_id": "D247",
+      "display_order": 25,
+      "word": {
+        "zh": "重逢",
+        "en": "Reunion",
+        "category": "06｜情感與經歷"
+      },
+      "scripture": {
+        "reference": "創世記 33:4",
+        "match_type": "related_phrase",
+        "context_summary": "雅各與以掃重逢、擁抱並同哭，是清楚的人際重逢場景。"
+      },
+      "palette_candidates": [
+        {
+          "palette_id": "B247",
+          "palette_version": "v0.1",
+          "colors": [
+            {
+              "position": 1,
+              "hex": "#375AD3",
+              "share_percent": 30.6,
+              "visual_observation": "中鮮明藍",
+              "proposed_compositional_role": "高彩提示",
+              "source_origin_type": "source"
+            },
+            {
+              "position": 2,
+              "hex": "#FF3400",
+              "share_percent": 9.9,
+              "visual_observation": "中鮮明紅",
+              "proposed_compositional_role": "高彩提示",
+              "source_origin_type": "source"
+            },
+            {
+              "position": 3,
+              "hex": "#9F7F68",
+              "share_percent": 40,
+              "visual_observation": "中柔和橘紅",
+              "proposed_compositional_role": "份量主色",
+              "source_origin_type": "fused"
+            },
+            {
+              "position": 4,
+              "hex": "#706441",
+              "share_percent": 10,
+              "visual_observation": "中柔和橙黃",
+              "proposed_compositional_role": "暗部支撐",
+              "source_origin_type": "source"
+            },
+            {
+              "position": 5,
+              "hex": "#E8F226",
+              "share_percent": 9.5,
+              "visual_observation": "中鮮明橙黃",
+              "proposed_compositional_role": "亮部／留白；高彩提示",
+              "source_origin_type": "source"
+            }
+          ],
+          "selection_and_story": "創世記 33:4 描寫雅各與以掃奔跑相迎、相擁、同哭。灰褐 40% 作接觸場景，藍色 30.6% 與橙紅、黃綠形成情緒混合；它不是單純歡樂色票。",
+          "arrangement": {
+            "status": "preserve_candidate_order_for_first_review",
+            "reason": "先保留匯入候選的色序，避免把位置誤說成經文規定；若重排，須另列原序、替代序及閱讀差異。"
+          },
+          "proportion": {
+            "status": "preserve_candidate_weights",
+            "dominant_color": "#9F7F68",
+            "dominant_share_percent": 40,
+            "interpretive_reading": "藍色 30.6% 與土色 40% 並列，情緒溫度有冷暖張力；紅橙、黃綠合計 19.4% 作有限亮點。",
+            "reason": "原始份量來自候選匯出；本輪只解讀其視覺重心，沒有重算或宣稱模型比例的原始意圖。"
+          },
+          "semantic_fit": "mixed",
+          "review_status": "proposal_pending_user_review"
+        }
+      ],
+      "source_lineage": {
+        "batch_returned_providers": [
+          "WordPalette",
+          "PaletteLab"
+        ],
+        "provider_assignment_per_palette": "not_preserved",
+        "provider_assignment_per_color": "not_preserved",
+        "generation_method": "native",
+        "source_palette_count": 5,
+        "derived_color_count": 1,
+        "origin_types_preserved": [
+          "source",
+          "source",
+          "fused",
+          "source",
+          "source"
+        ]
+      },
+      "caution": [
+        "候選色票的色值與權重先原樣保留。",
+        "色彩角色及經文聯想是審閱提案，不是模型產色來源證明。",
+        "本詞與色票尚未 USER 核准。"
+      ]
+    },
+    {
+      "term_id": "D221",
+      "display_order": 26,
+      "word": {
+        "zh": "哀傷",
+        "en": "Grief",
+        "category": "06｜情感與經歷"
+      },
+      "scripture": {
+        "reference": "創世記 37:34",
+        "match_type": "related_phrase",
+        "context_summary": "雅各因以為約瑟已死而長日悲哀；是重大喪親哀傷語境。"
+      },
+      "palette_candidates": [
+        {
+          "palette_id": "B221",
+          "palette_version": "v0.1",
+          "colors": [
+            {
+              "position": 1,
+              "hex": "#7B4D63",
+              "share_percent": 18.2,
+              "visual_observation": "中柔和紅紫",
+              "proposed_compositional_role": "暗部支撐",
+              "source_origin_type": "source"
+            },
+            {
+              "position": 2,
+              "hex": "#9A7F77",
+              "share_percent": 43.6,
+              "visual_observation": "中灰調紅",
+              "proposed_compositional_role": "份量主色",
+              "source_origin_type": "fused"
+            },
+            {
+              "position": 3,
+              "hex": "#E3835D",
+              "share_percent": 14.7,
+              "visual_observation": "淺鮮明橘紅",
+              "proposed_compositional_role": "高彩提示",
+              "source_origin_type": "source"
+            },
+            {
+              "position": 4,
+              "hex": "#DEAB73",
+              "share_percent": 12.7,
+              "visual_observation": "淺鮮明橘紅",
+              "proposed_compositional_role": "高彩提示",
+              "source_origin_type": "interpolated"
+            },
+            {
+              "position": 5,
+              "hex": "#D3D18A",
+              "share_percent": 10.8,
+              "visual_observation": "淺柔和橙黃",
+              "proposed_compositional_role": "亮部／留白",
+              "source_origin_type": "source"
+            }
+          ],
+          "selection_and_story": "創世記 37:34 描寫雅各因失子而悲哀多日。灰褐 43.6% 主導，紫紅與暖色不完全壓暗；可能讀成悲傷中仍留記憶溫度，也可能過度柔和。",
+          "arrangement": {
+            "status": "preserve_candidate_order_for_first_review",
+            "reason": "先保留匯入候選的色序，避免把位置誤說成經文規定；若重排，須另列原序、替代序及閱讀差異。"
+          },
+          "proportion": {
+            "status": "preserve_candidate_weights",
+            "dominant_color": "#9A7F77",
+            "dominant_share_percent": 43.6,
+            "interpretive_reading": "灰褐 43.6% 承擔沉重底色，其他暖色分散較平均；需要 USER 判斷是否尊重喪親語境，避免把哀傷美化。",
+            "reason": "原始份量來自候選匯出；本輪只解讀其視覺重心，沒有重算或宣稱模型比例的原始意圖。"
+          },
+          "semantic_fit": "mixed",
+          "review_status": "proposal_pending_user_review"
+        }
+      ],
+      "source_lineage": {
+        "batch_returned_providers": [
+          "WordPalette",
+          "PaletteLab"
+        ],
+        "provider_assignment_per_palette": "not_preserved",
+        "provider_assignment_per_color": "not_preserved",
+        "generation_method": "oklab-interpolation",
+        "source_palette_count": 4,
+        "derived_color_count": 2,
+        "origin_types_preserved": [
+          "source",
+          "fused",
+          "source",
+          "interpolated",
+          "source"
+        ]
+      },
+      "caution": [
+        "候選色票的色值與權重先原樣保留。",
+        "色彩角色及經文聯想是審閱提案，不是模型產色來源證明。",
+        "本詞與色票尚未 USER 核准。"
+      ]
+    },
+    {
+      "term_id": "D351",
+      "display_order": 27,
+      "word": {
+        "zh": "滋養",
+        "en": "Nourishment",
+        "category": "08｜生活、人際與生活智慧（替換稿）"
+      },
+      "scripture": {
+        "reference": "創世記 48:15",
+        "match_type": "related_phrase",
+        "context_summary": "雅各稱神一生牧養他的神；滋養以牧養作相關含義。"
+      },
+      "palette_candidates": [
+        {
+          "palette_id": "B351",
+          "palette_version": "v0.1",
+          "colors": [
+            {
+              "position": 1,
+              "hex": "#4F4268",
+              "share_percent": 11.1,
+              "visual_observation": "深柔和藍紫",
+              "proposed_compositional_role": "暗部支撐",
+              "source_origin_type": "source"
+            },
+            {
+              "position": 2,
+              "hex": "#826870",
+              "share_percent": 18.1,
+              "visual_observation": "中灰調中性灰",
+              "proposed_compositional_role": "過渡／連結色",
+              "source_origin_type": "interpolated"
+            },
+            {
+              "position": 3,
+              "hex": "#BA8F72",
+              "share_percent": 25.1,
+              "visual_observation": "淺柔和橘紅",
+              "proposed_compositional_role": "份量主色",
+              "source_origin_type": "fused"
+            },
+            {
+              "position": 4,
+              "hex": "#C0AB86",
+              "share_percent": 23.6,
+              "visual_observation": "淺柔和橘紅",
+              "proposed_compositional_role": "過渡／連結色",
+              "source_origin_type": "interpolated"
+            },
+            {
+              "position": 5,
+              "hex": "#C3C69A",
+              "share_percent": 22.1,
+              "visual_observation": "淺柔和橙黃",
+              "proposed_compositional_role": "亮部／留白",
+              "source_origin_type": "fused"
+            }
+          ],
+          "selection_and_story": "創世記 48:15 雅各稱神為一生牧養他的神。暖土、灰褐與淡橄欖綠形成牧養地景，深紫只作陰影。",
+          "arrangement": {
+            "status": "preserve_candidate_order_for_first_review",
+            "reason": "先保留匯入候選的色序，避免把位置誤說成經文規定；若重排，須另列原序、替代序及閱讀差異。"
+          },
+          "proportion": {
+            "status": "preserve_candidate_weights",
+            "dominant_color": "#BA8F72",
+            "dominant_share_percent": 25.1,
+            "interpretive_reading": "土色 25.1%、米褐 23.6%、淡綠 22.1% 分攤主體，沒有單一壓倒色；可讀成持續照料，不等同字面營養。",
+            "reason": "原始份量來自候選匯出；本輪只解讀其視覺重心，沒有重算或宣稱模型比例的原始意圖。"
+          },
+          "semantic_fit": "plausible",
+          "review_status": "proposal_pending_user_review"
+        }
+      ],
+      "source_lineage": {
+        "batch_returned_providers": [
+          "WordPalette",
+          "PaletteLab"
+        ],
+        "provider_assignment_per_palette": "not_preserved",
+        "provider_assignment_per_color": "not_preserved",
+        "generation_method": "oklab-interpolation",
+        "source_palette_count": 3,
+        "derived_color_count": 4,
+        "origin_types_preserved": [
+          "source",
+          "interpolated",
+          "fused",
+          "interpolated",
+          "fused"
+        ]
+      },
+      "caution": [
+        "候選色票的色值與權重先原樣保留。",
+        "色彩角色及經文聯想是審閱提案，不是模型產色來源證明。",
+        "本詞與色票尚未 USER 核准。"
+      ]
+    },
+    {
+      "term_id": "D156",
+      "display_order": 28,
+      "word": {
+        "zh": "探訪",
+        "en": "Visitation",
+        "category": "04｜使命"
+      },
+      "scripture": {
+        "reference": "創世記 50:24",
+        "match_type": "related_phrase",
+        "context_summary": "「神必定看顧你們」呈現照料與眷顧；是關懷義的探訪，不是到訪行為。"
+      },
+      "palette_candidates": [
+        {
+          "palette_id": "B156",
+          "palette_version": "v0.1",
+          "colors": [
+            {
+              "position": 1,
+              "hex": "#493E97",
+              "share_percent": 14.5,
+              "visual_observation": "中柔和藍",
+              "proposed_compositional_role": "暗部支撐",
+              "source_origin_type": "source"
+            },
+            {
+              "position": 2,
+              "hex": "#6A6693",
+              "share_percent": 21.5,
+              "visual_observation": "中灰調藍",
+              "proposed_compositional_role": "過渡／連結色",
+              "source_origin_type": "interpolated"
+            },
+            {
+              "position": 3,
+              "hex": "#928A8A",
+              "share_percent": 28.6,
+              "visual_observation": "中灰調中性灰",
+              "proposed_compositional_role": "份量主色",
+              "source_origin_type": "fused"
+            },
+            {
+              "position": 4,
+              "hex": "#9FA991",
+              "share_percent": 21.3,
+              "visual_observation": "淺灰調黃",
+              "proposed_compositional_role": "過渡／連結色",
+              "source_origin_type": "interpolated"
+            },
+            {
+              "position": 5,
+              "hex": "#ACC897",
+              "share_percent": 14.1,
+              "visual_observation": "淺柔和黃綠／綠",
+              "proposed_compositional_role": "亮部／留白",
+              "source_origin_type": "source"
+            }
+          ],
+          "selection_and_story": "創世記 50:24 約瑟說神必看顧並領百姓到應許之地。灰紫 28.6% 主導，藍紫及灰綠承接，形成低彩的守望感；「探訪」是照料義而非到訪。",
+          "arrangement": {
+            "status": "preserve_candidate_order_for_first_review",
+            "reason": "先保留匯入候選的色序，避免把位置誤說成經文規定；若重排，須另列原序、替代序及閱讀差異。"
+          },
+          "proportion": {
+            "status": "preserve_candidate_weights",
+            "dominant_color": "#928A8A",
+            "dominant_share_percent": 28.6,
+            "interpretive_reading": "灰紫 28.6% 作主色，兩端有藍紫與綠；比例分散有持續感，但視覺上可能不夠突出「看顧」。",
+            "reason": "原始份量來自候選匯出；本輪只解讀其視覺重心，沒有重算或宣稱模型比例的原始意圖。"
+          },
+          "semantic_fit": "mixed",
+          "review_status": "proposal_pending_user_review"
+        }
+      ],
+      "source_lineage": {
+        "batch_returned_providers": [
+          "WordPalette",
+          "PaletteLab"
+        ],
+        "provider_assignment_per_palette": "not_preserved",
+        "provider_assignment_per_color": "not_preserved",
+        "generation_method": "oklab-interpolation",
+        "source_palette_count": 3,
+        "derived_color_count": 3,
+        "origin_types_preserved": [
+          "source",
+          "interpolated",
+          "fused",
+          "interpolated",
+          "source"
+        ]
+      },
+      "caution": [
+        "候選色票的色值與權重先原樣保留。",
+        "色彩角色及經文聯想是審閱提案，不是模型產色來源證明。",
+        "本詞與色票尚未 USER 核准。"
+      ]
+    },
+    {
+      "term_id": "D256",
+      "display_order": 29,
+      "word": {
+        "zh": "嘆息",
+        "en": "Sigh",
+        "category": "06｜情感與經歷"
+      },
+      "scripture": {
+        "reference": "出埃及記 2:23",
+        "match_type": "related_phrase",
+        "context_summary": "以色列人在奴役下歎息，神聽見他們的哀聲；保留苦難背景。"
+      },
+      "palette_candidates": [
+        {
+          "palette_id": "B256",
+          "palette_version": "v0.1",
+          "colors": [
+            {
+              "position": 1,
+              "hex": "#CCAD84",
+              "share_percent": 21.9,
+              "visual_observation": "淺柔和橘紅",
+              "proposed_compositional_role": "亮部／留白",
+              "source_origin_type": "fused"
+            },
+            {
+              "position": 2,
+              "hex": "#D1C37F",
+              "share_percent": 18.5,
+              "visual_observation": "淺柔和橙黃",
+              "proposed_compositional_role": "過渡／連結色",
+              "source_origin_type": "interpolated"
+            },
+            {
+              "position": 3,
+              "hex": "#D5D878",
+              "share_percent": 15.1,
+              "visual_observation": "淺鮮明橙黃",
+              "proposed_compositional_role": "過渡／連結色",
+              "source_origin_type": "source"
+            },
+            {
+              "position": 4,
+              "hex": "#B2B680",
+              "share_percent": 19.9,
+              "visual_observation": "淺柔和橙黃",
+              "proposed_compositional_role": "過渡／連結色",
+              "source_origin_type": "interpolated"
+            },
+            {
+              "position": 5,
+              "hex": "#919584",
+              "share_percent": 24.7,
+              "visual_observation": "中灰調中性灰",
+              "proposed_compositional_role": "份量主色；暗部支撐",
+              "source_origin_type": "fused"
+            }
+          ],
+          "selection_and_story": "出埃及記 2:23 以色列人在奴役中歎息，神聽見哀聲。黃褐與橄欖灰形成壓抑、乾燥的重量，不把苦難改寫成明亮希望。",
+          "arrangement": {
+            "status": "preserve_candidate_order_for_first_review",
+            "reason": "先保留匯入候選的色序，避免把位置誤說成經文規定；若重排，須另列原序、替代序及閱讀差異。"
+          },
+          "proportion": {
+            "status": "preserve_candidate_weights",
+            "dominant_color": "#919584",
+            "dominant_share_percent": 24.7,
+            "interpretive_reading": "黃褐與黃綠色分散各約 15–22%，最深灰綠 24.7% 反成主要沉色；目前重心偏黃褐而非哀聲，待對比更低明度版本。",
+            "reason": "原始份量來自候選匯出；本輪只解讀其視覺重心，沒有重算或宣稱模型比例的原始意圖。"
+          },
+          "semantic_fit": "plausible",
+          "review_status": "proposal_pending_user_review"
+        }
+      ],
+      "source_lineage": {
+        "batch_returned_providers": [
+          "WordPalette",
+          "PaletteLab"
+        ],
+        "provider_assignment_per_palette": "not_preserved",
+        "provider_assignment_per_color": "not_preserved",
+        "generation_method": "oklab-interpolation",
+        "source_palette_count": 3,
+        "derived_color_count": 4,
+        "origin_types_preserved": [
+          "fused",
+          "interpolated",
+          "source",
+          "interpolated",
+          "fused"
+        ]
+      },
+      "caution": [
+        "候選色票的色值與權重先原樣保留。",
+        "色彩角色及經文聯想是審閱提案，不是模型產色來源證明。",
+        "本詞與色票尚未 USER 核准。"
+      ]
+    },
+    {
+      "term_id": "D039",
+      "display_order": 30,
+      "word": {
+        "zh": "救贖",
+        "en": "Redemption",
+        "category": "01｜神性"
+      },
+      "scripture": {
+        "reference": "出埃及記 6:6",
+        "match_type": "contextual_selection",
+        "context_summary": "出埃及記 6:6 說神要救贖百姓脫離重擔、苦工。鮮紅 36.7% 和玫瑰色系形成強烈轉折，但經文未在此節直接寫血；不能只靠紅色象徵補經文。"
+      },
+      "palette_candidates": [
+        {
+          "palette_id": "B039",
+          "palette_version": "v0.1",
+          "colors": [
+            {
+              "position": 1,
+              "hex": "#6A3942",
+              "share_percent": 13.3,
+              "visual_observation": "深柔和紅",
+              "proposed_compositional_role": "暗部支撐",
+              "source_origin_type": "source"
+            },
+            {
+              "position": 2,
+              "hex": "#B57F85",
+              "share_percent": 20,
+              "visual_observation": "淺柔和紅",
+              "proposed_compositional_role": "過渡／連結色",
+              "source_origin_type": "fused"
+            },
+            {
+              "position": 3,
+              "hex": "#DBB7BA",
+              "share_percent": 20,
+              "visual_observation": "亮柔和紅",
+              "proposed_compositional_role": "過渡／連結色",
+              "source_origin_type": "fused"
+            },
+            {
+              "position": 4,
+              "hex": "#F8432B",
+              "share_percent": 36.7,
+              "visual_observation": "淺鮮明紅",
+              "proposed_compositional_role": "份量主色；高彩提示",
+              "source_origin_type": "source"
+            },
+            {
+              "position": 5,
+              "hex": "#EFE5DD",
+              "share_percent": 10,
+              "visual_observation": "亮柔和橘紅",
+              "proposed_compositional_role": "亮部／留白",
+              "source_origin_type": "source"
+            }
+          ],
+          "selection_and_story": "出埃及記 6:6 說神要救贖百姓脫離重擔、苦工。鮮紅 36.7% 和玫瑰色系形成強烈轉折，但經文未在此節直接寫血；不能只靠紅色象徵補經文。",
+          "arrangement": {
+            "status": "preserve_candidate_order_for_first_review",
+            "reason": "先保留匯入候選的色序，避免把位置誤說成經文規定；若重排，須另列原序、替代序及閱讀差異。"
+          },
+          "proportion": {
+            "status": "preserve_candidate_weights",
+            "dominant_color": "#F8432B",
+            "dominant_share_percent": 36.7,
+            "interpretive_reading": "鮮紅 36.7% 為最強焦點，三段玫瑰約 40% 承接；視覺重心很強但可能把救贖狹義化為血色，需比較較沉穩版本。",
+            "reason": "原始份量來自候選匯出；本輪只解讀其視覺重心，沒有重算或宣稱模型比例的原始意圖。"
+          },
+          "semantic_fit": "mixed",
+          "review_status": "proposal_pending_user_review"
+        }
+      ],
+      "source_lineage": {
+        "batch_returned_providers": [
+          "WordPalette",
+          "PaletteLab"
+        ],
+        "provider_assignment_per_palette": "not_preserved",
+        "provider_assignment_per_color": "not_preserved",
+        "generation_method": "native",
+        "source_palette_count": 5,
+        "derived_color_count": 2,
+        "origin_types_preserved": [
+          "source",
+          "fused",
+          "fused",
+          "source",
+          "source"
+        ]
+      },
+      "caution": [
+        "候選色票的色值與權重先原樣保留。",
+        "色彩角色及經文聯想是審閱提案，不是模型產色來源證明。",
+        "本詞與色票尚未 USER 核准。"
+      ]
+    },
+    {
+      "term_id": "D238",
+      "display_order": 31,
+      "word": {
+        "zh": "沉默",
+        "en": "Silence",
+        "category": "06｜情感與經歷"
+      },
+      "scripture": {
+        "reference": "出埃及記 14:14",
+        "match_type": "related_phrase",
+        "context_summary": "面對追兵時吩咐百姓靜默，經文同時強調神為他們爭戰。"
+      },
+      "palette_candidates": [
+        {
+          "palette_id": "B238",
+          "palette_version": "v0.1",
+          "colors": [
+            {
+              "position": 1,
+              "hex": "#A19289",
+              "share_percent": 29.3,
+              "visual_observation": "淺灰調中性灰",
+              "proposed_compositional_role": "份量主色",
+              "source_origin_type": "fused"
+            },
+            {
+              "position": 2,
+              "hex": "#BCB5AA",
+              "share_percent": 26.8,
+              "visual_observation": "淺灰調中性灰",
+              "proposed_compositional_role": "過渡／連結色",
+              "source_origin_type": "interpolated"
+            },
+            {
+              "position": 3,
+              "hex": "#D8D9CC",
+              "share_percent": 24.3,
+              "visual_observation": "亮灰調橙黃",
+              "proposed_compositional_role": "亮部／留白",
+              "source_origin_type": "source"
+            },
+            {
+              "position": 4,
+              "hex": "#C0C699",
+              "share_percent": 14.6,
+              "visual_observation": "淺柔和黃",
+              "proposed_compositional_role": "過渡／連結色",
+              "source_origin_type": "interpolated"
+            },
+            {
+              "position": 5,
+              "hex": "#A9B262",
+              "share_percent": 5,
+              "visual_observation": "中柔和黃",
+              "proposed_compositional_role": "暗部支撐",
+              "source_origin_type": "source"
+            }
+          ],
+          "selection_and_story": "出埃及記 14:14 在追兵逼近時命百姓靜默，並說神為他們爭戰。三個灰米色佔多數，呈現停頓；橄欖綠作低量背景，不等於被動。",
+          "arrangement": {
+            "status": "preserve_candidate_order_for_first_review",
+            "reason": "先保留匯入候選的色序，避免把位置誤說成經文規定；若重排，須另列原序、替代序及閱讀差異。"
+          },
+          "proportion": {
+            "status": "preserve_candidate_weights",
+            "dominant_color": "#A19289",
+            "dominant_share_percent": 29.3,
+            "interpretive_reading": "三個中性色合計 80.4%，主色 29.3%；低反差適合止聲，但需避免整組看起來像空白或麻木。",
+            "reason": "原始份量來自候選匯出；本輪只解讀其視覺重心，沒有重算或宣稱模型比例的原始意圖。"
+          },
+          "semantic_fit": "plausible",
+          "review_status": "proposal_pending_user_review"
+        }
+      ],
+      "source_lineage": {
+        "batch_returned_providers": [
+          "WordPalette",
+          "PaletteLab"
+        ],
+        "provider_assignment_per_palette": "not_preserved",
+        "provider_assignment_per_color": "not_preserved",
+        "generation_method": "oklab-interpolation",
+        "source_palette_count": 3,
+        "derived_color_count": 3,
+        "origin_types_preserved": [
+          "fused",
+          "interpolated",
+          "source",
+          "interpolated",
+          "source"
+        ]
+      },
+      "caution": [
+        "候選色票的色值與權重先原樣保留。",
+        "色彩角色及經文聯想是審閱提案，不是模型產色來源證明。",
+        "本詞與色票尚未 USER 核准。"
+      ]
+    },
+    {
+      "term_id": "D029",
+      "display_order": 32,
+      "word": {
+        "zh": "拯救",
+        "en": "Deliverance",
+        "category": "01｜神性"
+      },
+      "scripture": {
+        "reference": "出埃及記 15:2",
+        "match_type": "contextual_selection",
+        "context_summary": "出埃及記 15:2 是脫離追兵後的歌頌與拯救。土金 33.6% 及暖灰讓勝利保持樸實，紫色與淡綠不使畫面完全變成慶典。"
+      },
+      "palette_candidates": [
+        {
+          "palette_id": "B029",
+          "palette_version": "v0.1",
+          "colors": [
+            {
+              "position": 1,
+              "hex": "#695A73",
+              "share_percent": 6.6,
+              "visual_observation": "中灰調藍紫",
+              "proposed_compositional_role": "暗部支撐",
+              "source_origin_type": "source"
+            },
+            {
+              "position": 2,
+              "hex": "#8B756E",
+              "share_percent": 20.1,
+              "visual_observation": "中灰調中性灰",
+              "proposed_compositional_role": "過渡／連結色",
+              "source_origin_type": "interpolated"
+            },
+            {
+              "position": 3,
+              "hex": "#AF9063",
+              "share_percent": 33.6,
+              "visual_observation": "中柔和橘紅",
+              "proposed_compositional_role": "份量主色",
+              "source_origin_type": "fused"
+            },
+            {
+              "position": 4,
+              "hex": "#BEB082",
+              "share_percent": 24.4,
+              "visual_observation": "淺柔和橙黃",
+              "proposed_compositional_role": "過渡／連結色",
+              "source_origin_type": "interpolated"
+            },
+            {
+              "position": 5,
+              "hex": "#CCD1A2",
+              "share_percent": 15.2,
+              "visual_observation": "淺柔和黃",
+              "proposed_compositional_role": "亮部／留白",
+              "source_origin_type": "source"
+            }
+          ],
+          "selection_and_story": "出埃及記 15:2 是脫離追兵後的歌頌與拯救。土金 33.6% 及暖灰讓勝利保持樸實，紫色與淡綠不使畫面完全變成慶典。",
+          "arrangement": {
+            "status": "preserve_candidate_order_for_first_review",
+            "reason": "先保留匯入候選的色序，避免把位置誤說成經文規定；若重排，須另列原序、替代序及閱讀差異。"
+          },
+          "proportion": {
+            "status": "preserve_candidate_weights",
+            "dominant_color": "#AF9063",
+            "dominant_share_percent": 33.6,
+            "interpretive_reading": "土金 33.6% 作暖色主體，兩側柔和色承接；比例穩而不爆發。要檢查是否能表達從危急到歌唱的轉變。",
+            "reason": "原始份量來自候選匯出；本輪只解讀其視覺重心，沒有重算或宣稱模型比例的原始意圖。"
+          },
+          "semantic_fit": "plausible",
+          "review_status": "proposal_pending_user_review"
+        }
+      ],
+      "source_lineage": {
+        "batch_returned_providers": [
+          "WordPalette",
+          "PaletteLab"
+        ],
+        "provider_assignment_per_palette": "not_preserved",
+        "provider_assignment_per_color": "not_preserved",
+        "generation_method": "oklab-interpolation",
+        "source_palette_count": 3,
+        "derived_color_count": 3,
+        "origin_types_preserved": [
+          "source",
+          "interpolated",
+          "fused",
+          "interpolated",
+          "source"
+        ]
+      },
+      "caution": [
+        "候選色票的色值與權重先原樣保留。",
+        "色彩角色及經文聯想是審閱提案，不是模型產色來源證明。",
+        "本詞與色票尚未 USER 核准。"
+      ]
+    },
+    {
+      "term_id": "D028",
+      "display_order": 33,
+      "word": {
+        "zh": "醫治",
+        "en": "Healing",
+        "category": "01｜神性"
+      },
+      "scripture": {
+        "reference": "出埃及記 15:26",
+        "match_type": "contextual_selection",
+        "context_summary": "出埃及記 15:26 是曠野旅程中關於神醫治的稱呼，屬經文敘事與信仰語境。低彩灰米綠漸層呈安靜修復感，不應延伸成醫療效果承諾。"
+      },
+      "palette_candidates": [
+        {
+          "palette_id": "B028",
+          "palette_version": "v0.1",
+          "colors": [
+            {
+              "position": 1,
+              "hex": "#A89D6D",
+              "share_percent": 24.5,
+              "visual_observation": "中柔和橙黃",
+              "proposed_compositional_role": "份量主色；暗部支撐",
+              "source_origin_type": "fused"
+            },
+            {
+              "position": 2,
+              "hex": "#B3AB83",
+              "share_percent": 22.2,
+              "visual_observation": "淺柔和橙黃",
+              "proposed_compositional_role": "過渡／連結色",
+              "source_origin_type": "interpolated"
+            },
+            {
+              "position": 3,
+              "hex": "#BEB999",
+              "share_percent": 20,
+              "visual_observation": "淺柔和橙黃",
+              "proposed_compositional_role": "過渡／連結色",
+              "source_origin_type": "interpolated"
+            },
+            {
+              "position": 4,
+              "hex": "#C8C8AF",
+              "share_percent": 17.8,
+              "visual_observation": "淺灰調橙黃",
+              "proposed_compositional_role": "過渡／連結色",
+              "source_origin_type": "interpolated"
+            },
+            {
+              "position": 5,
+              "hex": "#D3D6C5",
+              "share_percent": 15.5,
+              "visual_observation": "亮灰調黃",
+              "proposed_compositional_role": "亮部／留白",
+              "source_origin_type": "source"
+            }
+          ],
+          "selection_and_story": "出埃及記 15:26 是曠野旅程中關於神醫治的稱呼，屬經文敘事與信仰語境。低彩灰米綠漸層呈安靜修復感，不應延伸成醫療效果承諾。",
+          "arrangement": {
+            "status": "preserve_candidate_order_for_first_review",
+            "reason": "先保留匯入候選的色序，避免把位置誤說成經文規定；若重排，須另列原序、替代序及閱讀差異。"
+          },
+          "proportion": {
+            "status": "preserve_candidate_weights",
+            "dominant_color": "#A89D6D",
+            "dominant_share_percent": 24.5,
+            "interpretive_reading": "五色由偏黃灰到淺灰綠逐步柔和，份量由 24.5% 遞減至 15.5%；適合安靜但缺少明確主色，須視覺比較。",
+            "reason": "原始份量來自候選匯出；本輪只解讀其視覺重心，沒有重算或宣稱模型比例的原始意圖。"
+          },
+          "semantic_fit": "plausible",
+          "review_status": "proposal_pending_user_review"
+        }
+      ],
+      "source_lineage": {
+        "batch_returned_providers": [
+          "WordPalette",
+          "PaletteLab"
+        ],
+        "provider_assignment_per_palette": "not_preserved",
+        "provider_assignment_per_color": "not_preserved",
+        "generation_method": "oklab-interpolation",
+        "source_palette_count": 2,
+        "derived_color_count": 4,
+        "origin_types_preserved": [
+          "fused",
+          "interpolated",
+          "interpolated",
+          "interpolated",
+          "source"
+        ]
+      },
+      "caution": [
+        "候選色票的色值與權重先原樣保留。",
+        "色彩角色及經文聯想是審閱提案，不是模型產色來源證明。",
+        "本詞與色票尚未 USER 核准。"
+      ]
+    },
+    {
+      "term_id": "D298",
+      "display_order": 34,
+      "word": {
+        "zh": "棕櫚",
+        "en": "Palm",
+        "category": "07｜自然與聖經意象"
+      },
+      "scripture": {
+        "reference": "出埃及記 15:27",
+        "match_type": "related_phrase",
+        "context_summary": "以琳有水泉和棕樹，百姓在水邊安營；是旅途中的歇息地。"
+      },
+      "palette_candidates": [
+        {
+          "palette_id": "B298",
+          "palette_version": "v0.1",
+          "colors": [
+            {
+              "position": 1,
+              "hex": "#E19549",
+              "share_percent": 11.4,
+              "visual_observation": "淺鮮明橘紅",
+              "proposed_compositional_role": "高彩提示",
+              "source_origin_type": "source"
+            },
+            {
+              "position": 2,
+              "hex": "#AFA98C",
+              "share_percent": 23.5,
+              "visual_observation": "淺灰調橙黃",
+              "proposed_compositional_role": "過渡／連結色",
+              "source_origin_type": "fused"
+            },
+            {
+              "position": 3,
+              "hex": "#585C4A",
+              "share_percent": 13.7,
+              "visual_observation": "深灰調中性灰",
+              "proposed_compositional_role": "暗部支撐",
+              "source_origin_type": "source"
+            },
+            {
+              "position": 4,
+              "hex": "#939985",
+              "share_percent": 21.7,
+              "visual_observation": "中灰調中性灰",
+              "proposed_compositional_role": "過渡／連結色",
+              "source_origin_type": "interpolated"
+            },
+            {
+              "position": 5,
+              "hex": "#D3DCC6",
+              "share_percent": 29.8,
+              "visual_observation": "亮柔和黃",
+              "proposed_compositional_role": "份量主色；亮部／留白",
+              "source_origin_type": "fused"
+            }
+          ],
+          "selection_and_story": "出埃及記 15:27 描寫有水泉和棕樹、百姓在水邊安營。灰綠 29.8%、褐灰 23.5% 和深綠構成綠洲；橙金提供沙地暖度。",
+          "arrangement": {
+            "status": "preserve_candidate_order_for_first_review",
+            "reason": "先保留匯入候選的色序，避免把位置誤說成經文規定；若重排，須另列原序、替代序及閱讀差異。"
+          },
+          "proportion": {
+            "status": "preserve_candidate_weights",
+            "dominant_color": "#D3DCC6",
+            "dominant_share_percent": 29.8,
+            "interpretive_reading": "灰綠最大，土色第二，綠植與水邊共同存在；橙色只有 11.4% 作暖提示，沒有喧賓奪主。",
+            "reason": "原始份量來自候選匯出；本輪只解讀其視覺重心，沒有重算或宣稱模型比例的原始意圖。"
+          },
+          "semantic_fit": "plausible",
+          "review_status": "proposal_pending_user_review"
+        }
+      ],
+      "source_lineage": {
+        "batch_returned_providers": [
+          "WordPalette",
+          "PaletteLab"
+        ],
+        "provider_assignment_per_palette": "not_preserved",
+        "provider_assignment_per_color": "not_preserved",
+        "generation_method": "oklab-interpolation",
+        "source_palette_count": 4,
+        "derived_color_count": 3,
+        "origin_types_preserved": [
+          "source",
+          "fused",
+          "source",
+          "interpolated",
+          "fused"
+        ]
+      },
+      "caution": [
+        "候選色票的色值與權重先原樣保留。",
+        "色彩角色及經文聯想是審閱提案，不是模型產色來源證明。",
+        "本詞與色票尚未 USER 核准。"
+      ]
+    },
+    {
+      "term_id": "D304",
+      "display_order": 35,
+      "word": {
+        "zh": "雄鷹",
+        "en": "Eagle",
+        "category": "07｜自然與聖經意象"
+      },
+      "scripture": {
+        "reference": "出埃及記 19:4",
+        "match_type": "related_phrase",
+        "context_summary": "以鷹背負雛鳥比喻神帶領以色列脫離埃及；保護意象。"
+      },
+      "palette_candidates": [
+        {
+          "palette_id": "B304",
+          "palette_version": "v0.1",
+          "colors": [
+            {
+              "position": 1,
+              "hex": "#B1CFC9",
+              "share_percent": 20,
+              "visual_observation": "淺柔和青綠",
+              "proposed_compositional_role": "亮部／留白",
+              "source_origin_type": "fused"
+            },
+            {
+              "position": 2,
+              "hex": "#6D4449",
+              "share_percent": 15.7,
+              "visual_observation": "中柔和紅",
+              "proposed_compositional_role": "暗部支撐",
+              "source_origin_type": "source"
+            },
+            {
+              "position": 3,
+              "hex": "#8D837A",
+              "share_percent": 10,
+              "visual_observation": "中灰調中性灰",
+              "proposed_compositional_role": "過渡／連結色",
+              "source_origin_type": "source"
+            },
+            {
+              "position": 4,
+              "hex": "#A99E93",
+              "share_percent": 44,
+              "visual_observation": "淺灰調中性灰",
+              "proposed_compositional_role": "份量主色",
+              "source_origin_type": "fused"
+            },
+            {
+              "position": 5,
+              "hex": "#D0CF58",
+              "share_percent": 10.3,
+              "visual_observation": "淺鮮明橙黃",
+              "proposed_compositional_role": "過渡／連結色",
+              "source_origin_type": "source"
+            }
+          ],
+          "selection_and_story": "出埃及記 19:4 用鷹背負雛鳥比喻帶領脫離埃及。灰褐 44% 作承托面，淺水色 20% 形成開闊天空；紅褐和黃綠較小。",
+          "arrangement": {
+            "status": "preserve_candidate_order_for_first_review",
+            "reason": "先保留匯入候選的色序，避免把位置誤說成經文規定；若重排，須另列原序、替代序及閱讀差異。"
+          },
+          "proportion": {
+            "status": "preserve_candidate_weights",
+            "dominant_color": "#A99E93",
+            "dominant_share_percent": 44,
+            "interpretive_reading": "灰褐 44% 是承托的視覺錨點，藍綠形成環境；較像穩定照料而非飛翔速度。",
+            "reason": "原始份量來自候選匯出；本輪只解讀其視覺重心，沒有重算或宣稱模型比例的原始意圖。"
+          },
+          "semantic_fit": "plausible",
+          "review_status": "proposal_pending_user_review"
+        }
+      ],
+      "source_lineage": {
+        "batch_returned_providers": [
+          "WordPalette",
+          "PaletteLab"
+        ],
+        "provider_assignment_per_palette": "not_preserved",
+        "provider_assignment_per_color": "not_preserved",
+        "generation_method": "native",
+        "source_palette_count": 5,
+        "derived_color_count": 2,
+        "origin_types_preserved": [
+          "fused",
+          "source",
+          "source",
+          "fused",
+          "source"
+        ]
+      },
+      "caution": [
+        "候選色票的色值與權重先原樣保留。",
+        "色彩角色及經文聯想是審閱提案，不是模型產色來源證明。",
+        "本詞與色票尚未 USER 核准。"
+      ]
+    },
+    {
+      "term_id": "D335",
+      "display_order": 36,
+      "word": {
+        "zh": "界線",
+        "en": "Boundaries",
+        "category": "08｜生活、人際與生活智慧（替換稿）"
+      },
+      "scripture": {
+        "reference": "出埃及記 19:12",
+        "match_type": "related_phrase",
+        "context_summary": "在山四圍劃定界線並警戒不可越過，屬具體安全界線。"
+      },
+      "palette_candidates": [
+        {
+          "palette_id": "B335",
+          "palette_version": "v0.1",
+          "colors": [
+            {
+              "position": 1,
+              "hex": "#91495F",
+              "share_percent": 6.4,
+              "visual_observation": "中柔和紅紫",
+              "proposed_compositional_role": "過渡／連結色",
+              "source_origin_type": "source"
+            },
+            {
+              "position": 2,
+              "hex": "#A8A58E",
+              "share_percent": 31.8,
+              "visual_observation": "淺灰調橙黃",
+              "proposed_compositional_role": "過渡／連結色",
+              "source_origin_type": "fused"
+            },
+            {
+              "position": 3,
+              "hex": "#D7E3B4",
+              "share_percent": 34.7,
+              "visual_observation": "亮柔和黃",
+              "proposed_compositional_role": "份量主色；亮部／留白",
+              "source_origin_type": "fused"
+            },
+            {
+              "position": 4,
+              "hex": "#A6B678",
+              "share_percent": 20.6,
+              "visual_observation": "淺柔和黃",
+              "proposed_compositional_role": "過渡／連結色",
+              "source_origin_type": "interpolated"
+            },
+            {
+              "position": 5,
+              "hex": "#778B3A",
+              "share_percent": 6.5,
+              "visual_observation": "中柔和黃",
+              "proposed_compositional_role": "暗部支撐",
+              "source_origin_type": "source"
+            }
+          ],
+          "selection_and_story": "出埃及記 19:12 是山周圍劃定安全界限、禁止越過。兩種淡灰綠佔多數，邊界柔和可親；對真正界線的辨識對比可能偏弱。",
+          "arrangement": {
+            "status": "preserve_candidate_order_for_first_review",
+            "reason": "先保留匯入候選的色序，避免把位置誤說成經文規定；若重排，須另列原序、替代序及閱讀差異。"
+          },
+          "proportion": {
+            "status": "preserve_candidate_weights",
+            "dominant_color": "#D7E3B4",
+            "dominant_share_percent": 34.7,
+            "interpretive_reading": "淺綠 34.7% 和灰綠 31.8% 佔 66.5%，柔和但界線不明；可試深色少量提高邊界可讀性。",
+            "reason": "原始份量來自候選匯出；本輪只解讀其視覺重心，沒有重算或宣稱模型比例的原始意圖。"
+          },
+          "semantic_fit": "mixed",
+          "review_status": "proposal_pending_user_review"
+        }
+      ],
+      "source_lineage": {
+        "batch_returned_providers": [
+          "WordPalette",
+          "PaletteLab"
+        ],
+        "provider_assignment_per_palette": "not_preserved",
+        "provider_assignment_per_color": "not_preserved",
+        "generation_method": "oklab-interpolation",
+        "source_palette_count": 4,
+        "derived_color_count": 3,
+        "origin_types_preserved": [
+          "source",
+          "fused",
+          "fused",
+          "interpolated",
+          "source"
+        ]
+      },
+      "caution": [
+        "候選色票的色值與權重先原樣保留。",
+        "色彩角色及經文聯想是審閱提案，不是模型產色來源證明。",
+        "本詞與色票尚未 USER 核准。"
+      ]
+    },
+    {
+      "term_id": "D232",
+      "display_order": 37,
+      "word": {
+        "zh": "震撼",
+        "en": "Awe",
+        "category": "06｜情感與經歷"
+      },
+      "scripture": {
+        "reference": "出埃及記 19:18",
+        "match_type": "related_phrase",
+        "context_summary": "西乃山在神降臨時震動，呈現敬畏、震撼性的場景。"
+      },
+      "palette_candidates": [
+        {
+          "palette_id": "B232",
+          "palette_version": "v0.1",
+          "colors": [
+            {
+              "position": 1,
+              "hex": "#665279",
+              "share_percent": 15,
+              "visual_observation": "中灰調藍紫",
+              "proposed_compositional_role": "暗部支撐",
+              "source_origin_type": "source"
+            },
+            {
+              "position": 2,
+              "hex": "#8B7687",
+              "share_percent": 22.9,
+              "visual_observation": "中灰調中性灰",
+              "proposed_compositional_role": "過渡／連結色",
+              "source_origin_type": "interpolated"
+            },
+            {
+              "position": 3,
+              "hex": "#B29B93",
+              "share_percent": 30.8,
+              "visual_observation": "淺灰調橘紅",
+              "proposed_compositional_role": "份量主色",
+              "source_origin_type": "fused"
+            },
+            {
+              "position": 4,
+              "hex": "#B5B07F",
+              "share_percent": 15.1,
+              "visual_observation": "淺柔和橙黃",
+              "proposed_compositional_role": "過渡／連結色",
+              "source_origin_type": "fused"
+            },
+            {
+              "position": 5,
+              "hex": "#CDD5D0",
+              "share_percent": 16.1,
+              "visual_observation": "亮灰調中性灰",
+              "proposed_compositional_role": "亮部／留白",
+              "source_origin_type": "source"
+            }
+          ],
+          "selection_and_story": "出埃及記 19:18 是山冒煙、火降臨與全山震動。紫灰、暖灰及淡灰綠主導，能呈現煙與岩石；缺少明顯火色，情緒強度可能不足。",
+          "arrangement": {
+            "status": "preserve_candidate_order_for_first_review",
+            "reason": "先保留匯入候選的色序，避免把位置誤說成經文規定；若重排，須另列原序、替代序及閱讀差異。"
+          },
+          "proportion": {
+            "status": "preserve_candidate_weights",
+            "dominant_color": "#B29B93",
+            "dominant_share_percent": 30.8,
+            "interpretive_reading": "灰褐 30.8% 最大，紫與灰藍支撐；黃色 15.1% 不像火焰焦點。經文的劇烈震動是否需要更高明暗差仍待驗收。",
+            "reason": "原始份量來自候選匯出；本輪只解讀其視覺重心，沒有重算或宣稱模型比例的原始意圖。"
+          },
+          "semantic_fit": "mixed",
+          "review_status": "proposal_pending_user_review"
+        }
+      ],
+      "source_lineage": {
+        "batch_returned_providers": [
+          "WordPalette",
+          "PaletteLab"
+        ],
+        "provider_assignment_per_palette": "not_preserved",
+        "provider_assignment_per_color": "not_preserved",
+        "generation_method": "oklab-interpolation",
+        "source_palette_count": 4,
+        "derived_color_count": 3,
+        "origin_types_preserved": [
+          "source",
+          "interpolated",
+          "fused",
+          "fused",
+          "source"
+        ]
+      },
+      "caution": [
+        "候選色票的色值與權重先原樣保留。",
+        "色彩角色及經文聯想是審閱提案，不是模型產色來源證明。",
+        "本詞與色票尚未 USER 核准。"
+      ]
+    },
+    {
+      "term_id": "D219",
+      "display_order": 38,
+      "word": {
+        "zh": "歇息",
+        "en": "Repose",
+        "category": "05｜生命"
+      },
+      "scripture": {
+        "reference": "出埃及記 23:12",
+        "match_type": "exact_text",
+        "context_summary": "安息日使牲畜歇息，也使人得舒暢；兼顧休息目的。"
+      },
+      "palette_candidates": [
+        {
+          "palette_id": "B219",
+          "palette_version": "v0.1",
+          "colors": [
+            {
+              "position": 1,
+              "hex": "#81647A",
+              "share_percent": 10.8,
+              "visual_observation": "中灰調紫／洋紅",
+              "proposed_compositional_role": "暗部支撐",
+              "source_origin_type": "source"
+            },
+            {
+              "position": 2,
+              "hex": "#D9BFB7",
+              "share_percent": 20,
+              "visual_observation": "亮柔和紅",
+              "proposed_compositional_role": "亮部／留白",
+              "source_origin_type": "fused"
+            },
+            {
+              "position": 3,
+              "hex": "#B49A8E",
+              "share_percent": 30,
+              "visual_observation": "淺柔和橘紅",
+              "proposed_compositional_role": "份量主色",
+              "source_origin_type": "fused"
+            },
+            {
+              "position": 4,
+              "hex": "#F19042",
+              "share_percent": 10.4,
+              "visual_observation": "淺鮮明橘紅",
+              "proposed_compositional_role": "高彩提示",
+              "source_origin_type": "source"
+            },
+            {
+              "position": 5,
+              "hex": "#DADF94",
+              "share_percent": 28.8,
+              "visual_observation": "淺鮮明橙黃",
+              "proposed_compositional_role": "過渡／連結色",
+              "source_origin_type": "source"
+            }
+          ],
+          "selection_and_story": "出埃及記 23:12 的安息使牲畜歇息、人得舒暢。暖灰褐 30% 和淡黃綠 28.8% 建立溫暖停歇；橘色 10.4% 可能讓休息帶有活力，也可能過亮。",
+          "arrangement": {
+            "status": "preserve_candidate_order_for_first_review",
+            "reason": "先保留匯入候選的色序，避免把位置誤說成經文規定；若重排，須另列原序、替代序及閱讀差異。"
+          },
+          "proportion": {
+            "status": "preserve_candidate_weights",
+            "dominant_color": "#B49A8E",
+            "dominant_share_percent": 30,
+            "interpretive_reading": "暖灰褐與淡黃綠合計 58.8%，但橙色仍有 10.4%；比例以柔和為主，需比較縮小橙色後是否更安靜。",
+            "reason": "原始份量來自候選匯出；本輪只解讀其視覺重心，沒有重算或宣稱模型比例的原始意圖。"
+          },
+          "semantic_fit": "mixed",
+          "review_status": "proposal_pending_user_review"
+        }
+      ],
+      "source_lineage": {
+        "batch_returned_providers": [
+          "WordPalette",
+          "PaletteLab"
+        ],
+        "provider_assignment_per_palette": "not_preserved",
+        "provider_assignment_per_color": "not_preserved",
+        "generation_method": "native",
+        "source_palette_count": 5,
+        "derived_color_count": 2,
+        "origin_types_preserved": [
+          "source",
+          "fused",
+          "fused",
+          "source",
+          "source"
+        ]
+      },
+      "caution": [
+        "候選色票的色值與權重先原樣保留。",
+        "色彩角色及經文聯想是審閱提案，不是模型產色來源證明。",
+        "本詞與色票尚未 USER 核准。"
+      ]
+    },
+    {
+      "term_id": "D314",
+      "display_order": 39,
+      "word": {
+        "zh": "藍寶石",
+        "en": "Sapphire",
+        "category": "07｜自然與聖經意象"
+      },
+      "scripture": {
+        "reference": "出埃及記 24:10",
+        "match_type": "exact_text",
+        "context_summary": "藍寶石鋪地如明淨天色，屬神顯現的異象場景。"
+      },
+      "palette_candidates": [
+        {
+          "palette_id": "B314",
+          "palette_version": "v0.1",
+          "colors": [
+            {
+              "position": 1,
+              "hex": "#55689A",
+              "share_percent": 20,
+              "visual_observation": "中柔和藍",
+              "proposed_compositional_role": "份量主色；亮部／留白",
+              "source_origin_type": "fused"
+            },
+            {
+              "position": 2,
+              "hex": "#525C9D",
+              "share_percent": 20,
+              "visual_observation": "中柔和藍",
+              "proposed_compositional_role": "份量主色；亮部／留白",
+              "source_origin_type": "interpolated"
+            },
+            {
+              "position": 3,
+              "hex": "#4F509F",
+              "share_percent": 20,
+              "visual_observation": "中柔和藍",
+              "proposed_compositional_role": "份量主色",
+              "source_origin_type": "interpolated"
+            },
+            {
+              "position": 4,
+              "hex": "#4C42A1",
+              "share_percent": 20,
+              "visual_observation": "中柔和藍",
+              "proposed_compositional_role": "份量主色",
+              "source_origin_type": "interpolated"
+            },
+            {
+              "position": 5,
+              "hex": "#4933A2",
+              "share_percent": 20,
+              "visual_observation": "中鮮明藍紫",
+              "proposed_compositional_role": "份量主色；暗部支撐",
+              "source_origin_type": "source"
+            }
+          ],
+          "selection_and_story": "出埃及記 24:10 明寫腳下如藍寶石、天色明淨。五個藍紫色各 20%，形成均衡色相漸移，是本批少數有直接顏色錨點的候選。",
+          "arrangement": {
+            "status": "preserve_candidate_order_for_first_review",
+            "reason": "先保留匯入候選的色序，避免把位置誤說成經文規定；若重排，須另列原序、替代序及閱讀差異。"
+          },
+          "proportion": {
+            "status": "preserve_candidate_weights",
+            "dominant_color": "#55689A",
+            "dominant_share_percent": 20,
+            "interpretive_reading": "五色等量，明確呈現相近藍紫階；保持來源次序得到深藍至偏紫的移動，但原經文只說藍寶石與明淨天色，不等於彩虹式色帶。",
+            "reason": "原始份量來自候選匯出；本輪只解讀其視覺重心，沒有重算或宣稱模型比例的原始意圖。"
+          },
+          "semantic_fit": "plausible",
+          "review_status": "proposal_pending_user_review"
+        }
+      ],
+      "source_lineage": {
+        "batch_returned_providers": [
+          "WordPalette",
+          "PaletteLab"
+        ],
+        "provider_assignment_per_palette": "not_preserved",
+        "provider_assignment_per_color": "not_preserved",
+        "generation_method": "oklab-interpolation",
+        "source_palette_count": 2,
+        "derived_color_count": 4,
+        "origin_types_preserved": [
+          "fused",
+          "interpolated",
+          "interpolated",
+          "interpolated",
+          "source"
+        ]
+      },
+      "caution": [
+        "候選色票的色值與權重先原樣保留。",
+        "色彩角色及經文聯想是審閱提案，不是模型產色來源證明。",
+        "本詞與色票尚未 USER 核准。"
+      ]
+    },
+    {
+      "term_id": "D077",
+      "display_order": 40,
+      "word": {
+        "zh": "團聚",
+        "en": "Togetherness",
+        "category": "02｜應許"
+      },
+      "scripture": {
+        "reference": "出埃及記 29:42",
+        "match_type": "related_phrase",
+        "context_summary": "經文的「相會」支持聚合／相遇，並不等同家庭團聚；需保留詞義審核。"
+      },
+      "palette_candidates": [
+        {
+          "palette_id": "B077",
+          "palette_version": "v0.1",
+          "colors": [
+            {
+              "position": 1,
+              "hex": "#5B413C",
+              "share_percent": 9.3,
+              "visual_observation": "深柔和紅",
+              "proposed_compositional_role": "暗部支撐",
+              "source_origin_type": "source"
+            },
+            {
+              "position": 2,
+              "hex": "#82695E",
+              "share_percent": 23.9,
+              "visual_observation": "中灰調橘紅",
+              "proposed_compositional_role": "過渡／連結色",
+              "source_origin_type": "interpolated"
+            },
+            {
+              "position": 3,
+              "hex": "#AB9482",
+              "share_percent": 38.5,
+              "visual_observation": "淺灰調橘紅",
+              "proposed_compositional_role": "份量主色",
+              "source_origin_type": "fused"
+            },
+            {
+              "position": 4,
+              "hex": "#B6A885",
+              "share_percent": 22.3,
+              "visual_observation": "淺柔和橙黃",
+              "proposed_compositional_role": "過渡／連結色",
+              "source_origin_type": "interpolated"
+            },
+            {
+              "position": 5,
+              "hex": "#C0BD87",
+              "share_percent": 6.1,
+              "visual_observation": "淺柔和橙黃",
+              "proposed_compositional_role": "亮部／留白",
+              "source_origin_type": "source"
+            }
+          ],
+          "selection_and_story": "出埃及記 29:42 說會幕門口作燔祭、耶和華在那裡與人相會和說話。它是敬拜中的神人相會，不是家庭團聚；土色與灰黃可讀作會幕及祭壇空間。",
+          "arrangement": {
+            "status": "preserve_candidate_order_for_first_review",
+            "reason": "先保留匯入候選的色序，避免把位置誤說成經文規定；若重排，須另列原序、替代序及閱讀差異。"
+          },
+          "proportion": {
+            "status": "preserve_candidate_weights",
+            "dominant_color": "#AB9482",
+            "dominant_share_percent": 38.5,
+            "interpretive_reading": "土灰 38.5% 作主色、其他褐黃承接，低彩適合儀式空間；必須保留概念限制，不能把色票標成家庭團聚證據。",
+            "reason": "原始份量來自候選匯出；本輪只解讀其視覺重心，沒有重算或宣稱模型比例的原始意圖。"
+          },
+          "semantic_fit": "needs_caution",
+          "review_status": "proposal_pending_user_review"
+        }
+      ],
+      "source_lineage": {
+        "batch_returned_providers": [
+          "WordPalette",
+          "PaletteLab"
+        ],
+        "provider_assignment_per_palette": "not_preserved",
+        "provider_assignment_per_color": "not_preserved",
+        "generation_method": "oklab-interpolation",
+        "source_palette_count": 3,
+        "derived_color_count": 3,
+        "origin_types_preserved": [
+          "source",
+          "interpolated",
+          "fused",
+          "interpolated",
+          "source"
+        ]
+      },
+      "caution": [
+        "候選色票的色值與權重先原樣保留。",
+        "色彩角色及經文聯想是審閱提案，不是模型產色來源證明。",
+        "本詞與色票尚未 USER 核准。"
+      ]
+    },
+    {
+      "term_id": "D367",
+      "display_order": 199,
+      "word": {
+        "zh": "秀美",
+        "en": "Loveliness",
+        "category": "08｜生活、人際與生活智慧"
+      },
+      "scripture": {
+        "reference": "雅歌 2:14",
+        "match_type": "exact_text",
+        "context_summary": "和合本描寫聲音柔和、面貌秀美；經文沒有指定色彩。"
+      },
+      "palette_candidates": [
+        {
+          "palette_id": "B367",
+          "palette_version": "v0.1",
+          "colors": [
+            {
+              "position": 1,
+              "hex": "#9BA8A7",
+              "share_percent": 16,
+              "visual_observation": "淺灰調中性灰",
+              "proposed_compositional_role": "柔和聲音：安靜的藍灰",
+              "source_origin_type": "editorial"
+            },
+            {
+              "position": 2,
+              "hex": "#C17C7E",
+              "share_percent": 22,
+              "visual_observation": "淺柔和紅",
+              "proposed_compositional_role": "面貌秀美：玫瑰暖色",
+              "source_origin_type": "editorial"
+            },
+            {
+              "position": 3,
+              "hex": "#D5A5A2",
+              "share_percent": 21,
+              "visual_observation": "淺柔和紅",
+              "proposed_compositional_role": "溫柔光澤：柔粉",
+              "source_origin_type": "editorial"
+            },
+            {
+              "position": 4,
+              "hex": "#EEE4D3",
+              "share_percent": 29,
+              "visual_observation": "亮柔和橘紅",
+              "proposed_compositional_role": "畫面底色：暖米白",
+              "source_origin_type": "editorial"
+            },
+            {
+              "position": 5,
+              "hex": "#A4A58B",
+              "share_percent": 12,
+              "visual_observation": "淺灰調橙黃",
+              "proposed_compositional_role": "自然平衡：灰鼠尾草",
+              "source_origin_type": "editorial"
+            }
+          ],
+          "selection_and_story": "把「聲音柔和」譯成安靜藍灰，把「面貌秀美」譯成玫瑰暖色與柔粉；暖米白承接柔光，灰鼠尾草作低量平衡色。",
+          "arrangement": {
+            "status": "manual_candidate_order",
+            "reason": "先按聲音、面貌、柔光、自然平衡安排；此色序是創作選擇，不是經文指定。"
+          },
+          "proportion": {
+            "status": "manual_hypothesis",
+            "dominant_color": "#EEE4D3",
+            "dominant_share_percent": 29,
+            "interpretive_reading": "暖米白 29% 作主底；玫瑰暖色與柔粉合計 43% 承擔秀美主題；藍灰 16% 表現柔聲；灰鼠尾草 12% 保持自然平衡。",
+            "reason": "按底色、面貌主題、聲音與平衡角色提出第一輪面積假說。"
+          },
+          "semantic_fit": "plausible",
+          "review_status": "proposal_pending_user_review"
+        }
+      ],
+      "source_lineage": {
+        "batch_returned_providers": [],
+        "provider_assignment_per_palette": "manual_editorial_candidate",
+        "provider_assignment_per_color": "manual_editorial_candidate",
+        "generation_method": "editorial-context-curation",
+        "source_palette_count": 0,
+        "derived_color_count": 5,
+        "origin_types_preserved": [
+          "editorial"
+        ]
+      },
+      "caution": [
+        "色彩與比例是創作假說，不是經文指定。",
+        "尚未 USER 核准。"
+      ]
+    }
+  ]
+}
