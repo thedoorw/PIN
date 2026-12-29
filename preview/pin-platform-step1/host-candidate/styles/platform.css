@@ -8,14 +8,14 @@ body.pin-template-pad main.pin-shell { display: none !important; }
 /* 舊 PIN 設定面板：由 THINK 選單開啟的覆蓋層 */
 #site-settings-panel > summary { display: none; }
 body.pin-settings-open #site-settings-panel {
-  position: fixed; z-index: 2000; inset: 0;
+  position: fixed; z-index: 2000; inset: var(--pad-header-height) 0 var(--pad-footer-height);
   background: rgba(36, 43, 39, .35);
 }
 body.pin-settings-open #site-settings-panel .site-settings-sheet {
-  position: fixed; z-index: 2001;
+  position: absolute; z-index: 2001;
   top: 50%; left: 50%; transform: translate(-50%, -50%);
   width: min(560px, calc(100vw - 32px));
-  max-height: min(88dvh, 860px);
+  max-height: min(calc(100% - 16px), 860px); overflow: auto;
 }
 .pin-overlay-close {
   align-self: flex-end;
@@ -25,9 +25,9 @@ body.pin-settings-open #site-settings-panel .site-settings-sheet {
 
 /* 私人研究文件：由 THINK 選單分類開啟的覆蓋層 */
 body.pin-research-open #pin-private-research {
-  position: fixed; z-index: 2000; inset: 16px;
+  position: fixed; z-index: 2000; inset: var(--pad-header-height) 0 var(--pad-footer-height);
   overflow: auto; background: #f8f8f8;
-  border: 1px solid #d8d8d8; border-radius: 12px; padding: 16px;
+  border: 0; border-radius: 0; padding: 16px; margin: 0; width: auto; max-width: none;
 }
 body.pin-research-open #pin-private-research .pin-overlay-close { margin-bottom: 12px; }
 
@@ -58,3 +58,6 @@ body.pin-research-open #pin-private-research .pin-overlay-close { margin-bottom:
 .od-detail-img { width: 100%; margin: 14px 0 6px; border-radius: 8px; background: #f0f0f0; }
 .od-detail-kicker { font-size: 11px; letter-spacing: .08em; color: #777; margin: 10px 0 4px; }
 .od-detail-excerpt { margin: 0 0 14px; }
+
+/* Shared PAD viewport contract for host content surfaces. */
+:root { --pad-header-height: 52px; --pad-footer-height: 32px; }
