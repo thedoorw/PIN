@@ -39,12 +39,19 @@
         if (!cargoStudy) return;
         const {sheet,paper} = a4.L;
         sheet.replaceChildren();
-        sheet.style.height = '960px'; paper.style.height = (960 + parseFloat(sheet.style.top || '0')) + 'px';
+        const unitHeight = 685;
+        sheet.style.height = (unitHeight * 2) + 'px';
+        paper.style.height = (unitHeight * 2 + parseFloat(sheet.style.top || '0')) + 'px';
         const study = document.createElement('article');
         study.style.cssText = 'position:absolute;inset:0;font:14px/20px Arial,sans-serif;color:inherit';
-        study.innerHTML = `<div style="position:absolute;left:6px;top:0;font-size:12px">Group 01</div><div aria-label="大圖位置" style="position:absolute;left:6px;top:24px;width:628px;height:453px;border:1px solid currentColor"></div><div style="position:absolute;left:6px;top:493px;width:300px">Project Name</div><div style="position:absolute;left:320px;top:493px;width:314px">CARGO G937<br>橫向大圖與雙欄文字配置。<br>Layout study / 01</div><div style="position:absolute;left:6px;top:701px;width:628px;border-top:1px solid currentColor"></div>`;
+        for (let i = 0; i < 2; i++) {
+          const unit = document.createElement('section');
+          unit.style.cssText = 'position:absolute;left:0;right:0;top:' + (i * unitHeight) + 'px;height:' + unitHeight + 'px';
+          unit.innerHTML = `<div aria-label="大圖位置" style="position:absolute;left:6px;top:0;width:628px;height:453px;border:1px solid currentColor"></div><div style="position:absolute;left:6px;top:469px;width:300px">Project Name 0${i+1}</div><div style="position:absolute;left:320px;top:469px;width:314px">CARGO G937<br>橫向大圖與雙欄文字配置。<br>Layout study / 0${i+1}</div><div style="position:absolute;left:6px;top:677px;width:628px;border-top:1px solid currentColor"></div>`;
+          study.append(unit);
+        }
         sheet.append(study);
-        document.querySelector('#labelL').textContent = 'CARGO G937';
+        document.querySelector('#labelL').textContent = 'CARGO G937 / Group 01';
         document.querySelector('#fl').textContent = '01';
       }
 
