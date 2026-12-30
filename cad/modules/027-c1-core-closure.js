@@ -48,8 +48,8 @@ function c1DxfAnalysis(src,name='import.dxf'){
  const text=String(src||''),bytes=new Blob([text]).size,lines=text.replace(/\r/g,'').split('\n'),fatal=[],warnings=[],entities={},blocks={},tables={},header={};
  if(text.startsWith('AutoCAD Binary DXF'))fatal.push('Binary DXF is not supported by the browser importer');
  if(bytes>c1.limits.maxDxfBytes)fatal.push(`DXF exceeds ${Math.round(c1.limits.maxDxfBytes/1024/1024)} MB safety limit`);
- if(!/(?:^|\n)0\nSECTION\n/.test(text))fatal.push('Missing DXF SECTION');
- if(!/(?:^|\n)0\nEOF(?:\n|$)/.test(text))warnings.push('Missing or nonstandard EOF marker');
+ if(!/(?:^|\n) *0\r?\nSECTION\r?\n/.test(text))fatal.push('Missing DXF SECTION');
+ if(!/(?:^|\n) *0\r?\nEOF(?:\r?\n|$)/.test(text))warnings.push('Missing or nonstandard EOF marker');
  const pairs=[];for(let i=0;i+1<lines.length;i+=2)pairs.push([String(lines[i]).trim(),String(lines[i+1]??'')]);
  let section='',table='',inBlock=false;
  for(let i=0;i<pairs.length;i++){

@@ -35,7 +35,7 @@ async function r3RunQa(){
     R.cadUndo();const undoOk=S.objects.length===4;R.cadRedo();const redoOk=S.objects.some(o=>o.sourceRecipeId==='spline-main');
     add('Single transaction Undo Redo',undoOk&&redoOk,{undoOk,redoOk});
     const caps=G.iCADAutoDrawingSDK.capabilities;
-    add('SDK capability contract',G.iCADAutoDrawingSDK.version==='1.2.0'&&G.iCADAutoDrawingSDK.schemaVersion==='1.1'&&caps.nativeSpline===true&&caps.arcAngleContract?.unit==='deg',caps);
+    add('SDK capability contract',G.iCADAutoDrawingSDK.version==='1.3.0'&&G.iCADAutoDrawingSDK.schemaVersion==='1.2'&&caps.nativeSpline===true&&caps.arcAngleContract?.unit==='deg',caps);
   }catch(error){add('Unhandled R3 exception',false,{message:error.message,stack:error.stack})}
   finally{G.icadAdRestore(snap)}
   const report={app:'iCAD',version:'3.2 R3',module:'RA Recipe v1.1 Compatibility',status:rows.every(row=>row.pass)?'PASS':'FAIL',passed:rows.filter(row=>row.pass).length,total:rows.length,results:rows,timestamp:G.icadAdNow()};

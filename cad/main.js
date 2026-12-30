@@ -63,3 +63,4 @@ import './platform/109-breakpoint-canonical-entry-v01.js';
 import './platform/110-drawing-geometry-cleanup-preruntime-v01.js';
 import './platform/111-command-alias-reconciliation-v01.js';
 import './platform/112-quick-properties-preruntime-v01.js';
+import './modules/113-dwg-libredwg-bridge.js'; // DWG read-only import (LibreDWG WASM lazy worker)

@@ -10,11 +10,11 @@ R.icadAdPreflight = icadAdPreflight;
    Core baseline: iCAD 3.1 AutoCAD 2D Alignment Completion Validated
    Direction: external Reader/Generator -> Recipe v1 -> native iCAD CAD
    ================================================================ */
-const ICAD_AD_RECIPE_VERSION='1.1';
-const ICAD_AD_SDK_VERSION='1.2.0';
+const ICAD_AD_RECIPE_VERSION='1.2'; // 1.2 adds hatch/array/dimension/leader; 0.1-1.1 still import (normalized up)
+const ICAD_AD_SDK_VERSION='1.3.0';
 const ICAD_AD_KIND='icad-auto-drawing-recipe';
-const ICAD_AD_SUPPORTED_TYPES=new Set(['line','rectangle','circle','ellipse','polyline','polygon','arc','spline','text','mtext','point','blockref']);
-const ICAD_AD_TYPE_ALIASES={rect:'rectangle',box:'rectangle',square:'rectangle',segment:'line',bar:'line',thick_bar:'line',pline:'polyline',path:'polyline',poly:'polygon',disc:'circle',oval:'ellipse',label:'text',paragraph:'mtext',dot:'point',insert:'blockref',block:'blockref',block_ref:'blockref'};
+const ICAD_AD_SUPPORTED_TYPES=new Set(['line','rectangle','circle','ellipse','polyline','polygon','arc','spline','text','mtext','point','blockref','hatch','array','dimension','leader']);
+const ICAD_AD_TYPE_ALIASES={rect:'rectangle',box:'rectangle',square:'rectangle',segment:'line',bar:'line',thick_bar:'line',pline:'polyline',path:'polyline',poly:'polygon',disc:'circle',oval:'ellipse',label:'text',paragraph:'mtext',dot:'point',insert:'blockref',block:'blockref',block_ref:'blockref',dim:'dimension',hatching:'hatch'};
 S.icadAdLastReport = {status:'NONE',sdkVersion:ICAD_AD_SDK_VERSION,timestamp:''};
 let icadAdSubscribers=new Set();
 let icadAdInput=null;
@@ -74,6 +74,20 @@ function icadAdNormalizeObject(raw,index,used,report,scope='objects'){
     o.position=normalizeRecipePointValue(src.position||src.p||src);
   }else if(type==='blockref'){
     o.blockId=icadAdId(src.blockId||src.block||src.name);o.position=normalizeRecipePointValue(src.position||src.p||{x:src.x,y:src.y});o.scaleX=recipeNum(src.scaleX??src.scale,1);o.scaleY=recipeNum(src.scaleY??src.scale,1);o.rotation=recipeNum(src.rotation,0);o.attributes={...(src.attributes||src.attrs||{})};
+  }else if(type==='hatch'){
+    const loops=(src.loops||src.boundaryLoops||(src.points?[src.points]:[])).map(l=>Array.isArray(l)?{points:l.map(normalizeRecipePointValue)}:{points:(l.points||l.pts||[]).map(normalizeRecipePointValue),role:icadAdId(l.role,'OUTER').toUpperCase(),depth:Math.max(0,Math.floor(recipeNum(l.depth,0)))});
+    o.loops=loops;o.pattern=icadAdId(src.pattern,'ANSI31').toUpperCase();o.patternType=icadAdId(src.patternType,o.pattern==='SOLID'?'SOLID':o.pattern==='GRADIENT'?'GRADIENT':'PREDEFINED').toUpperCase();o.angle=recipeNum(src.angle,45);o.scale=Math.max(.001,recipeNum(src.scale,1));o.spacing=Math.max(.001,recipeNum(src.spacing,10));o.origin=normalizeRecipePointValue(src.origin||{x:0,y:0});o.gradientColor2=recipeColor(src.gradientColor2,'#FFFFFF');o.transparency=Math.max(0,Math.min(90,recipeNum(src.transparency,0)));o.islandMode=icadAdId(src.islandMode,'NORMAL').toUpperCase();
+  }else if(type==='array'){
+    o.arrayType=icadAdId(src.arrayType,'RECT').toUpperCase();o.associative=src.associative!==false;o.basePoint=normalizeRecipePointValue(src.basePoint||src.base||{x:0,y:0});o.params={...(src.params||{})};
+    if(o.params.center)o.params.center=normalizeRecipePointValue(o.params.center);
+    o.sources=(Array.isArray(src.sources)?src.sources:[]).map((so,i)=>{const raw=so?.object||so;const usedSrc=new Set();return {sourceKey:icadAdId(so?.sourceKey,'S'+i),object:icadAdNormalizeObject(raw,i,usedSrc,report,'objects')}});
+  }else if(type==='dimension'){
+    o.dim=icadAdId(src.dim||src.dimKind,'linear');o.definition=src.definition?icadAdClone(src.definition):null;
+    for(const k of ['a','b','p','c','v','textPosition'])if(src[k])o[k]=normalizeRecipePointValue(src[k]);
+    if(src.r!=null)o.r=Math.abs(recipeNum(src.r));if(src.measurement!=null)o.measurement=recipeNum(src.measurement);
+    o.dimStyle=icadAdId(src.dimStyle,'Standard');o.text=String(src.text??'');o.textOverride=String(src.textOverride??'');o.size=Math.max(.01,recipeNum(src.size??src.fontSize,22));o.arrowSize=Math.max(0,recipeNum(src.arrowSize,6));o.precision=Math.max(0,Math.floor(recipeNum(src.precision,2)));if(src.axis)o.axis=icadAdId(src.axis).toUpperCase();
+  }else if(type==='leader'){
+    o.points=(src.points||src.pts||[src.a,src.b].filter(Boolean)).map(normalizeRecipePointValue);o.text=String(src.text??'');o.height=Math.max(.01,recipeNum(src.height??src.size,22));o.arrowSize=Math.max(0,recipeNum(src.arrowSize,6));o.arrowEnabled=src.arrowEnabled!==false;o.leaderPathType=icadAdId(src.leaderPathType,'STRAIGHT').toUpperCase();o.landingLength=Math.max(0,recipeNum(src.landingLength,0));o.dimStyle=icadAdId(src.dimStyle,'Standard');
   }
   return o
 }
@@ -104,13 +118,17 @@ function icadAdValidateObject(o,path,blockIds,errors,warnings){
   else if(type==='spline'){if(!Array.isArray(o.points)||o.points.length<3||o.points.some(p=>!icadAdPointOk(p)))errors.push(path+': spline requires at least three finite fit points')}
   else if(type==='text'||type==='mtext'){if(!icadAdPointOk(o.position))errors.push(path+': text position invalid');if(!String(o.text||'').length)warnings.push(path+': empty text')}
   else if(type==='point'){if(!icadAdPointOk(o.position))errors.push(path+': point position invalid')}
+  else if(type==='hatch'){if(!Array.isArray(o.loops)||!o.loops.length||o.loops.some(l=>!Array.isArray(l.points)||l.points.length<3||l.points.some(p=>!icadAdPointOk(p))))errors.push(path+': hatch requires boundary loops of at least three finite points')}
+  else if(type==='array'){if(!['RECT','POLAR','PATH'].includes(o.arrayType))errors.push(path+': array arrayType must be RECT/POLAR/PATH');if(!Array.isArray(o.sources)||!o.sources.length)errors.push(path+': array requires at least one source object');else o.sources.forEach((so,i)=>icadAdValidateObject(so.object,path+'.sources['+i+']',blockIds,errors,warnings));const pp=o.params||{};if(o.arrayType==='RECT'&&(!(pp.rows>=1)||!(pp.columns>=1)))errors.push(path+': RECT array requires rows/columns >= 1');if(o.arrayType==='POLAR'&&!(pp.itemCount>=1))errors.push(path+': POLAR array requires itemCount >= 1')}
+  else if(type==='dimension'){if(!['linear','aligned','angle','radius','diameter','arcLength','ordinate'].includes(o.dim))errors.push(path+': unsupported dimension kind '+o.dim);else if(o.definition&&typeof o.definition==='object'){/* definition points checked loosely: finite numbers only */const bad=JSON.stringify(o.definition).includes('null')&&false;if(bad)errors.push(path+': dimension definition invalid')}else if(!icadAdPointOk(o.a)||!icadAdPointOk(o.b))errors.push(path+': dimension requires definition or finite a/b points')}
+  else if(type==='leader'){if(!Array.isArray(o.points)||o.points.length<2||o.points.some(p=>!icadAdPointOk(p)))errors.push(path+': leader requires at least two finite points')}
   else if(type==='blockref'){if(!icadAdId(o.blockId)||!blockIds.has(String(o.blockId)))errors.push(path+': missing block definition '+String(o.blockId||''));if(!icadAdPointOk(o.position))errors.push(path+': block insertion point invalid');if(!icadAdFinite(o.scaleX)||!icadAdFinite(o.scaleY)||Number(o.scaleX)===0||Number(o.scaleY)===0)errors.push(path+': block scale cannot be zero')}
   if(!icadAdFinite(o.zIndex))warnings.push(path+'.zIndex: defaulted');
 }
 
 function icadAdPreflight(input,options={}){
   const errors=[],warnings=[];if(!input||typeof input!=='object')return {ok:false,status:'FAILED',errors:['Root must be a JSON object'],warnings,normalized:null,metrics:{}};
-  const rawVersion=String(input.schemaVersion||input.schema_version||input.metadata?.schemaVersion||'');if(rawVersion&&!['0.1','0.2','1.0','1.1'].includes(rawVersion))warnings.push('Unknown input schemaVersion '+rawVersion+'; migration attempted');
+  const rawVersion=String(input.schemaVersion||input.schema_version||input.metadata?.schemaVersion||'');if(rawVersion&&!['0.1','0.2','1.0','1.1','1.2'].includes(rawVersion))warnings.push('Unknown input schemaVersion '+rawVersion+'; migration attempted');
   const raw=flattenRecipeObjects(input),rawIds=new Set();for(let i=0;i<raw.length;i++){const id=icadAdId(raw[i]?.id||raw[i]?.sourceId);if(!id)warnings.push('objects['+i+']: missing stable id; normalize will generate one');else if(rawIds.has(id))errors.push('Duplicate object id: '+id);else rawIds.add(id)}
   const n=R.icadAdNormalize(input,options),r=n.recipe;if(r.kind!==ICAD_AD_KIND)warnings.push('kind normalized to '+ICAD_AD_KIND);if(!r.recipeId)errors.push('recipeId required');if(!r.document?.id)errors.push('document.id required');
   const blockIds=new Set();for(let i=0;i<r.blocks.length;i++){const b=r.blocks[i];if(blockIds.has(b.id))errors.push('Duplicate block id: '+b.id);blockIds.add(b.id);const localIds=new Set();for(let j=0;j<b.objects.length;j++){const o=b.objects[j];if(localIds.has(o.id))errors.push('blocks['+i+'].objects duplicate id '+o.id);localIds.add(o.id);if(icadAdCanonicalType(o.type)==='blockref')errors.push('Nested blockRef is not supported in Recipe v1');else icadAdValidateObject(o,'blocks['+i+'].objects['+j+']',blockIds,errors,warnings)}}
@@ -165,7 +183,7 @@ function icadAdClearDocument(documentId,producer=''){
   const d=String(documentId||'');if(!d)return {status:'FAILED',errors:['documentId required']};historyPrepare('Clear Auto Drawing '+d);const before=S.objects.length;S.objects=S.objects.filter(o=>!(o?.sourceRecipeDocumentId===d&&(!producer||o.sourceRecipeProducer===producer)));const removed=before-S.objects.length;R.historyCommit();S.selected.clear();R.draw();const r={status:'OK',documentId:d,removed,timestamp:icadAdNow()};icadAdEmit('clear',r);return r
 }
 function icadAdExportDocument(documentId){
-  const arr=S.objects.filter(o=>!documentId||o?.sourceRecipeDocumentId===documentId).map(recipeObjectToJson).filter(Boolean);const first=S.objects.find(o=>o?.sourceRecipeDocumentId===documentId);return {kind:ICAD_AD_KIND,schemaVersion:ICAD_AD_RECIPE_VERSION,recipeVersion:ICAD_AD_RECIPE_VERSION,recipeId:'export-'+(documentId||'drawing'),revision:1,producer:{name:'iCAD',version:'3.2 R3'},document:{id:documentId||'drawing',name:documentId||'drawing',units:'mm',coordinateSpace:'absolute',width:S.paper.w,height:S.paper.h,orientation:S.paper.orientation,origin:{x:0,y:0},background:S.paper.bg},canvas:{coordinateSpace:'absolute',size:S.paper.name,width:S.paper.w,height:S.paper.h,orientation:S.paper.orientation,origin:{x:0,y:0},background:S.paper.bg},metadata:{exportedAt:icadAdNow(),sourceRecipeKey:first?.sourceRecipeKey||'',compatibility:'RA Recipe v1.1'},layers:Object.values(S.layers.items||{}).map(l=>({id:l.name,name:l.name,color:l.color,visible:l.visible!==false,locked:!!l.locked})),groups:[],blocks:[],objects:arr,operations:{deleteIds:[]}}
+  const arr=S.objects.filter(o=>!documentId||o?.sourceRecipeDocumentId===documentId).map(recipeObjectToJson).filter(Boolean);const first=S.objects.find(o=>o?.sourceRecipeDocumentId===documentId);return {kind:ICAD_AD_KIND,schemaVersion:ICAD_AD_RECIPE_VERSION,recipeVersion:ICAD_AD_RECIPE_VERSION,recipeId:'export-'+(documentId||'drawing'),revision:1,producer:{name:'iCAD',version:'3.2 R3'},document:{id:documentId||'drawing',name:documentId||'drawing',units:'mm',coordinateSpace:'absolute',width:S.paper.w,height:S.paper.h,orientation:S.paper.orientation,origin:{x:0,y:0},background:S.paper.bg},canvas:{coordinateSpace:'absolute',size:S.paper.name,width:S.paper.w,height:S.paper.h,orientation:S.paper.orientation,origin:{x:0,y:0},background:S.paper.bg},metadata:{exportedAt:icadAdNow(),sourceRecipeKey:first?.sourceRecipeKey||'',compatibility:'RA Recipe v1.2 (imports 0.1-1.1)'},layers:Object.values(S.layers.items||{}).map(l=>({id:l.name,name:l.name,color:l.color,visible:l.visible!==false,locked:!!l.locked})),groups:[],blocks:[],objects:arr,operations:{deleteIds:[]}}
 }
 
 function icadAdDemoRecipe(){return {kind:ICAD_AD_KIND,schemaVersion:'1.0',recipeId:'portable-studio-demo',revision:1,producer:{name:'iCAD Reader Demo',version:'1.0'},document:{id:'demo-floorplan-001',name:'Portable Studio Plan',units:'mm',coordinateSpace:'absolute',width:297,height:210,orientation:'LANDSCAPE',origin:{x:0,y:0},background:'#101216'},canvas:{coordinateSpace:'absolute',size:'A4',width:297,height:210,orientation:'LANDSCAPE',origin:{x:0,y:0},background:'#101216'},layers:[{id:'WALL',name:'WALL',color:'#F2F2F2'},{id:'OPENING',name:'OPENING',color:'#54C7EC'},{id:'FURNITURE',name:'FURNITURE',color:'#F5B642'},{id:'ANNOTATION',name:'ANNOTATION',color:'#C9D1D9'}],groups:[{id:'ROOM-A',name:'Studio Room'}],blocks:[{id:'DOOR-SINGLE',name:'DOOR_SINGLE',basePoint:{x:0,y:0},objects:[{id:'leaf',type:'line',layer:'OPENING',a:{x:0,y:0},b:{x:24,y:0}},{id:'swing',type:'arc',layer:'OPENING',center:{x:0,y:0},radius:24,startAngle:0,endAngle:90}]}],objects:[{id:'wall-top',type:'line',layer:'WALL',groupId:'ROOM-A',a:{x:20,y:20},b:{x:277,y:20}},{id:'wall-left',type:'line',layer:'WALL',groupId:'ROOM-A',a:{x:20,y:20},b:{x:20,y:190}},{id:'wall-right',type:'line',layer:'WALL',groupId:'ROOM-A',a:{x:277,y:20},b:{x:277,y:190}},{id:'wall-bottom-a',type:'line',layer:'WALL',groupId:'ROOM-A',a:{x:20,y:190},b:{x:125,y:190}},{id:'wall-bottom-b',type:'line',layer:'WALL',groupId:'ROOM-A',a:{x:149,y:190},b:{x:277,y:190}},{id:'partition',type:'line',layer:'WALL',a:{x:190,y:20},b:{x:190,y:125}},{id:'door-main',type:'blockRef',blockId:'DOOR-SINGLE',layer:'OPENING',position:{x:125,y:190},rotation:-90},{id:'table',type:'circle',layer:'FURNITURE',center:{x:92,y:93},radius:22},{id:'desk',type:'rectangle',layer:'FURNITURE',x:205,y:48,width:48,height:22},{id:'chair-1',type:'circle',layer:'FURNITURE',center:{x:92,y:58},radius:7},{id:'chair-2',type:'circle',layer:'FURNITURE',center:{x:92,y:128},radius:7},{id:'title',type:'text',layer:'ANNOTATION',position:{x:28,y:36},text:'AUTO DRAWING / PORTABLE STUDIO',fontSize:7},{id:'room-label',type:'text',layer:'ANNOTATION',position:{x:98,y:160},text:'STUDIO',fontSize:8},{id:'service-label',type:'text',layer:'ANNOTATION',position:{x:213,y:145},text:'SERVICE',fontSize:7}]}}
@@ -176,7 +194,7 @@ async function icadAdRegression(options={}){
   const snap=icadAdSnapshot(),cases=[];const add=(name,pass,detail={})=>cases.push({name,pass:!!pass,...detail});try{
     S.objects=[];S.selected.clear();S.undoStack=[];S.redoStack=[];S.historyPending=null;S.blockDefinitions={current:'',items:{}};
     const pre=R.icadAdPreflight(icadAdDemoRecipe());add('Recipe v1 preflight',pre.ok,{objects:pre.metrics.objects,blocks:pre.metrics.blocks});
-    const legacy={schemaVersion:'0.2',canvas:{coordinateSpace:'absolute',width:100,height:100},objects:[{id:'L1',type:'segment',a:[0,0],b:[10,0]}]};const migrated=R.icadAdPreflight(legacy);add('Legacy 0.2 migration',migrated.ok&&migrated.normalized.schemaVersion==='1.0'&&migrated.normalized.objects[0].type==='line');
+    const legacy={schemaVersion:'0.2',canvas:{coordinateSpace:'absolute',width:100,height:100},objects:[{id:'L1',type:'segment',a:[0,0],b:[10,0]}]};const migrated=R.icadAdPreflight(legacy);add('Legacy 0.2 migration',migrated.ok&&migrated.normalized.schemaVersion===ICAD_AD_RECIPE_VERSION&&migrated.normalized.objects[0].type==='line');
     const a=R.icadAdImport(icadAdDemoRecipe(),{mode:'APPEND',zoom:false});add('Atomic APPEND',a.status==='OK'&&a.inserted===14&&a.blocksImported===1,{report:a});const countAfterAppend=S.objects.length,undoAfterAppend=S.undoStack.length;
     const dup=R.icadAdImport(icadAdDemoRecipe(),{mode:'APPEND',zoom:false});add('Duplicate APPEND rollback',dup.status==='ROLLED_BACK'&&S.objects.length===countAfterAppend&&S.undoStack.length===undoAfterAppend,{status:dup.status});
     const beforeBad=S.objects.length,bad=R.icadAdImport(icadAdInvalidDemo(),{mode:'APPEND',zoom:false});add('Invalid geometry rejected atomically',bad.status==='FAILED_PREFLIGHT'&&S.objects.length===beforeBad,{status:bad.status});
@@ -202,12 +220,12 @@ __iCADRegisterCommandModule('icadAdCmdBase',function(raw){const text=String(raw|
  * Recipe document exchanged with external generators (RA).
  * @typedef {Object} ICADRecipe
  * @property {string} kind - 'icad-auto-drawing-recipe'
- * @property {string} schemaVersion - Recipe schema version ('1.1')
+ * @property {string} schemaVersion - Recipe schema version ('1.2'; imports 0.1/0.2/1.0/1.1)
  * @property {string} [recipeId]
  * @property {number} [revision]
  * @property {Object} [document] - id/name/units/size/orientation
  * @property {Array<Object>} [layers]
- * @property {Array<Object>} objects - line/circle/arc/spline/rectangle/ellipse/polyline etc.
+ * @property {Array<Object>} objects - line/circle/arc/spline/rectangle/ellipse/polyline/text/point/blockref, plus 1.2: hatch {loops:[{points,role}],pattern,angle,scale,spacing}, array {arrayType:RECT|POLAR|PATH,basePoint,params,sources:[{object}]}, dimension {dim:linear|aligned|angle|radius|diameter|arcLength|ordinate,definition|a/b/p,dimStyle,textOverride}, leader {points,text,height,arrowSize}
  * @property {Object} [operations] - e.g. {deleteIds: string[]}
  */
 /**

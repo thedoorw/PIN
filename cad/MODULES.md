@@ -135,3 +135,12 @@
 - main.js 載入順序不變（barrel 同名同位置，子模組依原敘述順序評估）。
 - 驗證：每拆完一個先驗再拆下一個；等價 11/11、互動 19/19、錯誤注入 10/10、截圖不變，雙邊零錯誤。
 - 剩餘胖模組：core 004-09（100KB）、004-02（95KB）、004-07/08（83KB）、ui/031（82KB）、006（76KB）、091（75KB）。
+
+## DWG 唯讀匯入（2026-12-30）
+LibreDWG WASM（@mlightcad/libredwg-web 0.10.4, GPL-3.0）vendored 於 vendor/libredwg/（8.4MB，wasm 7.9MB）。
+modules/113-dwg-libredwg-bridge.js 設定 window.iCADDwgBridge，開 .dwg 才 lazy load Worker（113-dwg-worker.js）隔離解析，
+DWG→DXF 文字餵既有 DXF 匯入核心。寫出 DWG 不支援。c1 DXF audit 正則容忍標準 DXF 的空白/CRLF。
+實測：R13–2018 九樣本全解析；example_2000 DWGIN 匯入 30 物件。
+
+## Recipe schema 1.2（2026-12-30）
+格式名不變 `icad-auto-drawing-recipe`，schemaVersion 1.1→1.2、SDK 1.3.0。新增四型：`hatch`{loops:[{points,role,depth}],pattern,patternType,angle,scale,spacing,origin,gradientColor2,transparency,islandMode}、`array`{arrayType:RECT|POLAR|PATH,associative,basePoint,params,sources:[{sourceKey,object}]}、`dimension`{dim:linear|aligned|angle|radius|diameter|arcLength|ordinate,definition|a/b/p/c/v,dimStyle,text/textOverride,size,arrowSize,precision}、`leader`{points,text,height,arrowSize,arrowEnabled,leaderPathType,landingLength,dimStyle}。正規化/驗證在 modules/013＋028（實際生效 preflight），匯入/匯出在 core 004-07 recipeEntity/recipeObjectToJson。相容：0.1/0.2/1.0/1.1 仍匯入並正規化至 1.2；匯出恆 1.2。驗證 `tools/verify-recipe-v12.mjs` 16/16（roundtrip 新舊版、壞型別 preflight 拒絕）。

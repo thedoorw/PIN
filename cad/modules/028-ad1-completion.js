@@ -7,7 +7,7 @@ R.icadAd1Preflight = icadAd1Preflight;
 
 /* iCAD 3.1 AD1 Auto Drawing Engine completion */
 const ICAD_AD1_BUILD='R3-RA11';
-const ICAD_AD1_SDK_VERSION='1.2.0';
+const ICAD_AD1_SDK_VERSION='1.3.0'; // Recipe schema 1.2: hatch/array/dimension/leader
 const icadAd1BaseNormalize=R.icadAdNormalize;
 const icadAd1BasePreflight=R.icadAdPreflight;
 const icadAd1BaseImport=R.icadAdImport;
@@ -60,7 +60,7 @@ function icadAd1Preflight(input,options={}){
   const normalized=R.icadAd1Normalize(input,options),issues=[],accepted=[],repaired=[],warnings=[],rejected=[];
   const version=String(input?.recipeVersion||input?.schemaVersion||'');
   if(!version)issues.push(icadAd1Issue('','Recipe','Missing recipeVersion/schemaVersion','Rejected',true));
-  else if(!['1.0','1.1','0.2','0.1'].includes(version))issues.push(icadAd1Issue('','Recipe','Unsupported Recipe version '+version,'Rejected',true));
+  else if(!['1.2','1.0','1.1','0.2','0.1'].includes(version))issues.push(icadAd1Issue('','Recipe','Unsupported Recipe version '+version,'Rejected',true));
   if(!normalized.document?.id)issues.push(icadAd1Issue('','Recipe','Missing documentId','Rejected',true));
   const layerNames=new Set(normalized.layers.map(l=>l.name));
   const ids=new Set();
@@ -87,6 +87,15 @@ function icadAd1Preflight(input,options={}){
       if(![o.x,o.y,o.width,o.height].every(Number.isFinite)||o.width<=0||o.height<=0){issues.push(icadAd1Issue(id,type,'Rectangle dimensions invalid','Rejected',strict));fatal=true}
     }else if(type==='ellipse'){
       if(badPoint(o.center)||o.rx<=0||o.ry<=0){issues.push(icadAd1Issue(id,type,'Ellipse radii invalid','Rejected',strict));fatal=true}
+    }else if(type==='hatch'){
+      if(!Array.isArray(o.loops)||!o.loops.length||o.loops.some(l=>!Array.isArray(l.points)||l.points.length<3||l.points.some(badPoint))){issues.push(icadAd1Issue(id,type,'Hatch boundary loops invalid','Rejected',strict));fatal=true}
+    }else if(type==='array'){
+      const pp=o.params||{};
+      if(!['RECT','POLAR','PATH'].includes(o.arrayType)||!Array.isArray(o.sources)||!o.sources.length||(o.arrayType==='RECT'&&(!(pp.rows>=1)||!(pp.columns>=1)))||(o.arrayType==='POLAR'&&!(pp.itemCount>=1))){issues.push(icadAd1Issue(id,type,'Array type/params/sources invalid','Rejected',strict));fatal=true}
+    }else if(type==='dimension'){
+      if(!['linear','aligned','angle','radius','diameter','arcLength','ordinate'].includes(o.dim)||(!o.definition&&(badPoint(o.a)||badPoint(o.b)))){issues.push(icadAd1Issue(id,type,'Dimension kind/definition invalid','Rejected',strict));fatal=true}
+    }else if(type==='leader'){
+      if(!Array.isArray(o.points)||o.points.length<2||o.points.some(badPoint)){issues.push(icadAd1Issue(id,type,'Leader points invalid','Rejected',strict));fatal=true}
     }
     const coords=JSON.stringify(o).match(/-?\d+(?:\.\d+)?(?:e[+-]?\d+)?/ig)||[];
     if(coords.some(v=>Math.abs(Number(v))>1e9))issues.push(icadAd1Issue(id,type,'Extremely large coordinate','Warning',false,'warning'));
