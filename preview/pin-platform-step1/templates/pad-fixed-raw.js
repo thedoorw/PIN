@@ -56,6 +56,15 @@
       }
 
       function applyCardLayout() {
+        const stampMode = activeOptions.thinkMenu?.sourceId === "opendesign-136";
+        let typeStyle = document.getElementById("pad-stamp-type");
+        if (!typeStyle) {
+          typeStyle = document.createElement("style");
+          typeStyle.id = "pad-stamp-type";
+          typeStyle.textContent = `body.pad-stamp-type .frame small, body.pad-stamp-type .leaf .foot, body.pad-stamp-type .leaf .foot a, body.pad-stamp-type .leaf .foot button, body.pad-stamp-type .leaf .foot span {font-size:12px!important;line-height:16px!important;}`;
+          document.head.append(typeStyle);
+        }
+        document.body.classList.toggle("pad-stamp-type",stampMode);
         const viewportWidth = document.documentElement.clientWidth || window.innerWidth;
         const singlePage = document.body.classList.contains("single");
         const gap = Number(activeOptions.cardGapPx ?? 20);
@@ -99,19 +108,16 @@
               });
               const body = card.querySelector(".cardbody, .catalog-meta");
               if (body) {
-                Object.assign(body.style, {padding:"0", display:"grid", gridTemplateColumns:"minmax(0,1fr) auto", gridTemplateRows:"32px 16px", gap:"0", height:"48px", flex:"0 0 48px", minHeight:"0"});
-                const name = body.querySelector(".name");
-                const line = body.querySelector(".cardline");
-                const footer = body.querySelector(".card-footer");
-                if (name) Object.assign(name.style,{gridColumn:"1 / -1",margin:"0",minHeight:"0",maxHeight:"32px",height:"32px"});
-                if (line) Object.assign(line.style,{margin:"0",minHeight:"0",height:"16px",overflow:"hidden",whiteSpace:"nowrap"});
-                if (footer) {
-                  Object.assign(footer.style,{margin:"0",padding:"0",height:"16px",minHeight:"0",display:"flex",gap:"4px",alignItems:"center",whiteSpace:"nowrap"});
-                  const detail = footer.querySelector(".od-detail-btn");
-                  const link = footer.querySelector(".card-source-link");
-                  if (detail) {detail.textContent="Prompt"; Object.assign(detail.style,{padding:"0",margin:"0",border:"0",background:"transparent"});}
-                  if (link) {link.textContent="來源↗"; Object.assign(link.style,{padding:"0",margin:"0"});}
+                Object.assign(body.style,{padding:"4px 0 0",display:"grid",gridTemplateColumns:"minmax(0,1fr)",gridTemplateRows:"28px 16px",gap:"0",height:"48px",flex:"0 0 48px",minHeight:"0",boxSizing:"border-box"});
+                const name=body.querySelector(".name");
+                const line=body.querySelector(".cardline");
+                const footer=body.querySelector(".card-footer");
+                if(name){
+                  name.textContent=name.textContent.replace(/\bdesign\b/gi,"").replace(/\s+/g," ").trim();
+                  Object.assign(name.style,{margin:"0",minHeight:"0",maxHeight:"28px",height:"28px",lineHeight:"14px"});
                 }
+                if(line) Object.assign(line.style,{margin:"0",minHeight:"0",height:"16px",overflow:"hidden",whiteSpace:"nowrap"});
+                if(footer) footer.remove();
               }
               const art = card.querySelector(".art");
               if (art) Object.assign(art.style, {flex: "0 0 75%", borderRadius: "0", border: "1px solid currentColor", boxSizing: "border-box"});
