@@ -1,3 +1,5 @@
+// ES module (migrated by tools/esm-codemod-stage2.mjs, batch 4).
+import { G } from '../platform/core/state.js';
 
 const ICAD_V097_BUILTIN_STYLE_GRAMMARS = {
   "BAUHAUS": {
@@ -1230,3 +1232,5 @@ const ICAD_V097_BUILTIN_STYLE_GRAMMARS = {
     }
   }
 };
+G.ICAD_V097_BUILTIN_STYLE_GRAMMARS = ICAD_V097_BUILTIN_STYLE_GRAMMARS;
+export { ICAD_V097_BUILTIN_STYLE_GRAMMARS };

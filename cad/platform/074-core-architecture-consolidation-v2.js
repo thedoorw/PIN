@@ -1,3 +1,6 @@
+// ES module (migrated by tools/esm-codemod-stage2.mjs, batch 4).
+import { R } from './core/state.js';
+import { __iCADDispatchCommand, leftDraw, leftModify, log, rightA, rightB } from './core/core.js';
 
 (()=>{'use strict';
 const CORE_VERSION='iCAD Core Architecture Consolidation v2.2';
@@ -11,25 +14,25 @@ if(window.__iCAD_CORE_V1__){return}
 */
 const LEGACY=Object.freeze({
   cmd:typeof __iCADDispatchCommand==='function'?__iCADDispatchCommand:null,
-  setMode:typeof window.setMode==='function'?window.setMode:null,
-  draw:typeof window.draw==='function'?window.draw:null,
-  buildTop:typeof window.buildTop==='function'?window.buildTop:null,
-  buildSide:typeof window.buildSide==='function'?window.buildSide:null,
-  requestCadDrawFrame:typeof window.requestCadDrawFrame==='function'?window.requestCadDrawFrame:null
+  setMode:typeof R.setMode==='function'?R.setMode:null,
+  draw:typeof R.draw==='function'?R.draw:null,
+  buildTop:typeof R.buildTop==='function'?R.buildTop:null,
+  buildSide:typeof R.buildSide==='function'?R.buildSide:null,
+  requestCadDrawFrame:typeof R.requestCadDrawFrame==='function'?R.requestCadDrawFrame:null
 });
 // v0.11.2 A-class boundary: capture cross-subsystem interaction/UI/render entrypoints once.
 // Historical feature-internal chains remain frozen behind these adapters; new code must not wrap them.
 const A_CLASS_LEGACY=Object.freeze({
- cancel:typeof window.cancelActiveCommandToSelect==='function'?window.cancelActiveCommandToSelect:null,
- cursor:typeof window.cursor==='function'?window.cursor:null,
- contextItems:typeof window.v31ContextItems==='function'?window.v31ContextItems:null,
- contextMenu:typeof window.v31Menu==='function'?window.v31Menu:null,
- renderOsnapPanel:typeof window.renderOsnapPanel==='function'?window.renderOsnapPanel:null,
- openOsnapPanel:typeof window.openOsnapPanel==='function'?window.openOsnapPanel:null,
- updateStatusToggles:typeof window.updateStatusToggles==='function'?window.updateStatusToggles:null,
- updateTopbarProps:typeof window.updateTopbarProps==='function'?window.updateTopbarProps:null,
- drawGrid:typeof window.drawGrid==='function'?window.drawGrid:null,
- drawGrips:typeof window.drawGrips==='function'?window.drawGrips:null
+ cancel:typeof R.cancelActiveCommandToSelect==='function'?R.cancelActiveCommandToSelect:null,
+ cursor:typeof R.cursor==='function'?R.cursor:null,
+ contextItems:typeof R.v31ContextItems==='function'?R.v31ContextItems:null,
+ contextMenu:typeof R.v31Menu==='function'?R.v31Menu:null,
+ renderOsnapPanel:typeof R.renderOsnapPanel==='function'?R.renderOsnapPanel:null,
+ openOsnapPanel:typeof R.openOsnapPanel==='function'?R.openOsnapPanel:null,
+ updateStatusToggles:typeof R.updateStatusToggles==='function'?R.updateStatusToggles:null,
+ updateTopbarProps:typeof R.updateTopbarProps==='function'?R.updateTopbarProps:null,
+ drawGrid:typeof R.drawGrid==='function'?R.drawGrid:null,
+ drawGrips:typeof R.drawGrips==='function'?R.drawGrips:null
 });
 const aClassAdapter=Object.freeze({
  version:'iCAD A-Class Cross-Subsystem Adapter v1',
@@ -114,9 +117,9 @@ const publicBuildSide=(...args)=>toolbar.renderSide(...args);
 const publicRequestDraw=(reason)=>renderPipeline.invalidate(reason||'requestCadDrawFrame');
 
 function installEntrypoints(){
- window.cmd=publicCmd;window.setMode=publicSetMode;window.draw=publicDraw;window.buildTop=publicBuildTop;window.buildSide=publicBuildSide;window.requestCadDrawFrame=publicRequestDraw;
+ R.cmd=publicCmd;R.setMode=publicSetMode;R.draw=publicDraw;R.buildTop=publicBuildTop;R.buildSide=publicBuildSide;R.requestCadDrawFrame=publicRequestDraw;
 }
-function entrypointQa(){return{cmd:window.cmd===publicCmd,setMode:window.setMode===publicSetMode,draw:window.draw===publicDraw,buildTop:window.buildTop===publicBuildTop,buildSide:window.buildSide===publicBuildSide,requestCadDrawFrame:window.requestCadDrawFrame===publicRequestDraw}}
+function entrypointQa(){return{cmd:R.cmd===publicCmd,setMode:R.setMode===publicSetMode,draw:R.draw===publicDraw,buildTop:R.buildTop===publicBuildTop,buildSide:R.buildSide===publicBuildSide,requestCadDrawFrame:R.requestCadDrawFrame===publicRequestDraw}}
 function repairEntrypoints(){installEntrypoints();return entrypointQa()}
 
 const core={
@@ -131,3 +134,4 @@ installEntrypoints();
 hydrateAll();
 try{log(CORE_VERSION+' ready · legacy lifecycle chains flattened · public buses installed')}catch(e){}
 })();
+

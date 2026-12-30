@@ -1,3 +1,6 @@
+// ES module (migrated by tools/esm-codemod-stage2.mjs, batch 4).
+import { S, R, G } from '../platform/core/state.js';
+import { __ICAD_CMD_PASS, __iCADRegisterCommandModule, activeEditObjects, ctx, historyPrepare, log, pathForObj, recipeColor, resolveColor, scr } from '../platform/core/core.js';
 
 /* iCAD 3.2 F1 Professional Fill System */
 const ICAD_F1_BUILD='F1';
@@ -43,7 +46,7 @@ function f1SetCanvasFill(rc,o,b,P){
   rc.fillStyle=resolveColor(fs.background||o.fillColor||'rgba(0,0,0,0)',o);return fs
 }
 function f1DrawPatternFill(o){
-  if(!pathForObj(o))return false;const b=bbox(o),fs=f1FillSpecFromObject(o),a=scr({x:b.minx,y:b.miny}),c=scr({x:b.maxx,y:b.maxy}),x=Math.min(a.x,c.x)-20,y=Math.min(a.y,c.y)-20,w=Math.abs(c.x-a.x)+40,h=Math.abs(c.y-a.y)+40;
+  if(!pathForObj(o))return false;const b=R.bbox(o),fs=f1FillSpecFromObject(o),a=scr({x:b.minx,y:b.miny}),c=scr({x:b.maxx,y:b.maxy}),x=Math.min(a.x,c.x)-20,y=Math.min(a.y,c.y)-20,w=Math.abs(c.x-a.x)+40,h=Math.abs(c.y-a.y)+40;
   ctx.save();ctx.clip();
   if(fs.type==='pattern'){
     if(fs.background){ctx.globalAlpha=f1Clamp(fs.opacity);ctx.fillStyle=resolveColor(fs.background,o);ctx.fillRect(x,y,w,h)}
@@ -51,60 +54,64 @@ function f1DrawPatternFill(o){
   }else{f1SetCanvasFill(ctx,o,b,scr);ctx.fillRect(x,y,w,h)}
   ctx.restore();return true
 }
-const f1BaseDrawPattern=drawPattern;
-drawPattern=function(o){if(o?.fillStyle||o?.gradient||o?.fillColor||o?.fill){if(f1DrawPatternFill(o))return}return f1BaseDrawPattern(o)};
+const f1BaseDrawPattern=R.drawPattern;
+R.drawPattern=function(o){if(o?.fillStyle||o?.gradient||o?.fillColor||o?.fill){if(f1DrawPatternFill(o))return}return f1BaseDrawPattern(o)};
 
-const f1BaseRecipeEntity=recipeEntity;
-recipeEntity=function(src,ctx){const ent=f1BaseRecipeEntity(src,ctx),raw=src.fillStyle??src.style?.fillStyle??src.style?.fill??src.fill;if(raw!=null&&String(raw).toLowerCase()!=='none'){
+const f1BaseRecipeEntity=R.recipeEntity;
+R.recipeEntity=function(src,ctx){const ent=f1BaseRecipeEntity(src,ctx),raw=src.fillStyle??src.style?.fillStyle??src.style?.fill??src.fill;if(raw!=null&&String(raw).toLowerCase()!=='none'){
   const fs=f1NormalizeFillSpec(raw,src.style||src);ent.fillStyle=fs;ent.opacity=fs.opacity;ent.fill=true;ent.posterSolid=fs.opacity>=.999;if(fs.type==='solid')ent.fillColor=fs.color;else if(fs.type==='linear'||fs.type==='radial'){ent.gradient=true;ent.gradientType=fs.type;ent.gradientAngle=fs.angle||0;ent.gradientStops=fs.stops;ent.gradientCenter=fs.center;ent.gradientRadius=fs.radius}else if(fs.type==='pattern'){ent.hatch=true;ent.hatchPattern=fs.pattern;ent.hatchAngle=fs.angle;ent.hatchScale=fs.scale;ent.fillColor=fs.color}}
   return ent
 };
 
-const f1BaseAdNormalize=icadAd1Normalize;
-icadAd1Normalize=function(input,options={}){
-  const src=icadAdClone(input||{}),specs=new Map(),styles=new Map((src.styles||[]).map(s=>[String(s.id||s.name),s]));
+const f1BaseAdNormalize=R.icadAd1Normalize;
+R.icadAd1Normalize=function(input,options={}){
+  const src=G.icadAdClone(input||{}),specs=new Map(),styles=new Map((src.styles||[]).map(s=>[String(s.id||s.name),s]));
   const list=src.entities||src.objects||[];for(const o of list){const id=String(o.stableId||o.id||o.sourceId||''),st=styles.get(String(o.styleId||o.style?.styleId||''))||{},raw=o.fillStyle??o.style?.fillStyle??o.style?.fill??o.fill??st.fillStyle??st.fill;if(id&&raw!=null){const fs=f1NormalizeFillSpec(raw,{...(st||{}),...(o.style||{})});specs.set(id,fs);o.fillStyle=fs;o.style={...(st||{}),...(o.style||{})};o.style.fill=fs.type==='solid'?fs.color:'none';}}
   const out=f1BaseAdNormalize(src,options);for(const o of out.objects||[]){const fs=specs.get(String(o.id||o.stableId));if(fs)o.fillStyle=fs}out.metadata={...(out.metadata||{}),f1FillSystem:true};return out
 };
-icadAdNormalize=icadAd1Normalize;
+R.icadAdNormalize=R.icadAd1Normalize;
 
-const f1BaseAdPreflight=icadAd1Preflight;
-icadAd1Preflight=function(input,options={}){const r=f1BaseAdPreflight(input,options);for(const o of r.normalized?.objects||[]){if(o.fillStyle){const fs=f1NormalizeFillSpec(o.fillStyle);if(['linear','radial'].includes(fs.type)){if(!Array.isArray(fs.stops)||fs.stops.length<2){r.issues.push(icadAd1Issue(o.id,o.type,'Gradient requires at least two stops','Rejected',r.strict));r.errors.push(`${o.id}: Gradient requires at least two stops`);r.ok=false;r.status='Rejected'}}}}return r};
-icadAdPreflight=icadAd1Preflight;
+const f1BaseAdPreflight=R.icadAd1Preflight;
+R.icadAd1Preflight=function(input,options={}){const r=f1BaseAdPreflight(input,options);for(const o of r.normalized?.objects||[]){if(o.fillStyle){const fs=f1NormalizeFillSpec(o.fillStyle);if(['linear','radial'].includes(fs.type)){if(!Array.isArray(fs.stops)||fs.stops.length<2){r.issues.push(G.icadAd1Issue(o.id,o.type,'Gradient requires at least two stops','Rejected',r.strict));r.errors.push(`${o.id}: Gradient requires at least two stops`);r.ok=false;r.status='Rejected'}}}}return r};
+R.icadAdPreflight=R.icadAd1Preflight;
 
-const f1BaseAdImport=icadAd1Import;
-icadAd1Import=function(input,options={}){return f1BaseAdImport(input,options)};
-icadAdImport=icadAd1Import;
+const f1BaseAdImport=R.icadAd1Import;
+R.icadAd1Import=function(input,options={}){return f1BaseAdImport(input,options)};
+R.icadAdImport=R.icadAd1Import;
 
-v300ApplyGradient=function(c1,c2,angle=0,type='linear'){
-  const arr=activeEditObjects(),ids=[...selected].filter(i=>arr[i]);historyPrepare('F1 Gradient Apply');let n=0;for(const i of ids){const o=arr[i];if(!v300IsClosed(o))continue;const fs=f1NormalizeFillSpec({type:String(type).toLowerCase()==='radial'?'radial':'linear',angle:Number(angle)||0,stops:[{offset:0,color:c1||'#FFFFFF'},{offset:1,color:c2||'#000000'}],opacity:1});o.fillStyle=fs;o.gradient=true;o.gradientType=fs.type;o.gradientColors=fs.stops.map(s=>s.color);o.gradientStops=fs.stops;o.gradientAngle=fs.angle||0;o.hatch=false;o.fill=true;o.posterSolid=true;n++}historyCommit();draw();log(`GRADIENTAPPLY F1 ${String(type).toUpperCase()}: ${n}`);return n
+R.v300ApplyGradient=function(c1,c2,angle=0,type='linear'){
+  const arr=activeEditObjects(),ids=[...S.selected].filter(i=>arr[i]);historyPrepare('F1 Gradient Apply');let n=0;for(const i of ids){const o=arr[i];if(!G.v300IsClosed(o))continue;const fs=f1NormalizeFillSpec({type:String(type).toLowerCase()==='radial'?'radial':'linear',angle:Number(angle)||0,stops:[{offset:0,color:c1||'#FFFFFF'},{offset:1,color:c2||'#000000'}],opacity:1});o.fillStyle=fs;o.gradient=true;o.gradientType=fs.type;o.gradientColors=fs.stops.map(s=>s.color);o.gradientStops=fs.stops;o.gradientAngle=fs.angle||0;o.hatch=false;o.fill=true;o.posterSolid=true;n++}R.historyCommit();R.draw();log(`GRADIENTAPPLY F1 ${String(type).toUpperCase()}: ${n}`);return n
 };
-function f1ApplySolid(color=state.fill||state.color,opacity=1){const arr=activeEditObjects(),ids=[...selected].filter(i=>arr[i]);historyPrepare('F1 Solid Fill');let n=0;for(const i of ids){const o=arr[i];if(!v300IsClosed(o))continue;const fs=f1NormalizeFillSpec({type:'solid',color,opacity});o.fillStyle=fs;o.fillColor=fs.color;o.fill=true;o.posterSolid=fs.opacity>=.999;o.opacity=fs.opacity;o.gradient=false;o.hatch=false;n++}historyCommit();draw();log(`SOLIDFILL F1: ${n}`);return n}
-function f1SetTransparency(percent=0){const p=f1Clamp(Number(percent)/100),arr=activeEditObjects();historyPrepare('F1 Transparency');let n=0;for(const i of selected){const o=arr[i];if(!o||isObjectLocked(o))continue;const fs=f1FillSpecFromObject(o);if(fs.type==='none')continue;fs.opacity=1-p;o.fillStyle=fs;o.opacity=fs.opacity;o.posterSolid=fs.opacity>=.999;n++}historyCommit();draw();log(`FILLTRANSPARENCY ${percent}%: ${n}`);return n}
-const f1CopyPropsBase=copyProps;copyProps=function(src,tgt){f1CopyPropsBase(src,tgt);if(src?.fillStyle)tgt.fillStyle=icadAdClone(src.fillStyle);if(src?.gradientStops)tgt.gradientStops=icadAdClone(src.gradientStops);if(src?.gradientType)tgt.gradientType=src.gradientType;if(Number.isFinite(src?.opacity))tgt.opacity=src.opacity};
-__iCADRegisterCommandModule('f1CmdBase',function(raw){const text=String(raw||'').trim(),a=text.split(/\s+/),h=(a[0]||'').toUpperCase();if(h==='SOLIDFILL'){f1ApplySolid(a[1]||state.fill||state.color,a[2]==null?1:Number(a[2]));return}if(h==='GRADIENTAPPLY'){v300ApplyGradient(a[1],a[2],a[3],a[4]||'linear');return}if(h==='RADIALFILL'){v300ApplyGradient(a[1],a[2],0,'radial');return}if(h==='FILLTRANSPARENCY'){f1SetTransparency(a[1]||0);return}return __ICAD_CMD_PASS;});
+function f1ApplySolid(color=S.state.fill||S.state.color,opacity=1){const arr=activeEditObjects(),ids=[...S.selected].filter(i=>arr[i]);historyPrepare('F1 Solid Fill');let n=0;for(const i of ids){const o=arr[i];if(!G.v300IsClosed(o))continue;const fs=f1NormalizeFillSpec({type:'solid',color,opacity});o.fillStyle=fs;o.fillColor=fs.color;o.fill=true;o.posterSolid=fs.opacity>=.999;o.opacity=fs.opacity;o.gradient=false;o.hatch=false;n++}R.historyCommit();R.draw();log(`SOLIDFILL F1: ${n}`);return n}
+function f1SetTransparency(percent=0){const p=f1Clamp(Number(percent)/100),arr=activeEditObjects();historyPrepare('F1 Transparency');let n=0;for(const i of S.selected){const o=arr[i];if(!o||R.isObjectLocked(o))continue;const fs=f1FillSpecFromObject(o);if(fs.type==='none')continue;fs.opacity=1-p;o.fillStyle=fs;o.opacity=fs.opacity;o.posterSolid=fs.opacity>=.999;n++}R.historyCommit();R.draw();log(`FILLTRANSPARENCY ${percent}%: ${n}`);return n}
+const f1CopyPropsBase=R.copyProps;R.copyProps=function(src,tgt){f1CopyPropsBase(src,tgt);if(src?.fillStyle)tgt.fillStyle=G.icadAdClone(src.fillStyle);if(src?.gradientStops)tgt.gradientStops=G.icadAdClone(src.gradientStops);if(src?.gradientType)tgt.gradientType=src.gradientType;if(Number.isFinite(src?.opacity))tgt.opacity=src.opacity};
+__iCADRegisterCommandModule('f1CmdBase',function(raw){const text=String(raw||'').trim(),a=text.split(/\s+/),h=(a[0]||'').toUpperCase();if(h==='SOLIDFILL'){f1ApplySolid(a[1]||S.state.fill||S.state.color,a[2]==null?1:Number(a[2]));return}if(h==='GRADIENTAPPLY'){R.v300ApplyGradient(a[1],a[2],a[3],a[4]||'linear');return}if(h==='RADIALFILL'){R.v300ApplyGradient(a[1],a[2],0,'radial');return}if(h==='FILLTRANSPARENCY'){f1SetTransparency(a[1]||0);return}return __ICAD_CMD_PASS;});
 
-async function f1Regression(){const snap=icadAdSnapshot(),cases=[],add=(name,pass,detail={})=>cases.push({name,pass:!!pass,...detail});try{
-  objects=[];selected.clear();undoStack=[];redoStack=[];historyPending=null;
+async function f1Regression(){const snap=G.icadAdSnapshot(),cases=[],add=(name,pass,detail={})=>cases.push({name,pass:!!pass,...detail});try{
+  S.objects=[];S.selected.clear();S.undoStack=[];S.redoStack=[];S.historyPending=null;
   const recipe={recipeVersion:'1.0',documentId:'f1-qa',mode:'replace',units:'mm',canvas:{coordinateSpace:'absolute',width:240,height:160},layers:[{name:'FILL',color:'#FFFFFF'}],entities:[
     {stableId:'solid',type:'rectangle',layer:'FILL',x:10,y:10,width:60,height:50,style:{stroke:'#FFFFFF',fill:'#E84A5F',opacity:1}},
     {stableId:'linear',type:'circle',layer:'FILL',center:[120,40],radius:30,style:{stroke:'#FFFFFF',fill:{type:'linear',angle:30,stops:[{offset:0,color:'#00A8E8'},{offset:.5,color:'#F9C80E'},{offset:1,color:'#F86624'}]}}},
     {stableId:'radial',type:'polygon',layer:'FILL',points:[[165,10],[225,10],[225,70],[165,70]],closed:true,style:{stroke:'#FFFFFF',fill:{type:'radial',center:{x:.5,y:.5},radius:.7,stops:[{offset:0,color:'#FFFFFF'},{offset:1,color:'#6A4C93'}],opacity:.85}}},
     {stableId:'pattern',type:'rectangle',layer:'FILL',x:10,y:90,width:80,height:50,style:{stroke:'#FFFFFF',fill:{type:'pattern',pattern:'ANSI31',angle:45,scale:1,color:'#7BDFF2',background:'#102A43',opacity:.9}}}
   ],deleteIds:[],documentScope:'document',metadata:{producer:'F1-QA'}};
-  const pre=icadAd1Preflight(recipe);add('F1 Recipe preflight',pre.ok&&pre.normalized.objects.length===4,{status:pre.status});
-  const r=icadAd1Import(recipe,{mode:'REPLACE',zoom:false});add('F1 native entity import',r.status==='OK'&&objects.length===4,{report:r});
-  add('Solid HEX mapping',objects.find(o=>o.sourceRecipeId==='solid')?.fillColor==='#E84A5F');
-  const gl=objects.find(o=>o.sourceRecipeId==='linear');add('Linear multi-stop mapping',gl?.fillStyle?.type==='linear'&&gl.fillStyle.stops.length===3);
-  const gr=objects.find(o=>o.sourceRecipeId==='radial');add('Radial opacity mapping',gr?.fillStyle?.type==='radial'&&Math.abs(gr.fillStyle.opacity-.85)<1e-9);
-  const hp=objects.find(o=>o.sourceRecipeId==='pattern');add('Pattern mapping',hp?.fillStyle?.type==='pattern'&&hp.hatchPattern==='ANSI31');
-  const payload=JSON.stringify(drawingPayload());loadDraftJSONText(payload);add('SAVE/OPEN preserves fill',objects.every(o=>o.fillStyle&&o.sourceRecipeId));
-  const before=JSON.stringify(objects.map(o=>o.fillStyle));cadUndo();cadRedo();add('Undo/Redo fill transaction',JSON.stringify(objects.map(o=>o.fillStyle))===before);
-  const dxf=v300DxfExportString();add('DXF metadata preserves F1',dxf.includes('ICAD_C1_META:')&&dxf.length>100);
+  const pre=R.icadAd1Preflight(recipe);add('F1 Recipe preflight',pre.ok&&pre.normalized.objects.length===4,{status:pre.status});
+  const r=R.icadAd1Import(recipe,{mode:'REPLACE',zoom:false});add('F1 native entity import',r.status==='OK'&&S.objects.length===4,{report:r});
+  add('Solid HEX mapping',S.objects.find(o=>o.sourceRecipeId==='solid')?.fillColor==='#E84A5F');
+  const gl=S.objects.find(o=>o.sourceRecipeId==='linear');add('Linear multi-stop mapping',gl?.fillStyle?.type==='linear'&&gl.fillStyle.stops.length===3);
+  const gr=S.objects.find(o=>o.sourceRecipeId==='radial');add('Radial opacity mapping',gr?.fillStyle?.type==='radial'&&Math.abs(gr.fillStyle.opacity-.85)<1e-9);
+  const hp=S.objects.find(o=>o.sourceRecipeId==='pattern');add('Pattern mapping',hp?.fillStyle?.type==='pattern'&&hp.hatchPattern==='ANSI31');
+  const payload=JSON.stringify(R.drawingPayload());R.loadDraftJSONText(payload);add('SAVE/OPEN preserves fill',S.objects.every(o=>o.fillStyle&&o.sourceRecipeId));
+  const before=JSON.stringify(S.objects.map(o=>o.fillStyle));R.cadUndo();R.cadRedo();add('Undo/Redo fill transaction',JSON.stringify(S.objects.map(o=>o.fillStyle))===before);
+  const dxf=R.v300DxfExportString();add('DXF metadata preserves F1',dxf.includes('ICAD_C1_META:')&&dxf.length>100);
   add('UI lock preserved',Math.round(document.getElementById('leftTools').getBoundingClientRect().width)===57&&Math.round(document.getElementById('rightTools').getBoundingClientRect().width)===57&&Math.round(document.querySelector('.tool').getBoundingClientRect().width)===21);
- }catch(e){add('Unhandled F1 exception',false,{error:e.message})}finally{icadAdRestore(snap)}const report={app:'iCAD',build:'F1',module:'Professional Fill System',status:cases.every(c=>c.pass)?'PASS':'PARTIAL_PASS',passed:cases.filter(c=>c.pass).length,total:cases.length,cases,timestamp:icadAdNow()};window.__iCAD_F1_LAST_REPORT__=report;return report}
-Object.assign(iCADAutoDrawingSDK,{version:'1.2.0',build:'F1',normalize:icadAd1Normalize,preflight:icadAd1Preflight,importRecipe:icadAd1Import,runFillRegression:f1Regression});
-Object.assign(iCADAutoDrawingSDK.capabilities,{solidFill:true,gradientFill:['linear','radial'],gradientStops:true,fillOpacity:true,patternFill:true,fillStyleSchema:true});
-window.__iCAD_F1__={version:ICAD_F1_VERSION,normalizeFill:f1NormalizeFillSpec,applySolid:f1ApplySolid,applyGradient:v300ApplyGradient,setTransparency:f1SetTransparency,runRegression:f1Regression};
+ }catch(e){add('Unhandled F1 exception',false,{error:e.message})}finally{G.icadAdRestore(snap)}const report={app:'iCAD',build:'F1',module:'Professional Fill System',status:cases.every(c=>c.pass)?'PASS':'PARTIAL_PASS',passed:cases.filter(c=>c.pass).length,total:cases.length,cases,timestamp:G.icadAdNow()};window.__iCAD_F1_LAST_REPORT__=report;return report}
+Object.assign(G.iCADAutoDrawingSDK,{version:'1.2.0',build:'F1',normalize:R.icadAd1Normalize,preflight:R.icadAd1Preflight,importRecipe:R.icadAd1Import,runFillRegression:f1Regression});
+Object.assign(G.iCADAutoDrawingSDK.capabilities,{solidFill:true,gradientFill:['linear','radial'],gradientStops:true,fillOpacity:true,patternFill:true,fillStyleSchema:true});
+window.__iCAD_F1__={version:ICAD_F1_VERSION,normalizeFill:f1NormalizeFillSpec,applySolid:f1ApplySolid,applyGradient:R.v300ApplyGradient,setTransparency:f1SetTransparency,runRegression:f1Regression};
 if(!document.title.startsWith('iCAD 3.2 | F1 Professional Fill System'))document.title='iCAD 3.2 | F1 Professional Fill System | '+document.title;log('iCAD F1 Professional Fill System v1.0 ready');
 if(new URLSearchParams(location.search).get('f1qa')==='1')setTimeout(async()=>{const pre=document.createElement('pre');pre.id='icad-f1-report';pre.style.cssText='position:fixed;z-index:2147483647;inset:8px;background:#111;color:#9f9;padding:12px;overflow:auto;white-space:pre-wrap';pre.textContent=JSON.stringify(await f1Regression(),null,2);document.body.appendChild(pre)},1200);
+G.f1HasFill = f1HasFill;
+G.f1NormalizeFillSpec = f1NormalizeFillSpec;
+G.f1SetCanvasFill = f1SetCanvasFill;
+export { ICAD_F1_BUILD, ICAD_F1_VERSION, f1ApplySolid, f1BaseAdImport, f1BaseAdNormalize, f1BaseAdPreflight, f1BaseDrawPattern, f1BaseRecipeEntity, f1BoundsToScreen, f1Clamp, f1Color, f1CopyPropsBase, f1DrawPatternFill, f1FillSpecFromObject, f1HasFill, f1NormalizeFillSpec, f1NormalizeStops, f1Regression, f1SetCanvasFill, f1SetTransparency };

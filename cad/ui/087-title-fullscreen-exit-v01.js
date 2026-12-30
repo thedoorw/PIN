@@ -1,3 +1,4 @@
+// ES module (migrated by tools/esm-codemod-stage2.mjs, batch 4).
 
 (()=>{'use strict';
  const VERSION='iCAD Window Controls v0.3 — Fullscreen Exit';
@@ -53,3 +54,4 @@
    state:()=>({button:!!document.getElementById('TITLE_FULLSCREEN_EXIT'),fullscreen:!!document.fullscreenElement,hintVisible:hint.style.display==='block',hintText:hint.textContent||'',gridRight:getComputedStyle(document.querySelector('.titlebar')).gridTemplateColumns})
  });
 })();
+

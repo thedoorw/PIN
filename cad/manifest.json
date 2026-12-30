@@ -1366,5 +1366,8 @@
     "sha256": "9cf201c882fd4f8413cefc28558c0744ba294af85aed1cdec3564d1b323fa56c"
    }
   ]
+ },
+ "esm": {
+  "note": "All JS converted to ES modules 2026-12-30. index.html: startup gate (classic) + main.js module entry importing core + 48 modules in original order. Shared state S=121, override registry R=126, module globals G=56, plain core exports=803. Window bridge removed except 30 public __iCAD*/iCAD* API entries."
  }
 }

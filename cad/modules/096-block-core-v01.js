@@ -1,3 +1,4 @@
+// ES module (migrated by tools/esm-codemod-stage2.mjs, batch 4).
 
 (()=>{'use strict';
 const VERSION='iCAD Block Core v0.1';
@@ -32,3 +33,4 @@ function cancelSession(s,reason='Command cancelled'){mgmt()?.cancelSession?.(s,r
 function buildWblock(scope,name,base,outputName=null){return om()?.wblockBuild?.(scope,name,base,outputName)||{ok:false,error:'WBLOCK_BUILDER_UNAVAILABLE'}}
 window.__iCAD_BLOCK_CORE_V01__={version:VERSION,isCommand:c=>COMMANDS.has(upper(c)),initSession,options,prompt,usesPoint,usesRawPoint,acceptPoint,acceptText,invokeOption,endSelection,enter,preview,cancelSession,buildWblock,alignment:{BLOCK:'PARTIAL',INSERT:'PARTIAL',WBLOCK:'PARTIAL',ATTDEF:'PARTIAL',ATTRIB:'PARTIAL',EATTEDIT:'PARTIAL',ATTSYNC:'PARTIAL',BATTMAN:'PARTIAL',BURST:'PARTIAL',NATIVE_DWG_WBLOCK:'DEFERRED'},scope:'CURRENT_2D_SUPPORTED_SCOPE'};
 })();
+

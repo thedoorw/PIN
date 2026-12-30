@@ -1,3 +1,6 @@
+// ES module (migrated by tools/esm-codemod-stage2.mjs, batch 4).
+import { S, R } from '../platform/core/state.js';
+import { closeOsnapPanel, icadStorage, icadStorageGet, icadStorageSet, log, saveCadTrackingSettings, toggle } from '../platform/core/core.js';
 
 (()=>{
  'use strict';
@@ -65,14 +68,14 @@
   polarMenu=document.createElement('div');polarMenu.id='icadPolarMenu';polarMenu.setAttribute('role','menu');polarMenu.setAttribute('aria-label','極座標追蹤設定');
   const angles=[90,45,30,22.5,18,15,10,5];
   polarMenu.innerHTML=angles.map(n=>`<button type="button" class="polar-option" data-polar-angle="${n}"><span class="polar-check"></span><span>增量角 ${n}°</span></button>`).join('')+'<div class="polar-divider"></div><button type="button" class="polar-option" data-polar-more="1"><span class="polar-check"></span><span>其他角度…</span></button>';
-  polarMenu.addEventListener('click',e=>{const row=e.target.closest('.polar-option');if(!row)return;e.preventDefault();e.stopPropagation();if(row.dataset.polarAngle){const n=Number(row.dataset.polarAngle);if(Number.isFinite(n)&&n>0){polarSettings.angle=n;if(!flags.POLAR)toggle('POLAR');else if(flags.ORTHO)toggle('ORTHO');else{updateStatusToggles();saveCadTrackingSettings?.();draw?.()}syncSplitStates();try{log('POLAR '+n+'°')}catch(_){}}closePolarMenu();return}if(row.dataset.polarMore){const v=prompt('Polar angle increment',String(polarSettings.angle||45));if(v!==null){const n=parseFloat(v);if(Number.isFinite(n)&&n>0){polarSettings.angle=n;if(!flags.POLAR)toggle('POLAR');else if(flags.ORTHO)toggle('ORTHO');else{updateStatusToggles();saveCadTrackingSettings?.();draw?.()}syncSplitStates();try{log('POLAR '+n+'°')}catch(_){}}}closePolarMenu()}});
+  polarMenu.addEventListener('click',e=>{const row=e.target.closest('.polar-option');if(!row)return;e.preventDefault();e.stopPropagation();if(row.dataset.polarAngle){const n=Number(row.dataset.polarAngle);if(Number.isFinite(n)&&n>0){S.polarSettings.angle=n;if(!S.flags.POLAR)toggle('POLAR');else if(S.flags.ORTHO)toggle('ORTHO');else{R.updateStatusToggles();saveCadTrackingSettings?.();R.draw?.()}syncSplitStates();try{log('POLAR '+n+'°')}catch(_){}}closePolarMenu();return}if(row.dataset.polarMore){const v=prompt('Polar angle increment',String(S.polarSettings.angle||45));if(v!==null){const n=parseFloat(v);if(Number.isFinite(n)&&n>0){S.polarSettings.angle=n;if(!S.flags.POLAR)toggle('POLAR');else if(S.flags.ORTHO)toggle('ORTHO');else{R.updateStatusToggles();saveCadTrackingSettings?.();R.draw?.()}syncSplitStates();try{log('POLAR '+n+'°')}catch(_){}}}closePolarMenu()}});
   document.body.appendChild(polarMenu);return polarMenu
  }
- function renderPolarMenu(){ensurePolarMenu();polarMenu.querySelectorAll('[data-polar-angle]').forEach(row=>{row.querySelector('.polar-check').textContent=Number(row.dataset.polarAngle)===Number(polarSettings.angle)?'✓':''})}
+ function renderPolarMenu(){ensurePolarMenu();polarMenu.querySelectorAll('[data-polar-angle]').forEach(row=>{row.querySelector('.polar-check').textContent=Number(row.dataset.polarAngle)===Number(S.polarSettings.angle)?'✓':''})}
  function closePolarMenu(){if(polarMenu)polarMenu.style.display='none';document.getElementById('POLAR_MENU')?.setAttribute('aria-expanded','false')}
  function openPolarMenu(e){e?.preventDefault?.();e?.stopPropagation?.();const a=document.getElementById('POLAR_MENU');if(!a)return;ensurePolarMenu();if(polarMenu.style.display==='block'){closePolarMenu();return}closeMenu();closeOsnapPanel?.();renderPolarMenu();polarMenu.style.display='block';const r=a.getBoundingClientRect(),mw=polarMenu.offsetWidth||154,mh=polarMenu.offsetHeight||230;polarMenu.style.left=Math.max(4,Math.min(innerWidth-mw-4,r.right-mw))+'px';polarMenu.style.top=Math.max(4,r.top-mh-3)+'px';a.setAttribute('aria-expanded','true')}
  function normalizePolarCaret(){const a=document.getElementById('POLAR_MENU'),w=a?.closest('.status-split'),b=document.getElementById('POLAR');if(w)w.dataset.statusKey='POLAR';if(b&&!b.dataset.splitSyncBound){b.dataset.splitSyncBound='v02';b.addEventListener('click',()=>queueMicrotask(syncSplitStates))}if(!a)return;a.textContent='';a.type='button';a.dataset.tip='極座標追蹤設定';a.title='極座標追蹤設定';a.setAttribute('aria-label','極座標追蹤設定');a.setAttribute('aria-haspopup','menu');a.setAttribute('aria-expanded','false');if(!a.dataset.polarBound){a.dataset.polarBound='v02';a.addEventListener('click',openPolarMenu)}}
- function syncSplitStates(){document.querySelector('.polar-split')?.classList.toggle('active',!!flags?.POLAR);document.querySelector('.osnap-split')?.classList.toggle('active',!!flags?.OSNAP)}
+ function syncSplitStates(){document.querySelector('.polar-split')?.classList.toggle('active',!!S.flags?.POLAR);document.querySelector('.osnap-split')?.classList.toggle('active',!!S.flags?.OSNAP)}
  function apply(){
   Object.keys(ICONS).forEach(id=>{const b=document.getElementById(id);if(!b)return;if(b.dataset.statusIconPatch!=='v02'||!b.querySelector('.icad-status-svg')){b.innerHTML=ICONS[id];b.dataset.statusIconPatch='v02'}b.dataset.statusKey=id;b.dataset.tip=LABELS[id];b.title=LABELS[id];b.setAttribute('aria-label',LABELS[id])});
   normalizeOsnapCaret();normalizePolarCaret();syncSplitStates();ensureHamburger();ensureMenu();ensurePolarMenu();applyVisibility();renderMenu();
@@ -95,3 +98,4 @@
  window.__iCAD_STATUSBAR_ICON_PATCH_V01__=window.__iCAD_STATUSBAR_CONTROLS_V02__;
  try{log(V+' ready · 6 status toggles · OSNAP split 22px · status options ready')}catch(e){}
 })();
+

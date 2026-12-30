@@ -1,3 +1,6 @@
+// ES module (migrated by tools/esm-codemod-stage2.mjs, batch 4).
+import { S, R, G } from '../platform/core/state.js';
+import { __iCADCommandTooltip, clearSnapMagnet, cloneObj, dist, draftingAppSettings, gripInteractionConfig, leftDraw, leftModify, log, mouse, note, pick, rankSnapCandidates, resolveSnapMagnet, rightA, rightB, scr, snapMagnetConfig, snapMagnetState, snaplabel, snapmark, wrap } from '../platform/core/core.js';
 /* iCAD ui-polish bundle: 065-ui-polish-v18 … 069-ui-polish-v20 concatenated in original load order.
    Each layer below keeps its banner; edit here, not in the retired per-version files. */
 
@@ -12,11 +15,11 @@ const hints18=Object.assign({},defaults18,saved18);
 function saveHints18(){try{localStorage.setItem(HINT_KEY18,JSON.stringify(hints18))}catch(e){}}
 
 /* Keep numeric Dynamic Input available; hide only floating command prose by default. */
-const updateDynBase18=typeof v31UpdateDyn==='function'?v31UpdateDyn:null;
+const updateDynBase18=typeof R.v31UpdateDyn==='function'?R.v31UpdateDyn:null;
 if(updateDynBase18){
-  v31UpdateDyn=function(){
+  R.v31UpdateDyn=function(){
     if(!hints18.commandPrompt){
-      if(typeof v31Dyn!=='undefined'&&v31Dyn)v31Dyn.style.display='none';
+      if(typeof G.v31Dyn!=='undefined'&&G.v31Dyn)G.v31Dyn.style.display='none';
       if(note)note.style.display='none';
       return;
     }
@@ -24,17 +27,17 @@ if(updateDynBase18){
     return updateDynBase18();
   };
 }
-if(typeof v31Dyn!=='undefined'&&v31Dyn)v31Dyn.style.display='none';
+if(typeof G.v31Dyn!=='undefined'&&G.v31Dyn)G.v31Dyn.style.display='none';
 if(note)note.style.display=hints18.commandPrompt?'block':'none';
-if(typeof v313State!=='undefined'&&v313State)v313State.dynamicInput=true;
+if(typeof G.v313State!=='undefined'&&G.v313State)G.v313State.dynamicInput=true;
 
 /* A short local reference segment is retained for trial; full target-object hover is suppressed during point acquisition. */
 let snapguide18=document.getElementById('snapguideV18');
 if(!snapguide18){snapguide18=document.createElement('div');snapguide18.id='snapguideV18';snapguide18.className='snapguide-v18';wrap.appendChild(snapguide18)}
 function segments18(){
   const out=[],add=(a,b)=>{if(a&&b)out.push({a,b})};
-  for(const o of objects){
-    if(typeof isObjectVisible==='function'&&!isObjectVisible(o))continue;
+  for(const o of S.objects){
+    if(typeof R.isObjectVisible==='function'&&!R.isObjectVisible(o))continue;
     if(o.type==='line'||o.type==='xline')add(o.a,o.b);
     else if(o.type==='pline'||o.type==='polygon'||o.type==='spline'||o.type==='revision'||o.type==='sketch'||o.type==='boundary'||o.type==='region'){
       for(let i=1;i<(o.pts||[]).length;i++)add(o.pts[i-1],o.pts[i]);
@@ -62,10 +65,10 @@ function showPerpGuide18(worldPoint,screenPoint){
   snapguide18.style.left=screenPoint.x+'px';snapguide18.style.top=screenPoint.y+'px';
   snapguide18.style.transform=`translate(-50%,-50%) rotate(${ang}deg)`;snapguide18.style.display='block';
 }
-const cursorBase18=cursor;
-cursor=function(e){
-  const g=cursorBase18(e),type=String(snaplabel?.textContent||draftingTransient?.lastResolved?.info?.type||'').toUpperCase(),bits=Number(draftingAppSettings?.autosnapBits??63);
-  if(snaplabel)snaplabel.style.display=hints18.snapText&&(bits&2)&&draftingTransient?.lastResolved?.info?'block':'none';
+const cursorBase18=R.cursor;
+R.cursor=function(e){
+  const g=cursorBase18(e),type=String(snaplabel?.textContent||S.draftingTransient?.lastResolved?.info?.type||'').toUpperCase(),bits=Number(draftingAppSettings?.autosnapBits??63);
+  if(snaplabel)snaplabel.style.display=hints18.snapText&&(bits&2)&&S.draftingTransient?.lastResolved?.info?'block':'none';
   if(snapmark&&snapmark.style.display!=='none'){
     if(type==='PERP'){
       snapmark.className='snapmark perp dp-perp';snapmark.textContent='';snapmark.style.display=(bits&1)?'block':'none';
@@ -76,19 +79,19 @@ cursor=function(e){
   }else hideGuide18();
   return g
 };
-const hideOverlayBase18=typeof v312HidePointOverlay==='function'?v312HidePointOverlay:null;
-if(hideOverlayBase18){v312HidePointOverlay=function(reason='clear',clearTracking=true){hideGuide18();return hideOverlayBase18(reason,clearTracking)}}
+const hideOverlayBase18=typeof R.v312HidePointOverlay==='function'?R.v312HidePointOverlay:null;
+if(hideOverlayBase18){R.v312HidePointOverlay=function(reason='clear',clearTracking=true){hideGuide18();return hideOverlayBase18(reason,clearTracking)}}
 wrap.addEventListener('mouseleave',hideGuide18);
 
 /* UI19: Right-title Fullscreen / Clean Screen control and Ctrl+0 behavior removed by user decision. */
 
 
-function setHint18(key,value){if(!(key in hints18))return false;hints18[key]=!!value;saveHints18();if(key==='commandPrompt')v31UpdateDyn?.();if(key==='snapText'&&!value&&snaplabel)snaplabel.style.display='none';if(key==='localSnapGuide'&&!value)hideGuide18();return true}
+function setHint18(key,value){if(!(key in hints18))return false;hints18[key]=!!value;saveHints18();if(key==='commandPrompt')R.v31UpdateDyn?.();if(key==='snapText'&&!value&&snaplabel)snaplabel.style.display='none';if(key==='localSnapGuide'&&!value)hideGuide18();return true}
 window.__iCAD_AUTOSNAP_MAGNET_V01__={
   version:'0.1',config:snapMagnetConfig,gripConfig:gripInteractionConfig,
-  state:()=>({raw:cloneObj(snapMagnetState.raw),effective:cloneObj(snapMagnetState.effective),locked:snapMagnetState.locked?{...snapMagnetState.locked}:null,candidateCount:snapMagnetState.candidates.length,reason:snapMagnetState.lastReason,gripHover:modelGripHover?cloneObj(modelGripHover):null,gripActive:!!v31GripSession}),
+  state:()=>({raw:cloneObj(snapMagnetState.raw),effective:cloneObj(snapMagnetState.effective),locked:snapMagnetState.locked?{...snapMagnetState.locked}:null,candidateCount:snapMagnetState.candidates.length,reason:snapMagnetState.lastReason,gripHover:S.modelGripHover?cloneObj(S.modelGripHover):null,gripActive:!!S.v31GripSession}),
   clear:reason=>clearSnapMagnet(reason||'qa-clear'),
-  candidates:p=>snapCandidateProvider(p),rank:p=>rankSnapCandidates(snapCandidateProvider(p)),resolve:p=>resolveSnapMagnet(p)
+  candidates:p=>R.snapCandidateProvider(p),rank:p=>rankSnapCandidates(R.snapCandidateProvider(p)),resolve:p=>resolveSnapMagnet(p)
 };
 window.__iCAD_UI_POLISH_V18__={
   version:UI18,hints:hints18,setHint:setHint18,
@@ -97,7 +100,7 @@ window.__iCAD_UI_POLISH_V18__={
 const title18=document.querySelector('.doc-title');if(title18)title18.textContent='iCAD 3.2 R3｜RA Recipe v1.1｜UI18';
 const badge18=document.querySelector('.badge');if(badge18)badge18.textContent='3.2: R3 RA1.1 UI18';
 document.title='iCAD 3.2 R3 | RA Recipe v1.1 | UI18';
-v31UpdateDyn?.();
+R.v31UpdateDyn?.();
 log(UI18+' ready · PERP symbol only · prompt text defaults off');
 })();
 
@@ -154,7 +157,7 @@ function patchSideIcons(){for(const meta of sideSystemMeta()){const b=systemElem
 function patchTopIcons(){for(const meta of [...topSystemMeta(),...dynamicSystemMeta()]){const b=systemElement(meta);if(!b)continue;putSystemAsset(b,meta);b.dataset.systemButtonId=meta.id;b.classList.add('icad-overview-icon-button');if(['TOP_VIEWPORT','TOP_ZOOM','TOP_MEASURE'].includes(meta.uiKey))b.classList.add('icad-overview-has-menu')}}
 function patchLogo(){const meta=brandSystemMeta(),b=systemElement(meta);if(!b)return;putSystemAsset(b,meta);b.dataset.systemButtonId=meta.id;b.dataset.tip='回首頁 / iCAD Home';b.setAttribute('aria-label','iCAD Home')}
 function removeRetiredUI(){['SELECTMODE','COMPACT','FULLSCREEN','CLEANSCREEN','CLEANSCREEN_EXIT_V18'].forEach(id=>document.getElementById(id)?.remove());document.body.classList.remove('icad-clean-screen-v18','icad-pseudo-fullscreen');document.documentElement.classList.remove('icad-pseudo-fullscreen')}
-function disableFullscreen(){const fn=()=>{try{log('Fullscreen function removed')}catch(e){}return false};try{window.toggleFullscreen=fn;toggleFullscreen=fn}catch(e){window.toggleFullscreen=fn};try{window.isFullscreen=()=>false;isFullscreen=window.isFullscreen}catch(e){window.isFullscreen=()=>false}}
+function disableFullscreen(){const fn=()=>{try{log('Fullscreen function removed')}catch(e){}return false};try{window.toggleFullscreen=fn;window.toggleFullscreen=fn}catch(e){window.toggleFullscreen=fn};try{R.isFullscreen=()=>false;R.isFullscreen=R.isFullscreen}catch(e){R.isFullscreen=()=>false}}
 function apply(){patchLogo();patchSideIcons();patchTopIcons();removeRetiredUI();disableFullscreen()}
 function registerFactoryCommandVariant(command,svg,ref='factory-variant'){const c=String(command||'').toUpperCase();if(!c||typeof svg!=='string'||!svg.includes('<svg'))throw Error('invalid factory command variant');const prev=FACTORY_COMMAND_VARIANTS.get(c);if(FACTORY_BASELINE_HASH&&(!prev||prev.svg!==svg))throw Error('factory baseline already sealed');FACTORY_COMMAND_VARIANTS.set(c,{svg,ref:String(ref||'factory-variant')});return true}
 function registerSystemButton(meta){if(!meta||typeof meta!=='object')throw Error('system button metadata required');const id=String(meta.id||'');if(!/^sys:[A-Za-z0-9:_-]+$/.test(id))throw Error('stable system button id required');if(typeof meta.factoryIcon!=='string'||!meta.factoryIcon.includes('<svg'))throw Error('factoryIcon SVG required');const clean=Object.freeze({id,name:String(meta.name||id),command:String(meta.command||''),tooltip:__iCADCommandTooltip(meta.tooltip||meta.name||id,meta.command||''),family:String(meta.family||'System'),toolbar:String(meta.toolbar||'System Toolbar'),selector:meta.selector?String(meta.selector):'',elementId:meta.elementId?String(meta.elementId):'',uiKey:meta.uiKey?String(meta.uiKey):'',factoryRef:String(meta.factoryRef||'registered'),factoryIcon:meta.factoryIcon});const prev=DYNAMIC_SYSTEM_BUTTONS.get(id);if(FACTORY_BASELINE_HASH&&(!prev||prev.factoryIcon!==clean.factoryIcon))throw Error('factory baseline already sealed');DYNAMIC_SYSTEM_BUTTONS.set(id,clean);return true}
@@ -203,10 +206,10 @@ function ui20MTextDialog(initial,onCommit){let back=document.getElementById('UI2
 let icadMTextSession=null;
 function icadMTextCssColor(c){const v=String(c||'').trim();return /^#[0-9a-f]{6}$/i.test(v)?v:'#eef4f8'}
 function icadMTextWorldRect(a,b){return {minx:Math.min(a.x,b.x),miny:Math.min(a.y,b.y),maxx:Math.max(a.x,b.x),maxy:Math.max(a.y,b.y)}}
-function icadMTextObjectRect(o){const bb=bbox(o);return {minx:bb.minx,miny:bb.miny,maxx:bb.maxx,maxy:bb.maxy}}
+function icadMTextObjectRect(o){const bb=R.bbox(o);return {minx:bb.minx,miny:bb.miny,maxx:bb.maxx,maxy:bb.maxy}}
 function icadMTextScreenRect(r){const a=scr({x:r.minx,y:r.miny}),b=scr({x:r.maxx,y:r.maxy});const wr=wrap.getBoundingClientRect();return {left:wr.left+Math.min(a.x,b.x),top:wr.top+Math.min(a.y,b.y),width:Math.max(140,Math.abs(b.x-a.x)),height:Math.max(72,Math.abs(b.y-a.y))}}
 function icadMTextApplyEditorStyle(ed,fmt){
-  const px=Math.max(10,Number(fmt.size)||22)*Math.max(.45,Math.min(2.5,view.s));
+  const px=Math.max(10,Number(fmt.size)||22)*Math.max(.45,Math.min(2.5,S.view.s));
   ed.style.fontFamily=fmt.font||'Arial';ed.style.fontSize=px+'px';ed.style.fontWeight=fmt.bold?'700':'400';ed.style.fontStyle=fmt.italic?'italic':'normal';ed.style.textDecoration=fmt.underline?'underline':'none';ed.style.textAlign=fmt.align||'left';ed.style.lineHeight=String(fmt.lineSpacing||1.25);ed.style.color=icadMTextCssColor(fmt.color);
 }
 function icadMTextClose(commit){
@@ -215,11 +218,11 @@ function icadMTextClose(commit){
   const fmt={text,font:ss.font.value,size:Number(ss.size.value)||22,bold:ss.bold.classList.contains('on'),italic:ss.italic.classList.contains('on'),underline:ss.underline.classList.contains('on'),align:ss.align,lineSpacing:Number(ss.spacing.value)||1.25,color:ss.byLayer.checked?'BYLAYER':ss.color.value,byLayer:ss.byLayer.checked};
   ss.root.remove();
   if(commit&&text.trim())ss.onCommit(fmt);else ss.onCancel?.();
-  temp=null;basePoint=null;draw();
+  S.temp=null;S.basePoint=null;R.draw();
 }
 function icadOpenMTextEditor(rectWorld,initial,onCommit,onCancel){
   if(icadMTextSession)icadMTextClose(false);
-  const fmt={text:String(initial?.text||''),font:initial?.font||state.textFont||'Arial',size:Number(initial?.size||state.textSize||22),bold:!!initial?.bold,italic:!!initial?.italic,underline:!!initial?.underline,align:initial?.align||state.textAlign||'left',lineSpacing:Number(initial?.lineSpacing||1.25),color:icadMTextCssColor(initial?.color||state.color),byLayer:initial?.byLayer!=null?!!initial.byLayer:String(initial?.color||'').toUpperCase()==='BYLAYER'};
+  const fmt={text:String(initial?.text||''),font:initial?.font||S.state.textFont||'Arial',size:Number(initial?.size||S.state.textSize||22),bold:!!initial?.bold,italic:!!initial?.italic,underline:!!initial?.underline,align:initial?.align||S.state.textAlign||'left',lineSpacing:Number(initial?.lineSpacing||1.25),color:icadMTextCssColor(initial?.color||S.state.color),byLayer:initial?.byLayer!=null?!!initial.byLayer:String(initial?.color||'').toUpperCase()==='BYLAYER'};
   const sr=icadMTextScreenRect(rectWorld),root=document.createElement('div');root.id='ICAD_MTEXT_EDITOR';root.style.cssText='position:fixed;inset:0;z-index:2147483645;pointer-events:none;font-family:Arial,Microsoft JhengHei,sans-serif';
   root.innerHTML=`<div data-mt-toolbar style="position:fixed;display:flex;align-items:center;gap:3px;padding:4px 5px;background:#d8dde2;border:1px solid #6f7883;box-shadow:0 5px 18px rgba(0,0,0,.42);pointer-events:auto;color:#111;font-size:12px;white-space:nowrap">
     <select data-mt-font title="字型" style="height:25px;width:118px"><option>Arial</option><option>Microsoft JhengHei</option><option>Calibri</option><option>Times New Roman</option><option>monospace</option></select>
@@ -238,7 +241,7 @@ function icadOpenMTextEditor(rectWorld,initial,onCommit,onCancel){
   if(![...font.options].some(o=>o.value===fmt.font)){const op=document.createElement('option');op.value=fmt.font;op.textContent=fmt.font;font.appendChild(op)}font.value=fmt.font;size.value=fmt.size;spacing.value=String(fmt.lineSpacing);if(![...spacing.options].some(o=>o.value===spacing.value)){const op=document.createElement('option');op.value=String(fmt.lineSpacing);op.textContent=String(fmt.lineSpacing)+'x';spacing.appendChild(op);spacing.value=op.value}color.value=fmt.color;byLayer.checked=fmt.byLayer;ed.innerText=fmt.text;
   let align=fmt.align;
   const setOn=(b,on)=>{b.classList.toggle('on',on);b.style.background=on?'#7898b4':''};setOn(bold,fmt.bold);setOn(italic,fmt.italic);setOn(under,fmt.underline);
-  const sync=()=>{fmt.font=font.value;fmt.size=Number(size.value)||22;fmt.bold=bold.classList.contains('on');fmt.italic=italic.classList.contains('on');fmt.underline=under.classList.contains('on');fmt.align=align;fmt.lineSpacing=Number(spacing.value)||1.25;fmt.color=byLayer.checked?(state.color||'#eef4f8'):color.value;icadMTextApplyEditorStyle(ed,fmt);root.querySelectorAll('[data-mt-align]').forEach(b=>b.style.background=b.dataset.mtAlign===align?'#7898b4':'')};
+  const sync=()=>{fmt.font=font.value;fmt.size=Number(size.value)||22;fmt.bold=bold.classList.contains('on');fmt.italic=italic.classList.contains('on');fmt.underline=under.classList.contains('on');fmt.align=align;fmt.lineSpacing=Number(spacing.value)||1.25;fmt.color=byLayer.checked?(S.state.color||'#eef4f8'):color.value;icadMTextApplyEditorStyle(ed,fmt);root.querySelectorAll('[data-mt-align]').forEach(b=>b.style.background=b.dataset.mtAlign===align?'#7898b4':'')};
   [font,size,spacing,color,byLayer].forEach(x=>x.addEventListener('input',sync));bold.onclick=()=>{setOn(bold,!bold.classList.contains('on'));sync()};italic.onclick=()=>{setOn(italic,!italic.classList.contains('on'));sync()};under.onclick=()=>{setOn(under,!under.classList.contains('on'));sync()};root.querySelectorAll('[data-mt-align]').forEach(b=>b.onclick=()=>{align=b.dataset.mtAlign;sync();ed.focus()});root.querySelector('[data-mt-ok]').onclick=()=>icadMTextClose(true);root.querySelector('[data-mt-cancel]').onclick=()=>icadMTextClose(false);
   ed.addEventListener('keydown',e=>{if(e.key==='Escape'){e.preventDefault();icadMTextClose(false)}else if((e.ctrlKey||e.metaKey)&&e.key==='Enter'){e.preventDefault();icadMTextClose(true)}});
   icadMTextSession={root,editor:ed,font,size,bold,italic,underline:under,spacing,color,byLayer,get align(){return align},set align(v){align=v},onCommit,onCancel,rectWorld,unregisterKeyboard:null};
@@ -300,13 +303,13 @@ function ui098GridCenterIcons(){
   });
 }
 function ui095ClearCommandVisualState(){
-  clearSnapMagnet?.('cancel');modelGripHover=null;if(typeof v313ClearHot==='function')v313ClearHot();
+  clearSnapMagnet?.('cancel');S.modelGripHover=null;if(typeof G.v313ClearHot==='function')G.v313ClearHot();
   wrap?.classList.remove('icad-mtext-command-active');pick?.classList.remove('mtext-active');if(pick)pick.style.display='none';
   document.querySelectorAll('.side .tool.active,#topbar button.active').forEach(b=>b.classList.remove('active'));
   const ae=document.activeElement;if(ae&&ae.matches?.('.side .tool,#topbar button'))ae.blur();
 }
-const ui095CancelBase=cancelActiveCommandToSelect;
-cancelActiveCommandToSelect=function(msg='Cancel'){const out=ui095CancelBase(msg);ui095ClearCommandVisualState();return out};
+const ui095CancelBase=R.cancelActiveCommandToSelect;
+R.cancelActiveCommandToSelect=function(msg='Cancel'){const out=ui095CancelBase(msg);ui095ClearCommandVisualState();return out};
 function makeHistoryButton(kind,svg,tip,action){
  const b=document.createElement('button');b.type='button';b.className='icad-top-btn ui20-history-btn icad-overview-icon-button';
  b.dataset.tip=tip;b.setAttribute('aria-label',tip);b.dataset.ui20History=kind;b.innerHTML=svg;
@@ -323,8 +326,8 @@ function patchHistory(){
    const anchor=viewport||file;
    if(!anchor)return;
    g=document.createElement('span');g.className='icad-top-group ui20-history-group';
-   g.append(makeHistoryButton('UNDO',UNDO_SVG,'復原 / UNDO',()=>cadUndo()));
-   g.append(makeHistoryButton('REDO',REDO_SVG,'重做 / REDO',()=>cadRedo()));
+   g.append(makeHistoryButton('UNDO',UNDO_SVG,'復原 / UNDO',()=>R.cadUndo()));
+   g.append(makeHistoryButton('REDO',REDO_SVG,'重做 / REDO',()=>R.cadRedo()));
    anchor.after(g);
  }
  const reg=window.__iCAD_ICON_REGISTRY_V1__;
@@ -347,3 +350,4 @@ document.title='iCAD 3.2 R3 | UI20 Compatibility';
 window.__iCAD_UI_POLISH_V20__={version:UI20,apply,state:()=>({undo:!!document.querySelector('[data-ui20-history="UNDO"]'),redo:!!document.querySelector('[data-ui20-history="REDO"]'),osnapWidth:document.getElementById('OSNAP')?.getBoundingClientRect().width||0,otrackWidth:document.getElementById('OTRACK')?.getBoundingClientRect().width||0,commandFont:getComputedStyle(document.querySelector('.command')).fontSize,sideIcon:getComputedStyle(document.querySelector('.side .tool .icad-tool-svg')).width,menuHeight:document.querySelector('.menubar')?.getBoundingClientRect().height||0,topHeight:document.getElementById('topbar')?.getBoundingClientRect().height||0,rightRail:document.querySelector('.right')?.getBoundingClientRect().width||0,gridCentered:document.querySelectorAll('[data-grid-centered="098"]').length,leftTop:document.querySelector('.left .tool')?.getBoundingClientRect().top||0,rightTop:document.querySelector('.right .tool')?.getBoundingClientRect().top||0})};
 
 })();
+

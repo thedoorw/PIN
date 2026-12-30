@@ -1,3 +1,5 @@
+// ES module (migrated by tools/esm-codemod-stage2.mjs, batch 4).
+import { __ICAD_CMD_PASS, __iCADRegisterCommandModule, log } from './core/core.js';
 
 (()=>{
   if(typeof __iCADRegisterCommandModule!=='function')return;
@@ -10,3 +12,4 @@
     C.start('BREAKATPOINT','breakpoint-canonical-entry');
   });
 })();
+

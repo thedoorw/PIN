@@ -1,3 +1,5 @@
+// ES module (migrated by tools/esm-codemod-stage2.mjs, batch 4).
+import { __ICAD_CMD_PASS, __iCADCommandSnapshot, __iCADRegisterCommandModule } from './core/core.js';
 
 (()=>{
 'use strict';
@@ -34,3 +36,4 @@ if(core?.command?.register&&core?.render?.now){
 }
 window.__iCAD_COMMAND_ALIAS_RECONCILIATION_V01__={version:VERSION,canonicalize,aliases:ALIASES,masterGridDelta:0,geometryBrainDelta:0};
 })();
+

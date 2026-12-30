@@ -1,3 +1,6 @@
+// ES module (migrated by tools/esm-codemod-stage2.mjs, batch 4).
+import { S, R, G } from '../platform/core/state.js';
+import { log } from '../platform/core/core.js';
 
 (()=>{'use strict';
 const R3='iCAD 3.2 R3 RA Recipe v1.1 Compatibility';
@@ -12,39 +15,40 @@ function r3Fixture(){
 function r3Close(a,b,tol=1e-7){return Math.abs(Number(a)-Number(b))<=tol}
 function r3MetricTypeCount(pre,type){return pre?.metrics?.typeCounts?.[type]??pre?.normalized?.objects?.filter(o=>o?.type===type).length??0}
 async function r3RunQa(){
-  const snap=icadAdSnapshot(),rows=[],add=(name,pass,detail={})=>rows.push({name,pass:!!pass,detail}),recipe=r3Fixture();
+  const snap=G.icadAdSnapshot(),rows=[],add=(name,pass,detail={})=>rows.push({name,pass:!!pass,detail}),recipe=r3Fixture();
   try{
-    objects=[];selected.clear();undoStack=[];redoStack=[];historyPending=null;
-    const pre=iCADAutoDrawingSDK.preflight(recipe);
+    S.objects=[];S.selected.clear();S.undoStack=[];S.redoStack=[];S.historyPending=null;
+    const pre=G.iCADAutoDrawingSDK.preflight(recipe);
     add('RA0.8 Recipe v1.1 preflight',pre.ok&&pre.metrics.objects===4&&r3MetricTypeCount(pre,'spline')===1,{...pre.metrics,typeCounts:pre.metrics.typeCounts||{spline:r3MetricTypeCount(pre,'spline')}});
-    const imp=iCADAutoDrawingSDK.importRecipe(recipe,{mode:'REPLACE',zoom:false});
-    const spline=objects.find(o=>o.sourceRecipeId==='spline-main'),arc=objects.find(o=>o.sourceRecipeId==='arc-main');
+    const imp=G.iCADAutoDrawingSDK.importRecipe(recipe,{mode:'REPLACE',zoom:false});
+    const spline=S.objects.find(o=>o.sourceRecipeId==='spline-main'),arc=S.objects.find(o=>o.sourceRecipeId==='arc-main');
     add('Native SPLINE import',imp.status==='OK'&&spline?.type==='spline'&&spline.pts?.length===4,{status:imp.status,type:spline?.type,points:spline?.pts?.length});
     add('Unified ARC degree import',arc?.type==='arc'&&r3Close(arc.a.x,190)&&r3Close(arc.a.y,90)&&r3Close(arc.m.x,160)&&r3Close(arc.m.y,120)&&r3Close(arc.b.x,130)&&r3Close(arc.b.y,90),arc);
-    const exported=iCADAutoDrawingSDK.exportDocument(recipe.document.id),es=exported.objects.find(o=>o.id==='spline-main'),ea=exported.objects.find(o=>o.id==='arc-main');
+    const exported=G.iCADAutoDrawingSDK.exportDocument(recipe.document.id),es=exported.objects.find(o=>o.id==='spline-main'),ea=exported.objects.find(o=>o.id==='arc-main');
     add('SPLINE native export',es?.type==='spline'&&es.points?.length===4,es);
     add('ARC unified degree export',ea?.angleUnit==='deg'&&ea.clockwiseScreen===true&&r3Close(ea.startAngleDeg,0)&&r3Close(ea.endAngleDeg,180)&&r3Close(ea.sweepDeg,180),ea);
-    const payload=JSON.stringify(drawingPayload()),before=objects.map(o=>({id:o.sourceRecipeId,type:o.type,points:o.pts?.length||0}));loadDraftJSONText(payload);const after=objects.map(o=>({id:o.sourceRecipeId,type:o.type,points:o.pts?.length||0}));
+    const payload=JSON.stringify(R.drawingPayload()),before=S.objects.map(o=>({id:o.sourceRecipeId,type:o.type,points:o.pts?.length||0}));R.loadDraftJSONText(payload);const after=S.objects.map(o=>({id:o.sourceRecipeId,type:o.type,points:o.pts?.length||0}));
     add('SAVE OPEN native state',JSON.stringify(before)===JSON.stringify(after),{before,after});
-    const roundtripRecipe=icadAdClone(exported);roundtripRecipe.recipeId=recipe.recipeId;roundtripRecipe.producer=icadAdClone(recipe.producer);roundtripRecipe.document.id=recipe.document.id;
-    const second=iCADAutoDrawingSDK.importRecipe(roundtripRecipe,{mode:'REPLACE',zoom:false}),s2=objects.find(o=>o.sourceRecipeId==='spline-main'),a2=objects.find(o=>o.sourceRecipeId==='arc-main');
-    add('Export reimport round-trip',second.status==='OK'&&objects.length===4&&s2?.type==='spline'&&s2.pts?.length===4&&a2?.type==='arc',{status:second.status,objects:objects.length});
-    cadUndo();const undoOk=objects.length===4;cadRedo();const redoOk=objects.some(o=>o.sourceRecipeId==='spline-main');
+    const roundtripRecipe=G.icadAdClone(exported);roundtripRecipe.recipeId=recipe.recipeId;roundtripRecipe.producer=G.icadAdClone(recipe.producer);roundtripRecipe.document.id=recipe.document.id;
+    const second=G.iCADAutoDrawingSDK.importRecipe(roundtripRecipe,{mode:'REPLACE',zoom:false}),s2=S.objects.find(o=>o.sourceRecipeId==='spline-main'),a2=S.objects.find(o=>o.sourceRecipeId==='arc-main');
+    add('Export reimport round-trip',second.status==='OK'&&S.objects.length===4&&s2?.type==='spline'&&s2.pts?.length===4&&a2?.type==='arc',{status:second.status,objects:S.objects.length});
+    R.cadUndo();const undoOk=S.objects.length===4;R.cadRedo();const redoOk=S.objects.some(o=>o.sourceRecipeId==='spline-main');
     add('Single transaction Undo Redo',undoOk&&redoOk,{undoOk,redoOk});
-    const caps=iCADAutoDrawingSDK.capabilities;
-    add('SDK capability contract',iCADAutoDrawingSDK.version==='1.2.0'&&iCADAutoDrawingSDK.schemaVersion==='1.1'&&caps.nativeSpline===true&&caps.arcAngleContract?.unit==='deg',caps);
+    const caps=G.iCADAutoDrawingSDK.capabilities;
+    add('SDK capability contract',G.iCADAutoDrawingSDK.version==='1.2.0'&&G.iCADAutoDrawingSDK.schemaVersion==='1.1'&&caps.nativeSpline===true&&caps.arcAngleContract?.unit==='deg',caps);
   }catch(error){add('Unhandled R3 exception',false,{message:error.message,stack:error.stack})}
-  finally{icadAdRestore(snap)}
-  const report={app:'iCAD',version:'3.2 R3',module:'RA Recipe v1.1 Compatibility',status:rows.every(row=>row.pass)?'PASS':'FAIL',passed:rows.filter(row=>row.pass).length,total:rows.length,results:rows,timestamp:icadAdNow()};
+  finally{G.icadAdRestore(snap)}
+  const report={app:'iCAD',version:'3.2 R3',module:'RA Recipe v1.1 Compatibility',status:rows.every(row=>row.pass)?'PASS':'FAIL',passed:rows.filter(row=>row.pass).length,total:rows.length,results:rows,timestamp:G.icadAdNow()};
   window.__iCAD_R3_RA_RECIPE_V11_LAST_QA__=report;return report;
 }
 function r3ShowReport(report){
   let pre=document.getElementById('icad-r3-ra11-report');if(!pre){pre=document.createElement('pre');pre.id='icad-r3-ra11-report';pre.style.cssText='position:fixed;z-index:2147483647;inset:8px;background:#111;color:#9f9;padding:12px;overflow:auto;white-space:pre-wrap';document.body.appendChild(pre)}
   pre.textContent=JSON.stringify(report,null,2);
 }
-iCADAutoDrawingSDK.runR3CompatibilityRegression=r3RunQa;
+G.iCADAutoDrawingSDK.runR3CompatibilityRegression=r3RunQa;
 window.__iCAD_R3_RA_RECIPE_V11__={version:R3,fixture:r3Fixture,run:r3RunQa,show:r3ShowReport};
 const title=document.querySelector('.doc-title');if(title)title.textContent='iCAD 3.2　F1｜UI17｜R2 Raster Reference｜R3 RA Recipe v1.1';const badge=document.querySelector('.badge');if(badge)badge.textContent='3.2: R3 RA1.1';document.title='iCAD 3.2 R3 | RA Recipe v1.1 Compatibility';
 log(R3+' ready · native SPLINE · ARC degree contract · deterministic export/reimport');
 if(new URLSearchParams(location.search).get('r3qa')==='1')setTimeout(async()=>r3ShowReport(await r3RunQa()),900);
 })();
+

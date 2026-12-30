@@ -93,3 +93,13 @@
 2. 在 `index.html` 尾端（`</body>` 前）加 `<script src="modules/113-....js"></script>`。
 3. 用既有註冊表接入：`__iCADRegisterCommandModule(name, fn)`，不要覆寫核心函數。
 4. 更新 `manifest.json`（或重跑拆分後手動補登）。
+
+## ES module 重組（2026-12-30 第四輪）
+
+全部 JS 已轉 ES module：`index.html` 只剩 startup gate（classic，首繪前隱藏 UI）＋單一 `<script type="module" src="main.js">`，main.js 依原載入順序 import 核心與 48 個模組。
+
+- 核心合併為單一 module `platform/core/core.js`（原 10 子模組退役 stub），保留 hoisting/TDZ 語意、避開循環 import。
+- 跨檔名字路由：共享可變狀態進 `S`（121 名，`platform/core/state.js`）、被覆寫函數進註冊表 `R`（126 名，核心內部呼叫走 `R.name()`）、module 平凡宣告進 `G`（56 名）、核心未被寫入宣告 803 名走 named export/import。
+- window 橋接已拆，只保留 30 條 `__iCAD*`/`iCAD*` 公開 API；apiKeys 124 與原版相同。
+- codemod：`tools/esm-codemod.mjs`＋`tools/esm-codemod-stage2.mjs`（作用域感知、可重跑）；每批等價驗證 11/11 PASS、截圖 SHA 與原版相同。
+- 邊界：core.js 仍單檔 824KB，子模組再拆需處理循環 import；驗證覆蓋啟動/註冊表/Recipe/截圖，深層互動建議實測。

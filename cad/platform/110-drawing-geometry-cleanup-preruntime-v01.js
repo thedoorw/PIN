@@ -1,3 +1,6 @@
+// ES module (migrated by tools/esm-codemod-stage2.mjs, batch 4).
+import { S, R, G } from './core/state.js';
+import { __ICAD_CMD_PASS, __iCADRegisterCommandModule, activeEditObjects, eraseObjectProtected, geometryTolerance, historyPrepare, log } from './core/core.js';
 
 (()=>{
 'use strict';
@@ -14,7 +17,7 @@ const pd=(a,b)=>Math.hypot((a?.x||0)-(b?.x||0),(a?.y||0)-(b?.y||0));
 const near=(a,b,t)=>pd(a,b)<=t;
 const norm=a=>{a%=TAU;if(a<0)a+=TAU;return a};
 const cross=(a,b,c)=>(b.x-a.x)*(c.y-a.y)-(b.y-a.y)*(c.x-a.x);
-function protectedSource(o){try{return typeof eraseObjectProtected==='function'?!!eraseObjectProtected(o):!!(typeof isObjectLocked==='function'&&isObjectLocked(o))}catch(_){return true}}
+function protectedSource(o){try{return typeof eraseObjectProtected==='function'?!!eraseObjectProtected(o):!!(typeof R.isObjectLocked==='function'&&R.isObjectLocked(o))}catch(_){return true}}
 function styleKey(o){return JSON.stringify([String(o?.layer??'0').toUpperCase(),String(o?.color??'BYLAYER').toUpperCase(),String(o?.lw??'BYLAYER'),String(o?.linetype??'CONTINUOUS').toUpperCase(),String(o?.opacity??''),String(o?.fill??''),String(o?.fillColor??'')])}
 function sameStyle(a,b){return styleKey(a)===styleKey(b)}
 function signedArea(pts){let a=0;for(let i=0;i<(pts?.length||0)-1;i++)a+=pts[i].x*pts[i+1].y-pts[i+1].x*pts[i].y;return a/2}
@@ -38,7 +41,7 @@ function loopRejectReason(raw,tol=baseTol()){
  return null
 }
 function regionStyle(source,pts){
- return applyDefaults({type:'region',pts:deep(pts),closed:true,fill:true,fillColor:source?.fillColor||((typeof state!=='undefined'&&state.fill)||'rgba(255,255,255,.12)'),layer:source?.layer||((typeof layers!=='undefined'&&layers.current)||'0'),color:source?.color||((typeof state!=='undefined'&&state.color)||'BYLAYER'),lw:source?.lw||((typeof state!=='undefined'&&state.lw)||'BYLAYER'),linetype:source?.linetype||((typeof state!=='undefined'&&state.linetype)||'CONTINUOUS')})
+ return R.applyDefaults({type:'region',pts:deep(pts),closed:true,fill:true,fillColor:source?.fillColor||((typeof S.state!=='undefined'&&S.state.fill)||'rgba(255,255,255,.12)'),layer:source?.layer||((typeof S.layers!=='undefined'&&S.layers.current)||'0'),color:source?.color||((typeof S.state!=='undefined'&&S.state.color)||'BYLAYER'),lw:source?.lw||((typeof S.state!=='undefined'&&S.state.lw)||'BYLAYER'),linetype:source?.linetype||((typeof S.state!=='undefined'&&S.state.linetype)||'CONTINUOUS')})
 }
 function regionPlan(arr,ids,tol=baseTol(),engine=V04,protect=protectedSource){
  const unique=[...new Set((ids||[]).map(Number).filter(i=>Number.isInteger(i)&&i>=0&&i<arr.length))],items=[],unsupported=[],protectedIds=[];
@@ -55,7 +58,7 @@ function regionPlan(arr,ids,tol=baseTol(),engine=V04,protect=protectedSource){
  return{ok:true,regions,remove:[...remove].sort((a,b)=>a-b),rejected,unsupported,protected:protectedIds}
 }
 function runRegion(scope='SELECTED'){
- const arr=activeEditObjects(),s=String(scope||'SELECTED').toUpperCase(),ids=s==='ALL'?arr.map((_,i)=>i):[...selected].filter(i=>arr[i]),tol=baseTol();
+ const arr=activeEditObjects(),s=String(scope||'SELECTED').toUpperCase(),ids=s==='ALL'?arr.map((_,i)=>i):[...S.selected].filter(i=>arr[i]),tol=baseTol();
  if(!ids.length){log('REGION: select closed planar curves or use REGION ALL');return{changed:false,created:0,removed:0}}
  const plan=regionPlan(arr,ids,tol);
  if(!plan.ok){log('REGION: canonical boundary authority unavailable');return{changed:false,error:plan.error}}
@@ -63,9 +66,9 @@ function runRegion(scope='SELECTED'){
  historyPrepare('REGION');
  for(const i of plan.remove.slice().sort((a,b)=>b-a))arr.splice(i,1);
  const start=arr.length;for(const r of plan.regions)arr.push(r.object);
- v300EnsureStableIds(arr);historyCommit();
- selected.clear();for(let i=start;i<arr.length;i++)selected.add(i);lastCreatedIndex=arr.length-1;
- draw();log('REGION: '+plan.regions.length+' region(s) created · '+plan.remove.length+' source object(s) deleted');
+ G.v300EnsureStableIds(arr);R.historyCommit();
+ S.selected.clear();for(let i=start;i<arr.length;i++)S.selected.add(i);S.lastCreatedIndex=arr.length-1;
+ R.draw();log('REGION: '+plan.regions.length+' region(s) created · '+plan.remove.length+' source object(s) deleted');
  return{changed:true,created:plan.regions.length,removed:plan.remove.length,rejected:plan.rejected.length,unsupported:plan.unsupported.length,protected:plan.protected.length}
 }
 function lineUnion(a,b,tol){
@@ -129,13 +132,13 @@ function overkillPlan(arr,ids,tol=baseTol(),protect=protectedSource){
  return{remove:[...remove].sort((a,b)=>a-b),replace:[...replace.entries()].sort((a,b)=>a[0]-b[0]),protected:protectedIds,unsupported}
 }
 function runOverkill(tolerance){
- const arr=activeEditObjects(),tol=Number.isFinite(Number(tolerance))&&Number(tolerance)>=0?Math.max(1e-7,Number(tolerance)):baseTol(),ids=selected.size?[...selected]:arr.map((_,i)=>i),plan=overkillPlan(arr,ids,tol);
+ const arr=activeEditObjects(),tol=Number.isFinite(Number(tolerance))&&Number(tolerance)>=0?Math.max(1e-7,Number(tolerance)):baseTol(),ids=S.selected.size?[...S.selected]:arr.map((_,i)=>i),plan=overkillPlan(arr,ids,tol);
  if(!plan.remove.length&&!plan.replace.length){log('OVERKILL: no cleanup required; drawing unchanged');return{changed:false,removed:0,updated:0,protected:plan.protected.length,unsupported:plan.unsupported.length,tolerance:tol}}
  historyPrepare('OVERKILL');
  for(const [i,q] of plan.replace){const stable=arr[i]?.entityId;arr[i]=deep(q);if(stable)arr[i].entityId=stable}
  for(const i of plan.remove.slice().sort((a,b)=>b-a))arr.splice(i,1);
- v300EnsureStableIds(arr);historyCommit();selected.clear();lastCreatedIndex=Math.min(lastCreatedIndex,arr.length-1);
- draw();log('OVERKILL: removed '+plan.remove.length+' · updated '+plan.replace.length+' · tolerance '+tol);
+ G.v300EnsureStableIds(arr);R.historyCommit();S.selected.clear();S.lastCreatedIndex=Math.min(S.lastCreatedIndex,arr.length-1);
+ R.draw();log('OVERKILL: removed '+plan.remove.length+' · updated '+plan.replace.length+' · tolerance '+tol);
  return{changed:true,removed:plan.remove.length,updated:plan.replace.length,protected:plan.protected.length,unsupported:plan.unsupported.length,tolerance:tol}
 }
 function selfTest(){
@@ -168,3 +171,4 @@ __iCADRegisterCommandModule('drawing-geometry-cleanup-preruntime-v01',function(r
 });
 window.__iCAD_DRAWING_GEOMETRY_CLEANUP_PRERUNTIME_V01__={version:VERSION,region:{plan:regionPlan,run:runRegion,sourcePolicy:'DELETE_SUPPORTED_SOURCES_ON_SUCCESS',reject:['OPEN_LOOP','ZERO_SEGMENT','ZERO_AREA','SELF_INTERSECTION','PROTECTED_SOURCE']},overkill:{plan:overkillPlan,run:runOverkill,supported:['LINE','PLINE','POLYLINE','POLYGON','CIRCLE','ARC','RECT','TEXT','MTEXT'],unsupportedPolicy:'FAIL_CLOSED_PRESERVE'},selfTest,masterGridDelta:0,geometryBrainDelta:0,f11Policy:'BROWSER_NATIVE_UNCHANGED'};
 })();
+

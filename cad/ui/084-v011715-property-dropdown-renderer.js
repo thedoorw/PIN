@@ -1,3 +1,5 @@
+// ES module (migrated by tools/esm-codemod-stage2.mjs, batch 4).
+import { S } from '../platform/core/state.js';
 
 (()=>{'use strict';
 const ID='icadPropertyDropdown';
@@ -8,8 +10,8 @@ function linePattern(t){t=String(t||'CONTINUOUS').toUpperCase();if(t==='DASHED')
 function appendLabel(r,text){const n=el('span','u1p-label');n.textContent=String(text??'');r.appendChild(n)}
 function makeRow(sel,opt){const r=document.createElement('button');r.type='button';r.className='u1p-row';r.dataset.value=opt.value;r.setAttribute('role','option');const id=sel.id;
  if(id==='TOP_LAYER_SELECT'){
-   r.classList.add('layer');const name=String(opt.value),l=(typeof layers!=='undefined'&&layers.items?.[name])||{};
-   const cur=el('span','u1p-current');cur.textContent=(typeof layers!=='undefined'&&name===layers.current)?'›':'';r.appendChild(cur);
+   r.classList.add('layer');const name=String(opt.value),l=(typeof S.layers!=='undefined'&&S.layers.items?.[name])||{};
+   const cur=el('span','u1p-current');cur.textContent=(typeof S.layers!=='undefined'&&name===S.layers.current)?'›':'';r.appendChild(cur);
    const sw=el('span','u1p-swatch');sw.style.background=l.color||'#fff';r.appendChild(sw);
    const vis=el('span','u1p-vis'+(l.visible===false?' off':''));r.appendChild(vis);
    const lock=el('span','u1p-lock'+(l.locked?' locked':''));r.appendChild(lock);appendLabel(r,name);
@@ -30,3 +32,4 @@ window.addEventListener('resize',closeMenu);
 if(typeof window.__iCADRegisterTopbarEnsure==='function')window.__iCADRegisterTopbarEnsure('v011715-property-dropdown-cleanup',bind);bind();
 window.__iCAD_PROPERTY_DROPDOWN_V011715__=Object.freeze({bind,close:closeMenu,state:()=>{const m=document.getElementById(ID);return{open:!!m?.classList.contains('open'),selectId:m?.dataset.selectId||'',rows:m?.querySelectorAll('.u1p-row').length||0}}});
 })();
+

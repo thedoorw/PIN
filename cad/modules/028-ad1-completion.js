@@ -1,15 +1,21 @@
+// ES module (migrated by tools/esm-codemod-stage2.mjs, batch 4).
+import { S, R, G } from '../platform/core/state.js';
+import { log } from '../platform/core/core.js';
+R.icadAd1Import = icadAd1Import;
+R.icadAd1Normalize = icadAd1Normalize;
+R.icadAd1Preflight = icadAd1Preflight;
 
 /* iCAD 3.1 AD1 Auto Drawing Engine completion */
 const ICAD_AD1_BUILD='R3-RA11';
 const ICAD_AD1_SDK_VERSION='1.2.0';
-const icadAd1BaseNormalize=icadAdNormalize;
-const icadAd1BasePreflight=icadAdPreflight;
-const icadAd1BaseImport=icadAdImport;
+const icadAd1BaseNormalize=R.icadAdNormalize;
+const icadAd1BasePreflight=R.icadAdPreflight;
+const icadAd1BaseImport=R.icadAdImport;
 function icadAd1Issue(entityId,entityType,problem,action='Rejected',affectsWholeRecipe=false,severity='error'){
   return {entityId:String(entityId||''),entityType:String(entityType||''),problem:String(problem||''),action,affectsWholeRecipe:!!affectsWholeRecipe,severity};
 }
 function icadAd1Normalize(input,options={}){
-  const src=icadAdClone(input||{});
+  const src=G.icadAdClone(input||{});
   if(src.recipeVersion&&!src.schemaVersion)src.schemaVersion=String(src.recipeVersion).split('.')[0]+'.0';
   if(src.documentId&&!src.document)src.document={id:src.documentId};
   else if(src.documentId&&src.document&&!src.document.id)src.document.id=src.documentId;
@@ -39,19 +45,19 @@ function icadAd1Normalize(input,options={}){
   if(Array.isArray(src.entities))src.objects=src.entities.map(apply);
   if(Array.isArray(src.blocks))src.blocks=src.blocks.map(b=>({...b,objects:(b.objects||b.children||[]).map(apply)}));
   const base=icadAd1BaseNormalize(src,options),out=base.recipe;
-  out.recipeVersion=String(input?.recipeVersion||ICAD_AD_RECIPE_VERSION);
+  out.recipeVersion=String(input?.recipeVersion||G.ICAD_AD_RECIPE_VERSION);
   out.mode=String(input?.mode||options.mode||'append').toLowerCase();
   out.units=String(input?.units||out.document?.units||'unitless');
   out.documentId=out.document.id;
   out.documentScope=String(input?.documentScope||'document');
-  out.styles=icadAdClone(Array.isArray(input?.styles)?input.styles:[]);
+  out.styles=G.icadAdClone(Array.isArray(input?.styles)?input.styles:[]);
   out.metadata={...(out.metadata||{}),...(input?.metadata||{}),ad1Normalized:true};
   for(const o of out.objects)o.stableId=o.id;
   return out;
 }
 function icadAd1Preflight(input,options={}){
   const strict=String(options.validationMode||input?.validationMode||'STRICT').toUpperCase()!=='TOLERANT';
-  const normalized=icadAd1Normalize(input,options),issues=[],accepted=[],repaired=[],warnings=[],rejected=[];
+  const normalized=R.icadAd1Normalize(input,options),issues=[],accepted=[],repaired=[],warnings=[],rejected=[];
   const version=String(input?.recipeVersion||input?.schemaVersion||'');
   if(!version)issues.push(icadAd1Issue('','Recipe','Missing recipeVersion/schemaVersion','Rejected',true));
   else if(!['1.0','1.1','0.2','0.1'].includes(version))issues.push(icadAd1Issue('','Recipe','Unsupported Recipe version '+version,'Rejected',true));
@@ -62,9 +68,9 @@ function icadAd1Preflight(input,options={}){
     const id=o.id,type=o.type;let fatal=false;
     if(!id){issues.push(icadAd1Issue(id,type,'Missing Stable ID','Rejected',strict));fatal=true}
     else if(ids.has(id)){issues.push(icadAd1Issue(id,type,'Duplicate Stable ID','Rejected',strict));fatal=true}else ids.add(id);
-    if(!ICAD_AD_SUPPORTED_TYPES.has(type)){issues.push(icadAd1Issue(id,type,'Unsupported entity type','Rejected',strict));fatal=true}
+    if(!G.ICAD_AD_SUPPORTED_TYPES.has(type)){issues.push(icadAd1Issue(id,type,'Unsupported entity type','Rejected',strict));fatal=true}
     if(o.layer&&!layerNames.has(o.layer)){issues.push(icadAd1Issue(id,type,'Layer not declared: '+o.layer,'Repaired',false,'warning'));repaired.push(id)}
-    const badPoint=p=>!icadAdPointOk(p);
+    const badPoint=p=>!G.icadAdPointOk(p);
     if(type==='line'){
       if(badPoint(o.a)||badPoint(o.b)){issues.push(icadAd1Issue(id,type,'Invalid coordinate','Rejected',strict));fatal=true}
       else if(Math.hypot(o.a.x-o.b.x,o.a.y-o.b.y)<1e-9){issues.push(icadAd1Issue(id,type,'Zero-length Line','Rejected',strict));fatal=true}
@@ -95,15 +101,17 @@ function icadAd1Preflight(input,options={}){
 }
 function icadAd1Import(input,options={}){
   const strict=String(options.validationMode||input?.validationMode||'STRICT').toUpperCase()!=='TOLERANT';
-  const pre=icadAd1Preflight(input,{...options,validationMode:strict?'STRICT':'TOLERANT'});
-  if(!pre.ok){icadAdLastReport={status:'FAILED_PREFLIGHT',classification:'Rejected',mode:String(options.mode||input?.mode||'APPEND').toUpperCase(),errors:pre.errors,warnings:pre.warnings,issues:pre.issues,preflight:pre.metrics,transactionCommitted:false,undoCreated:false,timestamp:icadAdNow()};return icadAdClone(icadAdLastReport)}
+  const pre=R.icadAd1Preflight(input,{...options,validationMode:strict?'STRICT':'TOLERANT'});
+  if(!pre.ok){S.icadAdLastReport={status:'FAILED_PREFLIGHT',classification:'Rejected',mode:String(options.mode||input?.mode||'APPEND').toUpperCase(),errors:pre.errors,warnings:pre.warnings,issues:pre.issues,preflight:pre.metrics,transactionCommitted:false,undoCreated:false,timestamp:G.icadAdNow()};return G.icadAdClone(S.icadAdLastReport)}
   let normalized=pre.normalized;
   if(!strict&&pre.rejected.length){const reject=new Set(pre.rejected);normalized={...normalized,objects:normalized.objects.filter(o=>!reject.has(o.id))};}
-  const beforeUndo=undoStack.length,started=performance.now();
+  const beforeUndo=S.undoStack.length,started=performance.now();
   const r=icadAd1BaseImport(normalized,{...options,mode:String(options.mode||input?.mode||'APPEND').toUpperCase()});
-  r.classification=r.status==='OK'?(pre.issues.length?'Warning':'Accepted'):'Rejected';r.issues=pre.issues;r.accepted=pre.accepted.length;r.repaired=pre.repaired.length;r.rejected=pre.rejected.length;r.transactionCommitted=r.status==='OK';r.undoCreated=r.status==='OK'&&undoStack.length===beforeUndo+1;r.elapsedMs=Math.round(performance.now()-started);r.transactionId=r.status==='OK'?'AD1-'+Date.now().toString(36):'';r.sdkVersion=ICAD_AD1_SDK_VERSION;icadAdLastReport=icadAdClone(r);return r;
+  r.classification=r.status==='OK'?(pre.issues.length?'Warning':'Accepted'):'Rejected';r.issues=pre.issues;r.accepted=pre.accepted.length;r.repaired=pre.repaired.length;r.rejected=pre.rejected.length;r.transactionCommitted=r.status==='OK';r.undoCreated=r.status==='OK'&&S.undoStack.length===beforeUndo+1;r.elapsedMs=Math.round(performance.now()-started);r.transactionId=r.status==='OK'?'AD1-'+Date.now().toString(36):'';r.sdkVersion=ICAD_AD1_SDK_VERSION;S.icadAdLastReport=G.icadAdClone(r);return r;
 }
-icadAdNormalize=icadAd1Normalize;icadAdPreflight=icadAd1Preflight;icadAdImport=icadAd1Import;
-Object.assign(iCADAutoDrawingSDK,{version:ICAD_AD1_SDK_VERSION,build:ICAD_AD1_BUILD,normalize:icadAd1Normalize,preflight:icadAd1Preflight,importRecipe:icadAd1Import,append:(r,o={})=>icadAd1Import(r,{...o,mode:'APPEND'}),replace:(r,o={})=>icadAd1Import(r,{...o,mode:'REPLACE'}),update:(r,o={})=>icadAd1Import(r,{...o,mode:'UPDATE'})});
-iCADAutoDrawingSDK.capabilities.strictAndTolerant=true;iCADAutoDrawingSDK.capabilities.recipeVersion=true;iCADAutoDrawingSDK.capabilities.styles=true;iCADAutoDrawingSDK.capabilities.nativeSpline=true;iCADAutoDrawingSDK.capabilities.arcAngleContract={unit:'deg',fields:['startAngleDeg','endAngleDeg','sweepDeg','clockwiseScreen']};iCADAutoDrawingSDK.capabilities.reportClassification=['Accepted','Repaired','Warning','Rejected'];
-window.__iCAD_AD1__=iCADAutoDrawingSDK;document.title='iCAD 3.2 R3 | RA Recipe v1.1 Compatibility | '+document.title;log('iCAD R3 Auto Drawing Engine v1.2 / RA Recipe v1.1 ready');
+R.icadAdNormalize=R.icadAd1Normalize;R.icadAdPreflight=R.icadAd1Preflight;R.icadAdImport=R.icadAd1Import;
+Object.assign(G.iCADAutoDrawingSDK,{version:ICAD_AD1_SDK_VERSION,build:ICAD_AD1_BUILD,normalize:R.icadAd1Normalize,preflight:R.icadAd1Preflight,importRecipe:R.icadAd1Import,append:(r,o={})=>R.icadAd1Import(r,{...o,mode:'APPEND'}),replace:(r,o={})=>R.icadAd1Import(r,{...o,mode:'REPLACE'}),update:(r,o={})=>R.icadAd1Import(r,{...o,mode:'UPDATE'})});
+G.iCADAutoDrawingSDK.capabilities.strictAndTolerant=true;G.iCADAutoDrawingSDK.capabilities.recipeVersion=true;G.iCADAutoDrawingSDK.capabilities.styles=true;G.iCADAutoDrawingSDK.capabilities.nativeSpline=true;G.iCADAutoDrawingSDK.capabilities.arcAngleContract={unit:'deg',fields:['startAngleDeg','endAngleDeg','sweepDeg','clockwiseScreen']};G.iCADAutoDrawingSDK.capabilities.reportClassification=['Accepted','Repaired','Warning','Rejected'];
+window.__iCAD_AD1__=G.iCADAutoDrawingSDK;document.title='iCAD 3.2 R3 | RA Recipe v1.1 Compatibility | '+document.title;log('iCAD R3 Auto Drawing Engine v1.2 / RA Recipe v1.1 ready');
+G.icadAd1Issue = icadAd1Issue;
+export { ICAD_AD1_BUILD, ICAD_AD1_SDK_VERSION, icadAd1BaseImport, icadAd1BaseNormalize, icadAd1BasePreflight, icadAd1Import, icadAd1Issue, icadAd1Normalize, icadAd1Preflight };
