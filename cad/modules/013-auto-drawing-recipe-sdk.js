@@ -198,6 +198,56 @@ function icadAdOpenFile(mode='APPEND',preflightOnly=false){const input=icadAdEns
 
 __iCADRegisterCommandModule('icadAdCmdBase',function(raw){const text=String(raw||'').trim(),parts=text.split(/\s+/),head=(parts[0]||'').toUpperCase(),arg=(parts[1]||'APPEND').toUpperCase();if(['ADIMPORT','AUTODRAWV1'].includes(head)){icadAdOpenFile(['APPEND','REPLACE','UPDATE'].includes(arg)?arg:'APPEND',false);return}if(head==='ADPREFLIGHT'){icadAdOpenFile('APPEND',true);return}if(head==='ADDEMO'){R.icadAdImport(icadAdDemoRecipe(),{mode:'APPEND'});icadAdPanel();return}if(head==='ADUPDATEDEMO'){R.icadAdImport(icadAdDemoUpdate(),{mode:'UPDATE'});icadAdPanel();return}if(head==='ADQA'){Promise.resolve(icadAdRegression()).then(r=>{S.icadAdLastReport=r;icadAdPanel()});return}if(['ADSTATUS','ADSDK'].includes(head)){icadAdPanel();return}return __ICAD_CMD_PASS;});
 
+/**
+ * Recipe document exchanged with external generators (RA).
+ * @typedef {Object} ICADRecipe
+ * @property {string} kind - 'icad-auto-drawing-recipe'
+ * @property {string} schemaVersion - Recipe schema version ('1.1')
+ * @property {string} [recipeId]
+ * @property {number} [revision]
+ * @property {Object} [document] - id/name/units/size/orientation
+ * @property {Array<Object>} [layers]
+ * @property {Array<Object>} objects - line/circle/arc/spline/rectangle/ellipse/polyline etc.
+ * @property {Object} [operations] - e.g. {deleteIds: string[]}
+ */
+/**
+ * @typedef {Object} ICADImportOptions
+ * @property {('APPEND'|'REPLACE'|'UPDATE')} [mode]
+ * @property {string} [documentId]
+ */
+/**
+ * @typedef {Object} ICADImportReport
+ * @property {string} status - e.g. 'OK', 'FAILED_PREFLIGHT'
+ * @property {string} [mode]
+ * @property {string} [documentId]
+ * @property {number} [inserted]
+ * @property {number} [updated]
+ * @property {number} [deleted]
+ * @property {Array<string>} [warnings]
+ * @property {Array<string>} [errors]
+ */
+/**
+ * Public Auto Drawing Recipe SDK. Also exposed as
+ * window.iCADAutoDrawingSDK / window.iCADAutoDrawing.
+ * Imports are atomic and form one Undo transaction.
+ * @type {{
+ *   version: string, schemaVersion: string, kind: string,
+ *   capabilities: Object,
+ *   preflight: (recipe: ICADRecipe, options?: ICADImportOptions) => Object,
+ *   normalize: (recipe: ICADRecipe, options?: ICADImportOptions) => ICADRecipe,
+ *   importRecipe: (recipe: ICADRecipe, options?: ICADImportOptions) => ICADImportReport,
+ *   append: (recipe: ICADRecipe, options?: ICADImportOptions) => ICADImportReport,
+ *   replace: (recipe: ICADRecipe, options?: ICADImportOptions) => ICADImportReport,
+ *   update: (recipe: ICADRecipe, options?: ICADImportOptions) => ICADImportReport,
+ *   clearDocument: (documentId: string, producer?: string) => any,
+ *   exportDocument: (documentId?: string) => ICADRecipe,
+ *   getLastReport: () => ICADImportReport,
+ *   subscribe: (fn: (report: ICADImportReport) => void) => (() => void),
+ *   demoRecipe: () => ICADRecipe, demoUpdate: () => ICADRecipe,
+ *   invalidDemo: () => ICADRecipe, runRegression: () => Promise<Object>,
+ *   showPanel: () => void
+ * }}
+ */
 const iCADAutoDrawingSDK={
   version:ICAD_AD_SDK_VERSION,schemaVersion:ICAD_AD_RECIPE_VERSION,kind:ICAD_AD_KIND,
   capabilities:{atomicImport:true,append:true,replace:true,update:true,deleteIds:true,documentScopedIdentity:true,stableSourceIds:true,layers:true,groups:true,blocks:true,undoTransaction:true,rollback:true,saveOpen:true,dxf:true,legacyMigration:['0.1','0.2'],entityTypes:[...ICAD_AD_SUPPORTED_TYPES]},

@@ -109,3 +109,7 @@
 - 深層互動驗證 `tools/verify-interactions.mjs`：原版與 preview 同序列驅動 19 步（新建、LINE/CIRCLE/RECT/PLINE、選取、MOVE/COPY、UNDO/REDO、ERASE、圖層、ZOOME/PAN、Recipe roundtrip、DXF export 下載內容、PLOT overlay），逐步對照 SDK export 狀態、history、截圖，19/19 PASS、零錯誤。實際列印/PDF 對話框無法程式觸發，標 NOT TESTED（PLOT overlay 開啟已驗）。
 - 已知差異（原版既有，非重組造成）：原版 init resize() 在最終 layout 前執行，canvas 高度 stale 622px（wrap 實際 649px）；ESM deferred init 取得正確 649px。驗證腳本先觸發 window resize 使兩邊收斂再對照；使用者手動 resize 後兩邊一致。
 - core.js（682KB）依原 004-01..10 邊界拆回 10 個 ES 子模組（26–100KB），`core.js` 改 barrel（21KB）：依序 import 子模組、安裝 window bridge、re-export 803 名。相依分析（`tools/analyze-core-split.mjs`）：零 top-level 前向引用；backward 引用走 named import（import 只指向較早段，評估順序與單檔完全一致），forward 引用/跨段賦值（僅 toggle）/bridge setter 走 `state.js` 新增的內部 registry `C`（277 名，不被外部 wrap，保裸識別字語意）。codemod：`tools/split-core-esm.mjs`（副本 esm-work2 先行，等價 11/11＋互動 19/19 PASS 後套用）。
+
+## 型別標註（2026-12-30 第六輪）
+
+介面層 JSDoc（只加註解、零行為改變）：`platform/core/state.js` 產生 typedef `ICADState`（S 121 名，32 名 any）、`ICADRegistry`（R 126 名函數簽名）、`ICADGlobals`（G 56 名）、`ICADCoreInternal`（C 288 名）；`core.js`/`main.js` 架構與載入順序合約檔頭；Recipe SDK（modules/013）公開 API typedef（ICADRecipe/ICADImportOptions/ICADImportReport）。產生器 `tools/gen-jsdoc.mjs` 可重跑。`jsconfig.json` 已加（checkJs 只涵蓋 state.js/main.js），環境無 tsc 未實跑檢查。等價 11/11＋互動 19/19 PASS。

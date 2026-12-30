@@ -1,3 +1,15 @@
+/**
+ * @file iCAD entry point (ES module).
+ *
+ * Load-order contract: imports execute in the original classic-script
+ * sequence — core barrel first (installs state S, registry R, globals G,
+ * core-internal C and the public window API), then every module in the
+ * order the single-file build used. Do not reorder: later modules wrap
+ * registry entries (R) installed by earlier ones.
+ *
+ * The startup gate stays a classic script in index.html: it must hide
+ * the UI before first paint, and module scripts are deferred.
+ */
 // iCAD main entry (ES module). Imports execute in original load order:
 // core first, then every module in the sequence the classic scripts used.
 // The startup gate stays a classic script in index.html: it must hide the
