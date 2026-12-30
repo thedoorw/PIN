@@ -83,6 +83,24 @@
           const { sheet, paper } = a4[side];
           const sheetRect = sheet.getBoundingClientRect();
           const cards = [...sheet.querySelectorAll(".pad-template-card")];
+          if (activeOptions.thinkMenu?.sourceId === "opendesign-136") {
+            cards.forEach((card, i) => {
+              Object.assign(card.style, {
+                left: (16 + (i % 3) * 208) + "px",
+                top: (Math.floor(i / 3) * 208) + "px",
+                width: "192px", height: "192px",
+                borderRadius: "0", boxShadow: "none", border: "0", background: "transparent"
+              });
+              const art = card.querySelector(".art");
+              if (art) Object.assign(art.style, {flex: "0 0 75%", borderRadius: "0", border: "1px solid currentColor", boxSizing: "border-box"});
+            });
+            if (cards.length) {
+              const height = Math.ceil(cards.length / 3) * 208;
+              sheet.style.height = height + "px";
+              paper.style.height = (parseFloat(sheet.style.top || "0") + height) + "px";
+            }
+            continue;
+          }
           const firstCardTop = cards[0]?.getBoundingClientRect().top ?? sheetRect.top;
           const sideColumnOffset = singlePage ? 0 : (side === "L" ? 0 : 2);
           let bottom = 0;
