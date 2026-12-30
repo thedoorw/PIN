@@ -25,7 +25,10 @@ pre{white-space:pre-wrap;background:#111;color:#eee;padding:12px;max-height:420p
 <script src="../runtime/layer_component_engine.js"></script>
 <script src="proxy-cases.js"></script>
 <script type="module">
-import { trace } from '../runtime/vendor-vtracer-inline.js';
+let trace = null, traceLoadError = null;
+try {
+  ({ trace } = await import('../runtime/vendor-vtracer-inline.js'));
+} catch (err) { traceLoadError = err; }
 const G = window.RAGeometryReplacement;
 const { SIZE, cases } = window.RECProxyCases;
 const tbody = document.querySelector('#results tbody');
@@ -63,6 +66,7 @@ for (const c of cases) {
   const t0 = performance.now();
   let contours, source = 'vtracer';
   try {
+    if (!trace) throw new Error('VTracer 載入失敗：' + (traceLoadError?.message || 'unknown'));
     const svg = await withTimeout(trace(img, { preset: 'poster' }), 20000);
     contours = G.parseSvgContours(svg);
   } catch (err) {

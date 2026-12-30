@@ -1,7 +1,13 @@
 // REC image import + VTracer contour layer (Apache-2.0, @pixagram/vtracer inline WASM)
 // Supplements raw boundary: automatic contour capture from imported images.
 // Evidence only: traced paths are candidates, not formal geometry.
-import { trace } from './vendor-vtracer-inline.js';
+let trace = null;
+try {
+  ({ trace } = await import('./vendor-vtracer-inline.js'));
+} catch (err) {
+  document.getElementById('vtStatus').textContent =
+    'VTracer 載入失敗：' + err.message + '（幾何取代需先有輪廓）';
+}
 
 const $ = id => document.getElementById(id);
 let last = null;
@@ -20,6 +26,7 @@ async function handleFile(file) {
   const img = ctx.getImageData(0, 0, w, h);
   status.textContent = `VTracer 輪廓擷取中（${w}×${h}）…`;
   const t0 = performance.now();
+  if (!trace) throw new Error('VTracer 未載入');
   const svg = await Promise.race([trace(img, { preset: 'poster' }),
     new Promise((_, reject) => setTimeout(() =>
       reject(new Error('VTracer 逾時（60 秒）：預覽主機可能封鎖 Worker，請換環境再試')), 60000))]);

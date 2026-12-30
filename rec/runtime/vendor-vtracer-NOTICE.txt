@@ -1,0 +1,29 @@
+@pixagram/vtracer
+Copyright 2026 Pixagram SA
+
+This product is a derivative work. Its engine (crate/) is a from-scratch
+reimplementation that reproduces, stage for stage, the algorithms of the
+following projects, and ports parts of their source code:
+
+  VTracer — https://github.com/visioncortex/vtracer
+    Copyright (c) TSANG, Hao Fung. Licensed "MIT OR Apache-2.0".
+    Pipeline design, colour fitting, mosaic (cutout) compositing, watershed
+    frontend, curve simplification, SVG optimizer.
+
+  visioncortex — https://github.com/visioncortex/visioncortex
+    Copyright (c) TSANG, Hao Fung. Licensed "MIT OR Apache-2.0".
+    Hierarchical colour clustering, path walking, staircase removal,
+    corner-preserving subdivision smoothing, spline fitting.
+
+  flo_curves — https://github.com/Logicalshift/flo_curves
+    Copyright (c) Andrew Hunter. Licensed "Apache-2.0".
+    Least-squares cubic Bézier fitting (crate/src/bezier.rs is a port of
+    flo_curves' `bezier::fit`, revisions 0.3 and 0.8.1).
+
+The upstream parts available under "MIT OR Apache-2.0" are used here under
+the Apache License, Version 2.0. The whole package is distributed under the
+Apache License, Version 2.0 (see LICENSE).
+
+Changes relative to the upstream projects are described in README.md
+("How it differs from upstream") and in the module documentation of
+crate/src/*.rs.
