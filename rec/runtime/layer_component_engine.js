@@ -193,6 +193,11 @@
     if (p.end) p.end = transformPoint(p.end, center, t);
     if (p.origin) p.origin = transformPoint(p.origin, center, t);
     if (Array.isArray(p.points)) p.points = p.points.map(q => transformPoint(q, center, t));
+    if (Array.isArray(p.segments)) p.segments = p.segments.map(seg => ({
+      start: transformPoint(seg.start, center, t),
+      end: transformPoint(seg.end, center, t),
+      ...(seg.width ? { width: round(seg.width * scale) } : {})
+    }));
     if (Array.isArray(p.holes)) p.holes = p.holes.map(h => h.map(q => transformPoint(q, center, t)));
     for (const key of ['radius', 'outerRadius', 'innerRadius', 'radiusX', 'radiusY', 'width', 'height']) {
       if (typeof p[key] === 'number') p[key] = round(p[key] * scale);

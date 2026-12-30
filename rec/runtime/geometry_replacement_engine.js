@@ -257,6 +257,16 @@
         const px = p.start.x + t * dx, py = p.start.y + t * dy;
         return Math.hypot(x - px, y - py) <= p.width / 2;
       }
+      case 'STROKE_PATH': {
+        for (const seg of p.segments) {
+          const half = (seg.width || p.width) / 2;
+          const dx = seg.end.x - seg.start.x, dy = seg.end.y - seg.start.y;
+          const len2 = dx * dx + dy * dy || 1e-9;
+          const t = clamp(((x - seg.start.x) * dx + (y - seg.start.y) * dy) / len2, 0, 1);
+          if (Math.hypot(x - (seg.start.x + t * dx), y - (seg.start.y + t * dy)) <= half) return true;
+        }
+        return false;
+      }
       case 'POLYGON': case 'FREEFORM': {
         let inside = false;
         for (const pts of [p.points, ...(p.holes || [])]) {
@@ -284,6 +294,300 @@
       }
     }
     return union ? inter / union : 0;
+  }
+
+  // ---------- stroke decomposition (skeletonization) ----------
+  // Mature route for connected walls (Maze) and glyph outlines (Arial):
+  // Zhang-Suen thinning -> skeleton graph -> simplified stroke segments,
+  // width from the distance transform (stroke-width estimation). The result
+  // is editable centerline parameters, not a traced outline.
+  function distanceTransform(mask, nx, ny) {
+    const dist = new Float32Array(nx * ny);
+    const INF = 1e6;
+    for (let i = 0; i < mask.length; i++) dist[i] = mask[i] ? INF : 0;
+    const d1 = 1, d2 = Math.SQRT2;
+    for (let y = 0; y < ny; y++) for (let x = 0; x < nx; x++) {
+      const i = y * nx + x;
+      if (!mask[i]) continue;
+      let m = dist[i];
+      if (x > 0) m = Math.min(m, dist[i - 1] + d1);
+      if (y > 0) m = Math.min(m, dist[i - nx] + d1);
+      if (x > 0 && y > 0) m = Math.min(m, dist[i - nx - 1] + d2);
+      if (x < nx - 1 && y > 0) m = Math.min(m, dist[i - nx + 1] + d2);
+      dist[i] = m;
+    }
+    for (let y = ny - 1; y >= 0; y--) for (let x = nx - 1; x >= 0; x--) {
+      const i = y * nx + x;
+      if (!mask[i]) continue;
+      let m = dist[i];
+      if (x < nx - 1) m = Math.min(m, dist[i + 1] + d1);
+      if (y < ny - 1) m = Math.min(m, dist[i + nx] + d1);
+      if (x < nx - 1 && y < ny - 1) m = Math.min(m, dist[i + nx + 1] + d2);
+      if (x > 0 && y < ny - 1) m = Math.min(m, dist[i + nx - 1] + d2);
+      dist[i] = m;
+    }
+    return dist;
+  }
+  function thinZhangSuen(mask, nx, ny) {
+    const img = Uint8Array.from(mask);
+    const neighbours = (x, y) => {
+      // P2..P9 clockwise from north
+      return [img[(y - 1) * nx + x], img[(y - 1) * nx + x + 1], img[y * nx + x + 1],
+        img[(y + 1) * nx + x + 1], img[(y + 1) * nx + x], img[(y + 1) * nx + x - 1],
+        img[y * nx + x - 1], img[(y - 1) * nx + x - 1]];
+    };
+    let changed = true, guard = 0;
+    while (changed && guard++ < 200) {
+      changed = false;
+      for (let step = 0; step < 2; step++) {
+        const remove = [];
+        for (let y = 1; y < ny - 1; y++) for (let x = 1; x < nx - 1; x++) {
+          const i = y * nx + x;
+          if (!img[i]) continue;
+          const p = neighbours(x, y);
+          const count = p.reduce((a, b) => a + b, 0);
+          if (count < 2 || count > 6) continue;
+          let transitions = 0;
+          for (let k = 0; k < 8; k++) if (!p[k] && p[(k + 1) % 8]) transitions++;
+          if (transitions !== 1) continue;
+          if (step === 0) {
+            if (p[0] * p[2] * p[4]) continue;
+            if (p[2] * p[4] * p[6]) continue;
+          } else {
+            if (p[0] * p[2] * p[6]) continue;
+            if (p[0] * p[4] * p[6]) continue;
+          }
+          remove.push(i);
+        }
+        if (remove.length) { changed = true; remove.forEach(i => { img[i] = 0; }); }
+      }
+    }
+    return img;
+  }
+  const SKEL_DIRS = [[1, 0], [1, 1], [0, 1], [-1, 1], [-1, 0], [-1, -1], [0, -1], [1, -1]];
+  function skeletonDegree(skel, nx, ny, x, y) {
+    let degree = 0;
+    for (const [dx, dy] of SKEL_DIRS) {
+      const px = x + dx, py = y + dy;
+      if (px >= 0 && py >= 0 && px < nx && py < ny && skel[py * nx + px]) degree++;
+    }
+    return degree;
+  }
+  // Crossing number: 0->1 transitions around the pixel. Diagonal staircase
+  // pixels have raw degree 3 but crossing number 2 (not a branch).
+  function crossingNumber(skel, nx, ny, x, y) {
+    const ring = SKEL_DIRS.map(([dx, dy]) => {
+      const px = x + dx, py = y + dy;
+      return (px >= 0 && py >= 0 && px < nx && py < ny && skel[py * nx + px]) ? 1 : 0;
+    });
+    let transitions = 0;
+    for (let k = 0; k < 8; k++) if (!ring[k] && ring[(k + 1) % 8]) transitions++;
+    return transitions;
+  }
+  function pruneSpurs(skel, nx, ny, maxLength) {
+    // Remove endpoint branches shorter than maxLength (corner spurs).
+    let changed = true, guard = 0;
+    while (changed && guard++ < 20) {
+      changed = false;
+      for (let y = 0; y < ny; y++) for (let x = 0; x < nx; x++) {
+        if (!skel[y * nx + x] || skeletonDegree(skel, nx, ny, x, y) !== 1) continue;
+        const path = [[x, y]];
+        let cx = x, cy = y, px = -1, py = -1;
+        while (path.length <= maxLength) {
+          let next = null;
+          for (const [dx, dy] of SKEL_DIRS) {
+            const qx = cx + dx, qy = cy + dy;
+            if (qx === px && qy === py) continue;
+            if (qx >= 0 && qy >= 0 && qx < nx && qy < ny && skel[qy * nx + qx]) { next = [qx, qy]; break; }
+          }
+          if (!next) break;
+          px = cx; py = cy; cx = next[0]; cy = next[1];
+          if (crossingNumber(skel, nx, ny, cx, cy) >= 3) {
+            if (path.length <= maxLength) {
+              path.forEach(([qx, qy]) => { skel[qy * nx + qx] = 0; });
+              changed = true;
+            }
+            break;
+          }
+          path.push([cx, cy]);
+        }
+      }
+    }
+    return skel;
+  }
+  function traceSkeletonPaths(skel, nx, ny) {
+    const visited = new Set();
+    const visitedPixels = new Set();
+    const key = (x, y) => y * nx + x;
+    const paths = [];
+    const isNode = (x, y) => crossingNumber(skel, nx, ny, x, y) !== 2;
+    const walk = (sx, sy, firstX, firstY) => {
+      const path = [[sx, sy], [firstX, firstY]];
+      visitedPixels.add(key(sx, sy)); visitedPixels.add(key(firstX, firstY));
+      visited.add(key(sx, sy) + '>' + key(firstX, firstY));
+      visited.add(key(firstX, firstY) + '>' + key(sx, sy));
+      let px = sx, py = sy, cx = firstX, cy = firstY;
+      let guard = nx * ny;
+      while (!isNode(cx, cy) && guard-- > 0) {
+        let next = null, bestScore = -Infinity;
+        const vx = cx - px, vy = cy - py;
+        for (const [dx, dy] of SKEL_DIRS) {
+          const qx = cx + dx, qy = cy + dy;
+          if (qx === px && qy === py) continue;
+          if (qx < 0 || qy < 0 || qx >= nx || qy >= ny || !skel[qy * nx + qx]) continue;
+          // Skip triangle shortcuts: pixels adjacent to the previous pixel
+          // are the same step, not the next one (unless they are a node).
+          if (Math.abs(qx - px) <= 1 && Math.abs(qy - py) <= 1 && !isNode(qx, qy)) continue;
+          const score = (dx * vx + dy * vy) / (Math.hypot(dx, dy) * (Math.hypot(vx, vy) || 1));
+          if (score > bestScore) { bestScore = score; next = [qx, qy]; }
+        }
+        if (!next) break;
+        visited.add(key(cx, cy) + '>' + key(next[0], next[1]));
+        visited.add(key(next[0], next[1]) + '>' + key(cx, cy));
+        path.push(next);
+        visitedPixels.add(key(next[0], next[1]));
+        px = cx; py = cy; cx = next[0]; cy = next[1];
+      }
+      return path;
+    };
+    // Neighbor groups around a node: consecutive ring pixels are one branch
+    // direction (diagonal clusters), take one representative per group.
+    const neighborReps = (x, y) => {
+      const ring = SKEL_DIRS.map(([dx, dy]) => {
+        const qx = x + dx, qy = y + dy;
+        return (qx >= 0 && qy >= 0 && qx < nx && qy < ny && skel[qy * nx + qx]) ? [qx, qy] : null;
+      });
+      const reps = [];
+      for (let k = 0; k < 8; k++) {
+        if (ring[k] && !ring[(k + 7) % 8]) {
+          const group = [];
+          let j = k;
+          while (ring[j % 8]) { group.push(ring[j % 8]); j++; }
+          reps.push(group[Math.floor(group.length / 2)]);
+        }
+      }
+      return reps;
+    };
+    for (let y = 0; y < ny; y++) for (let x = 0; x < nx; x++) {
+      if (!skel[y * nx + x] || !isNode(x, y)) continue;
+      for (const [qx, qy] of neighborReps(x, y)) {
+        if (visited.has(key(x, y) + '>' + key(qx, qy))) continue;
+        paths.push(walk(x, y, qx, qy));
+      }
+      if (skeletonDegree(skel, nx, ny, x, y) === 0) paths.push([[x, y]]);
+    }
+    // Pure cycles (no nodes): trace any unvisited skeleton pixel loop.
+    for (let y = 0; y < ny; y++) for (let x = 0; x < nx; x++) {
+      if (!skel[y * nx + x] || visitedPixels.has(key(x, y))) continue;
+      const hasUnvisited = SKEL_DIRS.some(([dx, dy]) => {
+        const qx = x + dx, qy = y + dy;
+        return qx >= 0 && qy >= 0 && qx < nx && qy < ny && skel[qy * nx + qx] &&
+          !visited.has(key(x, y) + '>' + key(qx, qy));
+      });
+      if (!hasUnvisited) continue;
+      for (const [dx, dy] of SKEL_DIRS) {
+        const qx = x + dx, qy = y + dy;
+        if (qx >= 0 && qy >= 0 && qx < nx && qy < ny && skel[qy * nx + qx] &&
+            !visited.has(key(x, y) + '>' + key(qx, qy))) {
+          paths.push(walk(x, y, qx, qy));
+          break;
+        }
+      }
+    }
+    // Drop duplicate walks (adjacent branch-node clusters start the same
+    // branch several times): keep longest first, require majority-new pixels.
+    const covered = new Set();
+    const unique = [];
+    for (const path of [...paths].sort((a, b) => b.length - a.length)) {
+      const fresh = path.filter(([x, y]) => !covered.has(key(x, y))).length;
+      if (path.length > 2 && fresh / path.length < 0.5) continue;
+      path.forEach(([x, y]) => covered.add(key(x, y)));
+      unique.push(path);
+    }
+    return unique;
+  }
+  function decomposeStroke(points, holes, maskInfo) {
+    const bbox = bboxOf(points);
+    const maxDim = Math.max(bbox.width, bbox.height);
+    if (maxDim < 12) return { error: 'too small' };
+    const resolution = Math.round(clamp(maxDim, 64, 256));
+    const hi = buildMask(points, resolution, holes);
+    const { mask, nx, ny } = hi;
+    const cell = hi.w / nx;
+    const dist = distanceTransform(mask, nx, ny);
+    let skel = thinZhangSuen(mask, nx, ny);
+    const skelDistances = [];
+    for (let i = 0; i < skel.length; i++) if (skel[i]) skelDistances.push(dist[i]);
+    if (skelDistances.length < 8) return { error: 'skeleton too small' };
+    skelDistances.sort((a, b) => a - b);
+    const medianDist = percentile(skelDistances, 0.5);
+    const widthCells = Math.max(1, medianDist * 2 - 1);
+    skel = pruneSpurs(skel, nx, ny, Math.max(3, Math.round(widthCells * 1.3)));
+    const paths = traceSkeletonPaths(skel, nx, ny);
+    const toPoint = ([x, y]) => ({
+      x: hi.minX + (x + 0.5) * (hi.w / nx),
+      y: hi.minY + (y + 0.5) * (hi.h / ny)
+    });
+    const epsilon = Math.max(1.2 * cell, widthCells * cell * 0.10);
+    const segments = [];
+    let skeletonLength = 0;
+    for (const path of paths) {
+      const pts = path.map(toPoint);
+      for (let i = 1; i < pts.length; i++) skeletonLength += Math.hypot(pts[i].x - pts[i - 1].x, pts[i].y - pts[i - 1].y);
+      const simplified = pts.length > 2 ? simplify(pts, epsilon) : pts;
+      for (let i = 1; i < simplified.length; i++) {
+        const start = simplified[i - 1], end = simplified[i];
+        if (Math.hypot(end.x - start.x, end.y - start.y) < cell * 0.8) continue;
+        // Per-segment width from the distance transform at its midpoint
+        // (junctions and terminals differ from the median stroke width).
+        const midX = clamp(Math.round(((start.x + end.x) / 2 - hi.minX) / hi.w * nx - 0.5), 0, nx - 1);
+        const midY = clamp(Math.round(((start.y + end.y) / 2 - hi.minY) / hi.h * ny - 0.5), 0, ny - 1);
+        const localWidth = Math.max(1, dist[midY * nx + midX] * 2 - 1) * cell;
+        segments.push({ start, end, width: localWidth });
+      }
+    }
+    if (!segments.length || segments.length > 96) return { error: `segments=${segments.length} paths=${paths.length} widthCells=${widthCells.toFixed(1)} cell=${cell.toFixed(2)} eps=${epsilon.toFixed(2)}` };
+    // Width statistics along the skeleton (consistency gate).
+    const widths = skelDistances.map(d => Math.max(0.5, d * 2 - 1) * cell);
+    const meanWidth = widths.reduce((a, b) => a + b, 0) / widths.length;
+    const widthCV = meanWidth > 0
+      ? Math.sqrt(widths.reduce((a, b) => a + (b - meanWidth) ** 2, 0) / widths.length) / meanWidth : 1;
+    const baseWidth = widthCells * cell;
+    for (const seg of segments) {
+      seg.width = clamp(seg.width, baseWidth * 0.55, baseWidth * 1.6);
+    }
+    // Calibrate width scale by reconstruction IoU on the classification mask.
+    let best = null;
+    for (const scale of [0.8, 0.9, 1.0, 1.1, 1.2, 1.3]) {
+      const shape = { type: 'STROKE_PATH', parameters: {
+        segments: segments.map(seg => ({ ...seg, width: seg.width * scale })),
+        width: baseWidth * scale } };
+      const iou = maskIoU(maskInfo, shape);
+      if (!best || iou > best.iou) best = { iou, width: baseWidth * scale, scale };
+    }
+    // Orthogonality decides Maze-like vs glyph-like strokes.
+    let orthoLength = 0, totalLength = 0;
+    for (const s of segments) {
+      const len = Math.hypot(s.end.x - s.start.x, s.end.y - s.start.y);
+      const angle = Math.abs(Math.atan2(s.end.y - s.start.y, s.end.x - s.start.x) * 180 / Math.PI) % 90;
+      totalLength += len;
+      if (angle < 7 || angle > 83) orthoLength += len;
+    }
+    const orthogonalRatio = totalLength ? orthoLength / totalLength : 0;
+    return {
+      type: 'STROKE_PATH',
+      parameters: {
+        kind: orthogonalRatio > 0.72 ? 'MAZE' : 'GLYPH',
+        segments: segments.map(s => ({ start: { x: round(s.start.x), y: round(s.start.y) },
+          end: { x: round(s.end.x), y: round(s.end.y) }, width: round(s.width * best.scale) })),
+        width: round(best.width),
+        orthogonalRatio: round(orthogonalRatio, 3)
+      },
+      iou: round(best.iou, 4),
+      widthCV: round(widthCV, 3),
+      skeletonLength: round(skeletonLength, 1),
+      segmentCount: segments.length
+    };
   }
 
   // ---------- candidate generation ----------
@@ -443,9 +747,21 @@
           Math.max(best.parameters.radiusX, best.parameters.radiusY) /
           Math.max(1e-9, Math.min(best.parameters.radiusX, best.parameters.radiusY)) < 1.08) best = circle;
     }
+    // Stroke decomposition for connected walls / glyph outlines that no
+    // primitive explains (or that a many-vertex polygon only approximates).
+    let stroke = null;
+    const polygonVertices = polygon ? polygon.parameters.points.length : 0;
+    if ((!best || best.iou < threshold) || (polygonVertices >= 12 && polygon.iou < 0.99)) {
+      try { stroke = decomposeStroke(points, holes, maskInfo); } catch (e) { stroke = null; }
+      if (stroke && (stroke.error || stroke.iou < 0.88 || stroke.widthCV > 0.45 ||
+          stroke.skeletonLength / Math.max(1, stroke.parameters.width) < 2.5)) stroke = null;
+    }
     let chosen, replaced, reason;
-    if (best && best.iou >= threshold) {
+    if (best && best.iou >= threshold && !(stroke && polygonVertices >= 12 && stroke.iou >= best.iou - 0.02)) {
       chosen = best; replaced = true; reason = `semantic match IoU ${best.iou} >= ${threshold}`;
+    } else if (stroke && (polygonVertices > 8 || stroke.iou >= (polygon ? polygon.iou - 0.03 : 0))) {
+      chosen = stroke; replaced = true;
+      reason = `stroke decomposition (${stroke.parameters.kind}) IoU ${stroke.iou}, ${stroke.segmentCount} segments, width ${stroke.parameters.width}`;
     } else if (polygon && polygon.iou >= 0.95 && polygon.parameters.points.length <= 16) {
       chosen = polygon; replaced = true; reason = 'polygon vertices explain contour';
     } else {
@@ -621,6 +937,8 @@
       case 'RING': return `<path d="${ringPath(p)}" fill="${fill}" fill-rule="evenodd"/>`;
       case 'ARC_BAND': case 'ARC_SECTOR': return `<path d="${arcPath(p)}" fill="${fill}"/>`;
       case 'LINE_SEGMENT': return `<line x1="${f(p.start.x)}" y1="${f(p.start.y)}" x2="${f(p.end.x)}" y2="${f(p.end.y)}" stroke="${fill}" stroke-width="${f(p.width)}"/>`;
+      case 'STROKE_PATH': return p.segments.map(seg =>
+        `<line x1="${f(seg.start.x)}" y1="${f(seg.start.y)}" x2="${f(seg.end.x)}" y2="${f(seg.end.y)}" stroke="${fill}" stroke-width="${f(seg.width || p.width)}" stroke-linecap="round"/>`).join('');
       default: {
         if (p.holes?.length) {
           const d = [p.points, ...p.holes].map(ring =>
@@ -650,5 +968,5 @@
 
   return { VERSION, SEMANTIC_THRESHOLD, cleanPoints, bboxOf, moments, convexHull,
     minAreaRect, simplify, fitCircle, angularSpan, buildMask, maskIoU, shapeContains,
-    classifyContour, parseSvgContours, parsePathData, replaceContours, shapeToSvg, shapesToSvg };
+    classifyContour, decomposeStroke, thinZhangSuen, traceSkeletonPaths, crossingNumber, parseSvgContours, parsePathData, replaceContours, shapeToSvg, shapesToSvg };
 });
