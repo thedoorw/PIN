@@ -95,5 +95,5 @@ $('caseSelect').addEventListener('change',()=>setTimeout(()=>{ui.targetIndex=0;u
 document.addEventListener('keydown',e=>{if(e.altKey&&e.key.toLowerCase()==='a'){e.preventDefault();document.body.classList.contains('ra-ai-review-active')?exitReviewMode():enterReviewMode();}else if(document.body.classList.contains('ra-ai-review-active')&&e.altKey&&e.key==='ArrowLeft'){e.preventDefault();previousTarget();}else if(document.body.classList.contains('ra-ai-review-active')&&e.altKey&&e.key==='ArrowRight'){e.preventDefault();nextTarget();}});
 window.addEventListener('resize',()=>drawVisuals());
 const observer=new MutationObserver(()=>{if(document.body.classList.contains('ra-ai-review-active'))render();});observer.observe($('formalStatus'),{childList:true,characterData:true,subtree:true});
-enterReviewMode();
+// REC default: Full Workbench
 })();
