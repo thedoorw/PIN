@@ -1369,5 +1369,64 @@
  },
  "esm": {
   "note": "All JS converted to ES modules 2026-12-30. index.html: startup gate (classic) + main.js module entry importing core + 48 modules in original order. Shared state S=121, override registry R=126, module globals G=56, plain core exports=803. Window bridge removed except 30 public __iCAD*/iCAD* API entries."
+ },
+ "core_esm_split": {
+  "note": "core.js split back into 10 ordered ES sub-modules 2026-12-30 (round 5). Backward refs: named imports; forward refs/cross-chunk assignment (toggle)/bridge setters: internal C registry in state.js (277 names). core.js is a barrel re-exporting 803 names. Verified: equivalence 11/11 + interactions 19/19 vs original.",
+  "chunks": [
+   {
+    "file": "platform/core/004-01-state-history-grammar-data.js",
+    "bytes": 50667,
+    "sha256": "26bcb90aa7aaa281b83ed995a565c0d3b0f15737a4239997ab1558fd49fa977d"
+   },
+   {
+    "file": "platform/core/004-02-grammar-shell-mode.js",
+    "bytes": 95186,
+    "sha256": "2824acfa7c308ddfa5679bf4427e99a319e7997cae7fa05c377397d6d4b59fb7"
+   },
+   {
+    "file": "platform/core/004-03-dxf-command-kernel.js",
+    "bytes": 62399,
+    "sha256": "795695f3f3dec0a091c948a85149b42a0ca2563e26030261a83f139618976e1c"
+   },
+   {
+    "file": "platform/core/004-04-array-image-svg.js",
+    "bytes": 73204,
+    "sha256": "fbf55e121348c9d1400577fe30344c0ca6b5cdfe3b401c04d1fdb1788cca955f"
+   },
+   {
+    "file": "platform/core/004-05-posterdb-controls.js",
+    "bytes": 64428,
+    "sha256": "ad284b3a96925695050387c8a366a88fca24ca34cc20fb05b030947329258528"
+   },
+   {
+    "file": "platform/core/004-06-poster-production.js",
+    "bytes": 53463,
+    "sha256": "b35cd9f134f4f6471158250347d02c2f432fb7b731f1a7f8330c8c429b431aba"
+   },
+   {
+    "file": "platform/core/004-07-file-recipe.js",
+    "bytes": 83683,
+    "sha256": "8e9f44aeb6a17defe01f2da608f5412f14c3e6a0bb454feb49ede06bd9742cf9"
+   },
+   {
+    "file": "platform/core/004-08-viewport-layout.js",
+    "bytes": 82783,
+    "sha256": "05ab947f211e7559aba75b5330253758540b2735de532dab7c78a37ff9e28c81"
+   },
+   {
+    "file": "platform/core/004-09-render-input.js",
+    "bytes": 100349,
+    "sha256": "d80fba99e98cc9cfcf045a8dcc952d9e2d59cb0a7382acd9726773da771f9d21"
+   },
+   {
+    "file": "platform/core/004-10-selection-modify-init.js",
+    "bytes": 26298,
+    "sha256": "057ed2d30de5e72f47524fd243bfd76d091c0833d3109d27c3b1c31bf6cb0579"
+   }
+  ],
+  "barrel": {
+   "file": "platform/core/core.js",
+   "bytes": 21531
+  }
  }
 }

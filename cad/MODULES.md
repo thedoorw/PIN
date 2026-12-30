@@ -102,4 +102,10 @@
 - 跨檔名字路由：共享可變狀態進 `S`（121 名，`platform/core/state.js`）、被覆寫函數進註冊表 `R`（126 名，核心內部呼叫走 `R.name()`）、module 平凡宣告進 `G`（56 名）、核心未被寫入宣告 803 名走 named export/import。
 - window 橋接已拆，只保留 30 條 `__iCAD*`/`iCAD*` 公開 API；apiKeys 124 與原版相同。
 - codemod：`tools/esm-codemod.mjs`＋`tools/esm-codemod-stage2.mjs`（作用域感知、可重跑）；每批等價驗證 11/11 PASS、截圖 SHA 與原版相同。
-- 邊界：core.js 仍單檔 824KB，子模組再拆需處理循環 import；驗證覆蓋啟動/註冊表/Recipe/截圖，深層互動建議實測。
+- 邊界（已於第五輪處理，見下）：core.js 單檔子模組再拆、深層互動驗證。
+
+## 核心子模組再拆＋深層互動驗證（2026-12-30 第五輪）
+
+- 深層互動驗證 `tools/verify-interactions.mjs`：原版與 preview 同序列驅動 19 步（新建、LINE/CIRCLE/RECT/PLINE、選取、MOVE/COPY、UNDO/REDO、ERASE、圖層、ZOOME/PAN、Recipe roundtrip、DXF export 下載內容、PLOT overlay），逐步對照 SDK export 狀態、history、截圖，19/19 PASS、零錯誤。實際列印/PDF 對話框無法程式觸發，標 NOT TESTED（PLOT overlay 開啟已驗）。
+- 已知差異（原版既有，非重組造成）：原版 init resize() 在最終 layout 前執行，canvas 高度 stale 622px（wrap 實際 649px）；ESM deferred init 取得正確 649px。驗證腳本先觸發 window resize 使兩邊收斂再對照；使用者手動 resize 後兩邊一致。
+- core.js（682KB）依原 004-01..10 邊界拆回 10 個 ES 子模組（26–100KB），`core.js` 改 barrel（21KB）：依序 import 子模組、安裝 window bridge、re-export 803 名。相依分析（`tools/analyze-core-split.mjs`）：零 top-level 前向引用；backward 引用走 named import（import 只指向較早段，評估順序與單檔完全一致），forward 引用/跨段賦值（僅 toggle）/bridge setter 走 `state.js` 新增的內部 registry `C`（277 名，不被外部 wrap，保裸識別字語意）。codemod：`tools/split-core-esm.mjs`（副本 esm-work2 先行，等價 11/11＋互動 19/19 PASS 後套用）。
