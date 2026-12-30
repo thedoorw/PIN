@@ -147,6 +147,21 @@
 <h2>Authoring Tree</h2>
 <div class="tree" id="objectTree"></div>
 </section>
+<section class="pane-section" id="vtSection">
+<h2>Image Import + VTracer Contours</h2>
+<p class="small">匯入新作品影像，自動擷取輪廓（VTracer WASM）。結果是候選證據，非正式幾何，仍需審核。</p>
+<div id="vtDrop" style="border:1px dashed var(--line);border-radius:6px;padding:10px">
+<input type="file" id="vtFile" accept="image/*"/>
+<div class="small">或拖放影像到這裡</div>
+</div>
+<div class="small" id="vtStatus">尚未匯入。</div>
+<canvas id="vtCanvas" style="display:none"></canvas>
+<div id="vtPreview"></div>
+<div class="footer-actions">
+<button id="vtDownloadSvg" disabled="">下載輪廓 SVG</button>
+<button id="vtDownloadJson" disabled="">下載輪廓 JSON</button>
+</div>
+</section>
 <section class="pane-section boundary-section">
 <h2>Raw Boundary Capture</h2>
 <div class="small" id="boundarySummary"></div>
@@ -398,5 +413,6 @@
 <script src="runtime/standard_corpus_engine.js"></script>
 <script src="visual_test_assets/asset_manifest.js"></script>
 <script src="ui/ai_review_mode.js"></script>
+<script type="module" src="runtime/image_import_vtracer.js"></script>
 </body>
 </html>
