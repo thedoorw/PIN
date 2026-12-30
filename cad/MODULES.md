@@ -117,3 +117,7 @@
 ## 改名註記（2026-12-30）
 
 顯示名改為 **CAD**（頁面標題、品牌區、doc-title 最終值 CAD 3.2 R3）。內部識別字保留 iCAD：`window.__iCAD*` API、Recipe kind `icad-auto-drawing-recipe`、localStorage 鍵名、變數/函數名、CSS class/id——改了會斷外部相容與 REC 合約。ui-polish 中間層版本字串（UI_VERSION 等）保留不改。
+
+## 圖示規格化第一批（2026-12-30，零形變）
+
+依 `ICON-AUDIT.md`：重複漸層 defs 49 處刪 48，單一共用定義保留在品牌 logo svg（index.html／ui/031 solidHome），唯一消費者 GRADIENT 圖示以 url(#icadGradIc) 引用（隱藏 svg 共用定義會使漸層邊緣 AA 差 2px，故不用）。class 派 51 圖示（CMD 41＋TOP 10）＋UNDO/REDO＋M_LOGO 顏色改規格：主色 .i stroke:currentColor（color:var(--icon-main)）、強調 .a/.d/.af 用 --icon-accent、鎖點 .y/.yf 用 --icon-snap、實心主色 .if 用 var(--icon-main)（不用 currentColor，避免繼承 stroke 的 currentColor 解析被改動）；PLINE/複製性質/圖層性質管理員的寫死 fill 改 af/if class。形狀、尺寸、線寬、位置全不變。寫死派 22（OSNAP/DIM 等）留第二批。驗證：等價 11/11、互動 19/19、啟動截圖 SHA 與改前相同（bbcee5ba…）。
