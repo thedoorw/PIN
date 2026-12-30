@@ -71,7 +71,7 @@
 
 - 第一輪是**逐字拆檔**：每個 script/style 區塊內容與原版 byte-for-byte 相同，只改存放位置。模組現在可各自編輯、各自檢查語法、各自看 diff。
 - 核心子模組仍共享全域作用域（classic script），不是 ES module 的封裝邊界；改名或刪除宣告前要查跨檔引用。真正的封裝需要逐模組改介面，是更後面的輪次。
-- ui-polish 37 檔是歷次疊加的修正層，順序即語意；合併它們同樣需要逐層驗證，不在本輪。
+- ui-polish 37 檔已合併（2026-12-30 第三輪）：盤點確認每層 JS 都是 IIFE、CSS 被後層覆寫的宣告僅 34/1998，依原載入順序串接為 `ui/030/031-ui-polish-v1-v17.css/js` 與 `ui/064/065-ui-polish-v18-v20.css/js`（v17 與 v18 之間隔著 modules 061–063，故分兩包）；每層保留 banner 註解，舊 per-version 檔退役為 stub。等價驗證 2 次零錯誤、19 個 `__iCAD_UI_POLISH_V*__` 標記全在、截圖與原版相同。
 
 ## 等價驗證（2026-12-30，Playwright 1280×800）
 
@@ -84,7 +84,7 @@
 - 匯入後截圖 SHA-256 完全相同
 - 112 個拆出檔案逐一雜湊與原區塊相同；把外部引用換回 inline 可重組出與原版 byte-identical 的檔案
 
-重跑拆分：先 `tools/split-icad.py iCAD.html preview/cad`，再 `node tools/split-core.mjs`（在 CAD 工作目錄；相依分析 `node tools/analyze-core2.mjs <core.js>`）。
+重跑拆分：先 `tools/split-icad.py iCAD.html preview/cad`，再 `node tools/split-core.mjs`、`node tools/merge-ui-polish.mjs`（在 CAD 工作目錄；相依分析 `node tools/analyze-core2.mjs <core.js>`）。
 重跑驗證：`node tools/verify-equivalence.mjs`。
 
 ## 加新模組

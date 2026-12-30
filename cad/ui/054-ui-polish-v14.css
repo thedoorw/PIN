@@ -1,5 +1,1 @@
-
-
-#topbar .icad-ad-select{display:block!important;visibility:visible!important}
-#topbar .icad-ad-select.icad-ad-empty{appearance:none!important;-webkit-appearance:none!important;background-image:none!important;color:transparent!important;text-shadow:none!important;opacity:1!important;cursor:default!important}
-#topbar .icad-ad-select.icad-ad-empty::-ms-expand{display:none!important}
+/* retired per-version layer; merged into ui/030-ui-polish-v1-v17.css (see MODULES.md) */

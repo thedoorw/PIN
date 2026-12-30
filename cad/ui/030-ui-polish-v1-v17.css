@@ -1,0 +1,209 @@
+/* iCAD ui-polish bundle: 030-ui-polish-v1 … 059-ui-polish-v17 concatenated in original load order.
+   Each layer below keeps its banner; edit here, not in the retired per-version files. */
+
+/* ===== ui/030-ui-polish-v1.css ===== */
+
+#topbar .icad-top-btn.medium{width:62px!important;min-width:62px!important;justify-content:center}
+#uiLayerManagerBackdrop{position:fixed;inset:0;z-index:2147483600;background:rgba(0,0,0,.34);display:none;align-items:flex-start;justify-content:center;padding-top:72px}
+#uiLayerManager{width:min(1120px,calc(100vw - 30px));max-height:calc(100vh - 105px);display:flex;flex-direction:column;background:#273444;color:#eef5ff;border:1px solid #8497ae;box-shadow:0 18px 42px rgba(0,0,0,.62);font-size:12px}
+#uiLayerManager .head{height:31px;display:flex;align-items:center;padding:0 9px;background:#1f2a38;border-bottom:1px solid #60748d}#uiLayerManager .head strong{flex:1;color:#b9ddff}#uiLayerManager button{height:22px}
+#uiLayerManager .toolbar{display:flex;align-items:center;gap:5px;padding:6px 8px;background:#334255;border-bottom:1px solid rgba(255,255,255,.13)}#uiLayerManager .toolbar .grow{flex:1}#uiLayerManager .toolbar input{height:22px;background:#eef2f6;color:#111;border:1px solid #111;padding:0 5px}
+#uiLayerManager .body{overflow:auto;min-height:300px}#uiLayerManager table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:11px}#uiLayerManager th,#uiLayerManager td{border:1px solid #53657a;padding:2px 4px;height:24px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#uiLayerManager th{position:sticky;top:0;background:#35465b;color:#cfe7ff;z-index:1}#uiLayerManager tr.current{background:#425975}#uiLayerManager input,#uiLayerManager select{width:100%;height:20px;box-sizing:border-box;background:#e8edf3;color:#111;border:1px solid #111}#uiLayerManager input[type=checkbox],#uiLayerManager input[type=radio]{width:auto}#uiLayerManager input[type=color]{width:34px;padding:0}
+#uiLayerManager .foot{display:flex;align-items:center;padding:6px 8px;background:#1f2a38;border-top:1px solid rgba(255,255,255,.13)}#uiLayerManager .foot span{flex:1;color:#c2d2e5}
+
+/* ===== ui/032-ui-polish-v2.css ===== */
+
+#topbar .icad-top-btn.medium{width:48px!important;min-width:48px!important;max-width:48px!important;padding-left:3px!important;padding-right:3px!important}
+#topbar .ui-ltype-manager-standalone{display:inline-flex!important;align-items:center!important;margin:0 2px!important}
+#icadPropertiesPanel{position:fixed;z-index:2147483620;right:18px;top:92px;width:330px;max-height:calc(100vh - 125px);display:none;flex-direction:column;background:#26384b;border:1px solid #627b95;box-shadow:0 12px 34px rgba(0,0,0,.55);color:#eef5fb;font:12px/1.35 Arial,"Microsoft JhengHei",sans-serif}
+#icadPropertiesPanel .pp-head{height:31px;display:flex;align-items:center;padding:0 8px;background:#314a62;border-bottom:1px solid #66819b;font-weight:700}.pp-head .grow{flex:1}
+#icadPropertiesPanel .pp-head button{width:24px;height:22px;border:0;background:transparent;color:#fff;font-size:17px;cursor:pointer}
+#icadPropertiesPanel .pp-body{overflow:auto;padding:7px}.pp-section{margin:0 0 7px;border:1px solid #526b83}.pp-section>h4{margin:0;padding:5px 7px;background:#30465c;color:#cfe7ff;font-size:12px}.pp-grid{display:grid;grid-template-columns:112px 1fr}
+#icadPropertiesPanel .pp-grid label,#icadPropertiesPanel .pp-grid .pp-value{min-height:28px;box-sizing:border-box;padding:5px 6px;border-top:1px solid #41576d}.pp-grid label{color:#cbd8e4;background:#293d51}.pp-grid .pp-value{background:#223447}
+#icadPropertiesPanel select,#icadPropertiesPanel input{width:100%;box-sizing:border-box;height:22px;background:#172637;color:#fff;border:1px solid #61788e;padding:1px 4px;font-size:12px}#icadPropertiesPanel input[readonly]{color:#b9c8d5;background:#1d2c3b}
+#icadPropertiesPanel .pp-foot{display:flex;gap:6px;justify-content:flex-end;padding:7px;border-top:1px solid #526b83}.pp-foot button{min-width:68px;height:25px;border:1px solid #6d8499;background:#314a62;color:#fff;cursor:pointer}.pp-foot button.primary{background:#1f6ca5}
+
+/* ===== ui/034-ui-polish-v3.css ===== */
+
+#topbar .ui-ltype-manager-standalone{padding-right:2px!important}
+#topbar .ui-ltype-manager-standalone .icad-top-btn.manager{
+ width:22px!important;min-width:22px!important;max-width:22px!important;padding:0!important;
+ font-size:12px!important;border-radius:1px!important;color:#d9eaff!important;
+}
+#topbar .ui-ad-button-shell{padding-left:2px!important;padding-right:2px!important}
+#topbar .ui-ad-button-shell .icad-top-btn{
+ width:26px!important;min-width:26px!important;max-width:26px!important;padding:0!important;
+ font-size:11px!important;font-weight:700!important;letter-spacing:-.2px;color:#d7ecff!important;
+ background:linear-gradient(#46617b,#30465b)!important;border-color:#71879a!important;
+}
+#topbar .ui-ad-button-shell .icad-top-btn:hover{background:#587a9b!important;color:#fff!important}
+
+/* ===== ui/036-ui-polish-v4.css ===== */
+
+#ICAD_AD_DIALOG{position:fixed;z-index:2147483000;inset:0;display:none;align-items:center;justify-content:center;background:rgba(4,10,17,.72);backdrop-filter:blur(2px)}
+#ICAD_AD_DIALOG.open{display:flex}
+#ICAD_AD_DIALOG .ad-card{width:min(520px,calc(100vw - 36px));background:#25384b;border:1px solid #71879a;box-shadow:0 18px 54px rgba(0,0,0,.55);color:#e7f1fb;font:13px Arial,sans-serif}
+#ICAD_AD_DIALOG .ad-head{display:flex;align-items:center;padding:10px 12px;background:#1d2c3a;border-bottom:1px solid #60778b;font-weight:700}
+#ICAD_AD_DIALOG .ad-head button{margin-left:auto;width:26px;height:24px;background:#31485e;border:1px solid #71879a;color:#fff;cursor:pointer}
+#ICAD_AD_DIALOG .ad-body{padding:14px}
+#ICAD_AD_DROP{height:150px;border:1px dashed #86acd0;background:#172431;display:flex;align-items:center;justify-content:center;text-align:center;line-height:1.8;color:#cfe4f7}
+#ICAD_AD_DROP.drag{background:#274a67;border-color:#b9ddff}
+#ICAD_AD_DIALOG .ad-actions{display:flex;gap:8px;justify-content:flex-end;margin-top:12px}
+#ICAD_AD_DIALOG .ad-actions button{height:28px;padding:0 12px;background:#385570;border:1px solid #7893aa;color:#fff;cursor:pointer}
+#ICAD_AD_DIALOG .ad-note{margin-top:8px;color:#aebfce;font-size:12px}
+
+/* ===== ui/038-ui-polish-v5.css ===== */
+
+
+#topbar .ui-ad-button-shell{margin-left:2px!important;padding:0!important}
+#topbar .ui-ad-button-shell .icad-top-btn{font-size:0!important;display:grid!important;place-items:center!important}
+#topbar .ui-ad-button-shell .icad-top-btn::before{content:"";display:block;width:0;height:0;border-top:6px solid transparent;border-bottom:6px solid transparent;border-left:10px solid #eaf5ff;transform:translateX(1px)}
+.home-logo{font-size:0!important;display:grid!important;place-items:center!important}
+.home-logo svg{width:14px;height:14px;display:block;fill:currentColor}
+
+/* ===== ui/040-ui-polish-v6.css ===== */
+
+
+#ICAD_AD_DIALOG{display:none!important}
+#ICAD_AD_PLAYER{position:fixed;z-index:2147483000;inset:0;display:none;align-items:center;justify-content:center;background:rgba(4,10,17,.46)}
+#ICAD_AD_PLAYER.open{display:flex}
+#ICAD_AD_PLAYER .adp-card{width:min(430px,calc(100vw - 32px));background:#25384b;border:1px solid #71879a;box-shadow:0 18px 50px rgba(0,0,0,.5);color:#e7f1fb;font:13px Arial,sans-serif}
+#ICAD_AD_PLAYER .adp-head{display:flex;align-items:center;height:34px;padding:0 9px;background:#1d2c3a;border-bottom:1px solid #60778b;font-weight:700}
+#ICAD_AD_PLAYER .adp-close{margin-left:auto;width:23px;height:22px;padding:0;background:#31485e;border:1px solid #71879a;color:#fff;cursor:pointer}
+#ICAD_AD_PLAYER .adp-body{padding:12px}
+#ICAD_AD_PLAYER .adp-row{display:flex;align-items:stretch;gap:0}
+#ICAD_AD_PLAYER button,#ICAD_AD_PLAYER select{height:30px;border:1px solid #7893aa;background:#30485e;color:#eef7ff}
+#ICAD_AD_PLAYER .adp-load{width:54px;cursor:pointer;border-radius:2px 0 0 2px}
+#ICAD_AD_PLAYER .adp-recipe{flex:1;min-width:0;padding:0 7px;border-left:0;border-right:0;border-radius:0}
+#ICAD_AD_PLAYER .adp-play{width:34px;cursor:pointer;border-radius:0 2px 2px 0;font-size:0;display:grid;place-items:center}
+#ICAD_AD_PLAYER .adp-play::before{content:"";width:0;height:0;border-top:7px solid transparent;border-bottom:7px solid transparent;border-left:11px solid #f2fbff;transform:translateX(1px)}
+#ICAD_AD_PLAYER .adp-play:disabled{opacity:.42;cursor:default}
+#ICAD_AD_PLAYER .adp-preview{margin-top:10px;padding:9px 10px;min-height:54px;border:1px solid #526b82;background:#182736;color:#cbdceb;line-height:1.55}
+#ICAD_AD_PLAYER .adp-preview strong{color:#fff;font-weight:600}
+#ICAD_AD_PLAYER .adp-status{margin-top:7px;min-height:16px;color:#9fb5c8;font-size:12px}
+#topbar .ui-ad-button-shell .icad-top-btn::before{border-top-width:7px!important;border-bottom-width:7px!important;border-left-width:11px!important}
+
+/* ===== ui/042-ui-polish-v7.css ===== */
+
+
+#ICAD_AD_PLAYER,#ICAD_AD_DIALOG{display:none!important}
+#topbar .ui-ad-button-shell{display:none!important}
+#topbar .icad-file-quick{gap:1px!important;padding-right:5px!important}
+#topbar .icad-ad-inline{display:inline-flex!important;align-items:center!important;gap:0!important;padding:0!important;margin-left:2px!important}
+#topbar .icad-ad-inline button,#topbar .icad-ad-inline select{height:21px!important;min-height:21px!important;border:1px solid #71879a!important;background:#31485e!important;color:#eef7ff!important}
+#topbar .icad-ad-load{width:25px!important;min-width:25px!important;padding:0!important;border-radius:2px 0 0 2px!important}
+#topbar .icad-ad-select{width:122px!important;min-width:122px!important;max-width:122px!important;padding:0 5px!important;border-left:0!important;border-right:0!important;border-radius:0!important;font-size:11px!important}
+#topbar .icad-ad-play{width:25px!important;min-width:25px!important;padding:0!important;border-radius:0 2px 2px 0!important;font-size:0!important;display:grid!important;place-items:center!important}
+#topbar .icad-ad-play::before{content:"";width:0;height:0;border-top:6px solid transparent;border-bottom:6px solid transparent;border-left:9px solid #f2fbff;transform:translateX(1px)}
+#topbar .icad-ad-play:disabled{opacity:.45;cursor:default}
+
+/* ===== ui/044-ui-polish-v8.css ===== */
+
+
+#menupopup.icad-file-menu-v8{min-width:238px}
+#menupopup.icad-file-menu-v8 button{height:25px}
+#menupopup.icad-file-menu-v8 .menu-title{background:#28384b}
+
+/* ===== ui/046-ui-polish-v9.css ===== */
+
+
+#menupopup.icad-file-menu-v9{overflow:visible}
+#menupopup.icad-file-menu-v9 button.cascade-active{background:#4f6a88;color:#fff}
+#icadFileSubmenuV9{
+ position:fixed;
+ z-index:2147483001;
+ display:none;
+ min-width:226px;
+ padding:4px 0;
+ overflow:visible;
+}
+#icadFileSubmenuV9 button{height:25px}
+
+/* ===== ui/048-ui-polish-v10.css ===== */
+
+
+#topbar button,#topbar select{outline:none!important}
+#topbar button[data-ui10-static]:hover,
+#topbar button[data-ui10-static]:active,
+#topbar button[data-ui10-static]:focus,
+#topbar button[data-ui10-static]:focus-visible{
+ background:var(--ui10-bg)!important;
+ border-color:var(--ui10-border)!important;
+ color:var(--ui10-color)!important;
+ box-shadow:var(--ui10-shadow)!important;
+ outline:none!important;
+}
+#topbar button[data-ui10-static].active{
+ border-color:var(--ui10-border)!important;
+ box-shadow:var(--ui10-shadow)!important;
+ outline:none!important;
+}
+#topbar select[data-ui10-static]:focus,
+#topbar select[data-ui10-static]:focus-visible{
+ border-color:var(--ui10-border)!important;
+ box-shadow:var(--ui10-shadow)!important;
+ outline:none!important;
+}
+#topbar .icad-ad-load{
+ font-size:0!important;
+ display:grid!important;
+ place-items:center!important;
+ color:#d9eaff!important;
+}
+#topbar .icad-ad-load::before{
+ content:"";
+ display:block;
+ width:15px;
+ height:10px;
+ border:1px solid currentColor;
+ border-radius:1px;
+ background:
+  radial-gradient(circle at 4px 5px,transparent 0 1.35px,currentColor 1.45px 2.15px,transparent 2.25px),
+  radial-gradient(circle at 11px 5px,transparent 0 1.35px,currentColor 1.45px 2.15px,transparent 2.25px);
+ box-shadow:inset 0 -2px 0 rgba(217,234,255,.22);
+}
+
+/* ===== ui/050-ui-polish-v11.css ===== */
+
+
+.doc-title{color:#d3d9e0!important;font-weight:400!important;letter-spacing:0!important;text-shadow:none!important}
+#topbar .ui11-action-group{padding-right:3px!important;margin-right:2px!important;gap:1px!important}
+#topbar .ui11-action-btn{width:21px!important;min-width:21px!important;max-width:21px!important;height:21px!important;min-height:21px!important;padding:0!important;display:grid!important;place-items:center!important}
+#topbar .ui11-action-btn svg{width:14px;height:14px;display:block;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+#topbar .ui11-action-btn.ui11-match svg,#topbar .ui11-action-btn.ui11-measure svg{width:15px;height:15px}
+#topbar .icad-ad-inline button,#topbar .icad-ad-inline select{color:#b8c2ce!important}
+#topbar .icad-ad-select{color:#b8c2ce!important}
+#topbar .icad-ad-load{color:#b9c5d1!important}
+#topbar .icad-ad-play::before{border-left-color:#bdc8d4!important}
+#topbar .icad-ad-load::before{box-shadow:inset 0 -2px 0 rgba(185,197,209,.18)!important}
+.canvasWrap.ui11-zoomrt canvas{cursor:zoom-in!important}
+.canvasWrap.ui11-zoomrt .cross-x,.canvasWrap.ui11-zoomrt .cross-y,.canvasWrap.ui11-zoomrt .pickbox,.canvasWrap.ui11-zoomrt .snapmark,.canvasWrap.ui11-zoomrt .snaplabel{display:none!important}
+.canvasWrap.ui11-matchprop canvas{cursor:none!important}
+.canvasWrap.ui11-matchprop .cross-x,.canvasWrap.ui11-matchprop .cross-y{display:none!important}
+
+/* ===== ui/052-ui-polish-v13.css ===== */
+
+
+#topbar .icad-ad-select[hidden]{display:none!important}
+#topbar .ui11-match[data-tip]{max-width:21px}
+.canvasWrap.ui12-measure canvas{cursor:crosshair!important}
+
+/* ===== ui/054-ui-polish-v14.css ===== */
+
+
+#topbar .icad-ad-select{display:block!important;visibility:visible!important}
+#topbar .icad-ad-select.icad-ad-empty{appearance:none!important;-webkit-appearance:none!important;background-image:none!important;color:transparent!important;text-shadow:none!important;opacity:1!important;cursor:default!important}
+#topbar .icad-ad-select.icad-ad-empty::-ms-expand{display:none!important}
+
+/* ===== ui/057-ui-polish-v16.css ===== */
+
+
+#menupopup.icad-view-menu-v16{min-width:230px;overflow:visible}
+#menupopup.icad-view-menu-v16 button{height:25px}
+#menupopup.icad-view-menu-v16 button.cascade-active{background:#4f6a88;color:#fff}
+
+/* ===== ui/059-ui-polish-v17.css ===== */
+
+
+#menupopup.icad-command-context-v17{min-width:252px}
+#menupopup.icad-command-context-v17 .menu-title{background:#28384b;color:#b9ddff}

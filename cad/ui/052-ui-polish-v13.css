@@ -1,5 +1,1 @@
-
-
-#topbar .icad-ad-select[hidden]{display:none!important}
-#topbar .ui11-match[data-tip]{max-width:21px}
-.canvasWrap.ui12-measure canvas{cursor:crosshair!important}
+/* retired per-version layer; merged into ui/030-ui-polish-v1-v17.css (see MODULES.md) */

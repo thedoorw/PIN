@@ -1,13 +1,1 @@
-
-#topbar .ui-ltype-manager-standalone{padding-right:2px!important}
-#topbar .ui-ltype-manager-standalone .icad-top-btn.manager{
- width:22px!important;min-width:22px!important;max-width:22px!important;padding:0!important;
- font-size:12px!important;border-radius:1px!important;color:#d9eaff!important;
-}
-#topbar .ui-ad-button-shell{padding-left:2px!important;padding-right:2px!important}
-#topbar .ui-ad-button-shell .icad-top-btn{
- width:26px!important;min-width:26px!important;max-width:26px!important;padding:0!important;
- font-size:11px!important;font-weight:700!important;letter-spacing:-.2px;color:#d7ecff!important;
- background:linear-gradient(#46617b,#30465b)!important;border-color:#71879a!important;
-}
-#topbar .ui-ad-button-shell .icad-top-btn:hover{background:#587a9b!important;color:#fff!important}
+/* retired per-version layer; merged into ui/030-ui-polish-v1-v17.css (see MODULES.md) */

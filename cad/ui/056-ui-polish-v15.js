@@ -1,2 +1,1 @@
-
-(()=>{'use strict';const UI15='iCAD 3.2 F1 UI Polish v15';window.__iCAD_UI_POLISH_V15__={version:UI15,retired:true,fullscreenRetired:true,state:()=>({retired:true,fullscreen:false})};})();
+/* retired per-version layer; merged into ui/031-ui-polish-v1-v17.js (see MODULES.md) */

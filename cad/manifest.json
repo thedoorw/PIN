@@ -1300,5 +1300,71 @@
     "sha256": "41b9a74f439e93132200dfb3d4686de8a19929baf90327b9a0150a911f3d48b4"
    }
   ]
+ },
+ "ui_merge": {
+  "note": "ui-polish v1-v17 and v18-v20 concatenated in load order into 030/031 and 064/065 bundles; per-version files retired to stubs. Original block order in blocks[] unchanged as provenance.",
+  "bundles": [
+   {
+    "file": "ui/030-ui-polish-v1-v17.css",
+    "layers": [
+     "ui/030-ui-polish-v1.css",
+     "ui/032-ui-polish-v2.css",
+     "ui/034-ui-polish-v3.css",
+     "ui/036-ui-polish-v4.css",
+     "ui/038-ui-polish-v5.css",
+     "ui/040-ui-polish-v6.css",
+     "ui/042-ui-polish-v7.css",
+     "ui/044-ui-polish-v8.css",
+     "ui/046-ui-polish-v9.css",
+     "ui/048-ui-polish-v10.css",
+     "ui/050-ui-polish-v11.css",
+     "ui/052-ui-polish-v13.css",
+     "ui/054-ui-polish-v14.css",
+     "ui/057-ui-polish-v16.css",
+     "ui/059-ui-polish-v17.css"
+    ],
+    "sha256": "63e63413c1a35600b954d9f02dd0fc2c2242e5ac0962dec86074bc5f1ccca7fd"
+   },
+   {
+    "file": "ui/031-ui-polish-v1-v17.js",
+    "layers": [
+     "ui/031-ui-polish-v1.js",
+     "ui/033-ui-polish-v2.js",
+     "ui/035-ui-polish-v3.js",
+     "ui/037-ui-polish-v4.js",
+     "ui/039-ui-polish-v5.js",
+     "ui/041-ui-polish-v6.js",
+     "ui/043-ui-polish-v7.js",
+     "ui/045-ui-polish-v8.js",
+     "ui/047-ui-polish-v9.js",
+     "ui/049-ui-polish-v10.js",
+     "ui/051-ui-polish-v11.js",
+     "ui/053-ui-polish-v13.js",
+     "ui/055-ui-polish-v14.js",
+     "ui/056-ui-polish-v15.js",
+     "ui/058-ui-polish-v16.js",
+     "ui/060-ui-polish-v17.js"
+    ],
+    "sha256": "154cb0f9e0aac8c83af2fe0150b887dd23c86108bce720c56a5313154fb79577"
+   },
+   {
+    "file": "ui/064-ui-polish-v18-v20.css",
+    "layers": [
+     "ui/064-ui-polish-v18.css",
+     "ui/066-ui-polish-v19.css",
+     "ui/068-ui-polish-v20.css"
+    ],
+    "sha256": "c9390b7c93c1167f8aafdc276b33c4ebf16946d7fe5c5014eef17d047284228b"
+   },
+   {
+    "file": "ui/065-ui-polish-v18-v20.js",
+    "layers": [
+     "ui/065-ui-polish-v18.js",
+     "ui/067-ui-polish-v19.js",
+     "ui/069-ui-polish-v20.js"
+    ],
+    "sha256": "9cf201c882fd4f8413cefc28558c0744ba294af85aed1cdec3564d1b323fa56c"
+   }
+  ]
  }
 }
