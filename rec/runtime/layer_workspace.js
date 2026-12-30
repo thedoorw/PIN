@@ -110,6 +110,22 @@
     window.REC_LAYERS_LAST = grouped;
     for (const id of ['layerDownloadSvg', 'layerDownloadJson']) $(id).disabled = false;
     refresh();
+    if (window.RECComposition) {
+      try {
+        const comp = window.RECComposition.analyzeComposition(detail.shapes);
+        window.REC_COMPOSITION_LAST = comp;
+        const completed = comp.layers.filter(l => l.completed);
+        $('compStatus').textContent =
+          `圖層順序（前→後）：${comp.layerOrder.join(' → ')}；補全 ${completed.length} 件` +
+          (completed.length ? `（${completed.map(l => `${l.id}:${l.visibleType}→${l.finalType}`).join('、')}）` : '') +
+          `；同心場 ${comp.concentricFields.length} 組` +
+          comp.concentricFields.map(f => `（半徑 ${f.radius.start}+${f.radius.step}×${f.radius.count}${f.arithmetic ? ' 等差' : ''}）`).join('') +
+          `；重組一致率 ${comp.recompositeAgreement}`;
+        $('compDownloadJson').disabled = false;
+      } catch (err) {
+        $('compStatus').textContent = '構成分析失敗：' + err.message;
+      }
+    }
   });
 
   $('layerScale').addEventListener('input', e => {
@@ -158,6 +174,11 @@
     download('rec-rearranged.svg',
       window.RAGeometryReplacement.shapesToSvg(rearrangedShapes(), state.width, state.height),
       'image/svg+xml');
+  });
+  $('compDownloadJson').addEventListener('click', () => {
+    if (window.REC_COMPOSITION_LAST) {
+      download('rec-composition.json', JSON.stringify(window.REC_COMPOSITION_LAST, null, 2), 'application/json');
+    }
   });
   $('layerDownloadJson').addEventListener('click', () => {
     if (!state) return;

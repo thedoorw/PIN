@@ -189,6 +189,12 @@
 <button id="layerDownloadSvg" disabled="">下載重排 SVG</button>
 <button id="layerDownloadJson" disabled="">下載圖層 JSON</button>
 </div>
+<h3>構成分析（遮擋順序＋補全＋規律歸納）</h3>
+<p class="small">解析拆層：被遮擋的弧扇／弧帶補回完整圓／環（須有遮擋證據，否則不補），推理圖層前後順序，同心形狀歸納成產生器參數；重組一致率驗證補全是否成立。</p>
+<div class="small" id="compStatus">匯入影像並完成幾何取代後自動分析。</div>
+<div class="footer-actions">
+<button id="compDownloadJson" disabled="">下載構成 JSON</button>
+</div>
 </section>
 <section class="pane-section boundary-section">
 <h2>Raw Boundary Capture</h2>
@@ -443,6 +449,7 @@
 <script src="ui/ai_review_mode.js"></script>
 <script src="runtime/geometry_replacement_engine.js"></script>
 <script src="runtime/layer_component_engine.js"></script>
+<script src="runtime/composition_engine.js"></script>
 <script src="runtime/layer_workspace.js"></script>
 <script type="module" src="runtime/image_import_vtracer.js"></script>
 </body>
