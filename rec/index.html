@@ -161,6 +161,14 @@
 <button id="vtDownloadSvg" disabled="">下載輪廓 SVG</button>
 <button id="vtDownloadJson" disabled="">下載輪廓 JSON</button>
 </div>
+<h3>幾何取代（輪廓 → 語意參數）</h3>
+<p class="small">每條輪廓比對圓／橢圓／矩形／環／弧帶／弧扇／直線段／多邊形，存參數不存描邊；IoU 為與原輪廓的遮罩重疊。候選參數，仍需審核。</p>
+<div class="small" id="geoStatus">匯入影像後自動取代。</div>
+<div id="geoPreview"></div>
+<div class="footer-actions">
+<button id="geoDownloadSvg" disabled="">下載幾何 SVG</button>
+<button id="geoDownloadJson" disabled="">下載幾何參數 JSON</button>
+</div>
 </section>
 <section class="pane-section boundary-section">
 <h2>Raw Boundary Capture</h2>
@@ -277,7 +285,7 @@
 <select id="generatorType">
 <option>CONCENTRIC_ARC_FIELD</option><option>PARALLEL_PATH_FIELD</option>
 <option>OFFSET</option><option>ARRAY</option><option>MIRROR</option>
-<option>ROTATION</option><option>RADIUS_SEQUENCE</option>
+<option>ROTATION</option><option>RADIUS_SEQUENCE</option><option>RECTILINEAR_GRID</option><option>MAZE_PATH</option><option>FRAGMENT_FIELD</option><option>STRIPE_FIELD</option><option>TYPE_BLOCK</option>
 </select>
 <label for="generatorSourceIds">Source IDs（逗號分隔）</label>
 <input id="generatorSourceIds" placeholder="primitive-a, shared-pitch"/>
@@ -413,6 +421,7 @@
 <script src="runtime/standard_corpus_engine.js"></script>
 <script src="visual_test_assets/asset_manifest.js"></script>
 <script src="ui/ai_review_mode.js"></script>
+<script src="runtime/geometry_replacement_engine.js"></script>
 <script type="module" src="runtime/image_import_vtracer.js"></script>
 </body>
 </html>

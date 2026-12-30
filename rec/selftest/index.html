@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>REC 幾何取代自我測試（合成代理）</title>
+<style>
+body{font-family:system-ui,sans-serif;margin:24px;line-height:1.5;color:#111;background:#faf8f2}
+table{border-collapse:collapse;margin:16px 0}th,td{border:1px solid #bbb;padding:6px 10px;text-align:left}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px}
+.card{background:#fff;border:1px solid #ddd;padding:12px}.card svg,.card canvas{width:100%;height:auto;background:#fff}
+pre{white-space:pre-wrap;background:#111;color:#eee;padding:12px;max-height:420px;overflow:auto}
+</style>
+</head>
+<body>
+<h1>REC 幾何取代自我測試</h1>
+<p>合成代理圖（非 PosterLad 原作）：每件以同幾何家族的代理構圖，經 VTracer 輪廓擷取後做語意幾何取代，量面積加權 IoU。</p>
+<div id="status">執行中…</div>
+<table id="results"><thead><tr><th>作品代理</th><th>輪廓</th><th>幾何件數</th><th>語意取代</th><th>面積加權 IoU</th><th>型別</th><th>時間</th></tr></thead><tbody></tbody></table>
+<div class="grid" id="previews"></div>
+<h2>原始結果 JSON</h2>
+<pre id="json">…</pre>
+<script src="../runtime/geometry_replacement_engine.js"></script>
+<script src="../runtime/generator_authoring_engine.js"></script>
+<script src="proxy-cases.js"></script>
+<script type="module">
+import { trace } from '../runtime/vendor-vtracer-inline.js';
+const G = window.RAGeometryReplacement;
+const { SIZE, cases } = window.RECProxyCases;
+const tbody = document.querySelector('#results tbody');
+const previews = document.getElementById('previews');
+const all = [];
+
+function drawCase(c) {
+  const cv = document.createElement('canvas');
+  cv.width = SIZE; cv.height = SIZE;
+  const ctx = cv.getContext('2d', { willReadFrequently: true });
+  ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, SIZE, SIZE);
+  if (c.text) {
+    ctx.fillStyle = '#111111';
+    ctx.font = '700 118px Arial, sans-serif';
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillText(c.text, SIZE / 2, SIZE / 2);
+  }
+  for (const s of c.shapes) {
+    ctx.fillStyle = s.fill;
+    ctx.beginPath();
+    s.points.forEach((p, i) => i ? ctx.lineTo(p.x, p.y) : ctx.moveTo(p.x, p.y));
+    ctx.closePath();
+    ctx.fill('evenodd');
+  }
+  return cv;
+}
+
+for (const c of cases) {
+  const cv = drawCase(c);
+  const img = cv.getContext('2d').getImageData(0, 0, SIZE, SIZE);
+  const t0 = performance.now();
+  const svg = await trace(img, { preset: 'poster' });
+  const contours = G.parseSvgContours(svg);
+  const result = G.replaceContours(contours);
+  const ms = Math.round(performance.now() - t0);
+  const sum = result.summary;
+  const types = Object.entries(sum.typeCounts).map(([t, n]) => `${t}×${n}`).join('、');
+  const row = document.createElement('tr');
+  row.innerHTML = `<td>${c.name}</td><td>${sum.contourCount}</td><td>${sum.shapeCount}</td>` +
+    `<td>${sum.replacedCount}/${sum.shapeCount}</td><td>${sum.areaWeightedIoU}</td><td>${types}</td><td>${ms}ms</td>`;
+  tbody.appendChild(row);
+  const card = document.createElement('div');
+  card.className = 'card';
+  card.innerHTML = `<h3>${c.name}（代理 → 幾何參數重建）</h3>`;
+  card.appendChild(cv);
+  const holder = document.createElement('div');
+  holder.innerHTML = G.shapesToSvg(result.shapes, SIZE, SIZE);
+  card.appendChild(holder);
+  previews.appendChild(card);
+  all.push({ id: c.id, name: c.name, family: c.family, ms, summary: sum,
+    shapes: result.shapes.map(s => ({ type: s.type, fill: s.fill, iou: s.iou, replaced: s.replaced })) });
+}
+
+// Generator expansion checks (new types).
+const Gen = window.RAGeneratorAuthoring;
+const genChecks = [
+  ['RECTILINEAR_GRID', { x: [40, 190, 360], y: [40, 190, 360], selectedCells: [[0, 0], [1, 1]] }],
+  ['MAZE_PATH', { points: [{ x: 40, y: 49 }, { x: 351, y: 49 }, { x: 351, y: 351 }], width: 18 }],
+  ['FRAGMENT_FIELD', { seed: 7, count: 4, bounds: { min: { x: 40, y: 40 }, max: { x: 360, y: 360 } }, size: 60 }],
+  ['STRIPE_FIELD', { origin: { x: 40, y: 60 }, count: 6, pitch: 52, length: 320, width: 20, angleDeg: 0 }],
+  ['TYPE_BLOCK', { text: 'Arial', origin: { x: 60, y: 240 }, fontSize: 120 }]
+].map(([type, params]) => {
+  const g = Gen.propose(type, params);
+  const e = Gen.expand(g);
+  return { type, primitives: e.primitiveCount, collapseOk: Gen.collapse(g, e).id === g.id };
+});
+
+window.__REC_SELFTEST__ = { cases: all, genChecks };
+document.getElementById('json').textContent = JSON.stringify(window.__REC_SELFTEST__, null, 2);
+document.getElementById('status').textContent =
+  `完成：${all.length} 件代理，產生器檢查 ${genChecks.filter(g => g.collapseOk).length}/${genChecks.length} 通過。`;
+</script>
+</body>
+</html>

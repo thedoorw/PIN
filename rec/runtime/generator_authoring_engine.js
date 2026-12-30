@@ -8,7 +8,11 @@
 const VERSION='1.0';
 const TYPES=Object.freeze([
   'CONCENTRIC_ARC_FIELD','PARALLEL_PATH_FIELD','OFFSET',
-  'ARRAY','MIRROR','ROTATION','RADIUS_SEQUENCE'
+  'ARRAY','MIRROR','ROTATION','RADIUS_SEQUENCE',
+  // PosterLad-oriented generators added with the geometry-replacement layer:
+  // grid cells (Balanza/Perspektiva), maze path (Maze), scattered fragments
+  // (Fragments), parallel stripes (Concerto/Vibes), type block (Arial).
+  'RECTILINEAR_GRID','MAZE_PATH','FRAGMENT_FIELD','STRIPE_FIELD','TYPE_BLOCK'
 ]);
 const clone=value=>JSON.parse(JSON.stringify(value));
 const round=(value,digits=6)=>Number(Number(value).toFixed(digits));
@@ -70,6 +74,21 @@ function offsetPrimitive(primitive,distance){
     const radius=Number(parameters.radius);
     if(!finite(radius)||radius+Number(distance)<=0)throw new Error('Offset radius must stay positive.');
     parameters.radius=round(radius+Number(distance));
+  }else if(type==='ELLIPSE'){
+    if(parameters.radiusX+Number(distance)<=0||parameters.radiusY+Number(distance)<=0)throw new Error('Offset radii must stay positive.');
+    parameters.radiusX=round(parameters.radiusX+Number(distance));
+    parameters.radiusY=round(parameters.radiusY+Number(distance));
+  }else if(type==='RING'||type==='ARC_BAND'||type==='ARC_SECTOR'){
+    if(parameters.outerRadius+Number(distance)<=0)throw new Error('Offset outer radius must stay positive.');
+    parameters.outerRadius=round(parameters.outerRadius+Number(distance));
+    if(parameters.innerRadius)parameters.innerRadius=round(Math.max(0,parameters.innerRadius-Number(distance)));
+  }else if(type==='RECTANGLE'){
+    if(parameters.width+2*Number(distance)<=0||parameters.height+2*Number(distance)<=0)throw new Error('Offset rectangle must stay positive.');
+    parameters.width=round(parameters.width+2*Number(distance));
+    parameters.height=round(parameters.height+2*Number(distance));
+  }else if(type==='LINE_SEGMENT'){
+    if(parameters.width+2*Number(distance)<=0)throw new Error('Offset line width must stay positive.');
+    parameters.width=round(parameters.width+2*Number(distance));
   }else{
     throw new Error(`Exact Offset is not implemented for ${type}; keep the Generator unresolved.`);
   }
@@ -82,6 +101,8 @@ function translatePrimitive(primitive,dx,dy){
   if(parameters.start)parameters.start=translate(parameters.start);
   if(parameters.end)parameters.end=translate(parameters.end);
   if(parameters.center)parameters.center=translate(parameters.center);
+  if(parameters.origin)parameters.origin=translate(parameters.origin);
+  if(Array.isArray(parameters.points))parameters.points=parameters.points.map(translate);
   for(const key of ['p0','p1','p2','p3'])if(parameters[key])parameters[key]=translate(parameters[key]);
   return output;
 }
@@ -99,6 +120,9 @@ function mirrorPrimitive(primitive,axis){
   if(parameters.start)parameters.start=apply(parameters.start);
   if(parameters.end)parameters.end=apply(parameters.end);
   if(parameters.center)parameters.center=apply(parameters.center);
+  if(parameters.origin)parameters.origin=apply(parameters.origin);
+  if(Array.isArray(parameters.points))parameters.points=parameters.points.map(apply);
+  if(finite(parameters.angleDeg))parameters.angleDeg=round(axis.kind==='vertical'?180-Number(parameters.angleDeg):-Number(parameters.angleDeg));
   for(const key of ['p0','p1','p2','p3'])if(parameters[key])parameters[key]=apply(parameters[key]);
   if(finite(parameters.startAngleDeg)){
     const transform=angle=>axis.kind==='vertical'?180-Number(angle):-Number(angle);
@@ -121,6 +145,9 @@ function rotatePrimitive(primitive,center,angleDeg){
   if(parameters.start)parameters.start=apply(parameters.start);
   if(parameters.end)parameters.end=apply(parameters.end);
   if(parameters.center)parameters.center=apply(parameters.center);
+  if(parameters.origin)parameters.origin=apply(parameters.origin);
+  if(Array.isArray(parameters.points))parameters.points=parameters.points.map(apply);
+  if(finite(parameters.angleDeg))parameters.angleDeg=round(axis.kind==='vertical'?180-Number(parameters.angleDeg):-Number(parameters.angleDeg));
   for(const key of ['p0','p1','p2','p3'])if(parameters[key])parameters[key]=apply(parameters[key]);
   for(const key of ['angleDeg','startAngleDeg','endAngleDeg'])if(finite(parameters[key]))parameters[key]=round(Number(parameters[key])+Number(angleDeg));
   return output;
@@ -160,6 +187,40 @@ function validate(type,parameters){
     parameters.primitives.forEach(validatePrimitive);
     validatePoint(parameters.center,'rotation center');
     if(!Number.isInteger(parameters.count)||parameters.count<1||!finite(parameters.angleStepDeg))throw new Error('Rotation requires count and angleStepDeg.');
+  }else if(type==='RECTILINEAR_GRID'){
+    if(!Array.isArray(parameters.x)||parameters.x.length<2||!parameters.x.every(finite))throw new Error('RectilinearGrid requires at least two finite x coordinates.');
+    if(!Array.isArray(parameters.y)||parameters.y.length<2||!parameters.y.every(finite))throw new Error('RectilinearGrid requires at least two finite y coordinates.');
+    if(parameters.selectedCells!==undefined&&!Array.isArray(parameters.selectedCells))throw new Error('RectilinearGrid selectedCells must be an array of [column,row] pairs.');
+    for(const cell of parameters.selectedCells||[]){
+      if(!Array.isArray(cell)||cell.length!==2||!Number.isInteger(cell[0])||!Number.isInteger(cell[1])||
+         cell[0]<0||cell[0]>=parameters.x.length-1||cell[1]<0||cell[1]>=parameters.y.length-1)
+        throw new Error('RectilinearGrid selectedCells entries must be in-range [column,row] pairs.');
+    }
+  }else if(type==='MAZE_PATH'){
+    if(!Array.isArray(parameters.points)||parameters.points.length<2)throw new Error('MazePath requires at least two points.');
+    parameters.points.forEach((point,index)=>validatePoint(point,`maze point ${index}`));
+    if(!finite(parameters.width)||Number(parameters.width)<=0)throw new Error('MazePath requires a positive width.');
+  }else if(type==='FRAGMENT_FIELD'){
+    if(Array.isArray(parameters.fragments)&&parameters.fragments.length){
+      for(const fragment of parameters.fragments){
+        if(!Array.isArray(fragment?.points)||fragment.points.length<3)throw new Error('FragmentField fragments each require at least three points.');
+        fragment.points.forEach((point,index)=>validatePoint(point,`fragment point ${index}`));
+      }
+    }else{
+      if(!Number.isInteger(parameters.count)||parameters.count<1)throw new Error('FragmentField requires fragments or a positive integer count.');
+      validatePoint(parameters.bounds?.min,'fragment bounds min');validatePoint(parameters.bounds?.max,'fragment bounds max');
+      if(!finite(parameters.size)||Number(parameters.size)<=0)throw new Error('FragmentField requires a positive size.');
+    }
+  }else if(type==='STRIPE_FIELD'){
+    validatePoint(parameters.origin,'stripe origin');
+    if(!Number.isInteger(parameters.count)||parameters.count<1)throw new Error('StripeField requires a positive integer count.');
+    if(!finite(parameters.pitch)||!finite(parameters.length)||Number(parameters.length)<=0||!finite(parameters.width)||Number(parameters.width)<=0)
+      throw new Error('StripeField requires finite pitch and positive length/width.');
+    if(parameters.angleDeg!==undefined&&!finite(parameters.angleDeg))throw new Error('StripeField angleDeg must be finite.');
+  }else if(type==='TYPE_BLOCK'){
+    if(typeof parameters.text!=='string'||!parameters.text.length)throw new Error('TypeBlock requires non-empty text.');
+    validatePoint(parameters.origin,'type origin');
+    if(!finite(parameters.fontSize)||Number(parameters.fontSize)<=0)throw new Error('TypeBlock requires a positive fontSize.');
   }
   return true;
 }
@@ -228,6 +289,23 @@ function tagPrimitive(primitive,generator,index,instance={}){
   };
 }
 
+function seededFragments(parameters){
+  // Deterministic LCG so expansion/collapse round-trips exactly.
+  let state=(Number(parameters.seed||1)>>>0)||1;
+  const rand=()=>{state=(Math.imul(state,1664525)+1013904223)>>>0;return state/4294967296;};
+  const {min,max}=parameters.bounds,size=Number(parameters.size),fragments=[];
+  for(let index=0;index<parameters.count;index++){
+    const cx=min.x+rand()*(max.x-min.x),cy=min.y+rand()*(max.y-min.y);
+    const sides=3+Math.floor(rand()*3),points=[];
+    for(let side=0;side<sides;side++){
+      const angle=side/sides*Math.PI*2+rand()*0.6,radius=size*(0.5+rand()*0.7);
+      points.push({x:round(cx+radius*Math.cos(angle)),y:round(cy+radius*Math.sin(angle))});
+    }
+    fragments.push({points});
+  }
+  return fragments;
+}
+
 function expand(generator){
   validate(generator.generatorType,generator.parameters);
   const parameters=generator.parameters,primitives=[];
@@ -238,7 +316,11 @@ function expand(generator){
       const type=String(parameters.primitive||'CIRCLE').toUpperCase();
       const primitive={
         type,
-        parameters:{
+        parameters:type==='RING'?{
+          center:clone(centers[centerIndex]),
+          outerRadius:round(value+Number(parameters.width||0)/2),
+          innerRadius:round(Math.max(0,value-Number(parameters.width||0)/2))
+        }:{
           center:clone(centers[centerIndex]),
           radius:value,
           ...(type==='ARC'?{
@@ -277,6 +359,49 @@ function expand(generator){
     for(const primitive of [...source,...parameters.primitives.map(value=>mirrorPrimitive(value,parameters.axis))]){
       primitives.push(tagPrimitive(primitive,generator,primitives.length,{axis:clone(parameters.axis)}));
     }
+  }else if(generator.generatorType==='RECTILINEAR_GRID'){
+    const cells=parameters.selectedCells?.length?parameters.selectedCells:
+      parameters.y.slice(0,-1).flatMap((_,row)=>parameters.x.slice(0,-1).map((__,column)=>[column,row]));
+    for(const [column,row] of cells){
+      const x0=Number(parameters.x[column]),x1=Number(parameters.x[column+1]);
+      const y0=Number(parameters.y[row]),y1=Number(parameters.y[row+1]);
+      primitives.push(tagPrimitive({type:'RECTANGLE',parameters:{
+        center:{x:round((x0+x1)/2),y:round((y0+y1)/2)},
+        width:round(Math.abs(x1-x0)),height:round(Math.abs(y1-y0)),angleDeg:0}},
+        generator,primitives.length,{column,row}));
+    }
+  }else if(generator.generatorType==='MAZE_PATH'){
+    for(let index=0;index<parameters.points.length-1;index++){
+      primitives.push(tagPrimitive({type:'LINE_SEGMENT',parameters:{
+        start:clone(parameters.points[index]),end:clone(parameters.points[index+1]),
+        width:Number(parameters.width)}},generator,primitives.length,{segmentIndex:index}));
+    }
+  }else if(generator.generatorType==='FRAGMENT_FIELD'){
+    const fragments=parameters.fragments?.length?parameters.fragments:seededFragments(parameters);
+    fragments.forEach((fragment,index)=>{
+      primitives.push(tagPrimitive({type:'POLYGON',parameters:{
+        points:clone(fragment.points),...(fragment.fill?{fill:fragment.fill}:{})}},
+        generator,primitives.length,{fragmentIndex:index}));
+    });
+  }else if(generator.generatorType==='STRIPE_FIELD'){
+    const angle=Number(parameters.angleDeg||0)*Math.PI/180;
+    const ux=Math.cos(angle),uy=Math.sin(angle),nx=-uy,ny=ux;
+    for(let index=0;index<parameters.count;index++){
+      const ox=Number(parameters.origin.x)+nx*Number(parameters.pitch)*index;
+      const oy=Number(parameters.origin.y)+ny*Number(parameters.pitch)*index;
+      primitives.push(tagPrimitive({type:'LINE_SEGMENT',parameters:{
+        start:{x:round(ox),y:round(oy)},
+        end:{x:round(ox+ux*Number(parameters.length)),y:round(oy+uy*Number(parameters.length))},
+        width:Number(parameters.width)}},generator,primitives.length,{stripeIndex:index}));
+    }
+  }else if(generator.generatorType==='TYPE_BLOCK'){
+    // Type is stored as parameters only; glyph outlines are not decomposed.
+    primitives.push(tagPrimitive({type:'TEXT',parameters:{
+      text:parameters.text,origin:clone(parameters.origin),
+      fontSize:Number(parameters.fontSize),
+      fontFamily:parameters.fontFamily||'Arial, sans-serif',
+      letterSpacing:Number(parameters.letterSpacing||0),
+      angleDeg:Number(parameters.angleDeg||0)}},generator,0,{}));
   }else if(generator.generatorType==='ROTATION'){
     const center=validatePoint(parameters.center);
     for(let instance=0;instance<parameters.count;instance++)for(const primitive of parameters.primitives){

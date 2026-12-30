@@ -5,6 +5,7 @@ import { trace } from './vendor-vtracer-inline.js';
 
 const $ = id => document.getElementById(id);
 let last = null;
+let lastGeometry = null;
 
 async function handleFile(file) {
   const status = $('vtStatus');
@@ -31,6 +32,7 @@ async function handleFile(file) {
   $('vtDownloadSvg').disabled = false; $('vtDownloadJson').disabled = false;
   window.REC_VTRACER_LAST = { ...last, svg: undefined };
   document.dispatchEvent(new CustomEvent('rec:vtracer-contours', { detail: window.REC_VTRACER_LAST }));
+  replaceGeometry(svg, w, h);
 }
 
 function download(name, text, type) {
@@ -47,3 +49,31 @@ drop.addEventListener('drop', e => { e.preventDefault(); drop.style.outline = ''
 $('vtDownloadSvg').addEventListener('click', () => last && download('rec-contours.svg', last.svg, 'image/svg+xml'));
 $('vtDownloadJson').addEventListener('click', () => last && download('rec-contours.json', JSON.stringify({ ...last, svg: undefined, classification: 'EVIDENCE_ONLY_NOT_FORMAL_GEOMETRY' }, null, 2), 'application/json'));
 window.REC_VTRACER = { traceFile: handleFile };
+
+// Contour -> semantic geometry parameters (circle/rect/ellipse/ring/arc/line/
+// polygon), stored as parameters with per-shape mask IoU. Candidate evidence.
+function replaceGeometry(svg, w, h) {
+  const engine = window.RAGeometryReplacement;
+  const status = $('geoStatus');
+  if (!engine) { status.textContent = '幾何取代引擎未載入。'; return; }
+  const t0 = performance.now();
+  const contours = engine.parseSvgContours(svg);
+  const result = engine.replaceContours(contours);
+  const ms = Math.round(performance.now() - t0);
+  const geoSvg = engine.shapesToSvg(result.shapes, w, h);
+  lastGeometry = { width: w, height: h, ms, svg: geoSvg, ...result };
+  $('geoPreview').innerHTML = geoSvg;
+  const g = $('geoPreview').querySelector('svg');
+  if (g) { g.style.width = '100%'; g.style.height = 'auto'; g.style.background = '#fff'; }
+  const sum = result.summary;
+  const types = Object.entries(sum.typeCounts).map(([t, n]) => `${t}×${n}`).join('、');
+  status.textContent = `完成：輪廓 ${sum.contourCount} 條 → 幾何 ${sum.shapeCount} 件，` +
+    `語意取代 ${sum.replacedCount}（${Math.round(sum.replacementRate * 100)}%），自由形 ${sum.freeformCount}，` +
+    `面積加權 IoU ${sum.areaWeightedIoU}，${ms}ms。型別：${types}。候選參數，非正式幾何。`;
+  $('geoDownloadSvg').disabled = false; $('geoDownloadJson').disabled = false;
+  window.REC_GEOMETRY_LAST = { ...lastGeometry, svg: undefined };
+  document.dispatchEvent(new CustomEvent('rec:geometry-replaced', { detail: window.REC_GEOMETRY_LAST }));
+}
+$('geoDownloadSvg').addEventListener('click', () => lastGeometry && download('rec-geometry.svg', lastGeometry.svg, 'image/svg+xml'));
+$('geoDownloadJson').addEventListener('click', () => lastGeometry && download('rec-geometry.json',
+  JSON.stringify({ ...lastGeometry, svg: undefined }, null, 2), 'application/json'));
