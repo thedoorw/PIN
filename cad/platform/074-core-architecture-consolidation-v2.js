@@ -132,6 +132,6 @@ const core={
 window.__iCAD_CORE_V1__=core;
 installEntrypoints();
 hydrateAll();
-try{log(CORE_VERSION+' ready · legacy lifecycle chains flattened · public buses installed')}catch(e){}
+try{log(CORE_VERSION+' ready · legacy lifecycle chains flattened · public buses installed')}catch(e){/* 合理忽略：就緒/狀態訊息輸出失敗不影響功能 */}
 })();
 

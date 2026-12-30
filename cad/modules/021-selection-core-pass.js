@@ -86,7 +86,7 @@ function objectSelectionSegments(o){
   if(o.type==='arc')return linePairs(arcSamplePoints(o));if(o.type==='ellipse'||o.type==='ellipsearc')return linePairs(ellipseSamplePoints(o),o.type==='ellipse');
   if(o.type==='circle'){const pts=[];for(let i=0;i<=64;i++){const t=Math.PI*2*i/64;pts.push({x:o.c.x+o.r*Math.cos(t),y:o.c.y+o.r*Math.sin(t)})}return linePairs(pts,true)}
   if(o.type==='donut'){const out=[];for(const rr of [o.r1,o.r2]){const pts=[];for(let i=0;i<=64;i++){const t=Math.PI*2*i/64;pts.push({x:o.c.x+rr*Math.cos(t),y:o.c.y+rr*Math.sin(t)})}out.push(...linePairs(pts,true))}return out}
-  if(o.type==='block'){try{return R.blockWorldObjects(o).flatMap(objectSelectionSegments)}catch(e){}}
+  if(o.type==='block'){try{return R.blockWorldObjects(o).flatMap(objectSelectionSegments)}catch(e){/* 合理忽略：逐物件選取探測，失敗視為未選中 */}}
   const b=R.bbox(o),p=rectCorners(b);return[[p[0],p[1]],[p[1],p[2]],[p[2],p[3]],[p[3],p[0]]]
 }
 function circleCurveMeetsRect(c,radius,r){const x=Math.max(r.minx,Math.min(c.x,r.maxx)),y=Math.max(r.miny,Math.min(c.y,r.maxy)),minD=Math.hypot(c.x-x,c.y-y),maxD=Math.max(...rectCorners(r).map(p=>dist(c,p)));return minD<=radius+eps&&maxD>=radius-eps}
@@ -95,11 +95,11 @@ function objectInsideSelectionRect(o,r){
   const segs=objectSelectionSegments(o);if(segs.length)return segs.every(s=>pointInSelectionRect(s[0],r)&&pointInSelectionRect(s[1],r));const b=R.bbox(o);return b.minx>=r.minx&&b.maxx<=r.maxx&&b.miny>=r.miny&&b.maxy<=r.maxy
 }
 function objectCrossesSelectionRect(o,r){
-  if(!o)return false;if(objectInsideSelectionRect(o,r))return true;if(o.type==='point')return pointInSelectionRect(o.p,r);if(o.type==='circle')return circleCurveMeetsRect(o.c,o.r,r);if(o.type==='donut')return circleCurveMeetsRect(o.c,o.r1,r)||circleCurveMeetsRect(o.c,o.r2,r);if(o.type==='block'){try{return R.blockWorldObjects(o).some(x=>objectCrossesSelectionRect(x,r))}catch(e){}}
+  if(!o)return false;if(objectInsideSelectionRect(o,r))return true;if(o.type==='point')return pointInSelectionRect(o.p,r);if(o.type==='circle')return circleCurveMeetsRect(o.c,o.r,r);if(o.type==='donut')return circleCurveMeetsRect(o.c,o.r1,r)||circleCurveMeetsRect(o.c,o.r2,r);if(o.type==='block'){try{return R.blockWorldObjects(o).some(x=>objectCrossesSelectionRect(x,r))}catch(e){/* 合理忽略：逐物件選取探測，失敗視為未選中 */}}
   return objectSelectionSegments(o).some(s=>segmentMeetsRect(s[0],s[1],r))
 }
 function objectCrossesSelectionFence(o,pts){
-  if(!o||!Array.isArray(pts)||pts.length<2)return false;const fence=[];for(let i=1;i<pts.length;i++)fence.push([pts[i-1],pts[i]]);if(o.type==='point')return fence.some(f=>onSeg(f[0],f[1],o.p));if(o.type==='block'){try{return R.blockWorldObjects(o).some(x=>objectCrossesSelectionFence(x,pts))}catch(e){}}return objectSelectionSegments(o).some(s=>fence.some(f=>segmentsMeet(s[0],s[1],f[0],f[1])))
+  if(!o||!Array.isArray(pts)||pts.length<2)return false;const fence=[];for(let i=1;i<pts.length;i++)fence.push([pts[i-1],pts[i]]);if(o.type==='point')return fence.some(f=>onSeg(f[0],f[1],o.p));if(o.type==='block'){try{return R.blockWorldObjects(o).some(x=>objectCrossesSelectionFence(x,pts))}catch(e){/* 合理忽略：逐物件選取探測，失敗視為未選中 */}}return objectSelectionSegments(o).some(s=>fence.some(f=>segmentsMeet(s[0],s[1],f[0],f[1])))
 }
 R.finishSelectionBox=function(p,e={shiftKey:false}){
   if(!S.selectFirst)return;const dx=mouse.x-S.selectFirst.sx,dy=mouse.y-S.selectFirst.sy;if(Math.hypot(dx,dy)<3){S.selectFirst=null;selbox.style.display='none';R.draw();return}

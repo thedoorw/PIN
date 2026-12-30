@@ -9,6 +9,11 @@
 //    imports, preserves load order).
 // C: core-internal registry for forward references between core
 //    sub-modules; never wrapped externally.
+// Window-registry collection (2026-12-30): former non-public window
+// mounts (nav*/drafting*/icad*) live in G (module declarations),
+// overwritten functions in R, grip-session state in S. Only the
+// __iCAD*/iCAD* public API and the __ICAD_DXF_WORKFILE_V1__ external
+// alias remain on window.
 /**
  * Shared mutable application state.
  * @typedef {Object} ICADState
@@ -263,6 +268,9 @@
  * @property {(...args: any[]) => any} v31RunCommandInput
  * @property {(...args: any[]) => any} v31SetOsnapOverride
  * @property {(...args: any[]) => any} v31UpdateDyn
+ * @property {(...args: any[]) => any} icadConvertDwg
+ * @property {(...args: any[]) => any} icadStartDwgImport
+ * @property {(...args: any[]) => any} toggleFullscreen
  */
 /**
  * Module declarations shared across modules.
@@ -323,6 +331,31 @@
  * @property {(...args: any[]) => any} v31SetGripMode
  * @property {(...args: any[]) => any} v31SetModeBase
  * @property {(...args: any[]) => any} v31StretchGripObject
+ * @property {any} __ICAD_DXF_WORKFILE_V1__
+ * @property {(...args: any[]) => any} draftingCycleCandidate
+ * @property {(...args: any[]) => any} draftingGridCommand
+ * @property {(...args: any[]) => any} draftingRenderAcquisition
+ * @property {(...args: any[]) => any} draftingResolveCoordinate
+ * @property {(...args: any[]) => any} icadMTextObjectRect
+ * @property {(...args: any[]) => any} icadMTextWorldRect
+ * @property {(...args: any[]) => any} icadOpenMTextEditor
+ * @property {(...args: any[]) => any} icadOpenOsnapSettingsDialog
+ * @property {(...args: any[]) => any} navAcceptPoint
+ * @property {(...args: any[]) => any} navCoordText
+ * @property {(...args: any[]) => any} navFitRect
+ * @property {(...args: any[]) => any} navGridPoint
+ * @property {(...args: any[]) => any} navOrthoPoint
+ * @property {(...args: any[]) => any} navPolarTrack
+ * @property {(...args: any[]) => any} navPushView
+ * @property {(...args: any[]) => any} navRelativeCartesian
+ * @property {(...args: any[]) => any} navRelativePolar
+ * @property {(...args: any[]) => any} navUcsAngle
+ * @property {(...args: any[]) => any} navUcsToWorld
+ * @property {(...args: any[]) => any} navWorldToUcs
+ * @property {(...args: any[]) => any} navZoomExtents
+ * @property {(...args: any[]) => any} navZoomPrevious
+ * @property {(...args: any[]) => any} showAutosaveRecoveryNotice
+ * @property {(...args: any[]) => any} ui20MTextDialog
  */
 /**
  * Core-internal forward-reference registry.

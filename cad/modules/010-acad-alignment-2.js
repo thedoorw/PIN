@@ -58,10 +58,10 @@ function v312OverlayState(){return {
 
 /* SELECT and object-selection phases must use the raw cursor point. OSNAP/OTRACK only run while a command asks for a point. */
 R.cursor=function(e){
-  const r=wrap.getBoundingClientRect();mouse.x=e.clientX-r.left;mouse.y=e.clientY-r.top;const raw=wrd(mouse.x,mouse.y),acquire=v312PointInputPhase(),result=window.draftingResolveCoordinate(raw,{acquire,referencePoint:draftingReferencePoint()});let g=result.pt;window.draftingRenderAcquisition(result);
+  const r=wrap.getBoundingClientRect();mouse.x=e.clientX-r.left;mouse.y=e.clientY-r.top;const raw=wrd(mouse.x,mouse.y),acquire=v312PointInputPhase(),result=G.draftingResolveCoordinate(raw,{acquire,referencePoint:draftingReferencePoint()});let g=result.pt;G.draftingRenderAcquisition(result);
   if(!acquire)R.v312HidePointOverlay('idle',true);
   if(acquire&&S.mode==='CIRCLE'&&S.basePoint&&v312State.circleDiameter){const dx=g.x-S.basePoint.x,dy=g.y-S.basePoint.y;g={x:S.basePoint.x+dx/2,y:S.basePoint.y+dy/2}}
-  mouse.w=cloneObj(g);coord.textContent=typeof window.navCoordText==='function'?window.navCoordText(g):`${spaceLabel()} ${g.x.toFixed(1)}, ${g.y.toFixed(1)} | ${Math.round(S.view.s*100)}%`;
+  mouse.w=cloneObj(g);coord.textContent=typeof G.navCoordText==='function'?G.navCoordText(g):`${spaceLabel()} ${g.x.toFixed(1)}, ${g.y.toFixed(1)} | ${Math.round(S.view.s*100)}%`;
   cx.style.left=(mouse.x-52)+'px';cx.style.top=mouse.y+'px';cy.style.left=mouse.x+'px';cy.style.top=(mouse.y-52)+'px';pick.style.left=mouse.x+'px';pick.style.top=mouse.y+'px';cx.style.display=cy.style.display='block';pick.style.display=((!drawModes.has(S.mode)||S.mode==='MTEXT')&&!S.selectFirst&&S.mode!=='PAN')?'block':'none';if(S.mode==='MTEXT'){pick.classList.add('mtext-active');wrap.classList.add('icad-mtext-command-active')}else{pick.classList.remove('mtext-active');wrap.classList.remove('icad-mtext-command-active')}return cloneObj(g)
 };
 

@@ -17,8 +17,8 @@ function fileBaseName(name){return G.v300SanitizeName(String(name||'Untitled').r
 function currentSuggestedName(name=''){const base=fileBaseName(name||activeFileName||S.v300ProjectMeta?.name||'Untitled');return `${base}.dxf`}
 function recoveryFingerprint(data){try{const d=jsonClone(data||{});delete d.savedAt;delete d.autosavedAt;if(d.projectMeta)delete d.projectMeta.updatedAt;return hashText(JSON.stringify(d))}catch(e){return ''}}
 function markFormalState(payload){const fp=recoveryFingerprint(payload);if(fp)icadStorageSet(ICAD_DXF_LAST_FORMAL_FINGERPRINT,fp);return fp}
-function showAutosaveRecoveryNotice(){const raw=icadStorageGet(autosaveKey,icadStorageGet(storageKeys.legacyAutosave,''));if(!raw)return false;try{const data=JSON.parse(raw),last=icadStorageGet(ICAD_DXF_LAST_FORMAL_FINGERPRINT,'');if(last&&recoveryFingerprint(data)===last){log('RECOVERY: autosave matches last formal DXF state');return false}}catch(e){}if(note){note.textContent='有可復原的自動儲存 · 使用 RECOVER';note.dataset.recoveryAvailable='1'}log('RECOVERY AVAILABLE: use RECOVER to restore autosave');return true}
-window.showAutosaveRecoveryNotice=showAutosaveRecoveryNotice;
+function showAutosaveRecoveryNotice(){const raw=icadStorageGet(autosaveKey,icadStorageGet(storageKeys.legacyAutosave,''));if(!raw)return false;try{const data=JSON.parse(raw),last=icadStorageGet(ICAD_DXF_LAST_FORMAL_FINGERPRINT,'');if(last&&recoveryFingerprint(data)===last){log('RECOVERY: autosave matches last formal DXF state');return false}}catch(e){window.__iCAD_ERROR_CHANNEL_V1__?.report('085-dxf-workfile-phase1:20',e)}if(note){note.textContent='有可復原的自動儲存 · 使用 RECOVER';note.dataset.recoveryAvailable='1'}log('RECOVERY AVAILABLE: use RECOVER to restore autosave');return true}
+G.showAutosaveRecoveryNotice=showAutosaveRecoveryNotice;
 
 function workfileEnvelope(payload=R.drawingPayload()){
  const json=JSON.stringify(payload),hash=hashText(json);
@@ -58,7 +58,7 @@ function loadDxfDocumentText(src,name='drawing.dxf',handle=null){
   else{defaultOpenReset();const report=R.v300ImportDxfText(text,name);if(report.status!=='OK'&&report.status!=='EMPTY')throw new Error('DXF import did not complete')}
   const cleanName=fileBaseName(name);S.v300ProjectMeta.name=cleanName;S.v300ProjectMeta.updatedAt=new Date().toISOString();S.v300ProjectMeta.sourceVersion=envelope?`DXF ${ICAD_DXF_WORKFILE_SCHEMA}`:'DXF external';
   activeHandle=handle||null;activeFileName=String(name||currentSuggestedName(cleanName));G.v300RememberRecent(cleanName,{action:'OPEN_DXF',fileName:activeFileName,format:'DXF'});markFormalState(R.drawingPayload());if(note){note.textContent='Ready';delete note.dataset.recoveryAvailable}R.draw();log(`OPEN DXF: ${activeFileName}${envelope?' / full iCAD state restored':' / standard DXF'}`);return {status:'PASS',embedded:!!envelope,file:activeFileName,objects:S.objects.length};
- }catch(e){try{R.loadDraftJSONText(snapshot)}catch(_){}log('OPEN DXF: '+e.message);return {status:'FAIL',error:e.message}}
+ }catch(e){try{R.loadDraftJSONText(snapshot)}catch(_){window.__iCAD_ERROR_CHANNEL_V1__?.report('085-dxf-workfile-phase1:61 復原快照載入失敗',_,{notify:true})}log('OPEN DXF: '+e.message);return {status:'FAIL',error:e.message}}
 }
 async function ensureWritePermission(handle){if(!handle)return false;try{if(!handle.queryPermission||!handle.requestPermission)return true;let p=await handle.queryPermission({mode:'readwrite'});if(p==='granted')return true;p=await handle.requestPermission({mode:'readwrite'});return p==='granted'}catch(e){return false}}
 async function writeHandle(handle,text){if(!await ensureWritePermission(handle))throw new Error('File write permission was not granted');const w=await handle.createWritable();try{await w.write(text)}finally{await w.close()}}
@@ -83,7 +83,7 @@ async function openDxf(){
  }catch(e){if(e?.name==='AbortError'){log('OPEN DXF: cancelled');return {status:'CANCELLED'}}log('OPEN DXF: '+e.message);return {status:'FAIL',error:e.message}}
 }
 function recentPanel(){const list=G.v300ReadRecent();showHelpPanel('iCAD Recent DXF Drawings',[{heading:'Recent records',lines:list.length?list.map((x,i)=>`${i+1}. ${x.fileName||x.name+'.dxf'} / ${x.revision||'-'} / ${x.objects||0} objects / ${String(x.at||'').replace('T',' ').slice(0,19)}`):['No recent DXF record yet.']},{heading:'File access',lines:['OPEN uses the system DXF file picker.','In Chrome/Edge, a file opened or first saved with file permission can be overwritten by Ctrl+S during the current session.','If file permission is unavailable, iCAD falls back to a DXF download.']}]);log(`RECENT DXF: ${list.length} record(s)`)}
-function startupRecoveryCheck(raw){try{const data=JSON.parse(raw),last=icadStorageGet(ICAD_DXF_LAST_FORMAL_FINGERPRINT,'');if(last&&recoveryFingerprint(data)===last)return false}catch(e){}return showAutosaveRecoveryNotice()}
+function startupRecoveryCheck(raw){try{const data=JSON.parse(raw),last=icadStorageGet(ICAD_DXF_LAST_FORMAL_FINGERPRINT,'');if(last&&recoveryFingerprint(data)===last)return false}catch(e){window.__iCAD_ERROR_CHANNEL_V1__?.report('085-dxf-workfile-phase1:86',e)}return showAutosaveRecoveryNotice()}
 function shortcut(e){if(!(e.ctrlKey||e.metaKey)||String(e.key||'').toLowerCase()!=='s')return false;e.preventDefault();e.stopPropagation();saveDxf({saveAs:!!e.shiftKey});return true}
 
 __iCADInputRouter.register('dxf-workfile-shortcuts-v1',shortcut,'capture',1800);
@@ -91,7 +91,9 @@ __iCADRegisterCommandModule('dxfWorkfilePhase1',function(raw){const text=String(
 
 function capturePersistenceContext(){return{activeHandle,activeFileName,lastSave:{...lastSave}}}
 function restorePersistenceContext(context={}){activeHandle=context.activeHandle||null;activeFileName=String(context.activeFileName||'');lastSave=context.lastSave?{...context.lastSave}:{status:'NONE',file:'',mode:'',bytes:0,at:''};return capturePersistenceContext()}
-window.__ICAD_DXF_WORKFILE_V1__=Object.freeze({version:ICAD_DXF_WORKFILE_VERSION,schema:ICAD_DXF_WORKFILE_SCHEMA,build:buildDxfWorkfile,extract:extractDxfWorkfile,openText:loadDxfDocumentText,save:saveDxf,open:openDxf,startupRecoveryCheck,capturePersistenceContext,restorePersistenceContext,state:()=>({activeFileName,hasHandle:!!activeHandle,lastSave})});
+// Registered in G for internal readers; the window alias is retained as the
+// frozen external module contract (tools/verify-dxf-roundtrip.mjs reads it).
+G.__ICAD_DXF_WORKFILE_V1__=window.__ICAD_DXF_WORKFILE_V1__=Object.freeze({version:ICAD_DXF_WORKFILE_VERSION,schema:ICAD_DXF_WORKFILE_SCHEMA,build:buildDxfWorkfile,extract:extractDxfWorkfile,openText:loadDxfDocumentText,save:saveDxf,open:openDxf,startupRecoveryCheck,capturePersistenceContext,restorePersistenceContext,state:()=>({activeFileName,hasHandle:!!activeHandle,lastSave})});
 log('DXF Workfile Phase 1 ready · Ctrl+S SAVE DXF · Ctrl+Shift+S SAVEAS DXF');
 })();
 

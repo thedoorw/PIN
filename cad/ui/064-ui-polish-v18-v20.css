@@ -1,5 +1,7 @@
 /* iCAD ui-polish bundle: 064-ui-polish-v18 … 068-ui-polish-v20 concatenated in original load order.
-   Each layer below keeps its banner; edit here, not in the retired per-version files. */
+   Each layer below keeps its banner; edit here, not in the retired per-version files.
+   2026-12-30 convergence: declarations fully overridden by a later layer (same selector,
+   shorthand-aware) removed; icon definitions and --icon-* variables untouched. */
 
 /* ===== ui/064-ui-polish-v18.css ===== */
 
@@ -32,9 +34,9 @@ body.icad-clean-screen-v18 .canvasWrap{grid-column:1!important;grid-row:1!import
 .titlebar .navtools{min-width:0!important}
  .home-logo{width:var(--icad-ui-logo-button)!important;min-width:var(--icad-ui-logo-button)!important;max-width:var(--icad-ui-logo-button)!important;height:var(--icad-ui-logo-button)!important;min-height:var(--icad-ui-logo-button)!important;max-height:var(--icad-ui-logo-button)!important;background:transparent!important;border:1px solid transparent!important;box-shadow:none!important;padding:0!important;border-radius:1px!important;outline:none!important;box-sizing:border-box!important}
 .home-logo .icad-tool-svg{width:var(--icad-ui-logo-svg-canvas)!important;height:var(--icad-ui-logo-svg-canvas)!important;padding:0!important;box-sizing:border-box!important}
-.side .tool{background:transparent!important;border:0!important;border-color:transparent!important;box-shadow:none!important;border-radius:1px!important;padding:0!important;outline:none!important}
+.side .tool{border-radius:1px!important;padding:0!important;outline:none!important}
 .side .tool:focus,.side .tool:focus-visible{outline:none!important;box-shadow:none!important}
-#topbar .icad-top-btn.icad-overview-icon-button{width:22px!important;min-width:22px!important;max-width:22px!important;height:21px!important;min-height:21px!important;padding:0!important;background:transparent!important;border:1px solid transparent!important;box-shadow:none!important;border-radius:1px!important;display:inline-grid!important;place-items:center!important;font-size:0!important;position:relative!important;outline:none!important}
+#topbar .icad-top-btn.icad-overview-icon-button{background:transparent!important;border:1px solid transparent!important;box-shadow:none!important;border-radius:1px!important;font-size:0!important;position:relative!important;outline:none!important}
 .side .tool:hover,#topbar .icad-top-btn.icad-overview-icon-button:hover,.home-logo:hover{background:#45586c!important;border-color:#6f849a!important;box-shadow:inset 0 0 0 1px #6f849a!important}
 .side .tool:active,#topbar .icad-top-btn.icad-overview-icon-button:active,.home-logo:active,
 .side .tool.active,#topbar .icad-top-btn.icad-overview-icon-button.active{background:#2e587b!important;border-color:#86afd1!important;box-shadow:inset 0 0 0 1px #86afd1,inset 0 0 0 2px rgba(15,31,45,.30)!important}

@@ -2,7 +2,9 @@
 import { S, R, G } from '../platform/core/state.js';
 import { __iCADCommandTooltip, clearSnapMagnet, cloneObj, dist, draftingAppSettings, gripInteractionConfig, leftDraw, leftModify, log, mouse, note, pick, rankSnapCandidates, resolveSnapMagnet, rightA, rightB, scr, snapMagnetConfig, snapMagnetState, snaplabel, snapmark, wrap } from '../platform/core/core.js';
 /* iCAD ui-polish bundle: 065-ui-polish-v18 … 069-ui-polish-v20 concatenated in original load order.
-   Each layer below keeps its banner; edit here, not in the retired per-version files. */
+   Each layer below keeps its banner; edit here, not in the retired per-version files.
+   2026-12-30 convergence: v18/v19 .doc-title/.badge/document.title assignments removed
+   (overwritten by v20 final state below); icon registry definitions untouched. */
 
 /* ===== ui/065-ui-polish-v18.js ===== */
 
@@ -10,9 +12,9 @@ import { __iCADCommandTooltip, clearSnapMagnet, cloneObj, dist, draftingAppSetti
 const UI18='iCAD 3.2 R3 UI Polish v18';
 const HINT_KEY18='icad.uiHints.v18';
 const defaults18={commandPrompt:false,snapText:true,referenceHighlight:false,localSnapGuide:true};
-let saved18={};try{saved18=JSON.parse(localStorage.getItem(HINT_KEY18)||'{}')||{}}catch(e){}
+let saved18={};try{saved18=JSON.parse(localStorage.getItem(HINT_KEY18)||'{}')||{}}catch(e){/* 合理忽略：可選設定/中繼資料解析，失敗用預設值 */}
 const hints18=Object.assign({},defaults18,saved18);
-function saveHints18(){try{localStorage.setItem(HINT_KEY18,JSON.stringify(hints18))}catch(e){}}
+function saveHints18(){try{localStorage.setItem(HINT_KEY18,JSON.stringify(hints18))}catch(e){/* 合理忽略：提示狀態儲存，失敗僅遺失提示偏好 */}}
 
 /* Keep numeric Dynamic Input available; hide only floating command prose by default. */
 const updateDynBase18=typeof R.v31UpdateDyn==='function'?R.v31UpdateDyn:null;
@@ -97,9 +99,6 @@ window.__iCAD_UI_POLISH_V18__={
   version:UI18,hints:hints18,setHint:setHint18,
   state:()=>({cleanScreen:false,commandPrompt:hints18.commandPrompt,snapText:hints18.snapText,referenceHighlight:hints18.referenceHighlight,localSnapGuide:hints18.localSnapGuide,perpMarker:snapmark?.classList.contains('perp')||false,localGuide:snapguide18.style.display})
 };
-const title18=document.querySelector('.doc-title');if(title18)title18.textContent='iCAD 3.2 R3｜RA Recipe v1.1｜UI18';
-const badge18=document.querySelector('.badge');if(badge18)badge18.textContent='3.2: R3 RA1.1 UI18';
-document.title='iCAD 3.2 R3 | RA Recipe v1.1 | UI18';
 R.v31UpdateDyn?.();
 log(UI18+' ready · PERP symbol only · prompt text defaults off');
 })();
@@ -158,7 +157,7 @@ function patchSideIcons(){for(const meta of sideSystemMeta()){const b=systemElem
 function patchTopIcons(){for(const meta of [...topSystemMeta(),...dynamicSystemMeta()]){const b=systemElement(meta);if(!b)continue;putSystemAsset(b,meta);b.dataset.systemButtonId=meta.id;b.classList.add('icad-overview-icon-button');if(['TOP_VIEWPORT','TOP_ZOOM','TOP_MEASURE'].includes(meta.uiKey))b.classList.add('icad-overview-has-menu')}}
 function patchLogo(){const meta=brandSystemMeta(),b=systemElement(meta);if(!b)return;putSystemAsset(b,meta);b.dataset.systemButtonId=meta.id;b.dataset.tip='回首頁 / iCAD Home';b.setAttribute('aria-label','iCAD Home')}
 function removeRetiredUI(){['SELECTMODE','COMPACT','FULLSCREEN','CLEANSCREEN','CLEANSCREEN_EXIT_V18'].forEach(id=>document.getElementById(id)?.remove());document.body.classList.remove('icad-clean-screen-v18','icad-pseudo-fullscreen');document.documentElement.classList.remove('icad-pseudo-fullscreen')}
-function disableFullscreen(){const fn=()=>{try{log('Fullscreen function removed')}catch(e){}return false};try{window.toggleFullscreen=fn;window.toggleFullscreen=fn}catch(e){window.toggleFullscreen=fn};try{R.isFullscreen=()=>false;R.isFullscreen=R.isFullscreen}catch(e){R.isFullscreen=()=>false}}
+function disableFullscreen(){const fn=()=>{try{log('Fullscreen function removed')}catch(e){/* 合理忽略：就緒/狀態訊息輸出失敗不影響功能 */}return false};try{R.toggleFullscreen=fn;R.toggleFullscreen=fn}catch(e){R.toggleFullscreen=fn};try{R.isFullscreen=()=>false;R.isFullscreen=R.isFullscreen}catch(e){R.isFullscreen=()=>false}}
 function apply(){patchLogo();patchSideIcons();patchTopIcons();removeRetiredUI();disableFullscreen()}
 function registerFactoryCommandVariant(command,svg,ref='factory-variant'){const c=String(command||'').toUpperCase();if(!c||typeof svg!=='string'||!svg.includes('<svg'))throw Error('invalid factory command variant');const prev=FACTORY_COMMAND_VARIANTS.get(c);if(FACTORY_BASELINE_HASH&&(!prev||prev.svg!==svg))throw Error('factory baseline already sealed');FACTORY_COMMAND_VARIANTS.set(c,{svg,ref:String(ref||'factory-variant')});return true}
 function registerSystemButton(meta){if(!meta||typeof meta!=='object')throw Error('system button metadata required');const id=String(meta.id||'');if(!/^sys:[A-Za-z0-9:_-]+$/.test(id))throw Error('stable system button id required');if(typeof meta.factoryIcon!=='string'||!meta.factoryIcon.includes('<svg'))throw Error('factoryIcon SVG required');const clean=Object.freeze({id,name:String(meta.name||id),command:String(meta.command||''),tooltip:__iCADCommandTooltip(meta.tooltip||meta.name||id,meta.command||''),family:String(meta.family||'System'),toolbar:String(meta.toolbar||'System Toolbar'),selector:meta.selector?String(meta.selector):'',elementId:meta.elementId?String(meta.elementId):'',uiKey:meta.uiKey?String(meta.uiKey):'',factoryRef:String(meta.factoryRef||'registered'),factoryIcon:meta.factoryIcon});const prev=DYNAMIC_SYSTEM_BUTTONS.get(id);if(FACTORY_BASELINE_HASH&&(!prev||prev.factoryIcon!==clean.factoryIcon))throw Error('factory baseline already sealed');DYNAMIC_SYSTEM_BUTTONS.set(id,clean);return true}
@@ -186,9 +185,6 @@ window.__iCAD_ICON_REGISTRY_V1__=ICON_REGISTRY_V1;
 
 window.__iCADRegisterTopbarEnsure('ui-v19',apply);
 apply();
-const title=document.querySelector('.doc-title');if(title)title.textContent='iCAD 3.2 R3｜RA Recipe v1.1｜UI19';
-const badge=document.querySelector('.badge');if(badge)badge.textContent='3.2: R3 RA1.1 UI19';
-document.title='iCAD 3.2 R3 | RA Recipe v1.1 | UI19';
 window.__iCAD_UI_POLISH_V19__={version:UI19,source:'iCAD_Toolbars_Stacked_Overview_v1.4_3icons_modified_v5',apply,state:()=>({sideIcons:document.querySelectorAll('.side .tool .icad-tool-svg').length,topIcons:document.querySelectorAll('#topbar .icad-overview-icon-button .icad-tool-svg').length,fullscreenButton:!!document.getElementById('FULLSCREEN'),cleanScreenButton:!!document.getElementById('CLEANSCREEN'),selectStatus:!!document.getElementById('SELECTMODE'),compactStatus:!!document.getElementById('COMPACT'),brandM:!!document.querySelector('#BRANDHOME .icad-tool-svg')})};
 
 })();
@@ -199,7 +195,7 @@ window.__iCAD_UI_POLISH_V19__={version:UI19,source:'iCAD_Toolbars_Stacked_Overvi
 const UI20='iCAD UI Polish v20 compatibility layer';
 const UNDO_SVG="<svg class=\"icad-tool-svg\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\"><path class=\"i\" d=\"M19 8c-6-4-12-1-14 4\"/><path class=\"i\" d=\"M5 12l1-6M5 12l6-1\"/></svg>";
 const REDO_SVG="<svg class=\"icad-tool-svg\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\"><path class=\"i\" d=\"M5 8c6-4 12-1 14 4\"/><path class=\"i\" d=\"M19 12l-1-6M19 12l-6-1\"/></svg>";
-function ui20MTextDialog(initial,onCommit){let back=document.getElementById('UI20_MTEXT_BACKDROP');if(!back){back=document.createElement('div');back.id='UI20_MTEXT_BACKDROP';back.style.cssText='position:fixed;inset:0;z-index:2147483646;display:none;align-items:center;justify-content:center;background:rgba(0,0,0,.38)';back.innerHTML='<div style="width:430px;max-width:calc(100vw - 32px);background:#e8eaed;border:1px solid #68727d;box-shadow:0 12px 38px rgba(0,0,0,.55);color:#111;font:13px Arial,Microsoft JhengHei,sans-serif"><div style="height:30px;display:flex;align-items:center;padding:0 9px;background:#f4f5f6;border-bottom:1px solid #a8adb3;font-weight:600">多行文字 <span style="flex:1"></span><button type="button" data-mt-close style="height:22px;min-width:26px;background:transparent;color:#111;border:0">×</button></div><div style="padding:9px"><textarea data-mt-text style="width:100%;height:150px;resize:vertical;border:1px solid #8b929a;background:#fff;color:#111;padding:6px;font:14px/1.35 Arial,Microsoft JhengHei,sans-serif"></textarea><div style="display:flex;justify-content:flex-end;gap:6px;margin-top:8px"><button type="button" data-mt-cancel style="height:25px;padding:0 12px;background:#d9dde2;color:#111;border:1px solid #8b929a">取消</button><button type="button" data-mt-ok style="height:25px;padding:0 12px;background:#4b6f91;color:#fff;border:1px solid #31506c">確定</button></div></div></div>';document.body.appendChild(back)}const ta=back.querySelector('[data-mt-text]');ta.value=String(initial||'');back.style.display='flex';setTimeout(()=>ta.focus(),0);const close=()=>{back.style.display='none';back.onclick=null};back.onclick=e=>{if(e.target===back||e.target.closest('[data-mt-close],[data-mt-cancel]'))close();else if(e.target.closest('[data-mt-ok]')){const v=ta.value;close();onCommit(v)}};ta.onkeydown=e=>{if(e.key==='Escape'){e.preventDefault();close()}else if((e.ctrlKey||e.metaKey)&&e.key==='Enter'){e.preventDefault();const v=ta.value;close();onCommit(v)}}}window.ui20MTextDialog=ui20MTextDialog;
+function ui20MTextDialog(initial,onCommit){let back=document.getElementById('UI20_MTEXT_BACKDROP');if(!back){back=document.createElement('div');back.id='UI20_MTEXT_BACKDROP';back.style.cssText='position:fixed;inset:0;z-index:2147483646;display:none;align-items:center;justify-content:center;background:rgba(0,0,0,.38)';back.innerHTML='<div style="width:430px;max-width:calc(100vw - 32px);background:#e8eaed;border:1px solid #68727d;box-shadow:0 12px 38px rgba(0,0,0,.55);color:#111;font:13px Arial,Microsoft JhengHei,sans-serif"><div style="height:30px;display:flex;align-items:center;padding:0 9px;background:#f4f5f6;border-bottom:1px solid #a8adb3;font-weight:600">多行文字 <span style="flex:1"></span><button type="button" data-mt-close style="height:22px;min-width:26px;background:transparent;color:#111;border:0">×</button></div><div style="padding:9px"><textarea data-mt-text style="width:100%;height:150px;resize:vertical;border:1px solid #8b929a;background:#fff;color:#111;padding:6px;font:14px/1.35 Arial,Microsoft JhengHei,sans-serif"></textarea><div style="display:flex;justify-content:flex-end;gap:6px;margin-top:8px"><button type="button" data-mt-cancel style="height:25px;padding:0 12px;background:#d9dde2;color:#111;border:1px solid #8b929a">取消</button><button type="button" data-mt-ok style="height:25px;padding:0 12px;background:#4b6f91;color:#fff;border:1px solid #31506c">確定</button></div></div></div>';document.body.appendChild(back)}const ta=back.querySelector('[data-mt-text]');ta.value=String(initial||'');back.style.display='flex';setTimeout(()=>ta.focus(),0);const close=()=>{back.style.display='none';back.onclick=null};back.onclick=e=>{if(e.target===back||e.target.closest('[data-mt-close],[data-mt-cancel]'))close();else if(e.target.closest('[data-mt-ok]')){const v=ta.value;close();onCommit(v)}};ta.onkeydown=e=>{if(e.key==='Escape'){e.preventDefault();close()}else if((e.ctrlKey||e.metaKey)&&e.key==='Enter'){e.preventDefault();const v=ta.value;close();onCommit(v)}}}G.ui20MTextDialog=ui20MTextDialog;
 
 /* iCAD MTEXT in-place editor v0.9.4
    AutoCAD-like core flow: first corner -> opposite corner -> in-place editor.
@@ -249,7 +245,7 @@ function icadOpenMTextEditor(rectWorld,initial,onCommit,onCancel){
   if(window.__iCAD_INPUT_ROUTER_V1__?.register)icadMTextSession.unregisterKeyboard=window.__iCAD_INPUT_ROUTER_V1__.register('mtext-editor-keyboard',e=>{const ss=icadMTextSession;if(!ss||!ss.root.contains(e.target))return;if(e.key==='Escape'){e.preventDefault();e.stopPropagation();icadMTextClose(false);return true}if((e.ctrlKey||e.metaKey)&&e.key==='Enter'){e.preventDefault();e.stopPropagation();icadMTextClose(true);return true}},'capture',10000);
   sync();setTimeout(()=>{ed.focus();const r=document.createRange();r.selectNodeContents(ed);r.collapse(false);const sel=getSelection();sel.removeAllRanges();sel.addRange(r)},0);log('MTEXT: in-place editor active · Ctrl+Enter complete · Esc cancel');
 }
-window.icadOpenMTextEditor=icadOpenMTextEditor;window.icadMTextWorldRect=icadMTextWorldRect;window.icadMTextObjectRect=icadMTextObjectRect;
+G.icadOpenMTextEditor=icadOpenMTextEditor;G.icadMTextWorldRect=icadMTextWorldRect;G.icadMTextObjectRect=icadMTextObjectRect;
 
 const UI096_ICON_OVERRIDES={
   TRIM:`<svg class="icad-tool-svg icad-optical-critical" viewBox="1.5 1.5 21 21" aria-hidden="true" focusable="false"><circle class="a" cx="6.25" cy="8.25" r="1.8"/><circle class="a" cx="6.25" cy="15.75" r="1.8"/><circle class="yf" cx="9.2" cy="12" r="1.05"/><path class="i" d="M7.8 9.2L19.3 15.85M7.8 14.8L19.3 8.15"/><path class="a" d="M8.6 10.65L11.55 12 8.6 13.35"/></svg>`,
@@ -263,7 +259,7 @@ const UI096_DENSE=new Set(['TABLE','HATCH','GRADIENT','ARRAY','OSNAPSET','DIMSTY
 const UI096_OSNAP=new Set(['OTRACK','TT','FROM','ENDPOINT','MIDPOINT','INTERSECTION','APPINT','EXTENSION','CENTER','QUADRANT','TANGENT','PERP','PARALLEL','INSERTSNAP','NODE','NEAREST','NON','OSNAPSET']);
 function ui096OpticalIcons(){
   const reg=window.__iCAD_ICON_REGISTRY_V1__;
-  if(reg?.registerFactoryCommandVariant){for(const [cmd,svg] of Object.entries(UI096_ICON_OVERRIDES)){try{reg.registerFactoryCommandVariant(cmd,svg,`UI096_ICON_OVERRIDES.${cmd}`)}catch(e){}}reg.hydrateSide?.()}
+  if(reg?.registerFactoryCommandVariant){for(const [cmd,svg] of Object.entries(UI096_ICON_OVERRIDES)){try{reg.registerFactoryCommandVariant(cmd,svg,`UI096_ICON_OVERRIDES.${cmd}`)}catch(e){window.__iCAD_ERROR_CHANNEL_V1__?.report('065-ui-polish-v18-v20:266',e)}}reg.hydrateSide?.()}
   document.querySelectorAll('.side .tool').forEach(btn=>{
     const cmd=String(btn.dataset.cmd||'').toUpperCase();
     const svg=btn.querySelector('.icad-tool-svg');if(!svg||svg.classList.contains('icad-system-user-asset'))return;
@@ -282,7 +278,7 @@ const UI098_OSNAP_MAIN=new Set(['OTRACK','TT','FROM','ENDPOINT','MIDPOINT','INTE
 const UI098_DIM_MAIN=new Set(['DIMLINEAR','DIMALIGNED','LEADER','CENTERMARK','DIMSTYLE']);
 function ui098UnionBBox(nodes){
   let x1=Infinity,y1=Infinity,x2=-Infinity,y2=-Infinity,ok=false;
-  nodes.forEach(n=>{try{const b=n.getBBox();if(!b||(!b.width&&!b.height))return;x1=Math.min(x1,b.x);y1=Math.min(y1,b.y);x2=Math.max(x2,b.x+b.width);y2=Math.max(y2,b.y+b.height);ok=true}catch(e){}});
+  nodes.forEach(n=>{try{const b=n.getBBox();if(!b||(!b.width&&!b.height))return;x1=Math.min(x1,b.x);y1=Math.min(y1,b.y);x2=Math.max(x2,b.x+b.width);y2=Math.max(y2,b.y+b.height);ok=true}catch(e){/* 合理忽略：逐元素量測探測，失敗跳過該元素 */}});
   return ok?{x:x1,y:y1,width:x2-x1,height:y2-y1}:null;
 }
 function ui098GridCenterIcons(){
@@ -333,8 +329,8 @@ function patchHistory(){
  }
  const reg=window.__iCAD_ICON_REGISTRY_V1__;
  if(reg?.registerSystemButton){
-   try{reg.registerSystemButton({id:'sys:top:UNDO',name:'復原',command:'UNDO',tooltip:'復原 / UNDO',family:'Top Toolbar',toolbar:'Top Toolbar',selector:'[data-ui20-history=\"UNDO\"]',factoryRef:'UI20.UNDO_SVG',factoryIcon:UNDO_SVG})}catch(e){}
-   try{reg.registerSystemButton({id:'sys:top:REDO',name:'重做',command:'REDO',tooltip:'重做 / REDO',family:'Top Toolbar',toolbar:'Top Toolbar',selector:'[data-ui20-history=\"REDO\"]',factoryRef:'UI20.REDO_SVG',factoryIcon:REDO_SVG})}catch(e){}
+   try{reg.registerSystemButton({id:'sys:top:UNDO',name:'復原',command:'UNDO',tooltip:'復原 / UNDO',family:'Top Toolbar',toolbar:'Top Toolbar',selector:'[data-ui20-history=\"UNDO\"]',factoryRef:'UI20.UNDO_SVG',factoryIcon:UNDO_SVG})}catch(e){window.__iCAD_ERROR_CHANNEL_V1__?.report('065-ui-polish-v18-v20:336',e)}
+   try{reg.registerSystemButton({id:'sys:top:REDO',name:'重做',command:'REDO',tooltip:'重做 / REDO',family:'Top Toolbar',toolbar:'Top Toolbar',selector:'[data-ui20-history=\"REDO\"]',factoryRef:'UI20.REDO_SVG',factoryIcon:REDO_SVG})}catch(e){window.__iCAD_ERROR_CHANNEL_V1__?.report('065-ui-polish-v18-v20:337',e)}
    reg.hydrateTop?.();
  }
  const layer=document.getElementById('TOP_LAYER_MANAGER')?.closest('.icad-top-group');if(layer)layer.classList.add('ui20-properties-start');

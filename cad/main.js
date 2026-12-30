@@ -28,7 +28,7 @@ import './modules/021-selection-core-pass.js';
 import './modules/022-geometry-options-pass1.js';
 import './modules/023-m2-polyline-mixed-corners.js';
 import './ui/025-u1-property-toolbar.js';
-import './modules/026-a1-text-annotation.js';
+import './modules/026-a1-text-annotation.js'; // barrel: 026-01..03 in original order
 import './modules/027-c1-core-closure.js';
 import './modules/028-ad1-completion.js';
 import './modules/029-f1-professional-fill.js';
@@ -47,7 +47,7 @@ import './ui/087-title-fullscreen-exit-v01.js';
 import './modules/089-multi-document-window-v02.js';
 import './modules/090-hatch-revcloud-v04-engine.js';
 import './modules/091-curve-geometry-v05.js';
-import './modules/093-command-interaction-v01.js';
+import './modules/093-command-interaction-v01.js'; // barrel: 093-01..08 in original order
 import './modules/094-object-management-v01.js';
 import './modules/095-block-attribute-v01.js';
 import './modules/096-block-core-v01.js';

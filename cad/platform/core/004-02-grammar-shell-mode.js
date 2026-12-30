@@ -1,6 +1,6 @@
 // iCAD core sub-module 2/10: 004-02-grammar-shell-mode (split from core.js
 // by tools/split-core-esm.mjs; evaluation order preserved, see core.js).
-import { S, R, C } from './state.js';
+import { S, R, G, C } from './state.js';
 import { $, POSTERLAD_IMPORT_JSON_V01, app, bitmapFile, canvas, ctx, dpr, draftingAppSettings, hist, historyPrepare, historyRollback, icadStorage, icadStorageGet, menuPopup, note, osnapPanel, selbox, storageKeys, tip, trackx, tracky, wrap, yuanOsnapPreset } from './004-01-state-history-grammar-data.js';
 C.__iCADCommandToken = __iCADCommandToken;
 C.__iCADCommandTooltip = __iCADCommandTooltip;
@@ -227,7 +227,7 @@ document.body.addEventListener('mousemove',e=>{if(!S.__iCADTooltipTarget)return;
 document.body.addEventListener('mouseout',e=>{const t=e.target.closest('[data-tip]');if(!t)return;if(e.relatedTarget&&t.contains(e.relatedTarget))return;if(t===S.__iCADTooltipTarget)C.__iCADHideTooltip()});
 function resize(){S.W=wrap.clientWidth;S.H=wrap.clientHeight;canvas.width=S.W*dpr;canvas.height=S.H*dpr;canvas.style.width=S.W+'px';canvas.style.height=S.H+'px';ctx.setTransform(dpr,0,0,dpr,0,0);updateCompactMode();if(typeof R.draw==='function')R.draw()}S.resizeRaf = 0;function scheduleResize(){cancelAnimationFrame(S.resizeRaf);S.resizeRaf=requestAnimationFrame(()=>{S.resizeRaf=0;resize()})}addEventListener('resize',scheduleResize,{passive:true});
 function scr(p){if(S.viewportRenderTarget)return C.viewportModelScr(p,S.viewportRenderTarget);if(S.currentSpace==='LAYOUT'&&S.viewportEdit)return C.viewportModelScr(p,C.currentViewport());return{x:p.x*S.view.s+S.view.x,y:p.y*S.view.s+S.view.y}}function wrd(x,y){if(S.currentSpace==='LAYOUT'&&S.viewportEdit)return C.viewportModelWrd(x,y,C.currentViewport());return{x:(x-S.view.x)/S.view.s,y:(y-S.view.y)/S.view.s}}function dist(a,b){return Math.hypot(a.x-b.x,a.y-b.y)}function spaceLabel(){return S.viewportEdit?'MSPACE':S.currentSpace}function log(t){hist.textContent='指令: '+t;note.textContent=t}
-function snapGrid(p){if(!S.flags.SNAP)return p;return typeof navGridPoint==='function'?navGridPoint(p):{x:Math.round(p.x/S.grid)*S.grid,y:Math.round(p.y/S.grid)*S.grid}}
+function snapGrid(p){if(!S.flags.SNAP)return p;return typeof G.navGridPoint==='function'?G.navGridPoint(p):{x:Math.round(p.x/S.grid)*S.grid,y:Math.round(p.y/S.grid)*S.grid}}
 
 const osnapLabels={ENDPOINT:'端點',MIDPOINT:'中點',CENTER:'中心點',NODE:'節點',QUADRANT:'四分點',INTERSECTION:'交點',EXTENSION:'延伸',PERP:'垂直點',GEOCENTER:'幾何中心',INSERTSNAP:'插入點',TANGENT:'相切點',NEAREST:'最近點',APPINT:'外觀交點',PARALLEL:'平行'};
 const osnapTypeMap={END:'ENDPOINT',MID:'MIDPOINT',CEN:'CENTER',NODE:'NODE',QUAD:'QUADRANT',INT:'INTERSECTION',EXT:'EXTENSION',PERP:'PERP',TAN:'TANGENT',NEA:'NEAREST',APP:'APPINT',PAR:'PARALLEL',INS:'INSERTSNAP',GCE:'GEOCENTER'};
@@ -240,7 +240,7 @@ function loadCadTrackingSettings(){
     if(Number.isFinite(Number(draftingAppSettings.polarAngle)))S.polarSettings.angle=Number(draftingAppSettings.polarAngle);
     /* One-shot Object Snap modifiers are transient and never survive reload. */
     S.osnapMode='PERSISTENT';
-  }catch(e){}
+  }catch(e){/* 合理忽略：可選設定/中繼資料解析，失敗用預設值 */}
   try{const saved=JSON.parse(icadStorage.getItem(storageKeys.osnapSettings)||'{}');S.osnapSettings={...yuanOsnapPreset,...saved}}catch(e){S.osnapSettings={...yuanOsnapPreset}}
   draftingAppSettings.aperturePx=Math.max(1,Math.min(50,Number(draftingAppSettings.aperturePx)||12));
   S.polarSettings.angle=Math.max(.0001,Number(S.polarSettings.angle)||45);draftingAppSettings.polarAngle=S.polarSettings.angle;
@@ -251,7 +251,7 @@ function saveCadTrackingSettings(){try{
   const overrideState=window.__iCAD_OSNAP_OVERRIDE_PERSISTENCE_STATE__?.(),persistentOsnap=overrideState?.active?!!overrideState.flagsOSNAP:!!S.flags.OSNAP;
   icadStorage.setItem(storageKeys.cadStatus,JSON.stringify({flags:{OSNAP:persistentOsnap,POLAR:!!S.flags.POLAR,OTRACK:!!S.flags.OTRACK},polarSettings:{angle:draftingAppSettings.polarAngle},draftingAppSettings,osnapMode:'PERSISTENT'}));
   icadStorage.setItem(storageKeys.osnapSettings,JSON.stringify(S.osnapSettings))
-}catch(e){}}
+}catch(e){window.__iCAD_ERROR_CHANNEL_V1__?.report('004-02-grammar-shell-mode:254',e)}}
 function updateStatusToggles(){['GRID','SNAP','ORTHO','POLAR','OSNAP','OTRACK'].forEach(k=>$('#'+k)?.classList.toggle('active',!!S.flags[k]));document.querySelector('.polar-split')?.classList.toggle('active',!!S.flags.POLAR);document.querySelector('.osnap-split')?.classList.toggle('active',!!S.flags.OSNAP);}
 function osnapSettingAllows(type){const k=osnapTypeMap[type]||type;return !!S.osnapSettings[k]}
 function resetOsnapToYuanPreset(){S.osnapSettings={...yuanOsnapPreset};S.osnapMode='PERSISTENT';S.flags.OSNAP=true;saveCadTrackingSettings();R.updateStatusToggles();R.renderOsnapPanel();log('OSNAP preset: Yuan CAD')}
@@ -277,10 +277,10 @@ function applyObjectTrack(p){
   const temporaryActive=!!S.draftingTransient.temporaryTrackingPoint;if((!S.flags.OTRACK&&!temporaryActive)||!S.osnapTrackPoints.length)return null;let best=null,bd=Math.max(2,Number(draftingAppSettings.aperturePx)||12)/Math.max(.001,S.view.s),now=Date.now();S.osnapTrackPoints=S.osnapTrackPoints.filter(t=>now-t.at<18000);
   const consider=(pt,type,axis,origin,d)=>{if(d<bd){bd=d;best={pt,type,axis,origin}}};
   for(const t of S.osnapTrackPoints){const dx=Math.abs(p.x-t.p.x),dy=Math.abs(p.y-t.p.y);consider({x:t.p.x,y:p.y},'OTRACK X','x',t.p,dx);consider({x:p.x,y:t.p.y},'OTRACK Y','y',t.p,dy);
-    if(S.flags.POLAR&&(Number(draftingAppSettings.polarMode)||0)&2){const u0=S.currentSpace==='LAYOUT'&&!S.viewportEdit?t.p:navWorldToUcs(t.p),u=S.currentSpace==='LAYOUT'&&!S.viewportEdit?p:navWorldToUcs(p),inc=Math.max(.0001,Number(S.polarSettings.angle)||45),a=Math.atan2(u.y-u0.y,u.x-u0.x),deg=a*180/Math.PI,near=Math.round(deg/inc)*inc,r=Math.hypot(u.x-u0.x,u.y-u0.y),rad=near*Math.PI/180,qU={x:u0.x+Math.cos(rad)*r,y:u0.y+Math.sin(rad)*r},q=S.currentSpace==='LAYOUT'&&!S.viewportEdit?qU:navUcsToWorld(qU),d=dist(p,q);consider(q,`OTRACK ${((near%360)+360)%360}°`,'polar',t.p,d)}
+    if(S.flags.POLAR&&(Number(draftingAppSettings.polarMode)||0)&2){const u0=S.currentSpace==='LAYOUT'&&!S.viewportEdit?t.p:G.navWorldToUcs(t.p),u=S.currentSpace==='LAYOUT'&&!S.viewportEdit?p:G.navWorldToUcs(p),inc=Math.max(.0001,Number(S.polarSettings.angle)||45),a=Math.atan2(u.y-u0.y,u.x-u0.x),deg=a*180/Math.PI,near=Math.round(deg/inc)*inc,r=Math.hypot(u.x-u0.x,u.y-u0.y),rad=near*Math.PI/180,qU={x:u0.x+Math.cos(rad)*r,y:u0.y+Math.sin(rad)*r},q=S.currentSpace==='LAYOUT'&&!S.viewportEdit?qU:G.navUcsToWorld(qU),d=dist(p,q);consider(q,`OTRACK ${((near%360)+360)%360}°`,'polar',t.p,d)}
   }return best
 }
-function applyPolarTrack(p){if(typeof navPolarTrack==='function')return navPolarTrack(p);if(!S.flags.POLAR||!S.basePoint)return null;const dx=p.x-S.basePoint.x,dy=p.y-S.basePoint.y,r=Math.hypot(dx,dy);if(r<1e-6)return null;const inc=Math.max(1,Number(S.polarSettings.angle)||45),ang=Math.atan2(dy,dx),deg=(ang*180/Math.PI+360)%360,near=Math.round(deg/inc)*inc,diff=Math.abs(((deg-near+540)%360)-180);if(diff>7.5)return null;const a=near*Math.PI/180;return {pt:{x:S.basePoint.x+Math.cos(a)*r,y:S.basePoint.y+Math.sin(a)*r},type:`POLAR ${near%360}°`,angle:near%360}}
+function applyPolarTrack(p){if(typeof G.navPolarTrack==='function')return G.navPolarTrack(p);if(!S.flags.POLAR||!S.basePoint)return null;const dx=p.x-S.basePoint.x,dy=p.y-S.basePoint.y,r=Math.hypot(dx,dy);if(r<1e-6)return null;const inc=Math.max(1,Number(S.polarSettings.angle)||45),ang=Math.atan2(dy,dx),deg=(ang*180/Math.PI+360)%360,near=Math.round(deg/inc)*inc,diff=Math.abs(((deg-near+540)%360)-180);if(diff>7.5)return null;const a=near*Math.PI/180;return {pt:{x:S.basePoint.x+Math.cos(a)*r,y:S.basePoint.y+Math.sin(a)*r},type:`POLAR ${near%360}°`,angle:near%360}}
 function showTrackGuides(info){if(!trackx||!tracky)return;trackx.style.display=tracky.style.display='none';trackx.style.left='0';trackx.style.width='100%';trackx.style.transform='';trackx.style.transformOrigin='50% 50%';tracky.style.top='0';tracky.style.height='100%';if(!info)return;const pt=scr(info.origin||info.pt);if(info.axis==='x'){tracky.style.left=pt.x+'px';tracky.style.display='block'}else if(info.axis==='y'){trackx.style.top=pt.y+'px';trackx.style.display='block'}else if(info.axis==='parallel'&&info.direction){const d=info.direction,a=Math.atan2(Number(d.y)||0,Number(d.x)||0),span=Math.max(200,Math.hypot(wrap.clientWidth||0,wrap.clientHeight||0)*2);trackx.style.left=(pt.x-span/2)+'px';trackx.style.top=pt.y+'px';trackx.style.width=span+'px';trackx.style.transform=`rotate(${a}rad)`;trackx.style.display='block'}}
 
 
@@ -311,7 +311,7 @@ function objectColor(o){
 }
 function resolveLineweight(o,context=null){const r=window.__iCAD_EFFECTIVE_PROPERTY_RESOLVER__;if(r)return r.resolveEffectiveLineweight(o,context||o?._blockContext||null);let v=o?.lw;if(v==='BYLAYER'||v==='BYBLOCK'||v===undefined||v===null){v=layerRecord(C.ensureObjectLayer(o)).lineweight||1}v=parseFloat(v);return Number.isFinite(v)&&v>0?v:1}
 function resolveLineType(o,context=null){const r=window.__iCAD_EFFECTIVE_PROPERTY_RESOLVER__;if(r)return r.resolveEffectiveLinetype(o,context||o?._blockContext||null);let v=String(o?.linetype||S.state.linetype||'CONTINUOUS').toUpperCase();if(v==='BYLAYER'||v==='BYBLOCK')v=layerRecord(C.ensureObjectLayer(o)).linetype||'CONTINUOUS';return v}
-function lineTypeDash(type,scale=1){const k=Math.max(1,scale||1);type=String(type||'CONTINUOUS').toUpperCase();if(['DASH','DASHED'].includes(type))return [8*k,5*k];if(['DOT','DOTTED'].includes(type))return [1*k,5*k];if(['CENTER','CENTER2'].includes(type))return [14*k,4*k,3*k,4*k];if(['PHANTOM'].includes(type))return [16*k,4*k,3*k,4*k,3*k,4*k];return []}
+function lineTypeDash(type,scale=1){const k=Math.max(1,scale||1);type=String(type||'CONTINUOUS').toUpperCase();if(['DASH','DASHED'].includes(type))return [8*k,5*k];if(['DOT','DOTTED'].includes(type))return [1*k,5*k];if(['CENTER','CENTER2'].includes(type))return [14*k,4*k,3*k,4*k];if(['PHANTOM'].includes(type))return [16*k,4*k,3*k,4*k,3*k,4*k];if(['HIDDEN','HIDDEN2'].includes(type))return [6*k,4*k];if(['DASHDOT','DASHDOT2'].includes(type))return [12*k,4*k,1*k,4*k];return []}
 function effectiveLtscale(){const n=Number(S.state?.ltscale);return Number.isFinite(n)&&n>0?n:1}
 function applyLineType(rc,o,scale=1){const dash=lineTypeDash(R.resolveLineType(o),scale*effectiveLtscale());rc.setLineDash(dash)}
 function updateTopbarProps(){
@@ -348,7 +348,7 @@ function eraseActiveSelection(label='ERASE'){
  if(!erasable.length){if(blocked.length)log(`ERASE: ${blocked.length} protected object(s) not erased`);else log('ERASE: no objects selected');R.draw();return{erased:0,blocked:blocked.length}}
  historyPrepare(label);
  for(const i of erasable.sort((a,b)=>b-a))arr.splice(i,1);
- S.selected.clear();S.selectionCycle={x:NaN,y:NaN,indices:[],cursor:0,time:0};S.modelGripHover=null;S.modelGripDrag=null;S.layoutGripDrag=null;window.v31GripSession=null;
+ S.selected.clear();S.selectionCycle={x:NaN,y:NaN,indices:[],cursor:0,time:0};S.modelGripHover=null;S.modelGripDrag=null;S.layoutGripDrag=null;S.v31GripSession=null;
  if(typeof v313ClearHot==='function')v313ClearHot();
  if(S.lastCreatedIndex>=arr.length)S.lastCreatedIndex=arr.length-1;
  R.historyCommit();R.draw();log(`ERASE: ${erasable.length} erased${blocked.length?` / ${blocked.length} protected`:''}`);

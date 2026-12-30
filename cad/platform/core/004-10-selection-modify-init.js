@@ -43,7 +43,7 @@ function v210Atomic(label,fn){
     S.historyPending=null;return result;
   }catch(err){
     v210Runtime.recoveredErrors++;
-    try{R.restoreHistoryState(beforeState)}catch(_e){}
+    try{R.restoreHistoryState(beforeState)}catch(_e){window.__iCAD_ERROR_CHANNEL_V1__?.report('004-10-selection-modify-init:46 歷史狀態還原失敗',_e,{notify:true})}
     S.historyPending=null;log(`${label}: recovered from error - ${err?.message||err}`);console.error(err);return false;
   }
 }

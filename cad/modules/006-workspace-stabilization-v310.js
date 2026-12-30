@@ -49,7 +49,7 @@ function v300DownloadName(ext){return `${v300SanitizeName(S.v300ProjectMeta.name
 function v300ReadRecent(){try{return JSON.parse(icadStorage.getItem(V300_RECENT_KEY)||'[]')}catch(e){return []}}
 function v300RememberRecent(name,meta={}){
   const list=v300ReadRecent().filter(x=>x&&x.name!==name);list.unshift({name,at:new Date().toISOString(),objects:S.objects.length,revision:S.v300ProjectMeta.revision,...meta});
-  try{icadStorage.setItem(V300_RECENT_KEY,JSON.stringify(list.slice(0,12)))}catch(e){}
+  try{icadStorage.setItem(V300_RECENT_KEY,JSON.stringify(list.slice(0,12)))}catch(e){window.__iCAD_ERROR_CHANNEL_V1__?.report('006-workspace-stabilization-v310:52',e)}
 }
 function v300RecentPanel(){const list=v300ReadRecent();showHelpPanel('iCAD V3.00 Recent Projects',[{heading:'Recent Save Records',lines:list.length?list.map((x,i)=>`${i+1}. ${x.name} / ${x.revision||'-'} / ${x.objects||0} objects / ${String(x.at||'').replace('T',' ').slice(0,19)}`):['No saved project record yet.']},{heading:'Browser Boundary',lines:['Recent records list project metadata only.','Use OPEN to choose the actual .icad.json file because browsers cannot reopen arbitrary local files without permission.']}]);log(`RECENT: ${list.length} record(s)`)}
 
@@ -63,7 +63,7 @@ R.drawingPayload=function(){
 };
 const v300BaseLoadDraftJSONText=R.loadDraftJSONText;
 R.loadDraftJSONText=function(text){
-  let parsed=null;try{parsed=JSON.parse(text)}catch(e){}
+  let parsed=null;try{parsed=JSON.parse(text)}catch(e){/* 合理忽略：可選設定/中繼資料解析，失敗用預設值 */}
   v300BaseLoadDraftJSONText(text);
   if(parsed&&parsed.projectMeta)S.v300ProjectMeta={...S.v300ProjectMeta,...parsed.projectMeta,updatedAt:new Date().toISOString()};
   else if(parsed)S.v300ProjectMeta={...S.v300ProjectMeta,name:v300SanitizeName(parsed.name||'Imported_Project'),sourceVersion:parsed.version||'legacy',updatedAt:new Date().toISOString()};
@@ -193,7 +193,7 @@ R.importDxfText=R.v300ImportDxfText;
 function v300DxfPair(code,value){return `${code}\n${value}\n`}
 function v300DxfLayerTable(){let s='0\nSECTION\n2\nTABLES\n0\nTABLE\n2\nLAYER\n70\n'+Object.keys(S.layers.items).length+'\n';for(const [k,l] of Object.entries(S.layers.items)){s+='0\nLAYER\n2\n'+k+'\n70\n'+(l.frozen?1:0)+'\n62\n7\n6\n'+(l.linetype||'CONTINUOUS')+'\n'}return s+'0\nENDTAB\n0\nENDSEC\n'}
 function v300DxfPolyline(pts,o,closed=false){let s='0\nLWPOLYLINE\n8\n'+R.dxfLayer(o)+'\n90\n'+pts.length+'\n70\n'+(closed?1:0)+'\n';for(const p of pts)s+=`10\n${p.x}\n20\n${-p.y}\n`;return s}
-function v300DxfEntityOut(o){if(!o||layerRecord(ensureObjectLayer(o)).plottable===false)return '';const l=R.dxfLayer(o);
+function v300DxfEntityOut(o){if(!o)return '';const l=R.dxfLayer(o);
   if(o.type==='line')return `0\nLINE\n8\n${l}\n10\n${o.a.x}\n20\n${-o.a.y}\n30\n0\n11\n${o.b.x}\n21\n${-o.b.y}\n31\n0\n`;
   if(o.type==='xline'){const dx=o.b.x-o.a.x,dy=o.b.y-o.a.y,L=Math.hypot(dx,dy)||1;return `0\nXLINE\n8\n${l}\n10\n${o.a.x}\n20\n${-o.a.y}\n30\n0\n11\n${dx/L}\n21\n${-dy/L}\n31\n0\n`}
   if(o.type==='circle')return `0\nCIRCLE\n8\n${l}\n10\n${o.c.x}\n20\n${-o.c.y}\n30\n0\n40\n${Math.abs(o.r)}\n`;

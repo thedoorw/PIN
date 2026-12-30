@@ -23,7 +23,7 @@ import { closeOsnapPanel, icadStorage, icadStorageGet, icadStorageSet, log, save
  ];
  const LABELS=Object.fromEntries(ITEMS.map(x=>[x.id,x.label]));
  let menu=null,menuButton=null,polarMenu=null;
- function readVisible(){const out=Object.fromEntries(ITEMS.map(x=>[x.id,true]));try{const raw=typeof icadStorageGet==='function'?icadStorageGet(KEY,''):'';const saved=raw?JSON.parse(raw):null;if(saved&&typeof saved==='object')ITEMS.forEach(x=>{if(typeof saved[x.id]==='boolean')out[x.id]=saved[x.id]})}catch(e){}return out}
+ function readVisible(){const out=Object.fromEntries(ITEMS.map(x=>[x.id,true]));try{const raw=typeof icadStorageGet==='function'?icadStorageGet(KEY,''):'';const saved=raw?JSON.parse(raw):null;if(saved&&typeof saved==='object')ITEMS.forEach(x=>{if(typeof saved[x.id]==='boolean')out[x.id]=saved[x.id]})}catch(e){/* 合理忽略：可選設定/中繼資料解析，失敗用預設值 */}return out}
  let visible=readVisible(),lastPersist={ok:true,reason:'initial'};
  function saveVisible(next){
   const raw=JSON.stringify(next);
@@ -40,7 +40,7 @@ import { closeOsnapPanel, icadStorage, icadStorageGet, icadStorageSet, log, save
   const result=saveVisible(next);lastPersist=result;
   if(result.ok){visible=next;return true}
   visible=before;
-  try{log('STATUSBAR: 顯示設定儲存失敗，已還原變更')}catch(e){}
+  try{log('STATUSBAR: 顯示設定儲存失敗，已還原變更')}catch(e){/* 合理忽略：就緒/狀態訊息輸出失敗不影響功能 */}
   return false
  }
  function statusTarget(id){const el=document.getElementById(id);return el?.closest('.status-cell,.status-split')||el}
@@ -68,7 +68,7 @@ import { closeOsnapPanel, icadStorage, icadStorageGet, icadStorageSet, log, save
   polarMenu=document.createElement('div');polarMenu.id='icadPolarMenu';polarMenu.setAttribute('role','menu');polarMenu.setAttribute('aria-label','極座標追蹤設定');
   const angles=[90,45,30,22.5,18,15,10,5];
   polarMenu.innerHTML=angles.map(n=>`<button type="button" class="polar-option" data-polar-angle="${n}"><span class="polar-check"></span><span>增量角 ${n}°</span></button>`).join('')+'<div class="polar-divider"></div><button type="button" class="polar-option" data-polar-more="1"><span class="polar-check"></span><span>其他角度…</span></button>';
-  polarMenu.addEventListener('click',e=>{const row=e.target.closest('.polar-option');if(!row)return;e.preventDefault();e.stopPropagation();if(row.dataset.polarAngle){const n=Number(row.dataset.polarAngle);if(Number.isFinite(n)&&n>0){S.polarSettings.angle=n;if(!S.flags.POLAR)toggle('POLAR');else if(S.flags.ORTHO)toggle('ORTHO');else{R.updateStatusToggles();saveCadTrackingSettings?.();R.draw?.()}syncSplitStates();try{log('POLAR '+n+'°')}catch(_){}}closePolarMenu();return}if(row.dataset.polarMore){const v=prompt('Polar angle increment',String(S.polarSettings.angle||45));if(v!==null){const n=parseFloat(v);if(Number.isFinite(n)&&n>0){S.polarSettings.angle=n;if(!S.flags.POLAR)toggle('POLAR');else if(S.flags.ORTHO)toggle('ORTHO');else{R.updateStatusToggles();saveCadTrackingSettings?.();R.draw?.()}syncSplitStates();try{log('POLAR '+n+'°')}catch(_){}}}closePolarMenu()}});
+  polarMenu.addEventListener('click',e=>{const row=e.target.closest('.polar-option');if(!row)return;e.preventDefault();e.stopPropagation();if(row.dataset.polarAngle){const n=Number(row.dataset.polarAngle);if(Number.isFinite(n)&&n>0){S.polarSettings.angle=n;if(!S.flags.POLAR)toggle('POLAR');else if(S.flags.ORTHO)toggle('ORTHO');else{R.updateStatusToggles();saveCadTrackingSettings?.();R.draw?.()}syncSplitStates();try{log('POLAR '+n+'°')}catch(_){/* 合理忽略：就緒/狀態訊息輸出失敗不影響功能 */}}closePolarMenu();return}if(row.dataset.polarMore){const v=prompt('Polar angle increment',String(S.polarSettings.angle||45));if(v!==null){const n=parseFloat(v);if(Number.isFinite(n)&&n>0){S.polarSettings.angle=n;if(!S.flags.POLAR)toggle('POLAR');else if(S.flags.ORTHO)toggle('ORTHO');else{R.updateStatusToggles();saveCadTrackingSettings?.();R.draw?.()}syncSplitStates();try{log('POLAR '+n+'°')}catch(_){/* 合理忽略：就緒/狀態訊息輸出失敗不影響功能 */}}}closePolarMenu()}});
   document.body.appendChild(polarMenu);return polarMenu
  }
  function renderPolarMenu(){ensurePolarMenu();polarMenu.querySelectorAll('[data-polar-angle]').forEach(row=>{row.querySelector('.polar-check').textContent=Number(row.dataset.polarAngle)===Number(S.polarSettings.angle)?'✓':''})}
@@ -96,6 +96,6 @@ import { closeOsnapPanel, icadStorage, icadStorageGet, icadStorageSet, log, save
  })};
  // Compatibility alias for older QA/introspection only.
  window.__iCAD_STATUSBAR_ICON_PATCH_V01__=window.__iCAD_STATUSBAR_CONTROLS_V02__;
- try{log(V+' ready · 6 status toggles · OSNAP split 22px · status options ready')}catch(e){}
+ try{log(V+' ready · 6 status toggles · OSNAP split 22px · status options ready')}catch(e){/* 合理忽略：就緒/狀態訊息輸出失敗不影響功能 */}
 })();
 

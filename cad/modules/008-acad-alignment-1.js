@@ -116,9 +116,9 @@ function v31ParsePoint(text,base=R.v31PointBase(),cursorPoint=mouse.w){
   let s=String(text||'').trim().replace(/\s+/g,'');if(!s)return null;
   let absoluteForced=false;if(s.startsWith('#')){absoluteForced=true;s=s.slice(1)}
   let m=s.match(/^@?([+-]?(?:\d+(?:\.\d*)?|\.\d+))<([+-]?(?:\d+(?:\.\d*)?|\.\d+))$/);
-  if(m){const d=Number(m[1]),a=Number(m[2])*Math.PI/180;if(!Number.isFinite(d)||!Number.isFinite(a))return null;const q=typeof window.navRelativePolar==='function'?window.navRelativePolar(base,d,a):{x:base.x+d*Math.cos(a),y:base.y+d*Math.sin(a)};return{...q,format:'relative-polar'}}
+  if(m){const d=Number(m[1]),a=Number(m[2])*Math.PI/180;if(!Number.isFinite(d)||!Number.isFinite(a))return null;const q=typeof G.navRelativePolar==='function'?G.navRelativePolar(base,d,a):{x:base.x+d*Math.cos(a),y:base.y+d*Math.sin(a)};return{...q,format:'relative-polar'}}
   m=s.match(/^(@)?([+-]?(?:\d+(?:\.\d*)?|\.\d+)),([+-]?(?:\d+(?:\.\d*)?|\.\d+))$/);
-  if(m){const x=Number(m[2]),y=Number(m[3]);if(!Number.isFinite(x)||!Number.isFinite(y))return null;if(m[1]&&!absoluteForced){const q=typeof window.navRelativeCartesian==='function'?window.navRelativeCartesian(base,x,y):{x:base.x+x,y:base.y+y};return{...q,format:'relative-cartesian'}}const q=typeof window.navUcsToWorld==='function'?window.navUcsToWorld({x,y}):{x,y};return{...q,format:'absolute-cartesian'}}
+  if(m){const x=Number(m[2]),y=Number(m[3]);if(!Number.isFinite(x)||!Number.isFinite(y))return null;if(m[1]&&!absoluteForced){const q=typeof G.navRelativeCartesian==='function'?G.navRelativeCartesian(base,x,y):{x:base.x+x,y:base.y+y};return{...q,format:'relative-cartesian'}}const q=typeof G.navUcsToWorld==='function'?G.navUcsToWorld({x,y}):{x,y};return{...q,format:'absolute-cartesian'}}
   m=s.match(/^([+-]?(?:\d+(?:\.\d*)?|\.\d+))$/);
   if(m&&v31ExpectsPoint()&&(S.basePoint||S.opBase||S.mirrorP1||S.polyPoints?.length||S.arcPoints?.length||S.v31GripSession||['ZOOMCENTER','UCSORIGIN','UCSOBJECT'].includes(S.mode))){
     const d=Number(m[1]);if(!Number.isFinite(d))return null;let dx=cursorPoint.x-base.x,dy=cursorPoint.y-base.y,l=Math.hypot(dx,dy);if(l<1e-9){dx=1;dy=0;l=1}return{x:base.x+dx/l*d,y:base.y+dy/l*d,format:'direct-distance'}
@@ -127,7 +127,7 @@ function v31ParsePoint(text,base=R.v31PointBase(),cursorPoint=mouse.w){
 }
 function v31DispatchWorldPoint(p){
   if(!p||!Number.isFinite(p.x)||!Number.isFinite(p.y))return false;
-  if(typeof window.navAcceptPoint==='function'&&window.navAcceptPoint(p))return true;
+  if(typeof G.navAcceptPoint==='function'&&G.navAcceptPoint(p))return true;
   if(S.v31GripSession){R.updateModelGripDrag(p);R.v31FinalizeGrip(false);S.v31LastPoint={x:p.x,y:p.y};return true}
   const s=scr(p),save={SNAP:S.flags.SNAP,OSNAP:S.flags.OSNAP,ORTHO:S.flags.ORTHO,POLAR:S.flags.POLAR};
   S.flags.SNAP=false;S.flags.OSNAP=false;S.flags.ORTHO=false;S.flags.POLAR=false;

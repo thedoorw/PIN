@@ -121,3 +121,17 @@
 ## 圖示規格化第一批（2026-12-30，零形變）
 
 依 `ICON-AUDIT.md`：重複漸層 defs 49 處刪 48，單一共用定義保留在品牌 logo svg（index.html／ui/031 solidHome），唯一消費者 GRADIENT 圖示以 url(#icadGradIc) 引用（隱藏 svg 共用定義會使漸層邊緣 AA 差 2px，故不用）。class 派 51 圖示（CMD 41＋TOP 10）＋UNDO/REDO＋M_LOGO 顏色改規格：主色 .i stroke:currentColor（color:var(--icon-main)）、強調 .a/.d/.af 用 --icon-accent、鎖點 .y/.yf 用 --icon-snap、實心主色 .if 用 var(--icon-main)（不用 currentColor，避免繼承 stroke 的 currentColor 解析被改動）；PLINE/複製性質/圖層性質管理員的寫死 fill 改 af/if class。形狀、尺寸、線寬、位置全不變。寫死派 22（OSNAP/DIM 等）留第二批。驗證：等價 11/11、互動 19/19、啟動截圖 SHA 與改前相同（bbcee5ba…）。
+
+## 全域錯誤兜底＋空 catch 分類（2026-12-30，健康度修復第一項，未 push）
+
+錯誤通道 `window.__iCAD_ERROR_CHANNEL_V1__`（report/list/clear）裝在最早載入的 startup gate（platform/003），涵蓋模組載入期錯誤。window error＋unhandledrejection 進統一通道：記錄上限 50、console 保留完整 stack、指令列提示「發生錯誤，圖面已保留」（不彈窗、不 preventDefault）。空 catch AST 實測 85 處分類：(a) 合理忽略 61（加註解）、(b) 應記錄 18（report console.warn 帶上下文）、(c) 應通知 6（notify:true）；分類表在 `HEALTH-AUDIT.md` 附錄，codemod `tools/classify-empty-catch.mjs`。正常路徑零改變。驗證：等價 11/11、互動 19/19、錯誤注入 10/10（`tools/verify-error-channel.mjs`），啟動截圖 bytes 前後同 53878。apiKeys 124→125（新增錯誤通道 API，刻意新增）。
+
+## 胖模組拆分 093/026（2026-12-30，健康度修復第二項，未 push）
+
+先格式化（js-beautify）兩檔並驗證零改變（等價 11/11、互動 PASS），再依核心拆分模式拆分：backward 引用走 named import、forward 引用／可變 let／被重賦值函數走模組本地 registry、頂層敘述評估順序與原 IIFE 完全一致。codemod `tools/split-fat-module.mjs`（作用域精確改寫）、分析 `tools/analyze-fat2.mjs`；原檔備份 `backup-pre-split/`。
+
+- 026（132KB→barrel 0.4KB）：原為 A1＋P1 兩個 IIFE。A1 拆 `026-01-a1-styles-text-dxf.js`（49KB，樣式/文字/DXF）＋`026-02-d1-dimension.js`（56KB，D1 標註子系統）；P1 整段逐字移 `026-03-p1-drafting-systems.js`（56KB，與 A1 無共享 locals）。registry `AX`（`026-00-context.js`）僅 2 名（a1DimLabel、a1SyncAssociative，被 D1 重賦值）。無跨界 forward 引用。
+- 093（302KB→barrel 0.6KB）：單一 IIFE 336 敘述拆 8 子模組（31–60KB）：01 shell/options、02 prompt/session、03 dim/draw/offset、04 trim/modify、05 hatch/selection/draw、06 dispatch-accept、07 dispatch-submit、08 input/register。registry `CI`＋守衛 `active`＋core/DOM 元素在 `093-00-context.js`：原 IIFE 三處 early-return（V05 重複載入、Core Bus 缺失、命令列 DOM 缺失）改為 active=false 時各子模組 executable 敘述全跳過、宣告 inert。CI 僅 12 名（5 個 let session/internalMode/lastPromptSignature/historyPanel/priorPanel＋7 個 forward 函數）。
+- main.js 載入順序不變（barrel 同名同位置，子模組依原敘述順序評估）。
+- 驗證：每拆完一個先驗再拆下一個；等價 11/11、互動 19/19、錯誤注入 10/10、截圖不變，雙邊零錯誤。
+- 剩餘胖模組：core 004-09（100KB）、004-02（95KB）、004-07/08（83KB）、ui/031（82KB）、006（76KB）、091（75KB）。

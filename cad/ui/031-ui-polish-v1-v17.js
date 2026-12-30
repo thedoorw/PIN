@@ -1,8 +1,11 @@
 // ES module (migrated by tools/esm-codemod-stage2.mjs, batch 4).
 import { S, R, G } from '../platform/core/state.js';
-import { __ICAD_CMD_PASS, __iCADDrawSnapshot, __iCADInputRouter, __iCADMenuEl, __iCADModeSnapshot, __iCADRegisterCommandModule, __iCADRegisterDrawModule, __iCADRegisterModeModule, activeEditObjects, activeHit, autoGeometryOptimize, cloneObj, closeMenuPopup, closePolylineFromCommand, ctx, currentViewport, eraseActiveSelection, historyPrepare, historyRollback, hit, hitLayoutObject, importPosterRecipeObject, layerObjectCounts, log, menuDefs, mouse, recipeFile, rememberSelection, runMenuCommand, scr, selectAllVisible, selectNone, showHelpPanel, undoOpenDrawVertex, wrd, zoomExtents } from '../platform/core/core.js';
+import { __ICAD_CMD_PASS, __iCADInputRouter, __iCADMenuEl, __iCADRegisterCommandModule, __iCADRegisterDrawModule, __iCADRegisterModeModule, activeEditObjects, activeHit, autoGeometryOptimize, cloneObj, closeMenuPopup, closePolylineFromCommand, ctx, currentViewport, eraseActiveSelection, historyPrepare, historyRollback, hit, hitLayoutObject, importPosterRecipeObject, layerObjectCounts, log, menuDefs, mouse, recipeFile, rememberSelection, runMenuCommand, scr, selectAllVisible, selectNone, showHelpPanel, undoOpenDrawVertex, wrd, zoomExtents } from '../platform/core/core.js';
 /* iCAD ui-polish bundle: 031-ui-polish-v1 … 060-ui-polish-v17 concatenated in original load order.
-   Each layer below keeps its banner; edit here, not in the retired per-version files. */
+   Each layer below keeps its banner; edit here, not in the retired per-version files.
+   2026-12-30 convergence: per-version .doc-title/.badge/document.title assignments removed
+   (synchronously overwritten by later layers; final state is set by ui-polish v20 in 065).
+   Ready log lines retained as version markers (v20 history reset matches on them). */
 
 /* ===== ui/031-ui-polish-v1.js ===== */
 
@@ -60,13 +63,11 @@ function openLayerManager(){
 window.__iCAD_ALIGNMENT_DXF_PASS__.openLayerManager=openLayerManager;
 const erase=()=>eraseActiveSelection('Erase Selection');
 R.v31ContextItems=function(){if(S.v31GripSession)return[];if(S.mode!=='SELECT')return[{label:'完成 '+S.mode,hint:'Enter',action:()=>R.v31FinishCurrent('right-click')},{label:'取消 '+S.mode,hint:'Esc',action:()=>R.cancelActiveCommandToSelect('Cancel')}];if(S.selected.size)return[{label:'移動',hint:'M',action:()=>R.setMode('MOVE')},{label:'複製',hint:'CO',action:()=>R.setMode('COPY')},{label:'旋轉',hint:'RO',action:()=>R.setMode('ROTATE')},{label:'比例',hint:'SC',action:()=>R.setMode('SCALE')},{label:'鏡射',hint:'MI',action:()=>R.setMode('MIRROR')},'-',{label:'性質',hint:'PR',action:()=>R.cmd('PROPERTIES')},'-',{label:'刪除',hint:'Del',action:erase},{label:'取消選取',action:selectNone}];return[{label:'重複 '+S.v31LastExecutableCommand,hint:'Enter',action:G.v31RepeatLast},'-',{label:'平移',hint:'PAN',action:()=>R.setMode('PAN')},{label:'視窗縮放',hint:'ZW',action:()=>R.setMode('ZOOMW')},{label:'全部顯示',hint:'ZE',action:zoomExtents},'-',{label:'快速選取',hint:'QSELECT',action:()=>R.cmd('QSELECT')},{label:'全選',hint:'Ctrl+A',action:selectAllVisible},'-',{label:'復原',hint:'Ctrl+Z',disabled:!S.undoStack.length,action:R.cadUndo},{label:'重做',hint:'Ctrl+Y',disabled:!S.redoStack.length,action:R.cadRedo}]};
-const uiDrawBase=__iCADDrawSnapshot();__iCADRegisterDrawModule('uiDrawBase',function(__nextDraw,...a){const r=__nextDraw(...a);queueMicrotask(polishLayerSelect);return r});window.__iCADRegisterTopbarEnsure('ui-v1',polishTop);polishTop();
-const title=document.querySelector('.doc-title');if(title)title.textContent='iCAD 3.2　F1 Professional Fill System｜UI Polish v1';const badge=document.querySelector('.badge');if(badge)badge.textContent='3.2: F1 UI';document.title='iCAD 3.2 | F1 Professional Fill System | UI Polish v1';
+__iCADRegisterDrawModule('uiDrawBase',function(__nextDraw,...a){const r=__nextDraw(...a);queueMicrotask(polishLayerSelect);return r});window.__iCADRegisterTopbarEnsure('ui-v1',polishTop);polishTop();
 window.__iCAD_UI_POLISH_V1__={version:UI_VERSION,openLayerManager,polishTop};log(UI_VERSION+' ready');
 })();
 
 /* ===== ui/033-ui-polish-v2.js ===== */
-
 
 (()=>{'use strict';
 const UI2='iCAD 3.2 F1 UI Polish v2';
@@ -117,7 +118,6 @@ function renderProperties(){
 function applyPropertyChange(key,val){const arr=activeEditObjects?.()||S.objects||[],ids=[...S.selected].filter(i=>arr[i]);if(!ids.length)return false;if(['layer','color','linetype','lw'].includes(key)){const a=window.__iCAD_PROPERTIES_ADAPTER_V01__||window.__iCAD_OBJECT_MANAGEMENT_V01__?.propertiesAdapter,r=a?.apply?.(key==='lw'?'lineweight':key,val);if(!r?.ok){log('PROPERTIES '+key+': '+(r?.error||'canonical adapter unavailable'));renderProperties();return false}renderProperties();log(`PROPERTIES ${key}: ${r.changed} changed`);return true}historyPrepare('Properties '+key);let changed=0;try{for(const i of ids){const o=arr[i];if(!o||R.isObjectLocked?.(o))continue;if(key==='opacity'){const fs=fillSpec(o);if(fs.type!=='none'){fs.opacity=Math.max(0,Math.min(1,(Number(val)||0)/100));o.fillStyle=fs;o.opacity=fs.opacity;o.posterSolid=fs.opacity>=.999;changed++}}else if(key==='fillType'){if(val==='__MIXED__')continue;if(val==='none'){o.fillStyle={type:'none',opacity:1};o.fill=false;o.gradient=false;o.hatch=false}else if(val==='solid'){const fs=window.__iCAD_F1__.normalizeFill({type:'solid',color:o.fillColor||'#FFFFFF',opacity:o.opacity??1});o.fillStyle=fs;o.fill=true;o.fillColor=fs.color;o.gradient=false;o.hatch=false}else if(val==='linear'||val==='radial'){const old=fillSpec(o),fs=window.__iCAD_F1__.normalizeFill({type:val,angle:old.angle||0,stops:old.stops?.length>=2?old.stops:[{offset:0,color:'#FFFFFF'},{offset:1,color:'#000000'}],opacity:old.opacity??1});o.fillStyle=fs;o.fill=true;o.gradient=true;o.gradientType=val;o.gradientStops=fs.stops;o.hatch=false}else if(val==='pattern'){const fs=window.__iCAD_F1__.normalizeFill({type:'pattern',pattern:'ANSI31',angle:45,scale:1,color:'#FFFFFF',opacity:o.opacity??1});o.fillStyle=fs;o.fill=true;o.hatch=true;o.gradient=false}changed++}}if(changed)R.historyCommit();else historyRollback()}catch(e){historyRollback();log('PROPERTIES error: '+e.message);return false}R.draw();R.updateTopbarProps?.();renderProperties();log(`PROPERTIES ${key}: ${changed} changed`);return changed>0}
 __iCADRegisterCommandModule('prevCmd',function(raw){const h=String(raw||'').trim().split(/\s+/)[0].toUpperCase();if(['PROPERTIES','PROP','PR'].includes(h)){renderProperties();return}return __ICAD_CMD_PASS;});
 window.__iCADRegisterTopbarEnsure('ui-v2',reorderTop);reorderTop();
-const oldTitle=document.querySelector('.doc-title');if(oldTitle)oldTitle.textContent='iCAD 3.2　F1 Professional Fill System｜UI Polish v2';const badge=document.querySelector('.badge');if(badge)badge.textContent='3.2: F1 UI2';document.title='iCAD 3.2 | F1 Professional Fill System | UI Polish v2';
 window.__iCAD_UI_POLISH_V2__={version:UI2,reorderTop,openProperties:renderProperties};log(UI2+' ready');
 })();
 
@@ -144,9 +144,6 @@ function ensureUi3(){
 }
 window.__iCADRegisterTopbarEnsure('ui-v3',ensureUi3);
 ensureUi3();
-const oldTitle=document.querySelector('.doc-title');if(oldTitle)oldTitle.textContent='iCAD 3.2　F1 Professional Fill System｜UI Polish v3';
-const badge=document.querySelector('.badge');if(badge)badge.textContent='3.2: F1 UI3';
-document.title='iCAD 3.2 | F1 Professional Fill System | UI Polish v3';
 window.__iCAD_UI_POLISH_V3__={version:UI3,ensure:ensureUi3};log(UI3+' ready');
 })();
 
@@ -185,14 +182,13 @@ function ensureAdDialog(){
 function openAdDialog(){ensureAdDialog().classList.add('open');log('AD: 拖曳 Recipe JSON 或選擇檔案')}
 function closeAdDialog(){document.getElementById('ICAD_AD_DIALOG')?.classList.remove('open')}
 function patchUi4(){
- const ad=document.getElementById('TOP_AD_BUTTON');if(ad){ad.onclick=e=>{e.preventDefault();e.stopPropagation();openAdDialog()};ad.dataset.tip='Auto Drawing｜匯入 Recipe'}
+ // Converged 2026-12-30: v4 AD-button onclick/tip were always overwritten later in the
+ // same topbar pipeline run (v5 configureAD, then v6 patchAD openPlayer). Registration
+ // retained so pipeline job set/order is unchanged; openAdDialog stays on the v4 API.
 }
 window.__iCADRegisterTopbarEnsure('ui-v4',patchUi4);
 patchUi4();
 __iCADInputRouter.register('legacy-key-12173',e=>{if(e.key==='Escape'&&document.getElementById('ICAD_AD_DIALOG')?.classList.contains('open')){e.stopPropagation();closeAdDialog()}},'capture',1000);
-const title=document.querySelector('.doc-title');if(title)title.textContent='iCAD 3.2　F1 Professional Fill System｜UI Polish v4';
-const badge=document.querySelector('.badge');if(badge)badge.textContent='3.2: F1 UI4';
-document.title='iCAD 3.2 | F1 Professional Fill System | UI Polish v4';
 window.__iCAD_UI_POLISH_V4__={version:UI4,openAdDialog,closeAdDialog};log(UI4+' ready');
 })();
 
@@ -254,9 +250,6 @@ function alignStrip(){
 function ensureUI5(){solidHome();configureAD();addLinetypeCommands();alignStrip()}
 window.__iCADRegisterTopbarEnsure('ui-v5',ensureUI5);
 ensureUI5();
-const title=document.querySelector('.doc-title');if(title)title.textContent='iCAD 3.2　F1 Professional Fill System｜UI Polish v5';
-const badge=document.querySelector('.badge');if(badge)badge.textContent='3.2: F1 UI5';
-document.title='iCAD 3.2 | F1 Professional Fill System | UI Polish v5';
 window.__iCAD_UI_POLISH_V5__={version:UI5,ensure:ensureUI5};log(UI5+' ready');
 })();
 
@@ -346,9 +339,6 @@ __iCADRegisterCommandModule('previousCmd',function(raw){const h=String(raw||'').
 filterPosterMenu();patchAD();
 window.__iCADRegisterTopbarEnsure('ui-v6-ad',patchAD);
 __iCADInputRouter.register('legacy-key-12366',e=>{if(e.key==='Escape'&&document.getElementById('ICAD_AD_PLAYER')?.classList.contains('open')){e.stopPropagation();document.getElementById('ICAD_AD_PLAYER').classList.remove('open')}},'capture',1000);
-const title=document.querySelector('.doc-title');if(title)title.textContent='iCAD 3.2　F1 Professional Fill System｜UI Polish v6';
-const badge=document.querySelector('.badge');if(badge)badge.textContent='3.2: F1 UI6';
-document.title='iCAD 3.2 | F1 Professional Fill System | UI Polish v6';
 window.__iCAD_UI_POLISH_V6__={version:UI6,openPlayer,recipes,playRecipe,loadRecipeData};log(UI6+' ready');
 })();
 
@@ -408,7 +398,6 @@ function patchAdTools(){
 }
 function ensure(){patchFileTools();patchAdTools();patchCommandLine()}
 window.__iCADRegisterTopbarEnsure('ui-v7',ensure);ensure();
-const title=document.querySelector('.doc-title');if(title)title.textContent='iCAD 3.2　F1 Professional Fill System｜UI Polish v7';const badge=document.querySelector('.badge');if(badge)badge.textContent='3.2: F1 UI7';document.title='iCAD 3.2 | F1 Professional Fill System | UI Polish v7';
 window.__iCAD_UI_POLISH_V7__={version:UI7,recipes:adRecipes,play:playAd,history:commandHistory,ensure};log(UI7+' ready');
 })();
 
@@ -476,9 +465,6 @@ __iCADRegisterCommandModule('previousCmd',function(raw){
  return __ICAD_CMD_PASS;
 });
 applyFileMenu();
-const title=document.querySelector('.doc-title');if(title)title.textContent='iCAD 3.2　F1 Professional Fill System｜UI Polish v8';
-const badge=document.querySelector('.badge');if(badge)badge.textContent='3.2: F1 UI8';
-document.title='iCAD 3.2 | F1 Professional Fill System | UI Polish v8';
 window.__iCAD_UI_POLISH_V8__={version:UI8,fileItems,applyFileMenu,openFileImportMenu,openFileExportMenu};
 log(UI8+' ready · compact File menu');
 })();
@@ -573,9 +559,6 @@ R.drawGrid=function(){
  ctx.lineWidth=1;ctx.strokeStyle='#17191c';ctx.beginPath();for(let i=ix0;i<=ix1;i++){if(((i%5)+5)%5===0)continue;const x=scr({x:i*step,y:0}).x+.5;ctx.moveTo(x,0);ctx.lineTo(x,S.H)}for(let i=iy0;i<=iy1;i++){if(((i%5)+5)%5===0)continue;const y=scr({x:0,y:i*step}).y+.5;ctx.moveTo(0,y);ctx.lineTo(S.W,y)}ctx.stroke();
  ctx.strokeStyle='#30343a';ctx.lineWidth=1.2;ctx.beginPath();for(let i=ix0;i<=ix1;i++){if(((i%5)+5)%5!==0)continue;const x=scr({x:i*step,y:0}).x+.5;ctx.moveTo(x,0);ctx.lineTo(x,S.H)}for(let i=iy0;i<=iy1;i++){if(((i%5)+5)%5!==0)continue;const y=scr({x:0,y:i*step}).y+.5;ctx.moveTo(0,y);ctx.lineTo(S.W,y)}ctx.stroke();ctx.restore();
 };
-const title=document.querySelector('.doc-title');if(title)title.textContent='iCAD 3.2　F1 Professional Fill System｜UI Polish v9';
-const badge=document.querySelector('.badge');if(badge)badge.textContent='3.2: F1 UI9';
-document.title='iCAD 3.2 | F1 Professional Fill System | UI Polish v9';
 window.__iCAD_UI_POLISH_V9__={version:UI9,cascadeDefs,bindFileCascade,renderCascade,hideCascade,gridColors:{minor:'#17191c',major:'#30343a'}};
 R.draw();log(UI9+' ready · cascading File menu · neutral gray grid');
 })();
@@ -604,9 +587,6 @@ if(typeof R.updateStatusToggles==='function')R.updateStatusToggles();
 if(typeof R.draw==='function')R.draw();
 patchTopbar();
 window.__iCADRegisterTopbarEnsure('ui-v10',patchTopbar);
-const title=document.querySelector('.doc-title');if(title)title.textContent='iCAD 3.2　F1 Professional Fill System｜UI Polish v10';
-const badge=document.querySelector('.badge');if(badge)badge.textContent='3.2: F1 UI10';
-document.title='iCAD 3.2 | F1 Professional Fill System | UI Polish v10';
 window.__iCAD_UI_POLISH_V10__={version:UI10,patchTopbar,cassetteIcon:true,gridDefault:false,autoDrawingLeavesSelection:false,state:()=>({grid:S.flags.GRID,selected:S.selected.size,mode: S.mode,objects:S.objects.length})};
 log(UI10+' ready · static toolbar · grid off · cassette Recipe icon · Auto Drawing unselected');
 })();
@@ -645,20 +625,15 @@ function patchDirectTools(){
 let menusPatched11=false;
 function patchMenus(){
  if(menusPatched11||typeof menuDefs==='undefined')return;menusPatched11=true;
- menuDefs['檢視(V)']=[
-  ['重繪','REDRAWVIEW'],'-',
-  ['即時縮放','ZOOMRT'],['視窗縮放','ZOOMW'],['全部顯示','ZOOME'],['上一視圖','ZOOMP'],['平移','PAN'],'-',
-  ['模型空間','MODEL'],['配置空間','LAYOUT'],['進入視埠','MSPACE'],'-',
-  ['轉換物件到視埠','VPORTFIT'],['循環視埠','VPCYCLE'],['重建視埠','VPORT'],['2 個視埠','VPORT 2'],['4 個視埠','VPORT 4'],['鎖定視埠','VPLOCK ON'],['解除視埠鎖定','VPLOCK OFF'],['圖紙置中','PAPERFIT'],'-',
-  ['格線開','GRID ON'],['格線關','GRID OFF'],['影像邊框開','IMAGEFRAME ON'],['影像邊框關','IMAGEFRAME OFF']
- ];
+ // Converged 2026-12-30: v11 檢視(V) menu assignment removed; v16 applyViewMenu16
+ // overwrites it and this one-shot guard prevents re-application. 工具(T) part retained.
  const tools=(menuDefs['工具(T)']||[]).filter(item=>item==='-'||!(Array.isArray(item)&&['MEASURE','AREA','DISTH','DISTV'].includes(String(item[1]||'').split(' ')[0])));
  let insert=tools.findIndex(item=>item==='-');if(insert<0)insert=tools.length;
  tools.splice(insert,0,['距離','MEASURE'],['面積','AREA'],['水平距離','DISTH'],['垂直距離','DISTV'],'-');
  menuDefs['工具(T)']=tools.filter((item,i,a)=>item!=='-'||i===0||a[i-1]!=='-');
 }
 function updateCursorMode(){const w=document.querySelector('.canvasWrap');if(!w)return;w.classList.toggle('ui11-zoomrt',S.mode==='ZOOMRT');w.classList.toggle('ui11-matchprop',S.mode==='MATCHPROP')}
-const setModeBase11=__iCADModeSnapshot();__iCADRegisterModeModule('setModeBase11',function(m,__nextMode){const r=__nextMode(m);updateCursorMode();if(S.mode==='ZOOMRT')log('ZOOM REALTIME: 按住滑鼠左鍵，上移放大、下移縮小；Esc 結束');return r});
+__iCADRegisterModeModule('setModeBase11',function(m,__nextMode){const r=__nextMode(m);updateCursorMode();if(S.mode==='ZOOMRT')log('ZOOM REALTIME: 按住滑鼠左鍵，上移放大、下移縮小；Esc 結束');return r});
 __iCADRegisterCommandModule('cmdBase11',function(raw){const text=String(raw||'').trim(),head=text.split(/\s+/)[0].toUpperCase();if(head==='ZOOMRT'||head==='ZOOMREALTIME'){R.setMode('ZOOMRT');return}if(head==='REDRAWVIEW'){R.draw();log('REDRAW: view refreshed');return}return __ICAD_CMD_PASS;});
 let zoomDrag=null;
 const canvasWrap=document.querySelector('.canvasWrap');
@@ -670,9 +645,6 @@ window.addEventListener('mouseup',()=>{if(zoomDrag){zoomDrag=null;log('ZOOM REAL
 function ensure(){patchDirectTools();patchMenus();updateCursorMode()}
 window.__iCADRegisterTopbarEnsure('ui-v11',ensure);
 ensure();
-const title=document.querySelector('.doc-title');if(title)title.textContent='iCAD 3.2　F1 Professional Fill System｜UI Polish v11';
-const badge=document.querySelector('.badge');if(badge)badge.textContent='3.2: F1 UI11';
-document.title='iCAD 3.2 | F1 Professional Fill System | UI Polish v11';
 window.__iCAD_UI_POLISH_V11__={version:UI11,ensure,matchProperties,state:()=>({mode: S.mode,view:{...S.view},viewMenu:[...(menuDefs?.['檢視(V)']||[])],toolsMenu:[...(menuDefs?.['工具(T)']||[])]})};
 log(UI11+' ready · compact direct view tools · AutoCAD-aligned View menu');
 })();
@@ -690,17 +662,14 @@ const copiedProperties12={
  image:['透明度','適配方式'],
  excluded:['鎖定狀態','物件 ID','幾何尺寸','座標']
 };
-const fillTypes12=new Set(['rect','circle','ellipse','ellipsearc','polygon','pline','region','boundary','wipeout','table','donut']);
-const textTypes12=new Set(['text','mtext']);
 function clone12(v){return typeof cloneObj==='function'?cloneObj(v):JSON.parse(JSON.stringify(v))}
-function copyOwn12(src,tgt,key){if(Object.prototype.hasOwnProperty.call(src,key))tgt[key]=clone12(src[key])}
-const copyPropsBefore12=R.copyProps; R.copyProps=function(src,tgt){const a=window.__iCAD_PROPERTIES_ADAPTER_V01__||window.__iCAD_OBJECT_MANAGEMENT_V01__?.propertiesAdapter;if(!a?.copyBasic){log('MATCHPROP: canonical PropertiesAdapter unavailable');return false}const r=a.copyBasic(src,tgt);if(!r.ok)log('MATCHPROP: '+r.error);return !!r.ok}; function setDirectClasses12(){
+R.copyProps=function(src,tgt){const a=window.__iCAD_PROPERTIES_ADAPTER_V01__||window.__iCAD_OBJECT_MANAGEMENT_V01__?.propertiesAdapter;if(!a?.copyBasic){log('MATCHPROP: canonical PropertiesAdapter unavailable');return false}const r=a.copyBasic(src,tgt);if(!r.ok)log('MATCHPROP: '+r.error);return !!r.ok}; function setDirectClasses12(){
  if(!canvasWrap12)return;
  canvasWrap12.classList.toggle('ui11-zoomrt',S.mode==='ZOOMRT');
  canvasWrap12.classList.toggle('ui11-matchprop',S.mode==='MATCHPROP');
  canvasWrap12.classList.toggle('ui12-measure',S.mode==='MEASURE');
 }
-const setModeBefore12=__iCADModeSnapshot();__iCADRegisterModeModule('setModeBefore12',function(next,__nextMode){
+__iCADRegisterModeModule('setModeBefore12',function(next,__nextMode){
  const n=String(next||'SELECT').toUpperCase();
  if(S.mode==='ZOOMRT'&&n!=='ZOOMRT')zoomSession12=null;
  if(S.mode==='MATCHPROP'&&n!=='MATCHPROP')S.matchSource=null;
@@ -716,14 +685,9 @@ function patchMatchTip12(){
  const b=document.querySelector('#topbar .ui11-match');if(!b)return;
  b.dataset.tip='複製性質 / MATCHPROP';b.setAttribute('aria-label','複製性質 / MATCHPROP');
 }
-function adHasRecipes12(sel){return !!sel&&[...sel.options].some(o=>String(o.value)!=='')}
-function patchAdEmpty12(){
- const sel=document.querySelector('#topbar .icad-ad-select');if(!sel)return;
- const has=adHasRecipes12(sel);
- if(!has){sel.innerHTML='';sel.hidden=true;sel.setAttribute('aria-hidden','true')}
- else{sel.hidden=false;sel.removeAttribute('aria-hidden')}
-}
-function patchUi12(){patchMatchTip12();patchAdEmpty12();setDirectClasses12()}
+// Converged 2026-12-30: v13 patchAdEmpty12 removed; v14 patchAdWindow14 runs later in
+// the same topbar pipeline and fully determines .icad-ad-select hidden/disabled/option.
+function patchUi12(){patchMatchTip12();setDirectClasses12()}
 function eventPoint12(e){
  if(!canvasWrap12)return null;
  const r=canvasWrap12.getBoundingClientRect();
@@ -758,7 +722,7 @@ window.addEventListener('mousedown',e=>{
   if(S.viewportEdit&&currentViewport?.()?.locked){e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();zoomSession12=null;log('VPLOCK: viewport locked; unlock to realtime zoom');return}
   e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();
   const r=canvasWrap12.getBoundingClientRect(),sx=e.clientX-r.left,sy=e.clientY-r.top;
-  window.navPushView?.('ZOOM_REALTIME');zoomSession12={startY:e.clientY,startScale:S.view.s,sx,sy,anchor:wrd(sx,sy)};return
+  G.navPushView?.('ZOOM_REALTIME');zoomSession12={startY:e.clientY,startScale:S.view.s,sx,sy,anchor:wrd(sx,sy)};return
  }
  if(S.mode==='MATCHPROP'&&e.button===0){
   e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();
@@ -790,9 +754,6 @@ window.addEventListener('mousemove',e=>{
 window.addEventListener('mouseup',e=>{if(!zoomSession12)return;zoomSession12=null;e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();log('ZOOM REALTIME: ready / Esc or Enter complete')},true);
 window.__iCADRegisterTopbarEnsure('ui-v13',patchUi12);
 patchUi12();
-const title12=document.querySelector('.doc-title');if(title12)title12.textContent='iCAD 3.2　F1 Professional Fill System｜UI Polish v13';
-const badge12=document.querySelector('.badge');if(badge12)badge12.textContent='3.2: F1 UI13';
-document.title='iCAD 3.2 | F1 Professional Fill System | UI Polish v13';
 window.__iCAD_UI_POLISH_V13__={version:UI12,copiedProperties:copiedProperties12,state:()=>({mode: S.mode,matchSource: S.matchSource,basePoint: S.basePoint,lastMeasure:lastMeasure12,view:{...S.view},adSelectHidden:document.querySelector('.icad-ad-select')?.hidden??null})};
 log(UI12+' ready · CAD command lifecycle audit');
 })();
@@ -815,9 +776,6 @@ function patchAdWindow14(){
 }
 function ensure14(){patchAdWindow14()}
 window.__iCADRegisterTopbarEnsure('ui-v14-ad',ensure14);ensure14();
-const title14=document.querySelector('.doc-title');if(title14)title14.textContent='iCAD 3.2　F1 Professional Fill System｜UI Polish v14';
-const badge14=document.querySelector('.badge');if(badge14)badge14.textContent='3.2: F1 UI14';
-document.title='iCAD 3.2 | F1 Professional Fill System | UI Polish v14';
 window.__iCAD_UI_POLISH_V14__={version:UI14,fullscreenRetired:true,patchAdWindow:patchAdWindow14,state:()=>({fullscreenRetired:true,adVisible:!!document.querySelector('.icad-ad-select')&&!document.querySelector('.icad-ad-select').hidden,adEmpty:document.querySelector('.icad-ad-select')?.classList.contains('icad-ad-empty')||false})};
 log(UI14+' ready · fullscreen retired · blank AD window retained');
 })();
@@ -913,7 +871,7 @@ function viewRegenObjects16(key){
 }
 function viewRegenExtents16(key){
  let out=null;
- for(const o of viewRegenObjects16(key)){if(!o)continue;let b=null;try{b=R.bbox(o)}catch(_){}if(!b||![b.minx,b.miny,b.maxx,b.maxy].every(Number.isFinite))continue;out=out?{minx:Math.min(out.minx,b.minx),miny:Math.min(out.miny,b.miny),maxx:Math.max(out.maxx,b.maxx),maxy:Math.max(out.maxy,b.maxy)}:{minx:b.minx,miny:b.miny,maxx:b.maxx,maxy:b.maxy}}
+ for(const o of viewRegenObjects16(key)){if(!o)continue;let b=null;try{b=R.bbox(o)}catch(_){/* 合理忽略：逐物件範圍探測，失敗跳過該物件 */}if(!b||![b.minx,b.miny,b.maxx,b.maxy].every(Number.isFinite))continue;out=out?{minx:Math.min(out.minx,b.minx),miny:Math.min(out.miny,b.miny),maxx:Math.max(out.maxx,b.maxx),maxy:Math.max(out.maxy,b.maxy)}:{minx:b.minx,miny:b.miny,maxx:b.maxx,maxy:b.maxy}}
  return out
 }
 function runViewRefresh16(kind){
@@ -928,11 +886,9 @@ window.__iCAD_VIEW_REGEN_V01__={version:viewRegenState16.version,refresh:runView
 __iCADRegisterCommandModule('cmdBase16',function(raw){
  const parts=String(raw||'').trim().split(/\s+/),head=(parts[0]||'').toUpperCase(),arg=(parts[1]||'').toUpperCase();
  if(['REDRAWVIEW','REGENVIEW','REGENALLVIEW'].includes(head))return runViewRefresh16(head);
- if(head==='GRID'){if(typeof window.draftingGridCommand==='function')return window.draftingGridCommand(parts.slice(1));if(arg==='ON'||arg==='OFF'){S.flags.GRID=arg==='ON';R.updateStatusToggles?.();R.draw();log('GRID '+arg);return}}
+ if(head==='GRID'){if(typeof G.draftingGridCommand==='function')return G.draftingGridCommand(parts.slice(1));if(arg==='ON'||arg==='OFF'){S.flags.GRID=arg==='ON';R.updateStatusToggles?.();R.draw();log('GRID '+arg);return}}
  return __ICAD_CMD_PASS;
-});const title16=document.querySelector('.doc-title');if(title16)title16.textContent='iCAD 3.2　F1 Professional Fill System｜UI Polish v16';
-const badge16=document.querySelector('.badge');if(badge16)badge16.textContent='3.2: F1 UI16';
-document.title='iCAD 3.2 | F1 Professional Fill System | UI Polish v16';
+});
 window.__iCAD_UI_POLISH_V16__={version:UI16,viewItems:viewItems16,viewCascade:viewCascade16,applyViewMenu:applyViewMenu16,bindViewCascade:bindViewCascade16,state:()=>({viewMenu:[...(menuDefs?.['檢視(V)']||[])],fullscreen:!!document.fullscreenElement})};
 log(UI16+' ready · compact cascading View menu · native fullscreen retained');
 })();
@@ -1014,9 +970,7 @@ function diagnosticState17(){
 }
 Object.assign(menu17,{activeItems:activeItems17,contextItems:()=>R.v31ContextItems(),diagnosticState:diagnosticState17,state:()=>({mode:String(S.mode),labels:R.v31ContextItems().filter(x=>x&&typeof x==='object').map(x=>x.label),diagnostics:diagnosticState17()})});
 window.__iCAD_UI_POLISH_V17__=menu17;
-const title17=document.querySelector('.doc-title');if(title17)title17.textContent='iCAD 3.2　F1 Professional Fill System｜UI Polish v17';
-const badge17=document.querySelector('.badge');if(badge17)badge17.textContent='3.2: F1 UI17';
-document.title='iCAD 3.2 | F1 Professional Fill System | UI Polish v17';
+
 log(UI17+' ready · command-aware shortcut menus restored · diagnostics remain command-only');
 })();
 

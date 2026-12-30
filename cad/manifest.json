@@ -1428,5 +1428,33 @@
    "file": "platform/core/core.js",
    "bytes": 21531
   }
+ },
+ "fat_module_split": {
+  "date": "2026-12-30",
+  "pushed": false,
+  "026": {
+   "barrel": "modules/026-a1-text-annotation.js",
+   "context": "modules/026-00-context.js (AX, 2 names)",
+   "parts": [
+    "026-01-a1-styles-text-dxf.js",
+    "026-02-d1-dimension.js",
+    "026-03-p1-drafting-systems.js"
+   ]
+  },
+  "093": {
+   "barrel": "modules/093-command-interaction-v01.js",
+   "context": "modules/093-00-context.js (CI, 12 names, active guard)",
+   "parts": [
+    "093-01-shell-options.js",
+    "093-02-prompt-session.js",
+    "093-03-dim-draw-offset.js",
+    "093-04-trim-modify.js",
+    "093-05-hatch-selection-draw.js",
+    "093-06-dispatch-accept.js",
+    "093-07-dispatch-submit.js",
+    "093-08-input-register.js"
+   ]
+  },
+  "codemod": "tools/split-fat-module.mjs"
  }
 }

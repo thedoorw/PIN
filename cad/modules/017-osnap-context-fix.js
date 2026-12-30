@@ -1,5 +1,5 @@
 // ES module (migrated by tools/esm-codemod-stage2.mjs, batch 4).
-import { S, R } from '../platform/core/state.js';
+import { S, R, G } from '../platform/core/state.js';
 import { closeMenuPopup, closeOsnapPanel, log, saveCadTrackingSettings } from '../platform/core/core.js';
 
 (()=>{
@@ -40,7 +40,7 @@ function openOsnapSettingsDialog(){
   d.querySelector('[data-osd-none]').onclick=()=>{order.forEach(k=>S.osnapSettings[k]=false);saveSnap();openOsnapSettingsDialog()};
   d.querySelectorAll('[data-osd-close]').forEach(b=>b.onclick=closeOsnapSettingsDialog);back.style.display='flex';
 }
-window.icadOpenOsnapSettingsDialog=openOsnapSettingsDialog;
+G.icadOpenOsnapSettingsDialog=openOsnapSettingsDialog;
 R.renderOsnapPanel=function(){
   const panel=document.getElementById('osnapPanel');if(!panel)return;
   panel.className='osnap-panel icad-osnap-context-menu';panel.setAttribute('role','menu');panel.setAttribute('aria-label','常駐物件鎖點');

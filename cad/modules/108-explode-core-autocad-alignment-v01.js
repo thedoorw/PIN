@@ -71,8 +71,8 @@ function run(){
   add('Master Grid and Geometry Brain remain frozen',C.qa().masterGridTouched===false&&window.__iCAD_OBJECT_MANAGEMENT_V01__?.masterGridDelta===0&&window.__iCAD_OBJECT_MANAGEMENT_V01__?.geometryBrainDelta===0);
  }catch(e){add('EXPLODE Feature Gate exception',false,{message:e.message,stack:e.stack})}
  finally{
-  try{if(C.state.active)C.cancel('EXPLODE Feature Gate restore')}catch(_){}
-  S.historyPending=null;S.objects=cloneObj(saved.objects);S.layers=cloneObj(saved.layers);S.blockDefinitions=cloneObj(saved.blockDefinitions);B?.normalize?.();R.restoreHistoryState(saved.history);S.undoStack=saved.undo;S.redoStack=saved.redo;S.historyPending=saved.pending;S.lastCreatedIndex=saved.lastCreatedIndex;S.selected=new Set(saved.selection.filter(i=>i>=0&&i<S.objects.length));try{R.setMode(saved.mode)}catch(_){}if(activeDoc&&docState){activeDoc.dirty=docState.dirty;activeDoc.persistenceState=docState.persistenceState;activeDoc.dirtyReason=docState.dirtyReason;DM?.refreshUi?.()}R.draw();
+  try{if(C.state.active)C.cancel('EXPLODE Feature Gate restore')}catch(_){/* 合理忽略：暫態清理，失敗不影響圖面 */}
+  S.historyPending=null;S.objects=cloneObj(saved.objects);S.layers=cloneObj(saved.layers);S.blockDefinitions=cloneObj(saved.blockDefinitions);B?.normalize?.();R.restoreHistoryState(saved.history);S.undoStack=saved.undo;S.redoStack=saved.redo;S.historyPending=saved.pending;S.lastCreatedIndex=saved.lastCreatedIndex;S.selected=new Set(saved.selection.filter(i=>i>=0&&i<S.objects.length));try{R.setMode(saved.mode)}catch(_){window.__iCAD_ERROR_CHANNEL_V1__?.report('108-explode-core-autocad-alignment-v01:75',_)}if(activeDoc&&docState){activeDoc.dirty=docState.dirty;activeDoc.persistenceState=docState.persistenceState;activeDoc.dirtyReason=docState.dirtyReason;DM?.refreshUi?.()}R.draw();
  }
  return report(cases)
 }

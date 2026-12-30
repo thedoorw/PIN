@@ -1,5 +1,31 @@
 
 (()=>{
+ // 全域錯誤通道（2026-12-30 健康度修復第一項）：最早載入，涵蓋模組載入期錯誤。
+ // 正常路徑零改變；只讓錯誤路徑可見：記錄（上限 50）＋ console 完整 stack＋
+ // 指令列提示（不彈窗）。不 preventDefault，開發期錯誤不被吞。
+ const errorLog=[];
+ function reportError(context,err,opts={}){
+  const entry={context:String(context||'unknown'),message:String(err?.message||err||'unknown error'),stack:String(err?.stack||''),at:new Date().toISOString(),notify:!!opts.notify};
+  errorLog.push(entry);if(errorLog.length>50)errorLog.shift();
+  (opts.notify?console.error:console.warn)('[CAD error]',entry.context,err);
+  if(opts.notify){
+   const hist=document.getElementById('history');
+   if(hist)hist.textContent='指令: 發生錯誤（'+entry.context+'），圖面已保留，詳情見主控台。';
+  }
+  return entry;
+ }
+ window.__iCAD_ERROR_CHANNEL_V1__=Object.freeze({
+  report:reportError,
+  list:()=>errorLog.slice(),
+  clear:()=>{errorLog.length=0},
+ });
+ window.addEventListener('error',ev=>{
+  if(ev.error||ev.message)reportError('window.onerror',ev.error||ev.message,{notify:true});
+  else if(ev.target&&ev.target!==window)reportError('resource-load',new Error('資源載入失敗: '+(ev.target.src||ev.target.href||ev.target.tagName||'unknown')));
+ },true);
+ window.addEventListener('unhandledrejection',ev=>{
+  reportError('unhandledrejection',ev.reason,{notify:true});
+ });
  const root=document.documentElement,start=performance.now();
  let released=false,failed=false,releasedAt=0,failedAt=0,reason='pending',settling=false,mutationCount=0,stableFramesAtRelease=0,quiescent=false;
  const frame=()=>new Promise(r=>requestAnimationFrame(r));
@@ -56,7 +82,7 @@
   if(!quiescent||!complete(ready))return false;
   released=true;reason=String(why||'ready');releasedAt=performance.now();
   root.classList.remove('icad-ui-starting','icad-ui-startup-failed');root.classList.add('icad-ui-ready');
-  try{observer?.disconnect()}catch(e){}
+  try{observer?.disconnect()}catch(e){/* 合理忽略：清理關閉，失敗無副作用 */}
   window.dispatchEvent(new CustomEvent('icad-ui-ready',{detail:{reason,elapsedMs:releasedAt-start,atomic:true,quiescent,stableFrames:stableFramesAtRelease,readiness:ready}}));
   return true
  }
@@ -64,7 +90,7 @@
   if(released||failed)return false;
   failed=true;reason=String(why||'startup-failed');failedAt=performance.now();
   root.classList.remove('icad-ui-starting','icad-ui-ready');root.classList.add('icad-ui-startup-failed');
-  try{observer?.disconnect()}catch(e){}
+  try{observer?.disconnect()}catch(e){/* 合理忽略：清理關閉，失敗無副作用 */}
   window.dispatchEvent(new CustomEvent('icad-ui-startup-failed',{detail:{reason,elapsedMs:failedAt-start,atomic:true,quiescent:false,stableFrames:stableFramesAtRelease,readiness:readiness()}}));
   return true
  }
