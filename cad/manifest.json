@@ -1235,5 +1235,70 @@
    "bytes": 14039,
    "sha256": "82dfd712b4b0a6f321642f0ff565dcdf66a6045121dc32381813dde59c03096f"
   }
- ]
+ ],
+ "core_split": {
+  "note": "platform/004-icad-core.js split into ordered sub-modules; concatenation was byte-identical before two async-gap adjustments: layerRecord relocated from chunk 07 to chunk 02 (buildTop setTimeout can fire between chunk scripts) and resize() draw() guarded with typeof check. Boundaries verified transitively safe by dependency analysis (no top-level executable code synchronously references later declarations).",
+  "chunks": [
+   {
+    "file": "platform/core/004-01-state-history-grammar-data.js",
+    "startLine": 1,
+    "bytes": 49103,
+    "sha256": "bba273b357ad464a4d98cb2bdf05665808d56604421e11cf8daf48c0d1542207"
+   },
+   {
+    "file": "platform/core/004-02-grammar-shell-mode.js",
+    "startLine": 1780,
+    "bytes": 88882,
+    "sha256": "ac239dd2ac456d0483ba5eaafdcd8c7a0ddda9725b94460dca28e4fed5de82a8"
+   },
+   {
+    "file": "platform/core/004-03-dxf-command-kernel.js",
+    "startLine": 2390,
+    "bytes": 59061,
+    "sha256": "eed3700d1e475a31b2fbc2b9c8f9c0dc8e2bbd02405ed5a58ff0a5ad2436640c"
+   },
+   {
+    "file": "platform/core/004-04-array-image-svg.js",
+    "startLine": 2927,
+    "bytes": 68636,
+    "sha256": "3be1db0e5bb012082b5ce8ba9345c2d77cadafc8de0c9c47303c7bbbc68c90fd"
+   },
+   {
+    "file": "platform/core/004-05-posterdb-controls.js",
+    "startLine": 3513,
+    "bytes": 60219,
+    "sha256": "6aa5dc01ac8db9cf11a5ad6cb2db5d0199c637ac4a328d49ca5a72d904902fc8"
+   },
+   {
+    "file": "platform/core/004-06-poster-production.js",
+    "startLine": 4005,
+    "bytes": 50624,
+    "sha256": "e72dd079d6e75ecd975756eebfbce64e68b4a981c0743ea1bb02b7139d1d1f59"
+   },
+   {
+    "file": "platform/core/004-07-file-recipe.js",
+    "startLine": 4472,
+    "bytes": 77499,
+    "sha256": "dc47d9c4e38848d876f381480a327b11a33a13ee528d694e58bada0bbbbe3406"
+   },
+   {
+    "file": "platform/core/004-08-viewport-layout.js",
+    "startLine": 5027,
+    "bytes": 76685,
+    "sha256": "247f0e64e7494009cb3ace8fbb8f2060ab66265213c1d1c2cd65cbb64b1c0f07"
+   },
+   {
+    "file": "platform/core/004-09-render-input.js",
+    "startLine": 5761,
+    "bytes": 93701,
+    "sha256": "04960e1b94f62a9537547d7a7a5c6f814ec071a034a406932e4915656d23093c"
+   },
+   {
+    "file": "platform/core/004-10-selection-modify-init.js",
+    "startLine": 6494,
+    "bytes": 24304,
+    "sha256": "41b9a74f439e93132200dfb3d4686de8a19929baf90327b9a0150a911f3d48b4"
+   }
+  ]
+ }
 }

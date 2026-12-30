@@ -5,7 +5,7 @@
 ## 結構
 
 - `index.html`（17 KB）：DOM 外殼＋依原順序載入全部模組。classic script（無 defer/async/module），執行時點與原 inline 相同。
-- `platform/`（7 檔）：啟動閘門、核心（`004-icad-core.js`，文件狀態／幾何／渲染／命令／Recipe 核心）、架構整合、命令別名、pre-runtime。
+- `platform/`：啟動閘門、架構整合、命令別名、pre-runtime；核心在 `platform/core/`（見下）。
 - `modules/`（53 檔）：功能模組——Recipe SDK（`013-auto-drawing-recipe-sdk.js`）、幾何、標註、版面列印、DXF、圖塊、文件、選取等。
 - `ui/`（50 檔）：UI polish v1–v20、工具列、狀態列、屬性面板。
 - `styles/`（2 檔）：外殼基礎樣式與工具列尺度。
@@ -43,10 +43,34 @@
 | shell-ui | 2 | 4 KB |
 | command-ui | 1 | 1 KB |
 
+## 核心拆分（第二輪，2026-12-30）
+
+核心 `004-icad-core.js`（634 KB、6,662 行、975 個頂層敘述、822 個函數）已拆為 `platform/core/` 下 10 個子模組（24–92 KB），index 依序載入並 preload：
+
+| 子模組 | 內容 |
+|---|---|
+| 004-01 state-history-grammar-data | 狀態、歷史、Poster grammar 與匯入資料 |
+| 004-02 grammar-shell-mode | Grammar DB、外殼工具列、模式控制 |
+| 004-03 dxf-command-kernel | DXF、命令分派、幾何核心、鍵盤 |
+| 004-04 array-image-svg | ARRAY、影像、SVG |
+| 004-05 posterdb-controls | PosterDB 控制 |
+| 004-06 poster-production | 海報生產、輸出包 |
+| 004-07 file-recipe | 檔案、Recipe 匯入匯出 |
+| 004-08 viewport-layout | Viewport、版面 |
+| 004-09 render-input | 渲染入口、指標輸入 |
+| 004-10 selection-modify-init | 選取、修改層、啟動初始化 |
+
+相依分析結論：核心本來就依相依順序撰寫（初始化在最後），所有切點經傳遞閉包檢查皆安全——沒有頂層執行碼同步引用後段宣告。拆分拼接與原核心 byte-identical，僅兩處 async 間隙修正：
+
+1. `layerRecord` 由 004-07 移到 004-02：`buildTop()` 用 `setTimeout(updateTopbarProps,0)`，原單檔時 timer 在核心執行完才觸發，拆檔後可能在子模組之間先觸發而找不到 `layerRecord`（驗證時實際抓到，已修）。
+2. `resize()` 的 `draw()` 加 `typeof` 守衛：resize 事件可能在 004-09 載入前觸發。
+
+舊路徑 `platform/004-icad-core.js` 只剩說明 stub，避免舊連結載到過期複本。
+
 ## 誠實邊界
 
-- 這一輪是**逐字拆檔**：每個 script/style 區塊內容與原版 byte-for-byte 相同，只改存放位置。模組現在可各自編輯、各自檢查語法、各自看 diff。
-- 核心 `004-icad-core.js` 仍是 634 KB 單檔：狀態、幾何、渲染、命令、Recipe 核心在同一作用域互相引用，且依賴函數提升（hoisting）。再往內拆需要先做相依分析，逐段驗證，不能直接切，否則會靜默改變行為。列為下一輪。
+- 第一輪是**逐字拆檔**：每個 script/style 區塊內容與原版 byte-for-byte 相同，只改存放位置。模組現在可各自編輯、各自檢查語法、各自看 diff。
+- 核心子模組仍共享全域作用域（classic script），不是 ES module 的封裝邊界；改名或刪除宣告前要查跨檔引用。真正的封裝需要逐模組改介面，是更後面的輪次。
 - ui-polish 37 檔是歷次疊加的修正層，順序即語意；合併它們同樣需要逐層驗證，不在本輪。
 
 ## 等價驗證（2026-12-30，Playwright 1280×800）
@@ -60,7 +84,7 @@
 - 匯入後截圖 SHA-256 完全相同
 - 112 個拆出檔案逐一雜湊與原區塊相同；把外部引用換回 inline 可重組出與原版 byte-identical 的檔案
 
-重跑拆分：`tools/split-icad.py iCAD.html preview/cad`（在 CAD 工作目錄）。
+重跑拆分：先 `tools/split-icad.py iCAD.html preview/cad`，再 `node tools/split-core.mjs`（在 CAD 工作目錄；相依分析 `node tools/analyze-core2.mjs <core.js>`）。
 重跑驗證：`node tools/verify-equivalence.mjs`。
 
 ## 加新模組
