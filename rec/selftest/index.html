@@ -16,12 +16,13 @@ pre{white-space:pre-wrap;background:#111;color:#eee;padding:12px;max-height:420p
 <h1>REC 幾何取代自我測試</h1>
 <p>合成代理圖（非 PosterLad 原作）：每件以同幾何家族的代理構圖，經 VTracer 輪廓擷取後做語意幾何取代，量面積加權 IoU。</p>
 <div id="status">執行中…</div>
-<table id="results"><thead><tr><th>作品代理</th><th>輪廓</th><th>幾何件數</th><th>語意取代</th><th>面積加權 IoU</th><th>型別</th><th>時間</th></tr></thead><tbody></tbody></table>
+<table id="results"><thead><tr><th>作品代理</th><th>輪廓</th><th>幾何件數</th><th>語意取代</th><th>面積加權 IoU</th><th>型別</th><th>圖層元件</th><th>時間</th></tr></thead><tbody></tbody></table>
 <div class="grid" id="previews"></div>
 <h2>原始結果 JSON</h2>
 <pre id="json">…</pre>
 <script src="../runtime/geometry_replacement_engine.js"></script>
 <script src="../runtime/generator_authoring_engine.js"></script>
+<script src="../runtime/layer_component_engine.js"></script>
 <script src="proxy-cases.js"></script>
 <script type="module">
 import { trace } from '../runtime/vendor-vtracer-inline.js';
@@ -52,19 +53,41 @@ function drawCase(c) {
   return cv;
 }
 
+const withTimeout = (promise, ms) => Promise.race([promise,
+  new Promise((_, reject) => setTimeout(() => reject(new Error(`timeout ${ms}ms`)), ms))]);
+
 for (const c of cases) {
+  document.getElementById('status').textContent = `執行中：${c.name}…`;
   const cv = drawCase(c);
   const img = cv.getContext('2d').getImageData(0, 0, SIZE, SIZE);
   const t0 = performance.now();
-  const svg = await trace(img, { preset: 'poster' });
-  const contours = G.parseSvgContours(svg);
+  let contours, source = 'vtracer';
+  try {
+    const svg = await withTimeout(trace(img, { preset: 'poster' }), 20000);
+    contours = G.parseSvgContours(svg);
+  } catch (err) {
+    // VTracer worker may be blocked by the preview host CSP; fall back to the
+    // proxy polygons so geometry/layer measurement still completes, labeled.
+    source = `fallback-proxy-polygons (${err.message})`;
+    contours = c.shapes.map(sh => ({ fill: sh.fill,
+      points: sh.points.map(q => ({ x: Math.round(q.x), y: Math.round(q.y) })) }));
+  }
   const result = G.replaceContours(contours);
   const ms = Math.round(performance.now() - t0);
   const sum = result.summary;
   const types = Object.entries(sum.typeCounts).map(([t, n]) => `${t}×${n}`).join('、');
+  const grouped = window.RECLayerComponents.groupShapes(result.shapes);
+  const kinds = Object.entries(grouped.summary.kindCounts).map(([t, n]) => `${t}×${n}`).join('、');
+  // Rearrangement check: move+recolor first component, verify export changes.
+  const comps = JSON.parse(JSON.stringify(grouped.components));
+  if (comps[0]) { comps[0].transform.dx = 30; comps[0].transform.fill = '#2456a6'; }
+  const rearranged = window.RECLayerComponents.applyComponents(result.shapes, comps);
+  const rearrangeOk = rearranged.length === result.shapes.length &&
+    rearranged.some(sh => sh.fill === '#2456a6');
   const row = document.createElement('tr');
   row.innerHTML = `<td>${c.name}</td><td>${sum.contourCount}</td><td>${sum.shapeCount}</td>` +
-    `<td>${sum.replacedCount}/${sum.shapeCount}</td><td>${sum.areaWeightedIoU}</td><td>${types}</td><td>${ms}ms</td>`;
+    `<td>${sum.replacedCount}/${sum.shapeCount}</td><td>${sum.areaWeightedIoU}</td><td>${types}</td>` +
+    `<td>${grouped.summary.componentCount}（${kinds}）重排${rearrangeOk ? 'OK' : 'FAIL'}</td><td>${ms}ms ${source}</td>`;
   tbody.appendChild(row);
   const card = document.createElement('div');
   card.className = 'card';
@@ -74,7 +97,8 @@ for (const c of cases) {
   holder.innerHTML = G.shapesToSvg(result.shapes, SIZE, SIZE);
   card.appendChild(holder);
   previews.appendChild(card);
-  all.push({ id: c.id, name: c.name, family: c.family, ms, summary: sum,
+  all.push({ id: c.id, name: c.name, family: c.family, ms, source, summary: sum,
+    layers: grouped.summary, rearrangeOk,
     shapes: result.shapes.map(s => ({ type: s.type, fill: s.fill, iou: s.iou, replaced: s.replaced })) });
 }
 

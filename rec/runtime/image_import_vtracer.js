@@ -20,7 +20,9 @@ async function handleFile(file) {
   const img = ctx.getImageData(0, 0, w, h);
   status.textContent = `VTracer 輪廓擷取中（${w}×${h}）…`;
   const t0 = performance.now();
-  const svg = await trace(img, { preset: 'poster' });
+  const svg = await Promise.race([trace(img, { preset: 'poster' }),
+    new Promise((_, reject) => setTimeout(() =>
+      reject(new Error('VTracer 逾時（60 秒）：預覽主機可能封鎖 Worker，請換環境再試')), 60000))]);
   const ms = Math.round(performance.now() - t0);
   const paths = (svg.match(/<path/g) || []).length;
   const colors = new Set([...svg.matchAll(/fill="([^"]+)"/g)].map(m => m[1])).size;

@@ -169,6 +169,26 @@
 <button id="geoDownloadSvg" disabled="">下載幾何 SVG</button>
 <button id="geoDownloadJson" disabled="">下載幾何參數 JSON</button>
 </div>
+<h3>圖層元件與重新排列</h3>
+<p class="small">幾何件自動分組為圖層元件（同心／條紋場／格線／同色群組／單件），可拖移、縮放、旋轉、換色、排序、隱藏、複製，再匯出重排參數。</p>
+<div class="small" id="layerStatus">匯入影像並完成幾何取代後自動分組。</div>
+<div id="layerPreview"></div>
+<div id="layerList"></div>
+<div class="small">選取：<span id="layerSelectedName">—</span></div>
+<label class="small">縮放 <input id="layerScale" type="range" min="0.2" max="3" step="0.05" value="1" disabled=""/></label>
+<label class="small">旋轉 <input id="layerRotate" type="range" min="-180" max="180" step="1" value="0" disabled=""/></label>
+<label class="small">換色 <input id="layerColor" type="color" value="#2456a6" disabled=""/></label>
+<label class="small"><input id="layerHide" type="checkbox" disabled=""/> 隱藏</label>
+<div class="footer-actions">
+<button id="layerUp" disabled="">上移一層</button>
+<button id="layerDown" disabled="">下移一層</button>
+<button id="layerDuplicate" disabled="">複製元件</button>
+<button id="layerReset" disabled="">重設元件</button>
+</div>
+<div class="footer-actions">
+<button id="layerDownloadSvg" disabled="">下載重排 SVG</button>
+<button id="layerDownloadJson" disabled="">下載圖層 JSON</button>
+</div>
 </section>
 <section class="pane-section boundary-section">
 <h2>Raw Boundary Capture</h2>
@@ -422,6 +442,8 @@
 <script src="visual_test_assets/asset_manifest.js"></script>
 <script src="ui/ai_review_mode.js"></script>
 <script src="runtime/geometry_replacement_engine.js"></script>
+<script src="runtime/layer_component_engine.js"></script>
+<script src="runtime/layer_workspace.js"></script>
 <script type="module" src="runtime/image_import_vtracer.js"></script>
 </body>
 </html>
