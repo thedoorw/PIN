@@ -108,13 +108,13 @@
               });
               const body = card.querySelector(".cardbody, .catalog-meta");
               if (body) {
-                Object.assign(body.style,{padding:"4px 0 0",display:"grid",gridTemplateColumns:"minmax(0,1fr)",gridTemplateRows:"28px 16px",gap:"0",height:"48px",flex:"0 0 48px",minHeight:"0",boxSizing:"border-box"});
+                Object.assign(body.style,{padding:"8px 0 0",display:"grid",gridTemplateColumns:"minmax(0,1fr)",gridTemplateRows:"24px 16px",gap:"0",height:"48px",flex:"0 0 48px",minHeight:"0",boxSizing:"border-box"});
                 const name=body.querySelector(".name");
                 const line=body.querySelector(".cardline");
                 const footer=body.querySelector(".card-footer");
                 if(name){
                   name.textContent=name.textContent.replace(/\bdesign\b/gi,"").replace(/\s+/g," ").trim();
-                  Object.assign(name.style,{margin:"0",minHeight:"0",maxHeight:"28px",height:"28px",lineHeight:"14px"});
+                  Object.assign(name.style,{margin:"0",minHeight:"0",maxHeight:"24px",height:"24px",fontSize:"16px",lineHeight:"24px",display:"block",whiteSpace:"nowrap",overflow:"hidden",textOverflow:"ellipsis"});
                 }
                 if(line) Object.assign(line.style,{margin:"0",minHeight:"0",height:"16px",overflow:"hidden",whiteSpace:"nowrap"});
                 if(footer) footer.remove();
