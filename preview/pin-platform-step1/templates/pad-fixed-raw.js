@@ -126,7 +126,7 @@
                 if(footer) footer.remove();
               }
               const art = card.querySelector(".art");
-              if (art) Object.assign(art.style, {flex: "0 0 75%", borderRadius: "0", border: "1px solid currentColor", boxSizing: "border-box"});
+              if (art) Object.assign(art.style, {flex: "0 0 75%", borderRadius: "0", border: "1px solid #555", boxSizing: "border-box"});
             });
             if (cards.length) {
               const height = Math.ceil(cards.length / 3) * 208;
