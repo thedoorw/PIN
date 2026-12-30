@@ -91,6 +91,14 @@
                 width: "192px", height: "192px",
                 borderRadius: "0", boxShadow: "none", border: "0", background: "transparent"
               });
+              card.style.fontSize = "12px";
+              card.style.lineHeight = "16px";
+              card.querySelectorAll(".cardbody, .name, .cardline, .catalog-meta, .catalog-meta strong, .catalog-meta .id, .catalog-meta .tags, .catalog-meta .source, .cardbody *").forEach(el => {
+                el.style.fontSize = "12px";
+                el.style.lineHeight = "16px";
+              });
+              const body = card.querySelector(".cardbody, .catalog-meta");
+              if (body) body.style.padding = "0";
               const art = card.querySelector(".art");
               if (art) Object.assign(art.style, {flex: "0 0 75%", borderRadius: "0", border: "1px solid currentColor", boxSizing: "border-box"});
             });
