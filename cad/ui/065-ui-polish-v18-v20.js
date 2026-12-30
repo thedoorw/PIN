@@ -344,9 +344,9 @@ function patchStatus(){
 function apply(){patchHistory();patchStatus();requestAnimationFrame(()=>{ui096OpticalIcons();requestAnimationFrame(ui098GridCenterIcons)});const h=document.getElementById('history');if(h&&(/UI Polish|Compatibility ready|Auto Drawing Engine|ready ·/.test(h.textContent||'')))h.textContent='指令: Ready.';const hint=document.querySelector('.cmdhint');if(hint)hint.textContent='';}
 window.__iCADRegisterTopbarEnsure('ui-v20',apply);
 apply();
-const title=document.querySelector('.doc-title');if(title)title.textContent='iCAD 3.2 R3';
+const title=document.querySelector('.doc-title');if(title)title.textContent='CAD 3.2 R3';
 const badge=document.querySelector('.badge');if(badge)badge.textContent='';
-document.title='iCAD 3.2 R3 | UI20 Compatibility';
+document.title='CAD 3.2 R3 | UI20 Compatibility';
 window.__iCAD_UI_POLISH_V20__={version:UI20,apply,state:()=>({undo:!!document.querySelector('[data-ui20-history="UNDO"]'),redo:!!document.querySelector('[data-ui20-history="REDO"]'),osnapWidth:document.getElementById('OSNAP')?.getBoundingClientRect().width||0,otrackWidth:document.getElementById('OTRACK')?.getBoundingClientRect().width||0,commandFont:getComputedStyle(document.querySelector('.command')).fontSize,sideIcon:getComputedStyle(document.querySelector('.side .tool .icad-tool-svg')).width,menuHeight:document.querySelector('.menubar')?.getBoundingClientRect().height||0,topHeight:document.getElementById('topbar')?.getBoundingClientRect().height||0,rightRail:document.querySelector('.right')?.getBoundingClientRect().width||0,gridCentered:document.querySelectorAll('[data-grid-centered="098"]').length,leftTop:document.querySelector('.left .tool')?.getBoundingClientRect().top||0,rightTop:document.querySelector('.right .tool')?.getBoundingClientRect().top||0})};
 
 })();

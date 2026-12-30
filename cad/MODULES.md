@@ -113,3 +113,7 @@
 ## 型別標註（2026-12-30 第六輪）
 
 介面層 JSDoc（只加註解、零行為改變）：`platform/core/state.js` 產生 typedef `ICADState`（S 121 名，32 名 any）、`ICADRegistry`（R 126 名函數簽名）、`ICADGlobals`（G 56 名）、`ICADCoreInternal`（C 288 名）；`core.js`/`main.js` 架構與載入順序合約檔頭；Recipe SDK（modules/013）公開 API typedef（ICADRecipe/ICADImportOptions/ICADImportReport）。產生器 `tools/gen-jsdoc.mjs` 可重跑。`jsconfig.json` 已加（checkJs 只涵蓋 state.js/main.js），環境無 tsc 未實跑檢查。等價 11/11＋互動 19/19 PASS。
+
+## 改名註記（2026-12-30）
+
+顯示名改為 **CAD**（頁面標題、品牌區、doc-title 最終值 CAD 3.2 R3）。內部識別字保留 iCAD：`window.__iCAD*` API、Recipe kind `icad-auto-drawing-recipe`、localStorage 鍵名、變數/函數名、CSS class/id——改了會斷外部相容與 REC 合約。ui-polish 中間層版本字串（UI_VERSION 等）保留不改。
