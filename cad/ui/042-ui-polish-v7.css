@@ -1,0 +1,12 @@
+
+
+#ICAD_AD_PLAYER,#ICAD_AD_DIALOG{display:none!important}
+#topbar .ui-ad-button-shell{display:none!important}
+#topbar .icad-file-quick{gap:1px!important;padding-right:5px!important}
+#topbar .icad-ad-inline{display:inline-flex!important;align-items:center!important;gap:0!important;padding:0!important;margin-left:2px!important}
+#topbar .icad-ad-inline button,#topbar .icad-ad-inline select{height:21px!important;min-height:21px!important;border:1px solid #71879a!important;background:#31485e!important;color:#eef7ff!important}
+#topbar .icad-ad-load{width:25px!important;min-width:25px!important;padding:0!important;border-radius:2px 0 0 2px!important}
+#topbar .icad-ad-select{width:122px!important;min-width:122px!important;max-width:122px!important;padding:0 5px!important;border-left:0!important;border-right:0!important;border-radius:0!important;font-size:11px!important}
+#topbar .icad-ad-play{width:25px!important;min-width:25px!important;padding:0!important;border-radius:0 2px 2px 0!important;font-size:0!important;display:grid!important;place-items:center!important}
+#topbar .icad-ad-play::before{content:"";width:0;height:0;border-top:6px solid transparent;border-bottom:6px solid transparent;border-left:9px solid #f2fbff;transform:translateX(1px)}
+#topbar .icad-ad-play:disabled{opacity:.45;cursor:default}

@@ -1,0 +1,212 @@
+
+
+:root{
+  --icad-toolbar-cell:23px;
+  --icad-toolbar-button:21px;
+  --icad-toolbar-gap:5px;
+  --icad-toolbar-pad-x:3px;
+  --icad-rail-total:57px;
+  --icad-toolbar-shell-h:29px;
+  --icad-shell-bg:#344357;
+  --icad-shell-bg-low:#2f4053;
+  --icad-shell-seam:#111b28;
+}
+.classicbar{
+  height:var(--icad-toolbar-shell-h) !important;
+  min-height:var(--icad-toolbar-shell-h) !important;
+  max-height:var(--icad-toolbar-shell-h) !important;
+  padding:0 5px !important;
+  display:flex !important;
+  align-items:center !important;
+  align-content:center !important;
+  background:linear-gradient(180deg,var(--icad-shell-bg) 0%,var(--icad-shell-bg) 48%,var(--icad-shell-bg-low) 100%) !important;
+  border:0 !important;
+  border-bottom:1px solid var(--icad-shell-seam) !important;
+  box-shadow:none !important;
+  overflow:hidden !important;
+  position:relative !important;
+  z-index:2 !important;
+}
+.classicbar::before,.classicbar::after,.main::before,.main::after,.side::before,.side::after{content:none !important;display:none !important}
+.classicbar .group{
+  height:var(--icad-toolbar-cell) !important;
+  min-height:var(--icad-toolbar-cell) !important;
+  max-height:var(--icad-toolbar-cell) !important;
+  display:flex !important;
+  align-items:center !important;
+  margin-top:0 !important;
+  margin-bottom:0 !important;
+  padding-top:0 !important;
+  padding-bottom:0 !important;
+}
+.classicbar .ico,.classicbar .drop,.classicbar .colorchip{
+  height:var(--icad-toolbar-button) !important;
+  min-height:var(--icad-toolbar-button) !important;
+  max-height:var(--icad-toolbar-button) !important;
+  align-self:center !important;
+  margin-top:0 !important;
+  margin-bottom:0 !important;
+}
+.classicbar .ico{width:var(--icad-toolbar-button) !important;min-width:var(--icad-toolbar-button) !important}
+.main{
+  grid-template-columns:var(--icad-rail-total) minmax(0,1fr) var(--icad-rail-total) !important;
+  column-gap:0 !important;
+  border:0 !important;
+  background:#000 !important;
+  position:relative !important;
+  z-index:1 !important;
+}
+.side{
+  grid-template-columns:var(--icad-toolbar-cell) var(--icad-toolbar-gap) var(--icad-toolbar-cell) !important;
+  grid-auto-rows:var(--icad-toolbar-cell) !important;
+  gap:0 !important;
+  padding:3px var(--icad-toolbar-pad-x) !important;
+  margin:0 !important;
+  border-top:0 !important;
+  background:linear-gradient(180deg,var(--icad-shell-bg) 0%,var(--icad-shell-bg-low) 100%) !important;
+  box-shadow:none !important;
+  position:relative !important;
+  z-index:1 !important;
+}
+.left{border-left:0 !important;border-right:1px solid #172231 !important}
+.right{border-right:0 !important;border-left:1px solid #172231 !important}
+.side .tool{
+  width:var(--icad-toolbar-button) !important;
+  height:var(--icad-toolbar-button) !important;
+  min-width:var(--icad-toolbar-button) !important;
+  margin:1px !important;
+  align-self:center !important;
+  justify-self:center !important;
+}
+.canvasWrap{
+  border-top:0 !important;
+  border-bottom:0 !important;
+  border-left:0 !important;
+  border-right:0 !important;
+  background:#000 !important;
+  position:relative !important;
+  z-index:0 !important;
+}
+/* Keep the verified 23/21 metric even when automatic compact classes are present. */
+.compact-tools .classicbar,.ultra-compact-tools .classicbar{
+  height:var(--icad-toolbar-shell-h) !important;min-height:var(--icad-toolbar-shell-h) !important;max-height:var(--icad-toolbar-shell-h) !important;padding:0 5px !important
+}
+.compact-tools .classicbar .group,.ultra-compact-tools .classicbar .group{height:var(--icad-toolbar-cell) !important;min-height:var(--icad-toolbar-cell) !important;max-height:var(--icad-toolbar-cell) !important}
+.compact-tools .classicbar .ico,.compact-tools .classicbar .drop,.compact-tools .classicbar .colorchip,.ultra-compact-tools .classicbar .ico,.ultra-compact-tools .classicbar .drop,.ultra-compact-tools .classicbar .colorchip{height:var(--icad-toolbar-button) !important;min-height:var(--icad-toolbar-button) !important;max-height:var(--icad-toolbar-button) !important}
+.compact-tools .classicbar .ico,.ultra-compact-tools .classicbar .ico{width:var(--icad-toolbar-button) !important;min-width:var(--icad-toolbar-button) !important}
+.compact-tools .main,.ultra-compact-tools .main{grid-template-columns:var(--icad-rail-total) minmax(0,1fr) var(--icad-rail-total) !important;background:#000 !important}
+.compact-tools .side,.ultra-compact-tools .side{grid-template-columns:var(--icad-toolbar-cell) var(--icad-toolbar-gap) var(--icad-toolbar-cell) !important;grid-auto-rows:var(--icad-toolbar-cell) !important;padding:3px var(--icad-toolbar-pad-x) !important}
+.compact-tools .side .tool,.ultra-compact-tools .side .tool{width:var(--icad-toolbar-button) !important;height:var(--icad-toolbar-button) !important;min-width:var(--icad-toolbar-button) !important}
+@media (max-width:940px){
+  .app{grid-template-rows:var(--icad-title-h) var(--icad-menu-h) var(--icad-toolbar-shell-h) minmax(0,1fr) var(--icad-command-h) var(--icad-status-h) !important}
+  .classicbar{height:var(--icad-toolbar-shell-h) !important;min-height:var(--icad-toolbar-shell-h) !important;max-height:var(--icad-toolbar-shell-h) !important;padding:0 5px !important}
+  .classicbar .group{height:var(--icad-toolbar-cell) !important;min-height:var(--icad-toolbar-cell) !important;max-height:var(--icad-toolbar-cell) !important}
+  .classicbar .ico,.classicbar .drop,.classicbar .colorchip{height:var(--icad-toolbar-button) !important;min-height:var(--icad-toolbar-button) !important;max-height:var(--icad-toolbar-button) !important}
+  .classicbar .ico{width:var(--icad-toolbar-button) !important;min-width:var(--icad-toolbar-button) !important}
+  .main{grid-template-columns:var(--icad-rail-total) minmax(0,1fr) var(--icad-rail-total) !important;background:#000 !important}
+  .side{grid-template-columns:var(--icad-toolbar-cell) var(--icad-toolbar-gap) var(--icad-toolbar-cell) !important;grid-auto-rows:var(--icad-toolbar-cell) !important;padding:3px var(--icad-toolbar-pad-x) !important}
+  .side .tool{width:var(--icad-toolbar-button) !important;height:var(--icad-toolbar-button) !important;min-width:var(--icad-toolbar-button) !important}
+}
+
+
+
+:root{
+  --icad-ui-title-h:25px;
+  --icad-ui-menu-h:19px;
+  --icad-ui-top-toolbar-h:29px;
+  --icad-ui-menu-shell-inset:5px;
+  --icad-ui-menu-item-pad-x:9px;
+  --icad-ui-menu-gap:6px;
+  --icad-ui-left-rail-w:58px;
+  --icad-ui-right-rail-w:58px;
+
+  /* Bottom Master Grid */
+  --icad-ui-bottom-seam-h:2px;
+  --icad-ui-command-h:47px;
+  --icad-ui-command-top-rule:1px;
+  --icad-ui-command-history-h:24px;
+  --icad-ui-command-mid-rule:1px;
+  --icad-ui-command-input-h:20px;
+  --icad-ui-command-bottom-rule:1px;
+  --icad-ui-command-collapsed-h:22px;
+  --icad-ui-status-h:29px;
+  --icad-ui-status-top-rule:1px;
+
+  
+  --icad-ui-toolbar-cell:22px;
+  --icad-ui-toolbar-button:22px;
+
+  /* TOP Family geometry */
+  --icad-ui-top-cell:24px;
+  --icad-ui-top-button:22px;
+  --icad-ui-top-control-h:22px;
+  --icad-ui-top-first-cell-x:8px;
+  --icad-ui-top-group-gap:4px;
+  --icad-ui-property-h:22px;
+  --icad-ui-property-arrow-w:18px;
+  --icad-ui-property-preview-w:20px;
+  --icad-ui-property-compact-w:99px;
+  --icad-ui-property-layer-w:300px;
+  --icad-ui-property-color-w:150px;
+  --icad-ui-property-ltype-w:150px;
+  --icad-ui-property-lineweight-min-w:150px;
+  --icad-ui-property-lineweight-max-w:150px;
+
+  --icad-ui-left-rail-gap:6px;
+  --icad-ui-right-rail-gap:6px;
+  --icad-ui-left-rail-pad-x:4px;
+  --icad-ui-right-rail-pad-x:4px;
+  --icad-ui-rail-seam:1px;
+  --icad-ui-menu-color:rgb(182,184,187);
+  --icad-ui-property-text-color:rgb(24,24,24);
+
+  /* Bottom status grammar */
+  --icad-ui-status-cell:24px;
+  --icad-ui-status-button-h:22px;
+  --icad-ui-status-button-w:22px;
+  --icad-ui-status-icon-size:16px;
+  --icad-ui-status-split-main:23px;
+  --icad-ui-status-caret-w:17px;
+  --icad-ui-status-tight-gap:1px;
+  --icad-ui-status-group-gap:3px;
+  --icad-ui-model-tab-w:54px;
+  --icad-ui-layout-tab-w:34px;
+  --icad-ui-layout-plus-w:18px;
+  --icad-ui-layout-tab-h:18px;
+  --icad-ui-layout-tab-radius:1px;
+  --icad-ui-layout-tail-radius:1px;
+  --icad-ui-tab-model-layout-anchor:4px;
+  --icad-ui-tab-layout-plus-anchor:5px;
+  --icad-ui-tab-join-overdraw:0px;
+  --icad-ui-tab-layout-left-overlap:6px;
+  --icad-ui-tab-plus-left-overlap:3px;
+  --icad-ui-model-layout-gap:4px;
+  --icad-ui-layout-plus-gap:5px;
+
+  
+  --icad-ui-button-size:22px;
+  --icad-ui-icon-canvas:18px;
+  --icad-ui-icon-visible-target:16px;
+  --icad-ui-top-icon-canvas:var(--icad-ui-icon-canvas);
+  --icad-ui-side-icon-canvas:var(--icad-ui-icon-canvas);
+  --icad-ui-top-icon-size:var(--icad-ui-icon-visible-target);
+  --icad-ui-logo-button:22px;
+  --icad-ui-logo-svg-canvas:20px;
+  --icad-ui-logo-visible:18px;
+
+  /* Custom Toolbar uses the canonical system icon canvas / visible-target grammar. */
+
+  /* Compatibility aliases for pre-UI20 implementation. Canonical ownership
+     remains with --icad-ui-*; future design work must not edit the aliases. */
+  --icad-title-h:var(--icad-ui-title-h);
+  --icad-menu-h:var(--icad-ui-menu-h);
+  --icad-toolbar-h:var(--icad-ui-top-toolbar-h);
+  --icad-toolbar-shell-h:var(--icad-ui-top-toolbar-h);
+  --icad-rail-total:var(--icad-ui-left-rail-w);
+  --icad-command-h:var(--icad-ui-command-h);
+  --icad-status-h:var(--icad-ui-status-h);
+  --icad-toolbar-cell:var(--icad-ui-toolbar-cell);
+  --icad-toolbar-button:var(--icad-ui-toolbar-button);
+}
+
+

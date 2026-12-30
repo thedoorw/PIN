@@ -1,0 +1,6 @@
+
+.canvasWrap.icad-paper-space{background:#8e8e8e!important}
+.canvasWrap.icad-paper-space .note,.canvasWrap.icad-paper-space .badge{display:none!important}
+.canvasWrap.icad-paper-space .cross-x,.canvasWrap.icad-paper-space .cross-y{background:rgba(0,0,0,.82)!important}
+.canvasWrap.icad-paper-space .pickbox{border-color:#111!important;background:transparent!important;box-shadow:none!important}
+.canvasWrap.icad-viewport-edit{background:#8e8e8e!important}

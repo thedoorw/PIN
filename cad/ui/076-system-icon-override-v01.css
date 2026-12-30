@@ -1,0 +1,30 @@
+
+/* System Icon Override Manager extension. Main application Master Grid remains untouched. */
+#icadCustomToolbarDialog{width:min(980px,calc(100vw - 34px));height:min(650px,calc(100vh - 34px))}
+#icadCustomToolbarDialog .ctm-head{gap:8px}
+.ctm-mode-tabs{display:flex;gap:2px;margin-left:14px}
+#icadCustomToolbarDialog .ctm-mode-tabs button{height:23px;padding:0 10px;border:1px solid transparent;background:#263546;color:#aebdca;font-size:11px}
+#icadCustomToolbarDialog .ctm-mode-tabs button.active{background:#40556b;color:#fff;border-color:#6d8298}
+.ctm-system-body{display:none;grid-template-columns:180px minmax(0,1fr);min-height:0;height:100%}
+#icadCustomToolbarDialog[data-mode="system"] .ctm-custom-body{display:none}
+#icadCustomToolbarDialog[data-mode="system"] .ctm-system-body{display:grid}
+#icadCustomToolbarDialog[data-mode="custom"] .ctm-system-body{display:none}
+.ctm-system-sidebar{border-right:1px solid rgba(255,255,255,.14);padding:8px;background:#202c3a;min-height:0;overflow:auto}
+.ctm-system-family-list{display:grid;gap:2px;margin-top:6px}
+#icadCustomToolbarDialog .ctm-system-family{height:27px;text-align:left;padding:0 8px;border:1px solid transparent;background:transparent;color:#c5d3df}
+#icadCustomToolbarDialog .ctm-system-family:hover{background:#304256}
+#icadCustomToolbarDialog .ctm-system-family.active{background:#3e566f;border-color:#637d97;color:#fff}
+.ctm-system-main{display:grid;grid-template-columns:minmax(270px,.9fr) minmax(360px,1.1fr);min-height:0}
+.ctm-system-buttons{min-height:0;overflow:auto;padding:8px;border-right:1px solid rgba(255,255,255,.12);display:grid;align-content:start;gap:2px}
+#icadCustomToolbarDialog .ctm-system-button{height:36px;display:grid;grid-template-columns:28px minmax(0,1fr) 62px;align-items:center;text-align:left;padding:2px 6px;border:1px solid transparent;background:#263444;color:#dce6ee}
+#icadCustomToolbarDialog .ctm-system-button:hover{background:#314457}
+#icadCustomToolbarDialog .ctm-system-button.selected{background:#40566d;border-color:#6d8298}
+.ctm-system-button span:nth-child(2){min-width:0;display:grid;line-height:1.1}.ctm-system-button b{font-size:11px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.ctm-system-button small{font-size:10px;color:#91a6b8}.ctm-system-button em{font-style:normal;font-size:9px;text-align:right;color:#91c9f2}
+.ctm-system-detail{padding:8px;min-height:0;overflow:auto;display:grid;grid-template-rows:auto auto auto auto auto;align-content:start;gap:8px}
+.ctm-system-previews{display:grid;grid-template-columns:1fr 1fr;gap:8px}.ctm-system-previews>div{display:grid;gap:4px}.ctm-system-previews small{color:#9eb0c0}
+.ctm-system-factory-preview,.ctm-system-effective-preview{height:72px;display:grid;place-items:center;background:#1a2532;border:1px solid #4d6074}.ctm-system-factory-preview .icad-tool-svg,.ctm-system-effective-preview .icad-tool-svg{width:54px!important;height:54px!important;padding:4px!important}
+.ctm-system-fields{display:grid;grid-template-columns:112px minmax(0,1fr);gap:4px 7px;align-items:center}.ctm-system-fields label{color:#9eb0c0;font-size:10px}.ctm-system-fields input[readonly]{height:23px;background:#1c2734;border:1px solid #45586c;color:#cfd9e2;padding:0 5px;font-size:10px;min-width:0}
+.ctm-system-upload{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px;align-items:center}.ctm-system-asset-note{font-size:10px;color:#9eb0c0;line-height:1.25}
+.ctm-system-detail .ctm-editor-actions{display:flex;align-items:center;gap:6px}
+.ctm-system-user-asset,.icad-system-user-asset,.icad-custom-user-asset{overflow:visible;pointer-events:none}
+

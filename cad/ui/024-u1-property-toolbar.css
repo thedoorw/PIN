@@ -1,0 +1,12 @@
+
+
+.menubar{gap:0!important;padding:0 5px!important;color:#aeb5bd!important}
+.menubar span{
+  display:inline-flex!important;align-items:center!important;height:21px!important;
+  padding:0 8px!important;margin:0!important;border-radius:0!important;
+  color:#b7bec6!important;background:transparent!important;cursor:default!important;
+}
+.menubar span:hover,.menubar span.menu-active{color:#f1f4f7!important;background:#4a5a6e!important}
+.menubar span:active{background:#52647a!important}
+#topbar{overflow:hidden!important}
+@media(max-width:980px){#topbar .icad-top-group.measure-group{display:none!important}}

@@ -1,0 +1,5 @@
+
+
+.status .icad-layout-extra{min-width:42px!important;max-width:90px!important;width:auto!important;padding:0 6px!important;margin-left:1px!important;color:#b9b9b9!important;background:#313946!important;overflow:hidden!important;text-overflow:ellipsis!important;white-space:nowrap!important;z-index:2!important}
+.status .icad-layout-extra.active{color:#f4f4f4!important;background:#3b4453!important}
+.status .icad-layout-extra::before,.status .icad-layout-extra::after{display:none!important}

@@ -1,0 +1,27 @@
+
+
+.menubar>.icad-document-window-controls{margin-left:auto;align-self:stretch;display:flex;align-items:stretch;gap:0;flex:0 0 auto;height:var(--icad-ui-menu-h,19px)}
+.icad-document-control{position:relative;display:grid;place-items:center;width:var(--icad-ui-button-size,22px);min-width:var(--icad-ui-button-size,22px);max-width:var(--icad-ui-button-size,22px);height:var(--icad-ui-menu-h,19px);min-height:var(--icad-ui-menu-h,19px);max-height:var(--icad-ui-menu-h,19px);margin:0;padding:0;border:0;border-radius:0;background:transparent;color:#b8c1cb;box-shadow:none;outline:0}
+.icad-document-control:hover:not(:disabled){background:#3b4453;color:#f3f6f9}
+.icad-document-control:active:not(:disabled){background:#303a47;color:#fff;box-shadow:inset 0 1px rgba(0,0,0,.42)}
+.icad-document-control:disabled{background:transparent;color:#6f7882;opacity:.34;cursor:default;box-shadow:none}
+.icad-document-control .icad-document-control-glyph{display:block;width:16px;height:16px;overflow:visible;color:inherit;pointer-events:none}
+.icad-document-control .icad-document-maximize-glyph,.icad-document-control.restore .icad-document-restore-glyph{display:block}
+.icad-document-control .icad-document-restore-glyph,.icad-document-control.restore .icad-document-maximize-glyph{display:none}
+.canvasWrap>.icad-document-empty-state{position:absolute;inset:0;z-index:2147481000;display:none;place-items:center;background:#101419;color:#86909a;font:12px/1.2 "Segoe UI","Microsoft JhengHei",Arial,sans-serif;letter-spacing:0;pointer-events:auto}
+.app.icad-document-empty .canvasWrap>.icad-document-empty-state,.app.icad-document-minimized-surface .canvasWrap>.icad-document-empty-state{display:grid}
+.icad-document-empty-content{display:flex;flex-direction:column;align-items:center;gap:10px;min-width:208px}
+.icad-document-empty-label{color:#77818b;font-size:11px;font-weight:400}
+.icad-document-empty-actions{display:flex;align-items:center;gap:6px}
+.icad-document-empty-action{height:24px;min-width:88px;margin:0;padding:0 12px;border:1px solid #4b5968;border-radius:1px;background:#293441;color:#cbd3dc;box-shadow:none;font-size:11px;font-weight:400}
+.icad-document-empty-action:hover{background:#354354;border-color:#657689;color:#f2f5f8}
+.icad-document-empty-action:active{background:#242e39;border-color:#526274}
+.app.icad-document-minimized-surface .icad-document-empty-actions{display:none}
+.app.icad-document-empty .canvasWrap>canvas,.app.icad-document-empty .canvasWrap>.cross-x,.app.icad-document-empty .canvasWrap>.cross-y,.app.icad-document-empty .canvasWrap>.pickbox,.app.icad-document-empty .canvasWrap>.selbox,.app.icad-document-empty .canvasWrap>.snapmark,.app.icad-document-empty .canvasWrap>.snaplabel,.app.icad-document-empty .canvasWrap>.trackline-x,.app.icad-document-empty .canvasWrap>.trackline-y,.app.icad-document-empty .canvasWrap>.hover-glow,.app.icad-document-empty .canvasWrap>.ucs,.app.icad-document-empty .canvasWrap>.note,.app.icad-document-empty .canvasWrap>.badge,.app.icad-document-minimized-surface .canvasWrap>canvas,.app.icad-document-minimized-surface .canvasWrap>.cross-x,.app.icad-document-minimized-surface .canvasWrap>.cross-y,.app.icad-document-minimized-surface .canvasWrap>.pickbox,.app.icad-document-minimized-surface .canvasWrap>.selbox,.app.icad-document-minimized-surface .canvasWrap>.snapmark,.app.icad-document-minimized-surface .canvasWrap>.snaplabel,.app.icad-document-minimized-surface .canvasWrap>.trackline-x,.app.icad-document-minimized-surface .canvasWrap>.trackline-y,.app.icad-document-minimized-surface .canvasWrap>.hover-glow,.app.icad-document-minimized-surface .canvasWrap>.ucs,.app.icad-document-minimized-surface .canvasWrap>.note,.app.icad-document-minimized-surface .canvasWrap>.badge{visibility:hidden}
+.icad-document-unavailable{opacity:.42!important;cursor:default!important}
+#menupopup.icad-window-document-menu{min-width:244px}
+#menupopup.icad-window-document-menu .icad-window-section{padding:4px 10px 3px;color:#91a9c2;font-size:10px;text-transform:uppercase;letter-spacing:.35px}
+#menupopup.icad-window-document-menu button[aria-current="true"]{background:rgba(102,174,234,.13)}
+#menupopup.icad-window-document-menu .icad-window-marker{width:14px;flex:0 0 14px;color:#9fd0ff;text-align:left}
+#menupopup.icad-window-document-menu .icad-window-name{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:left}
+#menupopup.icad-window-document-menu .icad-window-state{margin-left:14px;color:#9aa8b7;font-size:10px}

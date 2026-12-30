@@ -1,0 +1,102 @@
+
+:root{
+  --icad-status-control-h:var(--icad-ui-status-button-h);
+  --icad-status-control-w:var(--icad-ui-status-button-w);
+  --icad-status-cell:var(--icad-ui-status-cell);
+  --icad-status-caret-w:var(--icad-ui-status-caret-w);
+}
+/* Status 29 = 1 px connection rule + 28 px content. */
+.status{
+  height:var(--icad-ui-status-h)!important;min-height:var(--icad-ui-status-h)!important;
+  padding:0 2px 0 8px!important;gap:0!important;align-items:flex-start!important;
+  background:#222933!important;border:0!important;box-shadow:inset 0 1px #3f444b!important;
+  overflow:hidden!important;white-space:nowrap!important;font-size:11px!important;letter-spacing:.01em!important;
+}
+/* AutoCAD 1x raster-reconstructed Model / A4 / + geometry. Allocation/grid tokens remain frozen. */
+.status .layout-tabs{height:28px!important;display:flex!important;align-items:flex-start!important;gap:0!important;flex:0 0 auto!important;overflow:visible!important}
+.status .layouttab{
+  height:var(--icad-ui-layout-tab-h)!important;min-height:var(--icad-ui-layout-tab-h)!important;max-height:var(--icad-ui-layout-tab-h)!important;
+  margin:0!important;padding:0!important;border:0!important;border-radius:0!important;box-shadow:none!important;
+  display:grid!important;place-items:center!important;font-family:"Segoe UI","Microsoft JhengHei",Arial,sans-serif!important;font-size:11px!important;line-height:18px!important;font-weight:400!important;
+  color:#b9c3cd!important;background:transparent!important;position:relative!important;isolation:isolate!important;overflow:visible!important;
+}
+.status .layouttab::before,.status .layouttab::after{content:"";position:absolute;pointer-events:none}
+/* MODEL: measured bilateral curve. ::before is the measured 1 px top highlight; ::after is the 50% raster edge reconstruction. */
+.status #TAB_MODEL{width:var(--icad-ui-model-tab-w)!important;min-width:var(--icad-ui-model-tab-w)!important;max-width:var(--icad-ui-model-tab-w)!important;color:#f5f5f5!important;font-weight:500!important;letter-spacing:.2px!important;text-shadow:1px 0 rgba(245,245,245,.7)!important;background:transparent!important;z-index:3!important}
+.status #TAB_MODEL::before{left:0;top:0;width:54px;height:1px;background:#505761;z-index:-1}
+.status #TAB_MODEL::after{
+  left:0;top:0;width:54px;height:18px;z-index:-2;background:#3b4453;
+  clip-path:path('M 0.00 1 L 0.63 1.50 L 1.77 2.50 L 2.68 3.50 L 3.19 4.50 L 3.78 5.50 L 4.35 6.50 L 4.69 7.50 L 4.91 8.50 L 5.43 9.50 L 5.65 10.50 L 5.76 11.50 L 5.93 12.50 L 6.62 13.50 L 6.64 14.50 L 7.56 15.50 L 8.01 16.50 L 8.01 17.50 L 43.25 18.00 L 43.25 17.50 L 45.78 16.50 L 46.56 15.50 L 47.30 14.50 L 47.52 13.50 L 47.63 12.50 L 48.29 11.50 L 48.43 10.50 L 48.63 9.50 L 48.93 8.50 L 49.42 7.50 L 49.64 6.50 L 50.18 5.50 L 50.26 4.50 L 51.08 3.50 L 51.92 2.50 L 53.05 1.50 L 54.00 1 Z');
+}
+.status #TAB_MODEL.active{color:#f5f5f5!important;font-weight:500!important;z-index:6!important}
+.status #TAB_MODEL.active::before{background:#505761}
+.status #TAB_MODEL.active::after{background:#3b4453}
+/* A4: independently reconstructed symmetric taper. Its left side is intentionally under Model; x=65 seam is measured, not inferred from a generic tab shape. */
+.status #TAB_LAYOUT{width:var(--icad-ui-layout-tab-w)!important;min-width:var(--icad-ui-layout-tab-w)!important;max-width:var(--icad-ui-layout-tab-w)!important;margin-left:var(--icad-ui-tab-model-layout-anchor)!important;padding:0 12px 0 0!important;background:transparent!important;color:rgb(185,185,185)!important;font-size:12px!important;line-height:17px!important;letter-spacing:.25px!important;text-shadow:1px 0 rgba(185,185,185,.5)!important;white-space:nowrap!important;overflow:visible!important;z-index:2!important}
+.status #TAB_LAYOUT::before{left:-13px;right:-1px;top:0;height:1px;background:#494f58;z-index:-1}
+.status #TAB_LAYOUT::after{
+  left:-13px;right:-1px;top:0;height:18px;z-index:-2;
+  background:linear-gradient(to right,transparent 12px,#37404e 12px 13px,transparent 13px),#313946;
+  clip-path:path('M 0.00 1 L 1.10 1.50 L 2.81 2.50 L 4.06 3.50 L 4.52 4.50 L 5.32 5.50 L 5.95 6.50 L 6.26 7.50 L 6.54 8.50 L 6.97 9.50 L 7.04 10.50 L 7.16 11.50 L 7.75 12.50 L 8.06 13.50 L 8.06 14.50 L 8.96 15.50 L 9.47 16.50 L 9.60 17.50 L 38.23 18.00 L 38.23 17.50 L 39.71 16.50 L 40.18 15.50 L 40.98 14.50 L 41.02 13.50 L 41.56 12.50 L 41.93 11.50 L 41.98 10.50 L 42.08 9.50 L 42.78 8.50 L 42.92 7.50 L 43.06 6.50 L 43.88 5.50 L 44.69 4.50 L 44.93 3.50 L 46.27 2.50 L 48.14 1.50 L 48.00 1 Z');
+}
+/* +: independent skewed rounded rectangle. It does not reuse Model/A4 taper geometry. */
+.status #TAB_ADD_LAYOUT{width:var(--icad-ui-layout-plus-w)!important;min-width:var(--icad-ui-layout-plus-w)!important;max-width:var(--icad-ui-layout-plus-w)!important;margin-left:var(--icad-ui-tab-layout-plus-anchor)!important;padding:0 5px 0 0!important;background:transparent!important;color:#96999e!important;font-family:"Segoe UI",Arial,sans-serif!important;font-size:16px!important;line-height:18px!important;font-weight:400!important;text-shadow:1px 0 rgba(150,153,158,1)!important;z-index:1!important}
+.status #TAB_ADD_LAYOUT::before{display:none!important}
+.status #TAB_ADD_LAYOUT::after{
+  left:-5px;right:0;top:0;height:18px;z-index:-2;background:#313946;
+  clip-path:path('M 9.20 1 L 9.20 1.50 L 6.88 2.50 L 5.92 3.50 L 4.88 4.50 L 4.14 5.50 L 3.91 6.50 L 3.05 7.50 L 3.01 8.50 L 2.39 9.50 L 1.88 10.50 L 1.88 11.50 L 1.67 12.50 L 1.43 13.50 L 1.08 14.50 L -0.73 15.50 L 16.44 16.00 L 16.44 15.50 L 18.29 14.50 L 19.20 13.50 L 20.17 12.50 L 20.88 11.50 L 21.10 10.50 L 21.38 9.50 L 22.03 8.50 L 22.11 7.50 L 22.19 6.50 L 22.80 5.50 L 22.98 4.50 L 23.11 3.50 L 23.11 2.50 L 23.07 1.50 L 23.07 1 Z');
+}
+.status .layouttab:hover::after{background:#3a434e}.status #TAB_MODEL:hover::after{background:#3b4453}.status #TAB_LAYOUT:hover::after{background:linear-gradient(to right,transparent 12px,#37404e 12px 13px,transparent 13px),#313946}.status #TAB_ADD_LAYOUT:hover::after{background:#313946}
+.status #TAB_MODEL.active,.status #TAB_LAYOUT.active{z-index:6!important}
+/* Three real status functional families. 3 px separates families; family internals use the 24/22/16 grammar. */
+.status .status-actions{height:28px!important;margin-top:1px!important;display:flex!important;align-items:center!important;gap:var(--icad-ui-status-group-gap)!important;flex:0 0 auto!important}
+.status .status-family{height:24px!important;display:inline-flex!important;align-items:center!important;gap:0!important;flex:0 0 auto!important;background:#394250!important;box-shadow:inset 0 1px rgba(255,255,255,.035),inset 0 -1px rgba(0,0,0,.16)!important}
+.status .status-cell{width:var(--icad-status-cell)!important;min-width:var(--icad-status-cell)!important;max-width:var(--icad-status-cell)!important;height:24px!important;display:inline-grid!important;place-items:center!important;flex:0 0 var(--icad-status-cell)!important}
+.status .toggle,.status .status-options-btn{
+  width:var(--icad-status-control-w)!important;min-width:var(--icad-status-control-w)!important;max-width:var(--icad-status-control-w)!important;
+  height:var(--icad-status-control-h)!important;min-height:var(--icad-status-control-h)!important;max-height:var(--icad-status-control-h)!important;
+  margin:0!important;padding:0!important;font-size:0!important;display:inline-grid!important;place-items:center!important;
+  background:transparent!important;border:1px solid transparent!important;border-radius:0!important;
+  box-shadow:none!important;flex:0 0 var(--icad-status-control-w)!important;outline:none!important;
+}
+.status .toggle:hover,.status .status-options-btn:hover,.status .status-caret:hover,.status .status-split .osnap-caret:hover{background:#3a4a5b!important;border-color:#65788c!important}
+.status .toggle.active,.status .status-options-btn.active{background:#608fbf!important;border-color:#7aa2c8!important;color:#fff!important}
+.status .toggle:focus,.status .toggle:focus-visible,.status .status-options-btn:focus,.status .status-options-btn:focus-visible,.status .status-caret:focus{outline:none!important}
+.status .icad-status-svg{width:var(--icad-ui-status-icon-size)!important;height:var(--icad-ui-status-icon-size)!important;display:block;pointer-events:none;overflow:visible;shape-rendering:geometricPrecision}
+.status .icad-status-svg .i,.status .icad-status-svg .a,.status .icad-status-svg .d{fill:none;vector-effect:non-scaling-stroke;stroke-linecap:round;stroke-linejoin:round}
+.status .icad-status-svg .i{stroke:#eef4f8;stroke-width:1.2}.status .icad-status-svg .a{stroke:#5fc2ff;stroke-width:1.25}.status .icad-status-svg .d{stroke:#91a0ae;stroke-width:1}
+.status .toggle:not(.active) .icad-status-svg{opacity:.78}.status .toggle.active .icad-status-svg{opacity:1}
+/* Split control = 22 px main + 1 px tight relation + 17 px arrow = 40 px. */
+.status .status-split{display:inline-flex!important;align-items:center!important;width:40px!important;min-width:40px!important;max-width:40px!important;height:24px!important;gap:var(--icad-ui-status-tight-gap)!important;flex:0 0 40px!important;background:linear-gradient(to right,transparent 0 22px,#222933 22px 23px,transparent 23px 40px)!important}
+.status .status-split #POLAR,.status .status-split #OSNAP{width:var(--icad-status-control-w)!important;min-width:var(--icad-status-control-w)!important;max-width:var(--icad-status-control-w)!important;margin:0!important;border-radius:0!important}
+.status .status-caret,.status .status-split .osnap-caret{
+  width:var(--icad-status-caret-w)!important;min-width:var(--icad-status-caret-w)!important;max-width:var(--icad-status-caret-w)!important;
+  height:var(--icad-status-control-h)!important;min-height:var(--icad-status-control-h)!important;max-height:var(--icad-status-control-h)!important;
+  padding:0!important;margin:0!important;display:inline-grid!important;place-items:center!important;font-size:0!important;
+  background:transparent!important;border:1px solid transparent!important;border-radius:0!important;box-shadow:none!important;outline:none!important;position:relative!important;flex:0 0 var(--icad-status-caret-w)!important;
+}
+.status .status-caret::before,.status .status-split .osnap-caret::before{content:"";width:0;height:0;border-left:3px solid transparent;border-right:3px solid transparent;border-top:4px solid #b8c3cd;transform:translateY(1px);opacity:.78}
+.status .status-caret:active,.status .status-split .osnap-caret:active,.status #POLAR_MENU[aria-expanded="true"],body:has(#osnapPanel[style*="display: block"]) .status #OSNAP_MENU{background:#4d647a!important;border-color:#71879c!important}.status #POLAR_MENU[aria-expanded="true"]::before,body:has(#osnapPanel[style*="display: block"]) .status #OSNAP_MENU::before{border-top-color:#eef4f8!important;opacity:1!important}
+/* Group 2 / 3 are each exactly 24 + 40 = 64 px. */
+.status .status-family-constraint,.status .status-family-osnap{width:64px!important;min-width:64px!important;max-width:64px!important}
+.status .status-family-grid{width:48px!important;min-width:48px!important;max-width:48px!important}
+.status .status-options-btn{margin:4px 0 0 var(--icad-ui-status-group-gap)!important;position:relative!important;flex:0 0 var(--icad-status-cell)!important}
+.status .status-menu-glyph{width:14px;height:11px;display:block;position:relative;pointer-events:none}
+.status .status-menu-glyph::before{content:"";position:absolute;left:1px;top:1px;width:12px;height:1px;background:#dce7f0;box-shadow:0 4px 0 #dce7f0,0 8px 0 #dce7f0;opacity:.92}
+.status .coord{display:none!important;width:0!important;min-width:0!important;max-width:0!important;overflow:hidden!important}
+#icadPolarMenu{position:fixed;z-index:2147483451;display:none;width:154px;padding:3px 0;background:#3a4658;color:#f1f5f9;border:1px solid #66778c;box-shadow:0 8px 20px rgba(0,0,0,.48);font:12px/1.2 Arial,"Microsoft JhengHei",sans-serif}
+#icadPolarMenu .polar-option{width:100%;height:24px;min-height:24px;display:grid;grid-template-columns:20px 1fr;align-items:center;text-align:left;padding:0 7px 0 4px;border:0;border-radius:0;background:transparent;color:#eef4fa;box-shadow:none;font-size:12px}
+#icadPolarMenu .polar-option:hover{background:#4a5a70;border:0;box-shadow:none}
+#icadPolarMenu .polar-check{display:grid;place-items:center;width:18px;height:18px;color:#eef4fa}
+#icadPolarMenu .polar-divider{height:1px;margin:3px 0;background:rgba(230,238,246,.14)}
+#icadStatusOptionsMenu{position:fixed;z-index:2147483450;display:none;width:190px;padding:3px 0;background:#3a4658;color:#f1f5f9;border:1px solid #66778c;box-shadow:0 8px 20px rgba(0,0,0,.48);font:12px/1.2 Arial,"Microsoft JhengHei",sans-serif}
+#icadStatusOptionsMenu .status-option{width:100%;height:27px;min-height:27px;display:grid;grid-template-columns:22px 1fr;align-items:center;text-align:left;padding:0 8px 0 5px;border:0;border-radius:0;background:transparent;color:#eef4fa;box-shadow:none;font-size:12px}
+#icadStatusOptionsMenu .status-option:hover{background:#4a5a70;border:0;box-shadow:none}
+#icadStatusOptionsMenu .status-option-check{display:grid;place-items:center;width:18px;height:18px;font-size:14px;font-weight:700;color:#eef4fa}
+#icadStatusOptionsMenu .status-option-label{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+.status #SNAP{justify-self:start!important}
+.status .status-split .toggle{border-right-color:transparent!important}
+.status .status-split .status-caret,.status .status-split .osnap-caret{border-left-color:transparent!important}
+.status .status-split.active .toggle,.status .status-split #OSNAP.active,.status .status-split #POLAR.active{background:#608fbf!important;border-color:#7aa2c8!important;border-right-color:transparent!important}
+.status .status-split .status-caret,.status .status-split .osnap-caret{border-left-color:transparent!important}

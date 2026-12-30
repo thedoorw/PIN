@@ -1,0 +1,23 @@
+
+
+.titlebar{grid-template-columns:40px minmax(0,1fr) 40px!important}
+.titlebar .navtools{min-width:0!important}
+ .home-logo{width:var(--icad-ui-logo-button)!important;min-width:var(--icad-ui-logo-button)!important;max-width:var(--icad-ui-logo-button)!important;height:var(--icad-ui-logo-button)!important;min-height:var(--icad-ui-logo-button)!important;max-height:var(--icad-ui-logo-button)!important;background:transparent!important;border:1px solid transparent!important;box-shadow:none!important;padding:0!important;border-radius:1px!important;outline:none!important;box-sizing:border-box!important}
+.home-logo .icad-tool-svg{width:var(--icad-ui-logo-svg-canvas)!important;height:var(--icad-ui-logo-svg-canvas)!important;padding:0!important;box-sizing:border-box!important}
+.side .tool{background:transparent!important;border:0!important;border-color:transparent!important;box-shadow:none!important;border-radius:1px!important;padding:0!important;outline:none!important}
+.side .tool:focus,.side .tool:focus-visible{outline:none!important;box-shadow:none!important}
+#topbar .icad-top-btn.icad-overview-icon-button{width:22px!important;min-width:22px!important;max-width:22px!important;height:21px!important;min-height:21px!important;padding:0!important;background:transparent!important;border:1px solid transparent!important;box-shadow:none!important;border-radius:1px!important;display:inline-grid!important;place-items:center!important;font-size:0!important;position:relative!important;outline:none!important}
+.side .tool:hover,#topbar .icad-top-btn.icad-overview-icon-button:hover,.home-logo:hover{background:#45586c!important;border-color:#6f849a!important;box-shadow:inset 0 0 0 1px #6f849a!important}
+.side .tool:active,#topbar .icad-top-btn.icad-overview-icon-button:active,.home-logo:active,
+.side .tool.active,#topbar .icad-top-btn.icad-overview-icon-button.active{background:#2e587b!important;border-color:#86afd1!important;box-shadow:inset 0 0 0 1px #86afd1,inset 0 0 0 2px rgba(15,31,45,.30)!important}
+.icad-tool-svg{width:18px;height:18px;display:block;overflow:visible;pointer-events:none;shape-rendering:geometricPrecision}
+.icad-tool-svg .i,.icad-tool-svg .a,.icad-tool-svg .d,.icad-tool-svg .y{vector-effect:non-scaling-stroke}
+.icad-tool-svg .i{fill:none;stroke:#eef4f8;stroke-width:1.36;stroke-linecap:round;stroke-linejoin:round}
+.icad-tool-svg .a{fill:none;stroke:#5fc2ff;stroke-width:1.34;stroke-linecap:round;stroke-linejoin:round}
+.icad-tool-svg .d{fill:none;stroke:#5fc2ff;stroke-width:1.08;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:2.2 1.8}
+.icad-tool-svg .y{fill:none;stroke:#ffd35a;stroke-width:1.22;stroke-linecap:round;stroke-linejoin:round}
+.icad-tool-svg .yf{fill:#ffd35a}
+#topbar .icad-overview-has-menu::after{content:"";position:absolute;right:1px;bottom:1px;width:0;height:0;border-left:2.5px solid transparent;border-right:2.5px solid transparent;border-top:3px solid #a9bfd2;opacity:.88}
+#topbar .icad-file-quick{gap:1px!important}
+#topbar .icad-file-quick .icad-top-btn{margin:0!important}
+#SELECTMODE,#COMPACT,#FULLSCREEN,#CLEANSCREEN,#CLEANSCREEN_EXIT_V18{display:none!important}

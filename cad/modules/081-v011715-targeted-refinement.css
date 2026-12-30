@@ -1,0 +1,46 @@
+
+
+.canvasWrap.icad-model-space .ucs,
+.app.compact-tools .canvasWrap.icad-model-space .ucs,
+.app.ultra-compact-tools .canvasWrap.icad-model-space .ucs{
+  left:22px!important;
+  right:auto!important;
+  top:auto!important;
+  bottom:23px!important;
+}
+/* Paper Space pickbox: hollow center only; position/size/tracking remain unchanged. */
+.canvasWrap.icad-paper-space .pickbox{
+  background:transparent!important;
+  background-image:none!important;
+  border-width:1px!important;
+  border-style:solid!important;
+  border-color:#111!important;
+  box-shadow:none!important;
+}
+/* Grip visible geometry remains 7x7. The pseudo-element expands only pointer hit area. */
+.grip:not(.locked){
+  width:7px!important;
+  height:7px!important;
+  transform:translate(-3.5px,-3.5px)!important;
+  background:#3f9fff!important;
+  border:1px solid #d8efff!important;
+  box-shadow:0 0 0 1px rgba(0,0,0,.45)!important;
+  overflow:visible!important;
+}
+.grip.segment:not(.locked){transform:translate(-3.5px,-3.5px) rotate(45deg)!important}
+.grip:not(.locked):hover,
+.grip.hover-captured:not(.locked),
+.grip.hot:not(.locked),
+.grip.v313-multihot:not(.locked){
+  width:7px!important;
+  height:7px!important;
+  transform:translate(-3.5px,-3.5px)!important;
+  background:#ff5cab!important;
+  border-color:#ffd2e8!important;
+  box-shadow:0 0 0 1px rgba(80,0,45,.78)!important;
+}
+.grip.segment:not(.locked):hover,
+.grip.segment.hover-captured:not(.locked),
+.grip.segment.hot:not(.locked),
+.grip.segment.v313-multihot:not(.locked){transform:translate(-3.5px,-3.5px) rotate(45deg)!important}
+/* Ordinary grip engineering tooltip source path removed; no CSS suppression required. */

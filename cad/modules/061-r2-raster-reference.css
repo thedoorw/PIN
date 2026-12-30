@@ -1,0 +1,11 @@
+
+#icadImageAttachBackdrop{position:fixed;inset:0;z-index:2147483645;display:none;align-items:center;justify-content:center;background:rgba(0,0,0,.32);font:12px/1.35 Arial,"Microsoft JhengHei",sans-serif;color:#111}
+#icadImageAttachDialog{width:620px;max-width:calc(100vw - 32px);background:#f2f2f2;border:1px solid #777;box-shadow:0 15px 48px rgba(0,0,0,.58)}
+#icadImageAttachDialog .ir-head{height:32px;display:flex;align-items:center;padding:0 10px;background:#fff;border-bottom:1px solid #c4c4c4;font-weight:700}.ir-grow{flex:1}
+#icadImageAttachDialog .ir-close{border:0;background:transparent;color:#111;font-size:19px}
+#icadImageAttachDialog .ir-body{padding:10px}.ir-file-row{display:grid;grid-template-columns:72px 1fr 88px;gap:8px;align-items:center;margin-bottom:9px}
+#icadImageAttachDialog input,#icadImageAttachDialog select{height:24px;border:1px solid #999;background:#fff;color:#111;padding:2px 5px;width:100%}
+#icadImageAttachDialog button{height:26px;border:1px solid #999;background:#eee;color:#111;padding:0 11px}.ir-main{display:grid;grid-template-columns:205px 1fr;gap:10px}.ir-preview{border:1px solid #aaa;background:#fff;min-height:248px;padding:8px;display:flex;flex-direction:column}.ir-preview-box{flex:1;display:grid;place-items:center;background:#fafafa;border:1px solid #ddd;overflow:hidden}.ir-preview img{max-width:100%;max-height:210px}.ir-preview .ir-empty{color:#777}.ir-size{margin-top:6px;color:#555}
+#icadImageAttachDialog fieldset{border:1px solid #bbb;margin:0 0 8px;padding:7px 9px}#icadImageAttachDialog legend{padding:0 4px}.ir-grid{display:grid;grid-template-columns:145px 1fr;gap:5px 8px;align-items:center}.ir-check{display:flex;gap:7px;align-items:center}.ir-check input{width:auto;height:auto}.ir-details{display:none;margin-top:8px;padding:7px;border:1px solid #bbb;background:#fff;color:#555}.ir-note{margin-top:7px;color:#555}.ir-status{min-height:18px;color:#a22;margin-top:5px}
+#icadImageAttachDialog .ir-foot{display:flex;gap:8px;align-items:center;padding:9px 10px;border-top:1px solid #bbb}.ir-foot .primary{background:#e6f1fb;border-color:#4386b8;min-width:82px}.ir-foot .grow{flex:1}
+#icadPropertiesPanel .pp-grid input[type=checkbox]{width:auto;height:auto;margin:3px 0}

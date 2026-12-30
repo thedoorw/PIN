@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="zh-Hant" class="icad-ui-starting">
+<head>
+<!-- iCAD Candidate v0.11.7.14 Baseline Hygiene Fix | 2026-08-25 -->
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>iCAD | Candidate v0.11.7.15</title>
+<link rel="stylesheet" href="styles/001-shell-base.css" />
+<link rel="stylesheet" href="styles/002-shell-toolbar-metrics.css" />
+</head>
+<body>
+<script id="icad-ui-startup-gate-v2-bootstrap" src="platform/003-ui-startup-gate-v2-bootstrap.js"></script>
+<div class="app">
+  <div class="titlebar"><div class="brand"><button class="home-logo" id="BRANDHOME" data-tip="回首頁 / iCAD Home" aria-label="iCAD Home"><svg class="icad-tool-svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><defs><linearGradient id="icadGradIc" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#eef4f8"/><stop offset="100%" stop-color="#5fc2ff"/></linearGradient></defs><circle class="i" cx="12" cy="12" r="9" /><path class="i" d="M6.8 17.5L8.2 6L12 13L15.8 6L17.2 17.5" /><path class="i" d="M11.8 12.5c1.4 1.6 2.1 3 0 5.2-2-2.2-1.3-3.7 0-5.2" /></svg></button></div><div class="doc-title">iCAD 3.1　AutoCAD 2D Alignment 完成版</div><div class="win navtools" aria-hidden="true"></div></div>
+  <div class="menubar"><span data-menu-key="FILE">檔案(F)</span><span data-menu-key="EDIT">編輯(E)</span><span data-menu-key="VIEW">檢視(V)</span><span data-menu-key="INSERT">插入(I)</span><span data-menu-key="FORMAT">格式(O)</span><span data-menu-key="TOOLS">工具(T)</span><span data-menu-key="DRAW">繪製(D)</span><span data-menu-key="DIM">標註(N)</span><span data-menu-key="POSTER">海報(P)</span><span data-menu-key="MODIFY">修改(M)</span><span data-menu-key="WINDOW">視窗(W)</span><span data-menu-key="HELP">說明(H)</span></div>
+  <div class="classicbar" id="topbar"></div>
+  <div class="main">
+    <div class="side left" id="leftTools"></div>
+    <div class="canvasWrap" id="wrap">
+      <canvas id="cad"></canvas>
+      <div class="cross-x" id="cx"></div><div class="cross-y" id="cy"></div><div class="pickbox" id="pick"></div>
+      <div class="selbox" id="selbox"></div><div class="snapmark" id="snapmark"></div><div class="snaplabel" id="snaplabel"></div><div class="trackline-x" id="trackx"></div><div class="trackline-y" id="tracky"></div><div class="hover-glow" id="hoverglow"></div>
+      <div class="ucs"><div class="xaxis"></div><div class="yaxis"></div><div class="origin"></div><div class="x">X</div><div class="y">Y</div></div>
+      <div class="note" id="note">Ready</div><div class="badge">3.1: Alignment 完成版</div>
+    </div>
+    <div class="side right" id="rightTools"></div>
+  </div>
+  <div class="bottom-seam" aria-hidden="true"></div>
+  <div class="command"><div class="cmd-leading" data-command-component="history-control"><button class="cmd-history-toggle" id="COMMAND_HISTORY_TOGGLE" type="button" aria-label="收合指令提示區" aria-expanded="true" aria-controls="history"><span class="cmd-leading-glyph" aria-hidden="true"></span></button></div><div class="cmdhist" id="history">指令: Ready.</div><div class="cmdrow"><span>指令:</span><input class="cmdinput" id="cmd" placeholder="鍵入指令"/><span class="cmdhint"></span></div></div>
+  <div class="status">
+    <div class="layout-tabs" role="tablist" aria-label="模型與配置">
+      <button class="layouttab active" id="TAB_MODEL" role="tab">模型</button>
+      <button class="layouttab" id="TAB_LAYOUT" role="tab">A4</button>
+      <button class="layouttab layouttab-plus" id="TAB_ADD_LAYOUT" aria-label="新增配置">+</button>
+    </div>
+    <div class="spacer"></div>
+    <div class="status-actions" aria-label="狀態控制">
+      <div class="status-family status-family-grid" data-status-family="grid-navigation">
+        <span class="status-cell"><button class="toggle" id="GRID">格線</button></span>
+        <span class="status-cell"><button class="toggle active" id="SNAP">捕捉</button></span>
+      </div>
+      <div class="status-family status-family-constraint" data-status-family="cursor-constraint">
+        <span class="status-cell"><button class="toggle" id="ORTHO">正交</button></span>
+        <span class="status-split polar-split" data-status-key="POLAR"><button class="toggle" id="POLAR">極座標</button><button class="status-caret polar-caret" id="POLAR_MENU" type="button" aria-label="極座標追蹤設定"></button></span>
+      </div>
+      <div class="status-family status-family-osnap" data-status-family="object-snap">
+        <span class="status-cell"><button class="toggle active" id="OTRACK">物件追蹤</button></span>
+        <button class="toggle active" id="OSNAP">物件鎖點</button>
+      </div>
+    </div>
+    <span class="coord" id="coord">0,0 | 100%</span>
+  </div>
+</div>
+<div class="tooltip" id="tooltip"></div>
+<div class="menupopup" id="menupopup"></div>
+<div class="osnap-panel" id="osnapPanel"></div>
+<input type="file" id="bitmapFile" accept="image/*" style="display:none" />
+<input type="file" id="svgFile" accept="image/svg+xml,.svg" style="display:none" />
+<input type="file" id="cadFile" accept="application/json,.json" style="display:none" />
+<input type="file" id="dxfFile" accept=".dxf,text/plain" style="display:none" />
+<input type="file" id="recipeFile" accept="application/json,.json" style="display:none" />
+<script src="platform/004-icad-core.js"></script>
+<script id="icad-poster-native-grammar-registry-047" src="modules/005-poster-native-grammar-registry-047.js"></script>
+<script src="modules/006-workspace-stabilization-v310.js"></script>
+<link id="v31-alignment-style" rel="stylesheet" href="modules/007-v31-alignment.css" />
+<script src="modules/008-acad-alignment-1.js"></script>
+
+
+<link rel="stylesheet" href="modules/009-acad-alignment-2.css" />
+<script src="modules/010-acad-alignment-2.js"></script>
+
+<link id="v313-completion-style" rel="stylesheet" href="modules/011-v313-completion.css" />
+<script src="modules/012-acad-alignment-completion.js"></script>
+
+
+<script src="modules/013-auto-drawing-recipe-sdk.js"></script>
+
+
+<link id="icad-alignment-dxf-pass-style" rel="stylesheet" href="modules/014-alignment-dxf-pass.css" />
+<script id="icad-alignment-dxf-pass-script" src="modules/015-alignment-dxf-pass.js"></script>
+
+
+<link id="icad-osnap-context-fix-style" rel="stylesheet" href="modules/016-osnap-context-fix.css" />
+<script id="icad-osnap-context-fix-script" src="modules/017-osnap-context-fix.js"></script>
+
+
+<link id="icad-professional-global-pass-style" rel="stylesheet" href="modules/018-professional-global-pass.css" />
+<script id="icad-professional-global-pass-script" src="modules/019-professional-global-pass.js"></script>
+
+
+<link id="icad-selection-core-pass-style" rel="stylesheet" href="modules/020-selection-core-pass.css" />
+<script id="icad-selection-core-pass-script" src="modules/021-selection-core-pass.js"></script>
+
+<script src="modules/022-geometry-options-pass1.js"></script>
+
+<script id="icad-m2-polyline-mixed-corners-script" src="modules/023-m2-polyline-mixed-corners.js"></script>
+
+<link id="icad-u1-property-toolbar-style" rel="stylesheet" href="ui/024-u1-property-toolbar.css" />
+<script id="icad-u1-property-toolbar-script" src="ui/025-u1-property-toolbar.js"></script>
+
+
+<script id="icad-a1-text-annotation-script" src="modules/026-a1-text-annotation.js"></script>
+<script id="icad-c1-core-closure-script" src="modules/027-c1-core-closure.js"></script>
+
+
+<script id="icad-ad1-completion" src="modules/028-ad1-completion.js"></script>
+
+
+<script id="icad-f1-professional-fill" src="modules/029-f1-professional-fill.js"></script>
+
+<link id="icad-ui-polish-v1-style" rel="stylesheet" href="ui/030-ui-polish-v1.css" />
+<script id="icad-ui-polish-v1-script" src="ui/031-ui-polish-v1.js"></script>
+
+<link id="icad-ui-polish-v2-style" rel="stylesheet" href="ui/032-ui-polish-v2.css" />
+<script id="icad-ui-polish-v2-script" src="ui/033-ui-polish-v2.js"></script>
+
+<link id="icad-ui-polish-v3-style" rel="stylesheet" href="ui/034-ui-polish-v3.css" />
+<script id="icad-ui-polish-v3-script" src="ui/035-ui-polish-v3.js"></script>
+
+
+<link id="icad-ui-polish-v4-style" rel="stylesheet" href="ui/036-ui-polish-v4.css" />
+<script id="icad-ui-polish-v4-script" src="ui/037-ui-polish-v4.js"></script>
+
+
+
+<link id="icad-ui-polish-v5-style" rel="stylesheet" href="ui/038-ui-polish-v5.css" />
+<script id="icad-ui-polish-v5-script" src="ui/039-ui-polish-v5.js"></script>
+<link id="icad-ui-polish-v6-style" rel="stylesheet" href="ui/040-ui-polish-v6.css" />
+<script id="icad-ui-polish-v6-script" src="ui/041-ui-polish-v6.js"></script>
+
+<link id="icad-ui-polish-v7-style" rel="stylesheet" href="ui/042-ui-polish-v7.css" />
+<script id="icad-ui-polish-v7-script" src="ui/043-ui-polish-v7.js"></script>
+
+<link id="icad-ui-polish-v8-style" rel="stylesheet" href="ui/044-ui-polish-v8.css" />
+<script id="icad-ui-polish-v8-script" src="ui/045-ui-polish-v8.js"></script>
+
+
+<link id="icad-ui-polish-v9-style" rel="stylesheet" href="ui/046-ui-polish-v9.css" />
+<script id="icad-ui-polish-v9-script" src="ui/047-ui-polish-v9.js"></script>
+
+<link id="icad-ui-polish-v10-style" rel="stylesheet" href="ui/048-ui-polish-v10.css" />
+<script id="icad-ui-polish-v10-script" src="ui/049-ui-polish-v10.js"></script>
+<link id="icad-ui-polish-v11-style" rel="stylesheet" href="ui/050-ui-polish-v11.css" />
+<script id="icad-ui-polish-v11-script" src="ui/051-ui-polish-v11.js"></script>
+
+
+<link id="icad-ui-polish-v13-style" rel="stylesheet" href="ui/052-ui-polish-v13.css" />
+<script id="icad-ui-polish-v13-script" src="ui/053-ui-polish-v13.js"></script>
+
+<link id="icad-ui-polish-v14-style" rel="stylesheet" href="ui/054-ui-polish-v14.css" />
+<script id="icad-ui-polish-v14-script" src="ui/055-ui-polish-v14.js"></script>
+
+<!-- UI Polish v15 fullscreen implementation retired in v0.9.5 cleanup. Compatibility marker only. -->
+<script id="icad-ui-polish-v15-script" src="ui/056-ui-polish-v15.js"></script>
+
+<link id="icad-ui-polish-v16-style" rel="stylesheet" href="ui/057-ui-polish-v16.css" />
+<script id="icad-ui-polish-v16-script" src="ui/058-ui-polish-v16.js"></script>
+
+
+<link id="icad-ui-polish-v17-style" rel="stylesheet" href="ui/059-ui-polish-v17.css" />
+<script id="icad-ui-polish-v17-script" src="ui/060-ui-polish-v17.js"></script>
+
+<link id="icad-r2-raster-reference-style" rel="stylesheet" href="modules/061-r2-raster-reference.css" />
+<script id="icad-r2-raster-reference-script" src="modules/062-r2-raster-reference.js"></script>
+
+<script id="icad-r3-ra-recipe-v11-compatibility" src="modules/063-r3-ra-recipe-v11-compatibility.js"></script>
+
+
+<link id="icad-ui-polish-v18-style" rel="stylesheet" href="ui/064-ui-polish-v18.css" />
+<script id="icad-ui-polish-v18-script" src="ui/065-ui-polish-v18.js"></script>
+
+
+<link id="icad-ui-polish-v19-style" rel="stylesheet" href="ui/066-ui-polish-v19.css" />
+<script id="icad-ui-polish-v19-script" src="ui/067-ui-polish-v19.js"></script>
+
+<link id="icad-ui-polish-v20-style" rel="stylesheet" href="ui/068-ui-polish-v20.css" />
+<script id="icad-ui-polish-v20-script" src="ui/069-ui-polish-v20.js"></script>
+
+
+
+<!-- iCAD Status Bar Controls v0.2.1 | 2026-08-18 -->
+<script id="icad-bottom-command-history-r4-script" src="ui/070-bottom-command-history-r4.js"></script>
+
+/* v0.11.7.7 — Paper Space visual state: isolated from Model Space. */
+<link id="icad-paper-space-v01177-style" rel="stylesheet" href="modules/071-paper-space-v01177.css" />
+
+/* v0.11.7.6 — ACAD Layout Tab Silhouette & Overlap Morphology; inherits v0.11.7.5 command/UCS/title alignment. */
+<link id="icad-statusbar-controls-v02-style" rel="stylesheet" href="ui/072-statusbar-controls-v02.css" />
+<script id="icad-statusbar-controls-v02-script" src="ui/073-statusbar-controls-v02.js"></script>
+
+<!-- iCAD Custom Toolbar Manager v0.2 | durable persistence retained in Candidate v0.11.2 -->
+<script id="icad-core-architecture-consolidation-v2-script" src="platform/074-core-architecture-consolidation-v2.js"></script>
+
+<link id="icad-custom-toolbar-v01-style" rel="stylesheet" href="ui/075-custom-toolbar-v01.css" />
+<link id="icad-system-icon-override-v01-style" rel="stylesheet" href="ui/076-system-icon-override-v01.css" />
+<script id="icad-custom-toolbar-v01-script" src="ui/077-custom-toolbar-v01.js"></script>
+
+
+
+<!-- Baseline Hygiene: relocated former post-HTML patch tail; order preserved. -->
+<!-- iCAD 3.2 R3 UI19 Toolbar Icon Alignment. PosterLad paused. -->
+
+<!-- iCAD Candidate v0.11.7.2 Icon Canvas & Logo Button Correction | 2026-08-24 -->
+
+<!-- v0.11.7.13 — ACAD viewport grip hot-state / transparent pickbox / ESC selection release. -->
+<script id="icad-viewport-grip-v011712-script" src="modules/078-viewport-grip-v011712.js"></script>
+<!-- v0.11.7.13 — MSPACE interaction, viewport visibility, and property-selection alignment. -->
+
+<link id="icad-paper-space-v01178-style" rel="stylesheet" href="modules/079-paper-space-v01178.css" />
+<link id="icad-viewport-frame-interaction-v011711-style" rel="stylesheet" href="modules/080-viewport-frame-interaction-v011711.css" />
+
+<!-- v0.11.7.13 Property Arrow Picker + Clean PSPACE Return -->
+
+<!-- v0.11.7.15 Candidate — UCS / Paper Crosshair / Property / Grip Refinement -->
+<link id="icad-v011715-targeted-refinement-style" rel="stylesheet" href="modules/081-v011715-targeted-refinement.css" />
+
+
+
+<!-- v0.11.7.15 Candidate — Paper Pickbox / Property Dropdown / Viewport Non-Plot Cleanup -->
+<link id="icad-v011715-paper-property-viewport-cleanup-style" rel="stylesheet" href="ui/082-v011715-paper-property-viewport-cleanup.css" />
+<link id="icad-v011715-property-controls-authoritative-style" rel="stylesheet" href="ui/083-v011715-property-controls-authoritative.css" />
+<script id="icad-v011715-property-dropdown-renderer-script" src="ui/084-v011715-property-dropdown-renderer.js"></script>
+
+
+<!-- iCAD DXF Workfile Phase 1 | desktop-like SAVE/OPEN over AC1015 DXF | 2026-08-28 -->
+<script id="icad-dxf-workfile-phase1-script" src="modules/085-dxf-workfile-phase1.js"></script>
+
+
+
+<link id="icad-title-fullscreen-exit-v01-style" rel="stylesheet" href="ui/086-title-fullscreen-exit-v01.css" />
+<script id="icad-title-fullscreen-exit-v01-script" src="ui/087-title-fullscreen-exit-v01.js"></script>
+
+<link id="icad-multi-document-window-v02-style" rel="stylesheet" href="modules/088-multi-document-window-v02.css" />
+<script id="icad-multi-document-window-v02-script" src="modules/089-multi-document-window-v02.js"></script>
+<script id="icad-hatch-revcloud-v04-engine" src="modules/090-hatch-revcloud-v04-engine.js"></script>
+<script id="icad-curve-geometry-v05-script" src="modules/091-curve-geometry-v05.js"></script>
+
+<link id="icad-command-interaction-v01-style" rel="stylesheet" href="modules/092-command-interaction-v01.css" />
+<script id="icad-command-interaction-v01-script" src="modules/093-command-interaction-v01.js"></script>
+
+<script id="icad-object-management-v01-script" src="modules/094-object-management-v01.js"></script>
+
+<script id="icad-block-attribute-v01-script" src="modules/095-block-attribute-v01.js"></script>
+
+<script id="icad-block-core-v01-script" src="modules/096-block-core-v01.js"></script>
+
+<script id="icad-annotation-v01-script" src="modules/097-annotation-v01.js"></script>
+
+<link id="icad-document-navigation-ucs-icon-v01-style" rel="stylesheet" href="modules/098-document-navigation-ucs-icon-v01.css" />
+<script id="icad-document-navigation-v01-script" src="modules/099-document-navigation-v01.js"></script>
+
+
+<link id="icad-layout-paper-space-v01-style" rel="stylesheet" href="modules/100-layout-paper-space-v01.css" />
+<script id="icad-layout-paper-space-v01-script" src="modules/101-layout-paper-space-v01.js"></script>
+
+
+<link id="icad-plot-print-page-setup-v01-style" rel="stylesheet" href="modules/102-plot-print-page-setup-v01.css" />
+<script id="icad-plot-print-page-setup-v01-script" src="modules/103-plot-print-page-setup-v01.js"></script>
+
+
+<link id="icad-drafting-precision-v01-style" rel="stylesheet" href="modules/104-drafting-precision-v01.css" />
+<script id="icad-drafting-precision-v01-script" src="modules/105-drafting-precision-v01.js"></script>
+
+<script id="icad-inquiry-measure-v01-script" src="modules/106-inquiry-measure-v01.js"></script>
+<script id="icad-block-attribute-management-v01-script" src="modules/107-block-attribute-management-v01.js"></script>
+<script id="icad-explode-core-autocad-alignment-v01-script" src="modules/108-explode-core-autocad-alignment-v01.js"></script>
+<script id="icad-breakpoint-canonical-entry-v01-script" src="platform/109-breakpoint-canonical-entry-v01.js"></script>
+<script id="icad-drawing-geometry-cleanup-preruntime-v01-script" src="platform/110-drawing-geometry-cleanup-preruntime-v01.js"></script>
+<script id="icad-command-alias-reconciliation-v01-script" src="platform/111-command-alias-reconciliation-v01.js"></script>
+
+<script id="icad-quick-properties-preruntime-v01-script" src="platform/112-quick-properties-preruntime-v01.js"></script>
+</body>
+</html>

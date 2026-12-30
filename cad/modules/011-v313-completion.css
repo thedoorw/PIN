@@ -1,0 +1,7 @@
+
+/* iCAD 3.1 AutoCAD 2D Alignment Completion — behavioral additions only. Locked workspace metrics are unchanged. */
+.v313-dyninput{position:absolute;z-index:2147483000;display:none;align-items:center;gap:4px;padding:3px 4px;background:rgba(18,25,34,.97);border:1px solid #75a7d6;box-shadow:0 3px 10px rgba(0,0,0,.48);font:11px Consolas,"Microsoft JhengHei",monospace;color:#eaf5ff}
+.v313-dyninput input{width:92px;height:20px;box-sizing:border-box;border:1px solid #69839d;background:#0d141d;color:#fff;padding:1px 4px;font:11px Consolas,monospace;outline:none}
+.v313-dyninput input:focus{border-color:#ffd660;box-shadow:0 0 0 1px rgba(255,214,96,.35)}
+.v313-dyninput .v313-angle{width:66px}.v313-dyninput .v313-unit{color:#9fd0ff}.v313-dyninput .v313-lock{color:#ffd660}
+.grip.v313-multihot{background:#ff4d4d;border-color:#fff2a8;box-shadow:0 0 0 1px #5b0000}

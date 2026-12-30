@@ -1,0 +1,10 @@
+
+/* Bounded marker primitives only; Master Grid remains untouched. */
+.snapmark.dp-end,.snapmark.dp-mid,.snapmark.dp-int,.snapmark.dp-node,.snapmark.dp-quad,.snapmark.dp-tan,.snapmark.dp-perp{font-size:0;color:transparent;display:block}
+.snapmark.dp-end{border-radius:0}
+.snapmark.dp-mid{transform:translate(-50%,-50%) rotate(45deg);border-radius:0}
+.snapmark.dp-node{border-radius:50%}
+.snapmark.dp-int::before,.snapmark.dp-int::after,.snapmark.dp-perp::before,.snapmark.dp-perp::after,.snapmark.dp-tan::before{content:"";position:absolute;left:50%;top:50%;background:#ffd84a;transform-origin:center}
+.snapmark.dp-int::before{width:10px;height:1px;transform:translate(-50%,-50%) rotate(45deg)}.snapmark.dp-int::after{width:10px;height:1px;transform:translate(-50%,-50%) rotate(-45deg)}
+.snapmark.dp-perp::before{width:7px;height:1px;transform:translate(-65%,2px)}.snapmark.dp-perp::after{width:1px;height:7px;transform:translate(2px,-65%)}
+.snapmark.dp-tan{border-radius:50%}.snapmark.dp-tan::before{width:8px;height:1px;transform:translate(-50%,5px)}

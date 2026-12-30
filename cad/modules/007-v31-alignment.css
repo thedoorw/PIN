@@ -1,0 +1,11 @@
+
+/* iCAD 3.1 AutoCAD 2D Alignment — behavior layer only; locked workspace metrics remain unchanged. */
+.grip{width:7px;height:7px;transform:translate(-3.5px,-3.5px);background:#3f9fff;border:1px solid #d8efff;box-shadow:0 0 0 1px rgba(0,0,0,.45)}
+.grip.segment{transform:translate(-3.5px,-3.5px) rotate(45deg);background:#54b7ff}
+.grip.hot{width:9px;height:9px;transform:translate(-4.5px,-4.5px);background:#ff4d4d;border-color:#fff2a8;box-shadow:0 0 0 1px #5b0000}
+.grip.hot.segment{transform:translate(-4.5px,-4.5px) rotate(45deg)}
+.grip.hover{box-shadow:0 0 0 2px rgba(255,221,85,.5);border-color:#ffe58a}
+.grip.active{width:9px;height:9px;transform:translate(-4.5px,-4.5px);background:#ff4d4d;border-color:#fff2a8;box-shadow:0 0 0 1px #5b0000}
+.grip.active.segment{transform:translate(-4.5px,-4.5px) rotate(45deg)}
+.v31-dynprompt{position:absolute;z-index:8;display:none;pointer-events:none;min-width:92px;max-width:320px;padding:3px 6px;background:rgba(18,25,34,.94);border:1px solid #78a7d4;color:#eef7ff;font:11px/1.25 Consolas,"Microsoft JhengHei",monospace;white-space:nowrap;box-shadow:0 2px 7px rgba(0,0,0,.42)}
+.v31-dynprompt b{color:#ffd660;font-weight:600}.menupopup .checked:before{content:'✓';display:inline-block;width:14px;color:#9fd0ff}.menupopup .unchecked:before{content:'';display:inline-block;width:14px}

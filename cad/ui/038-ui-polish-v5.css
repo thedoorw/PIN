@@ -1,0 +1,7 @@
+
+
+#topbar .ui-ad-button-shell{margin-left:2px!important;padding:0!important}
+#topbar .ui-ad-button-shell .icad-top-btn{font-size:0!important;display:grid!important;place-items:center!important}
+#topbar .ui-ad-button-shell .icad-top-btn::before{content:"";display:block;width:0;height:0;border-top:6px solid transparent;border-bottom:6px solid transparent;border-left:10px solid #eaf5ff;transform:translateX(1px)}
+.home-logo{font-size:0!important;display:grid!important;place-items:center!important}
+.home-logo svg{width:14px;height:14px;display:block;fill:currentColor}

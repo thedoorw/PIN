@@ -1,0 +1,9 @@
+
+/* Paper cursor: keep the original 104 px crosshair geometry, but remove every line pixel from the 10x10 pickbox footprint. */
+.canvasWrap.icad-paper-space .cross-x{
+  background:linear-gradient(to right,#000 0 calc(50% - 5px),transparent calc(50% - 5px) calc(50% + 5px),#000 calc(50% + 5px) 100%)!important;
+}
+.canvasWrap.icad-paper-space .cross-y{
+  background:linear-gradient(to bottom,#000 0 calc(50% - 5px),transparent calc(50% - 5px) calc(50% + 5px),#000 calc(50% + 5px) 100%)!important;
+}
+

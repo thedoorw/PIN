@@ -1,0 +1,42 @@
+
+
+#topbar button,#topbar select{outline:none!important}
+#topbar button[data-ui10-static]:hover,
+#topbar button[data-ui10-static]:active,
+#topbar button[data-ui10-static]:focus,
+#topbar button[data-ui10-static]:focus-visible{
+ background:var(--ui10-bg)!important;
+ border-color:var(--ui10-border)!important;
+ color:var(--ui10-color)!important;
+ box-shadow:var(--ui10-shadow)!important;
+ outline:none!important;
+}
+#topbar button[data-ui10-static].active{
+ border-color:var(--ui10-border)!important;
+ box-shadow:var(--ui10-shadow)!important;
+ outline:none!important;
+}
+#topbar select[data-ui10-static]:focus,
+#topbar select[data-ui10-static]:focus-visible{
+ border-color:var(--ui10-border)!important;
+ box-shadow:var(--ui10-shadow)!important;
+ outline:none!important;
+}
+#topbar .icad-ad-load{
+ font-size:0!important;
+ display:grid!important;
+ place-items:center!important;
+ color:#d9eaff!important;
+}
+#topbar .icad-ad-load::before{
+ content:"";
+ display:block;
+ width:15px;
+ height:10px;
+ border:1px solid currentColor;
+ border-radius:1px;
+ background:
+  radial-gradient(circle at 4px 5px,transparent 0 1.35px,currentColor 1.45px 2.15px,transparent 2.25px),
+  radial-gradient(circle at 11px 5px,transparent 0 1.35px,currentColor 1.45px 2.15px,transparent 2.25px);
+ box-shadow:inset 0 -2px 0 rgba(217,234,255,.22);
+}

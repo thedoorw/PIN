@@ -1,0 +1,23 @@
+
+
+.snapmark.perp{
+  width:18px!important;height:18px!important;border:0!important;border-radius:0!important;
+  color:#ffd660!important;background:transparent!important;
+  display:none;place-items:center;font:700 18px/18px "Segoe UI Symbol","Arial Unicode MS",sans-serif;
+  text-shadow:0 0 2px #000,0 0 2px #000;transform:translate(-9px,-9px)!important
+}
+.snapguide-v18{
+  position:absolute;z-index:5;display:none;pointer-events:none;width:20px;height:0;
+  border-top:1px solid rgba(255,214,96,.92);transform-origin:center center;
+  filter:drop-shadow(0 0 1px #000)
+}
+body.icad-clean-screen-v18 .titlebar,
+body.icad-clean-screen-v18 .menubar,
+body.icad-clean-screen-v18 .classicbar,
+body.icad-clean-screen-v18 .side,
+body.icad-clean-screen-v18 .command,
+body.icad-clean-screen-v18 .status{display:none!important}
+body.icad-clean-screen-v18 .app{grid-template-rows:minmax(0,1fr)!important}
+body.icad-clean-screen-v18 .main{grid-template-columns:minmax(0,1fr)!important;grid-column:1!important;grid-row:1!important}
+body.icad-clean-screen-v18 .canvasWrap{grid-column:1!important;grid-row:1!important}
+

@@ -1,0 +1,16 @@
+
+
+.doc-title{color:#d3d9e0!important;font-weight:400!important;letter-spacing:0!important;text-shadow:none!important}
+#topbar .ui11-action-group{padding-right:3px!important;margin-right:2px!important;gap:1px!important}
+#topbar .ui11-action-btn{width:21px!important;min-width:21px!important;max-width:21px!important;height:21px!important;min-height:21px!important;padding:0!important;display:grid!important;place-items:center!important}
+#topbar .ui11-action-btn svg{width:14px;height:14px;display:block;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+#topbar .ui11-action-btn.ui11-match svg,#topbar .ui11-action-btn.ui11-measure svg{width:15px;height:15px}
+#topbar .icad-ad-inline button,#topbar .icad-ad-inline select{color:#b8c2ce!important}
+#topbar .icad-ad-select{color:#b8c2ce!important}
+#topbar .icad-ad-load{color:#b9c5d1!important}
+#topbar .icad-ad-play::before{border-left-color:#bdc8d4!important}
+#topbar .icad-ad-load::before{box-shadow:inset 0 -2px 0 rgba(185,197,209,.18)!important}
+.canvasWrap.ui11-zoomrt canvas{cursor:zoom-in!important}
+.canvasWrap.ui11-zoomrt .cross-x,.canvasWrap.ui11-zoomrt .cross-y,.canvasWrap.ui11-zoomrt .pickbox,.canvasWrap.ui11-zoomrt .snapmark,.canvasWrap.ui11-zoomrt .snaplabel{display:none!important}
+.canvasWrap.ui11-matchprop canvas{cursor:none!important}
+.canvasWrap.ui11-matchprop .cross-x,.canvasWrap.ui11-matchprop .cross-y{display:none!important}
