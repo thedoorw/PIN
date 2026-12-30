@@ -114,7 +114,13 @@
                 const footer=body.querySelector(".card-footer");
                 if(name){
                   name.textContent=name.textContent.replace(/\bdesign\b/gi,"").replace(/\s+/g," ").trim();
-                  Object.assign(name.style,{margin:"0",minHeight:"0",maxHeight:"24px",height:"24px",fontSize:"16px",lineHeight:"24px",display:"block",whiteSpace:"nowrap",overflow:"hidden",textOverflow:"ellipsis"});
+                  name.removeAttribute("title");
+                  name.setAttribute("role","button");
+                  name.tabIndex=0;
+                  name.style.cursor="pointer";
+                  name.onclick=()=>card.querySelector(".od-thumb")?.click();
+                  name.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();name.click();}};
+                  Object.assign(name.style,{margin:"0",minHeight:"0",maxHeight:"24px",height:"24px",fontSize:"14px",lineHeight:"24px",display:"block",whiteSpace:"nowrap",overflow:"hidden",textOverflow:"ellipsis"});
                 }
                 if(line) Object.assign(line.style,{margin:"0",minHeight:"0",height:"16px",overflow:"hidden",whiteSpace:"nowrap"});
                 if(footer) footer.remove();
