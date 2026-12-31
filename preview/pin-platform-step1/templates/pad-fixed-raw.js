@@ -119,7 +119,7 @@
           const sheetRect = sheet.getBoundingClientRect();
           const cards = [...sheet.querySelectorAll(".pad-template-card")];
           if (activeOptions.thinkMenu?.sourceId === "opendesign-136") {
-            sheet.style.top = "0px";
+            sheet.style.top = "16px";
             cards.forEach((card, i) => {
               Object.assign(card.style, {
                 left: (16 + (i % 3) * 208) + "px",
