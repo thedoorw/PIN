@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Quantize poster -> per-color component boundary contours (JSON). Local only."""
-import json, sys
+import json, os, sys
 import numpy as np
-from PIL import Image
+from PIL import Image, ImageFilter
 from scipy import ndimage
 
 def rdp(points, eps):
@@ -49,6 +49,10 @@ def trace_boundary(mask):
 def extract(path, size=500, colors=8, min_area=120, merge_dist=42):
     im = Image.open(path).convert('RGB')
     im.thumbnail((size, size), Image.LANCZOS)
+    # Texture mask: median filter suppresses collage/paper grain and
+    # photo noise so quantization follows flat color fields, not texture.
+    if os.environ.get('REC_TEXTURE_MASK') == '1':
+        im = im.filter(ImageFilter.MedianFilter(3))
     q = im.quantize(colors=colors * 2, method=Image.MEDIANCUT)
     palette = q.getpalette()
     arr = np.array(q)
@@ -71,6 +75,20 @@ def extract(path, size=500, colors=8, min_area=120, merge_dist=42):
     for ci, ri in remap.items():
         merged[arr == ci] = ri
     arr = merged
+    # Texture mask v2: majority vote on the label map removes grain
+    # speckles inside flat fields without shifting strong boundaries.
+    mask_mode = os.environ.get('REC_TEXTURE_MASK')
+    if mask_mode == 'auto':
+        # Calibrated on Tony/Evan crops + PosterLad weak set: label
+        # majority helps mid-residual texture and fine-line art,
+        # hurts clean flat color and heavy collage.
+        resid = float(np.abs(np.array(im, float) -
+            np.array(im.filter(ImageFilter.MedianFilter(3)), float)).mean())
+        mask_mode = '2' if (0.4 < resid < 2.0 or resid > 8) else '0'
+    if mask_mode == '2':
+        from scipy.ndimage import generic_filter
+        arr = generic_filter(arr, lambda v: np.bincount(v.astype(int)).argmax(),
+                             size=3, mode='nearest').astype(arr.dtype)
     palette = [int(v) for rep in reps for v in rep]
     colors = len(reps)
     contours = []

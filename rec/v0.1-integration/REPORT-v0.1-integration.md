@@ -146,3 +146,41 @@ v0.1-integration/ 全目錄＋tests/ 新檔；push 前依不盲簽
 - push manifest：workspace/REC/PUSH-MANIFEST-20261231.json
   （path 以 rec/ 開頭、file 本機絕對路徑；不含 PosterLad 原圖、
   benchmark 嵌入圖片、大型證據）。
+
+## 2026-12-31 新設計家通用性驗證
+- Tony Sjöman、Evan Hecox 建檔 RESEARCH-ASSETS，各 4 件
+  本機裁切量測（不公開原圖）：Tony IoU 0.9875–0.9985、
+  取代 59%；Evan IoU 0.9947–0.9996、取代 77%；
+  PosterLad 取代 83%。形狀級成立、語意級部分、構成/配方
+  未驗證。缺模組：透視校正、半透明分解、TYPE_BLOCK 歸納、
+  紋理遮罩、建築/字形產生器。
+- 拱門候選 ARCH_* 完成，合成 IoU 0.9995，測試全 PASS。
+  本機未 push（research-data 原圖不進 manifest）。
+
+## 2026-12-31 TYPE_BLOCK 與構成/配方驗證
+- induceTypeBlocks：字形行聚類，合成信心 1，Evan 海報二
+  2 行、Tony 無誤判；接入 grammar 與 recipe fields。
+- 構成/配方驗證測試全 PASS：遮擋補全、圖層順序、重組
+  agreement、配方匯出、變體縮放換色一致率 1.0000。
+- Tony/Evan 配方 agreement 0.9982–1，產生場 0–2（稀疏，
+  明示未成立）。本機未 push。
+
+## 2026-12-31 建築量體/字形產生器
+- induceMassingField / induceGlyphField 接入 recipe fields；
+  Tony/Evan 8 件產生場總數 1–3/件，測試全 PASS，
+  PosterLad 弱件不退步。本機未 push。
+
+## 2026-12-31 紋理遮罩與透視校正評估
+- 紋理遮罩兩模式 A/B 完成，結論選用非預設。
+- 透視校正工具完成，合成 agreement 0.9952，Tony 裁切
+  IoU 提升。測試全 PASS。本機未 push。
+
+## 2026-12-31 紋理自動選模與四角偵測評估
+- auto 選模每件最佳/近最佳；四角 Hough 原型合成接近、
+  實景失敗，明示。測試全 PASS。本機未 push。
+
+## 2026-12-31 OpenCV 四角偵測（隔離 vendor-test）
+- 合成四角誤差約 2px；Tony 3/6 偵測面板、3/6 null
+  （充滿畫面）；Evan 6/6。
+- 偵測四角校正量測：TS-02 IoU 0.9995（裁切 0.9953）、
+  TS-01 0.9985（裁切 0.9953）。測試全 PASS。本機未 push。

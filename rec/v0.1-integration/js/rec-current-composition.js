@@ -342,6 +342,135 @@
         area: round(s.area) })) }];
   }
 
+
+  // TYPE_BLOCK induction: glyph-like shapes in aligned rows -> text block
+  // parameters (bbox, line height, baseline, glyph count, palette).
+  // Glyphs are NOT parsed (REC principle); the block is the parameter.
+  function induceTypeBlocks(shapes) {
+    const G = geometry();
+    const cand = shapes.map(s => ({ s, b: shapeBBox(s, G) })).filter(({ s, b }) =>
+      b.height >= 8 && b.height <= 180 && b.width >= 3 && b.width <= 180 &&
+      b.width / b.height >= 0.12 && b.width / b.height <= 1.9 &&
+      (s.area || 0) > 40 &&
+      !['LINE_SEGMENT', 'STROKE_PATH', 'RING', 'ARC_BAND'].includes(s.type));
+    cand.sort((a, b2) => a.b.maxY - b2.b.maxY || a.b.minX - b2.b.minX);
+    const lines = [];
+    for (const c of cand) {
+      let best = null;
+      for (const line of lines) {
+        const medH = line.heights.slice().sort((a, b2) => a - b2)[Math.floor(line.heights.length / 2)];
+        const baseDiff = Math.abs(c.b.maxY - line.baseline);
+        const gap = c.b.minX - line.maxX;
+        if (baseDiff <= Math.max(4, medH * 0.3) &&
+            c.b.height / medH >= 0.5 && c.b.height / medH <= 2 &&
+            gap >= -medH * 0.6 && gap <= medH * 3) {
+          if (!best || baseDiff < best.baseDiff) best = { line, baseDiff };
+        }
+      }
+      if (best) {
+        const line = best.line;
+        line.items.push(c); line.heights.push(c.b.height);
+        line.baseline = line.items.reduce((a, i) => a + i.b.maxY, 0) / line.items.length;
+        line.maxX = Math.max(line.maxX, c.b.maxX);
+        line.minX = Math.min(line.minX, c.b.minX);
+      } else {
+        lines.push({ items: [c], heights: [c.b.height], baseline: c.b.maxY,
+          minX: c.b.minX, maxX: c.b.maxX });
+      }
+    }
+    const blocks = [];
+    for (const line of lines) {
+      if (line.items.length < 4) continue;
+      const medH = line.heights.slice().sort((a, b2) => a - b2)[Math.floor(line.heights.length / 2)];
+      if (line.maxX - line.minX < medH * 3) continue;
+      const palette = [...new Set(line.items.map(i => i.s.fill))];
+      if (palette.length > 4) continue;
+      const baseStd = Math.sqrt(line.items.reduce((a, i) =>
+        a + (i.b.maxY - line.baseline) ** 2, 0) / line.items.length);
+      blocks.push({ kind: 'TYPE_BLOCK',
+        bbox: { minX: round(line.minX), minY: round(Math.min(...line.items.map(i => i.b.minY))),
+          maxX: round(line.maxX), maxY: round(Math.max(...line.items.map(i => i.b.maxY))) },
+        lineHeight: round(medH), baseline: round(line.baseline),
+        glyphCount: line.items.length, palette,
+        confidence: round(Math.max(0, 1 - baseStd / Math.max(4, medH * 0.3)), 3),
+        items: line.items.map(i => i.s.id || null) });
+    }
+    return blocks.sort((a, b2) => a.bbox.minY - b2.bbox.minY);
+  }
+
+
+  // MASSING_FIELD induction (Tony Sjöman): architectural volumes sharing
+  // a baseline, varying heights/caps -> skyline generator parameters.
+  function induceMassingField(shapes) {
+    const G = geometry();
+    const cand = shapes.map(s => ({ s, b: shapeBBox(s, G) })).filter(({ s, b }) =>
+      b.height >= 40 && b.width >= 18 && b.width <= 240 &&
+      b.height / b.width >= 0.45 &&
+      (s.area || 0) > 800 && (s.area || 0) <= 22000 &&
+      ['RECTANGLE', 'ROUNDED_RECTANGLE', 'POLYGON', 'FREEFORM'].includes(s.type));
+    cand.sort((a, b2) => a.b.maxY - b2.b.maxY || a.b.minX - b2.b.minX);
+    const groups = [];
+    for (const c of cand) {
+      let g = groups.find(g2 => Math.abs(c.b.maxY - g2.baseline) <= 14 &&
+        c.b.minX <= g2.maxX + 60 && c.b.maxX >= g2.minX - 60);
+      if (!g) { g = { items: [], baseline: c.b.maxY, minX: c.b.minX, maxX: c.b.maxX }; groups.push(g); }
+      g.items.push(c);
+      g.baseline = g.items.reduce((a, i) => a + i.b.maxY, 0) / g.items.length;
+      g.minX = Math.min(g.minX, c.b.minX); g.maxX = Math.max(g.maxX, c.b.maxX);
+    }
+    const fields = [];
+    for (const g of groups) {
+      if (g.items.length < 3 || g.maxX - g.minX < 140) continue;
+      const heights = g.items.map(i => i.b.height);
+      const caps = g.items.map(i => i.s.parameters?.kind || i.s.type);
+      if (Math.max(...heights) / Math.min(...heights) < 1.2 &&
+          new Set(caps).size < 2) continue;
+      const units = g.items.slice().sort((a, b2) => a.b.minX - b2.b.minX).map(i => ({
+        id: i.s.id || null, x: round(i.b.minX), width: round(i.b.width),
+        height: round(i.b.height), cap: i.s.parameters?.kind || i.s.type,
+        fill: i.s.fill || null }));
+      fields.push({ kind: 'MASSING_FIELD', baseline: round(g.baseline),
+        span: round(g.maxX - g.minX), unitCount: units.length,
+        palette: [...new Set(units.map(u => u.fill))], units });
+    }
+    return fields;
+  }
+
+  // LETTERFORM_FIELD induction (Evan Hecox): geometric glyph units
+  // (circle/semicircle/arch/triangle/bar) in an aligned row -> sequence.
+  function induceGlyphField(shapes) {
+    const G = geometry();
+    const semantic = ['CIRCLE', 'ARC_SECTOR', 'ROUNDED_RECTANGLE', 'RECTANGLE', 'ELLIPSE', 'POLYGON'];
+    const cand = shapes.map(s => ({ s, b: shapeBBox(s, G) })).filter(({ s, b }) =>
+      b.height >= 28 && b.height <= 220 && b.width >= 14 && b.width <= 220 &&
+      (s.area || 0) > 300 && semantic.includes(s.type));
+    cand.sort((a, b2) => a.b.maxY - b2.b.maxY || a.b.minX - b2.b.minX);
+    const rows = [];
+    for (const c of cand) {
+      let row = rows.find(r => Math.abs(c.b.maxY - r.baseline) <= Math.max(6, r.medH * 0.25) &&
+        c.b.height / r.medH >= 0.55 && c.b.height / r.medH <= 1.8 &&
+        c.b.minX - r.maxX >= -r.medH * 0.5 && c.b.minX - r.maxX <= r.medH * 2.5);
+      if (!row) { row = { items: [], baseline: c.b.maxY, medH: c.b.height, maxX: c.b.maxX }; rows.push(row); }
+      row.items.push(c);
+      row.baseline = row.items.reduce((a, i) => a + i.b.maxY, 0) / row.items.length;
+      const hs = row.items.map(i => i.b.height).sort((a, b2) => a - b2);
+      row.medH = hs[Math.floor(hs.length / 2)];
+      row.maxX = Math.max(row.maxX, c.b.maxX);
+    }
+    return rows.filter(r => r.items.length >= 3 && r.medH >= 36).map(r => {
+      const units = r.items.slice().sort((a, b2) => a.b.minX - b2.b.minX).map(i => ({
+        id: i.s.id || null,
+        unit: i.s.parameters?.kind ||
+          (i.s.type === 'ARC_SECTOR' ? 'SEMICIRCLE_OR_SECTOR' : i.s.type),
+        x: round(i.b.minX), width: round(i.b.width), height: round(i.b.height),
+        fill: i.s.fill || null }));
+      return { kind: 'LETTERFORM_FIELD', baseline: round(r.baseline),
+        unitHeight: round(r.medH), unitCount: units.length,
+        sequence: units.map(u => u.unit),
+        palette: [...new Set(units.map(u => u.fill))], units };
+    });
+  }
+
   function analyzeComposition(shapes) {
     const G = geometry();
     const layers = shapes.map((shape, index) => {
@@ -429,11 +558,14 @@
       arrays: induceArray(shapes),
       bandFields: induceBandField(shapes),
       scatterFields: induceScatterField(shapes),
+      typeBlocks: induceTypeBlocks(shapes),
+      massingFields: induceMassingField(shapes),
+      glyphFields: induceGlyphField(shapes),
       recompositeAgreement: checked ? round(agree / checked, 4) : null
     };
   }
 
-  const api = { completeShape, induceConcentric, induceStripeField, induceGrid, induceArray, induceBandField, induceScatterField, analyzeComposition, overlapArea };
+  const api = { completeShape, induceConcentric, induceStripeField, induceGrid, induceArray, induceBandField, induceScatterField, induceTypeBlocks, induceMassingField, induceGlyphField, analyzeComposition, overlapArea };
   global.RECComposition = api;
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
 })(typeof window !== 'undefined' ? window : globalThis);

@@ -91,7 +91,10 @@
           gridFields: composition.gridFields,
           arrays: composition.arrays,
           bandFields: composition.bandFields || [],
-          scatterFields: composition.scatterFields || []
+          scatterFields: composition.scatterFields || [],
+          typeBlocks: composition.typeBlocks || [],
+          massingFields: composition.massingFields || [],
+          glyphFields: composition.glyphFields || []
         },
         symmetryAndRepeats: detectSymmetryAndRepeats(shapes),
         corners: detectCorners(shapes),
@@ -341,13 +344,22 @@
     const palette = changes.palette || null;
     const shapes = (recipe.shapes || []).map((sh, i) => {
       const p = JSON.parse(JSON.stringify(sh.parameters || {}));
-      for (const k of ['cx', 'cy', 'r', 'rOuter', 'rInner', 'x', 'y',
-                       'w', 'h', 'width', 'height', 'rx', 'ry']) {
-        if (typeof p[k] === 'number') p[k] = Math.round(p[k] * scale * 100) / 100;
-      }
-      if (p.points) p.points = p.points.map(q => ({
-        x: Math.round(q.x * scale * 100) / 100,
-        y: Math.round(q.y * scale * 100) / 100 }));
+      const sc = v => Math.round(v * scale * 100) / 100;
+      const scaleDeep = o => {
+        if (Array.isArray(o)) return o.map(scaleDeep);
+        if (o && typeof o === 'object') {
+          const out = {};
+          for (const [k, v] of Object.entries(o)) {
+            out[k] = ['x', 'y', 'cx', 'cy', 'r', 'rOuter', 'rInner', 'w', 'h',
+              'width', 'height', 'rx', 'ry', 'radius', 'radiusX', 'radiusY',
+              'outerRadius', 'innerRadius', 'tl', 'tr', 'br', 'bl']
+              .includes(k) && typeof v === 'number' ? sc(v) : scaleDeep(v);
+          }
+          return out;
+        }
+        return o;
+      };
+      Object.assign(p, scaleDeep(p));
       return { ...sh, id: sh.id + '-v', parameters: p,
                fill: palette ? palette[i % palette.length] : sh.fill };
     });
