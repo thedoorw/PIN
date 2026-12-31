@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FORM · BIBLE 366 ICON Table</title>
+<style>
+*{box-sizing:border-box}
+:root{font-family:system-ui,-apple-system,"Noto Sans TC",sans-serif;color:#292929;background:#f7f7f4}
+body{margin:0}
+header{position:sticky;top:0;z-index:2;background:#f7f7f4;border-bottom:1px solid #d9d9d2;padding:18px clamp(16px,3vw,36px)}
+h1{font-size:20px;margin:0 0 5px}
+.sub{font-size:12px;color:#64645f;margin-bottom:14px}
+.controls{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+input,select,button{font:inherit;border:1px solid #c9c9c1;border-radius:5px;background:#fff;padding:8px 10px;color:inherit}
+input{min-width:min(330px,100%);flex:1}
+button{cursor:pointer}
+button[aria-pressed=true]{background:#292929;color:white;border-color:#292929}
+#count{font-size:12px;color:#666;margin-left:auto}
+main{padding:18px clamp(16px,3vw,36px) 38px}
+.notice{font-size:12px;color:#555;background:#eeeee8;border-left:3px solid #777;padding:10px 12px;margin:0 0 16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:12px}
+.card{background:#fff;border:1px solid #deded8;border-radius:7px;padding:13px;min-width:0}
+.title{font-weight:650;font-size:15px}
+.en{font-size:12px;color:#777;margin-top:2px}
+.meta{font-size:12px;color:#62625d;margin-top:9px}
+.badge{display:inline-block;border:1px solid #c9c9c1;border-radius:99px;padding:3px 7px;font-size:11px;color:#555;margin-top:10px}
+.empty{margin-top:12px;padding:16px 10px;border:1px dashed #ccc;border-radius:5px;color:#777;text-align:center;font-size:12px}
+a{color:inherit}
+footer{padding:18px clamp(16px,3vw,36px);border-top:1px solid #ddd;font-size:12px;color:#666}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<header>
+<h1>FORM · BIBLE 366 ICON</h1>
+<div class="sub">依修訂版 BIBLE 366 經文順序建立圖騰收集表｜詞彙與原圖來源分開登錄</div>
+<div class="controls">
+<button id="termsTab" aria-pressed="true">詞彙索引 366</button>
+<button id="iconsTab" aria-pressed="false">圖騰來源 118</button>
+<input id="q" type="search" placeholder="搜尋 ID、詞彙、經文或圖騰原題">
+<select id="cat"><option value="">全部詞彙分類</option></select>
+<span id="count" role="status"></span>
+</div>
+</header>
+<main>
+<p class="notice">目前已建立366詞的經文序列與118項來源原題索引；尚未下載圖檔或將圖騰配對到詞彙。空白表示待收集與核對，並非沒有適合的圖騰。</p>
+<section id="termsView" class="grid" aria-label="BIBLE 366 ICON 詞彙表"></section>
+<section id="iconsView" class="grid" aria-label="圖騰來源清單" hidden></section>
+</main>
+<footer>來源：<a href="https://rome.catholic-resources.org/Art/Koch-ChristianSymbols.htm" target="_blank" rel="noreferrer">Rudolf Koch, Christian Symbols</a>。出版集與網頁標題清單數量分開記錄。圖形來源／原圖URL／授權／經文依據核對完成後，再填入每筆 ICON；目前不做變形或構圖。</footer>
+<script>
+const q=document.querySelector('#q'),cat=document.querySelector('#cat'),count=document.querySelector('#count');
+const termsView=document.querySelector('#termsView'),iconsView=document.querySelector('#iconsView');
+const termsTab=document.querySelector('#termsTab'),iconsTab=document.querySelector('#iconsTab');
+let data,mode='terms';
+function safe(v){return String(v??'');}
+function setMode(next){mode=next;termsTab.setAttribute('aria-pressed',String(next==='terms'));iconsTab.setAttribute('aria-pressed',String(next==='icons'));termsView.hidden=next!=='terms';iconsView.hidden=next!=='icons';render()}
+function render(){
+ if(!data)return;
+ const needle=q.value.trim().toLowerCase();
+ if(mode==='terms'){
+  const rows=data.terms.filter(r=>(!cat.value||safe(r.category)===cat.value)&&[r.term_id,r.word_zh,r.word_en,r.scripture_reference,...r.icon_ids].join(' ').toLowerCase().includes(needle));
+  count.textContent=rows.length+' / 366';
+  termsView.replaceChildren();
+  for(const r of rows){const card=document.createElement('article');card.className='card';
+   const title=document.createElement('div');title.className='title';title.textContent=String(r.order).padStart(3,'0')+' · '+r.word_zh+' / '+r.word_en;card.append(title);
+   const meta=document.createElement('div');meta.className='meta';meta.textContent=(r.category||'分類待核')+' · '+r.scripture_reference+' · '+r.term_id;card.append(meta);
+   const empty=document.createElement('div');empty.className='empty';empty.textContent=r.icon_ids.length?'ICON '+r.icon_ids.join(', '):'ICON 尚待收集／配對';card.append(empty);termsView.append(card)}
+ }else{
+  const rows=data.icon_sources.filter(r=>(!needle||[r.id,r.source_section,r.original_title].join(' ').toLowerCase().includes(needle)));
+  count.textContent=rows.length+' / 118';
+  iconsView.replaceChildren();
+  for(const r of rows){const card=document.createElement('article');card.className='card';
+   const title=document.createElement('div');title.className='title';title.textContent=r.id+' · '+r.original_title;card.append(title);
+   const meta=document.createElement('div');meta.className='meta';meta.textContent=r.source_section+' · 原序 '+String(r.source_order).padStart(3,'0');card.append(meta);
+   const badge=document.createElement('span');badge.className='badge';badge.textContent='原圖待取得';card.append(badge);
+   const link=document.createElement('div');link.className='meta';const a=document.createElement('a');a.href=r.source_page;a.target='_blank';a.rel='noreferrer';a.textContent='查看來源頁';link.append(a);card.append(link);iconsView.append(card)}
+ }
+}
+(async()=>{try{const res=await fetch('./icon-table.v0.1.json');if(!res.ok)throw Error('HTTP '+res.status);data=await res.json();if(data.terms.length!==366||data.icon_sources.length!==118)throw Error('資料筆數不符');for(const c of [...new Set(data.terms.map(r=>r.category).filter(Boolean))].sort())cat.add(new Option(c,c));render()}catch(e){count.textContent='資料載入失敗';termsView.textContent=e.message}})();
+q.addEventListener('input',render);cat.addEventListener('change',render);
+termsTab.addEventListener('click',()=>setMode('terms'));iconsTab.addEventListener('click',()=>setMode('icons'));
+</script>
+</body>
+</html>
