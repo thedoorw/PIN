@@ -9,17 +9,17 @@
 --guide:rgba(67,120,150,.18);--cardline:#9aa39c}
 *{box-sizing:border-box}
 html,body{margin:0;padding:0}
-body{background:var(--paper);color:var(--ink);
+body{background:var(--paper);color:var(--ink);min-height:100dvh;display:flex;flex-direction:column;
 font:400 13px/24px Arial,"Noto Sans TC","Microsoft JhengHei",sans-serif;
 background-image:linear-gradient(var(--guide) 1px,transparent 1px),
 linear-gradient(90deg,var(--guide) 1px,transparent 1px);
 background-size:var(--u) var(--u)}
-header{height:56px;position:sticky;top:0;z-index:5;display:grid;
+header{height:56px;min-height:56px;max-height:56px;flex:none;overflow:hidden;position:sticky;top:0;z-index:5;display:grid;
 grid-template-columns:1fr auto 1fr;align-items:start;padding:8px 16px 0;border-bottom:1px solid var(--line);
 background:var(--paper);
 background-image:linear-gradient(var(--guide) 1px,transparent 1px),
 linear-gradient(90deg,var(--guide) 1px,transparent 1px);background-size:var(--u) var(--u)}
-.frame{font:400 20px/24px Arial,sans-serif;letter-spacing:.02em}
+.frame{font:400 20px/24px Arial,sans-serif;letter-spacing:.02em;white-space:nowrap;overflow:hidden}
 .frame small{display:block;color:var(--muted);font:400 10px/14px Arial,"Noto Sans TC",sans-serif;letter-spacing:.06em}
 .frame.r{text-align:right;justify-self:end}
 button.frame{background:transparent;border:0;padding:0;cursor:pointer;color:inherit;text-align:left}
@@ -42,7 +42,7 @@ body.dark{--paper:#202824;--ink:#eef2ee;--muted:#9aa79e;--line:rgba(238,242,238,
 .squares{width:24px;height:24px;margin-top:4px;display:grid;
 grid-template-columns:repeat(2,1fr);grid-template-rows:repeat(2,1fr);gap:4px}
 .squares i{border:1px solid var(--ink);display:block}
-main{width:min(1296px,100%);margin:0 auto;padding:16px}
+main{width:min(1296px,100%);margin:0 auto;padding:16px;flex:1 0 auto}
 .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
 .card{min-width:0}
 .view{border:1px solid var(--cardline);background:#fff;aspect-ratio:1/1}
@@ -51,12 +51,13 @@ main{width:min(1296px,100%);margin:0 auto;padding:16px}
 .cap .t{font-size:13px;line-height:24px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .cap .t b{font-weight:400;letter-spacing:.04em}
 .cap .m{font-size:11px;line-height:16px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-footer{height:32px;position:sticky;bottom:0;z-index:5;display:grid;
+footer{height:32px;min-height:32px;max-height:32px;flex:none;overflow:hidden;position:sticky;bottom:0;z-index:5;display:grid;
 grid-template-columns:1fr auto 1fr;align-items:center;padding:0 16px;border-top:1px solid var(--line);
 background:var(--paper);font:400 11px/16px Arial,"Noto Sans TC",sans-serif;color:var(--muted);
 background-image:linear-gradient(var(--guide) 1px,transparent 1px),
 linear-gradient(90deg,var(--guide) 1px,transparent 1px);background-size:var(--u) var(--u)}
-footer .c{color:var(--ink);display:flex;gap:16px}
+footer .c{color:var(--ink);display:flex;gap:16px;white-space:nowrap}
+footer>span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
 footer .r{text-align:right}
 footer button{background:transparent;border:0;padding:0;cursor:pointer;color:inherit;font:inherit}
 footer button:hover{text-decoration:underline;text-underline-offset:3px}
