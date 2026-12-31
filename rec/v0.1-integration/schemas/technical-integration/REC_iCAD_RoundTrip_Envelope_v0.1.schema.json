@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://rec.local/schemas/REC_iCAD_RoundTrip_Envelope_v0.1.schema.json",
+  "title": "REC iCAD Round-trip Envelope v0.1",
+  "type": "object",
+  "required": ["kind", "version", "status", "producer", "recipe", "recipeHash", "expectedOperations"],
+  "properties": {
+    "kind": {"const": "icad-roundtrip-envelope"},
+    "version": {"const": "0.1"},
+    "status": {"enum": ["VALIDATION REQUIRED", "UNAVAILABLE"]},
+    "producer": {"type": "object"},
+    "purpose": {"type": "string"},
+    "recipe": {"type": "object"},
+    "recipeHash": {"type": "string"},
+    "expectedOperations": {
+      "type": "array",
+      "items": {"enum": ["import", "select", "edit", "save", "reload", "export"]}
+    },
+    "createdAt": {"type": "string"}
+  },
+  "additionalProperties": true
+}

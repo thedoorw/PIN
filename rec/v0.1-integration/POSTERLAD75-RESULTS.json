@@ -1,0 +1,752 @@
+[
+  {
+    "file": "PL-001_Perspektiva.webp",
+    "contours": 112,
+    "replaced": 112,
+    "iou": 0.9998,
+    "components": 96,
+    "grammar": 5,
+    "agreement": 0.9992,
+    "pixelAgreement": 0.9999
+  },
+  {
+    "file": "PL-002_Concerto-II.webp",
+    "contours": 45,
+    "replaced": 44,
+    "iou": 0.9965,
+    "components": 16,
+    "grammar": 8,
+    "agreement": 0.9999,
+    "pixelAgreement": 0.9988
+  },
+  {
+    "file": "PL-005_Now.webp",
+    "contours": 6,
+    "replaced": 6,
+    "iou": 0.995,
+    "components": 4,
+    "grammar": 1,
+    "agreement": 1,
+    "pixelAgreement": 0.9855
+  },
+  {
+    "file": "PL-006_Crystal.webp",
+    "contours": 55,
+    "replaced": 32,
+    "iou": 0.9993,
+    "components": 35,
+    "grammar": 15,
+    "agreement": 0.9989,
+    "pixelAgreement": 0.9998
+  },
+  {
+    "file": "PL-007_Spheres.webp",
+    "contours": 56,
+    "replaced": 42,
+    "iou": 0.9989,
+    "components": 13,
+    "grammar": 15,
+    "agreement": 1,
+    "pixelAgreement": 0.9997
+  },
+  {
+    "file": "PL-008_Wave.webp",
+    "contours": 50,
+    "replaced": 46,
+    "iou": 0.9939,
+    "components": 14,
+    "grammar": 10,
+    "agreement": 0.999,
+    "pixelAgreement": 0.9972
+  },
+  {
+    "file": "PL-009_Spiral.webp",
+    "contours": 23,
+    "replaced": 14,
+    "iou": 0.9967,
+    "components": 14,
+    "grammar": 4,
+    "agreement": 0.9987,
+    "pixelAgreement": 0.9987
+  },
+  {
+    "file": "PL-011_Segment.webp",
+    "contours": 75,
+    "replaced": 67,
+    "iou": 0.9991,
+    "components": 50,
+    "grammar": 16,
+    "agreement": 0.9994,
+    "pixelAgreement": 0.9997
+  },
+  {
+    "file": "PL-014_Vibes.webp",
+    "contours": 72,
+    "replaced": 72,
+    "iou": 0.9974,
+    "components": 60,
+    "grammar": 10,
+    "agreement": 1,
+    "pixelAgreement": 0.9757
+  },
+  {
+    "file": "PL-015_Balanza.webp",
+    "contours": 34,
+    "replaced": 21,
+    "iou": 0.9989,
+    "components": 7,
+    "grammar": 9,
+    "agreement": 1,
+    "pixelAgreement": 0.9999
+  },
+  {
+    "file": "PL-016_Prisma.webp",
+    "contours": 30,
+    "replaced": 21,
+    "iou": 0.9991,
+    "components": 21,
+    "grammar": 8,
+    "agreement": 0.9984,
+    "pixelAgreement": 0.9945
+  },
+  {
+    "file": "PL-017_Arial.webp",
+    "contours": 16,
+    "replaced": 14,
+    "iou": 0.9932,
+    "components": 14,
+    "grammar": 6,
+    "agreement": 0.9988,
+    "pixelAgreement": 0.9973
+  },
+  {
+    "file": "PL-019_Strokes.webp",
+    "contours": 67,
+    "replaced": 48,
+    "iou": 0.999,
+    "components": 26,
+    "grammar": 16,
+    "agreement": 0.9984,
+    "pixelAgreement": 0.9997
+  },
+  {
+    "file": "PL-020_Maze.webp",
+    "contours": 37,
+    "replaced": 36,
+    "iou": 0.9972,
+    "components": 29,
+    "grammar": 3,
+    "agreement": 0.9867,
+    "pixelAgreement": 0.9683
+  },
+  {
+    "file": "PL-021_Gelato.webp",
+    "contours": 15,
+    "replaced": 12,
+    "iou": 0.9982,
+    "components": 9,
+    "grammar": 2,
+    "agreement": 0.9991,
+    "pixelAgreement": 0.9997
+  },
+  {
+    "file": "PL-023_Concerto.webp",
+    "contours": 23,
+    "replaced": 15,
+    "iou": 0.996,
+    "components": 11,
+    "grammar": 6,
+    "agreement": 1,
+    "pixelAgreement": 0.9988
+  },
+  {
+    "file": "PL-027_Symbolica.webp",
+    "contours": 101,
+    "replaced": 99,
+    "iou": 0.9977,
+    "components": 22,
+    "grammar": 10,
+    "agreement": 0.997,
+    "pixelAgreement": 0.9951
+  },
+  {
+    "file": "PL-028_Fokus.webp",
+    "contours": 53,
+    "replaced": 48,
+    "iou": 0.9975,
+    "components": 21,
+    "grammar": 12,
+    "agreement": 0.9991,
+    "pixelAgreement": 0.9965
+  },
+  {
+    "file": "PL-030_Concerto_V.webp",
+    "contours": 15,
+    "replaced": 12,
+    "iou": 0.996,
+    "components": 6,
+    "grammar": 4,
+    "agreement": 1,
+    "pixelAgreement": 0.999
+  },
+  {
+    "file": "PL-031_Purple_Glow.webp",
+    "contours": 88,
+    "replaced": 78,
+    "iou": 0.9946,
+    "components": 20,
+    "grammar": 15,
+    "agreement": 0.9997,
+    "pixelAgreement": 0.9823
+  },
+  {
+    "file": "PL-032_Coins.webp",
+    "contours": 81,
+    "replaced": 53,
+    "iou": 0.9995,
+    "components": 19,
+    "grammar": 10,
+    "agreement": 0.9961,
+    "pixelAgreement": 0.9999
+  },
+  {
+    "file": "PL-033_In_Pieces.webp",
+    "contours": 60,
+    "replaced": 54,
+    "iou": 0.998,
+    "components": 20,
+    "grammar": 11,
+    "agreement": 0.9984,
+    "pixelAgreement": 0.9993
+  },
+  {
+    "file": "PL-034_Fortuna.webp",
+    "contours": 59,
+    "replaced": 48,
+    "iou": 0.9923,
+    "components": 35,
+    "grammar": 11,
+    "agreement": 0.9998,
+    "pixelAgreement": 0.9859
+  },
+  {
+    "file": "PL-036_Curves.webp",
+    "contours": 40,
+    "replaced": 31,
+    "iou": 0.9975,
+    "components": 9,
+    "grammar": 16,
+    "agreement": 0.9966,
+    "pixelAgreement": 0.9968
+  },
+  {
+    "file": "PL-037_Color_Rain.webp",
+    "contours": 28,
+    "replaced": 27,
+    "iou": 0.9989,
+    "components": 8,
+    "grammar": 3,
+    "agreement": 0.9999,
+    "pixelAgreement": 0.9997
+  },
+  {
+    "file": "PL-038_Full_Focus.webp",
+    "contours": 30,
+    "replaced": 28,
+    "iou": 0.9948,
+    "components": 16,
+    "grammar": 8,
+    "agreement": 0.9987,
+    "pixelAgreement": 0.9978
+  },
+  {
+    "file": "PL-039_Fuerte.webp",
+    "contours": 23,
+    "replaced": 21,
+    "iou": 0.9951,
+    "components": 6,
+    "grammar": 3,
+    "agreement": 0.9981,
+    "pixelAgreement": 0.9974
+  },
+  {
+    "file": "PL-040_Epsilon.webp",
+    "contours": 17,
+    "replaced": 15,
+    "iou": 0.9975,
+    "components": 13,
+    "grammar": 4,
+    "agreement": 0.9998,
+    "pixelAgreement": 0.9913
+  },
+  {
+    "file": "PL-041_Pixel_Life.webp",
+    "contours": 52,
+    "replaced": 52,
+    "iou": 0.9999,
+    "components": 44,
+    "grammar": 4,
+    "agreement": 1,
+    "pixelAgreement": 0.9969
+  },
+  {
+    "file": "PL-042_Ballen.webp",
+    "contours": 8,
+    "replaced": 8,
+    "iou": 0.9975,
+    "components": 6,
+    "grammar": 2,
+    "agreement": 0.9986,
+    "pixelAgreement": 0.9992
+  },
+  {
+    "file": "PL-043_Segment_II.webp",
+    "contours": 71,
+    "replaced": 62,
+    "iou": 0.9981,
+    "components": 49,
+    "grammar": 12,
+    "agreement": 0.9996,
+    "pixelAgreement": 0.9917
+  },
+  {
+    "file": "PL-044_Tubes.webp",
+    "contours": 6,
+    "replaced": 5,
+    "iou": 0.9916,
+    "components": 5,
+    "grammar": 1,
+    "agreement": 0.9957,
+    "pixelAgreement": 0.9976
+  },
+  {
+    "file": "PL-045_Currents.webp",
+    "contours": 6,
+    "replaced": 5,
+    "iou": 0.9954,
+    "components": 6,
+    "grammar": 1,
+    "agreement": 0.9988,
+    "pixelAgreement": 0.9962
+  },
+  {
+    "file": "PL-050_Basics.webp",
+    "contours": 8,
+    "replaced": 8,
+    "iou": 0.9908,
+    "components": 7,
+    "grammar": 3,
+    "agreement": 0.7535,
+    "pixelAgreement": 0.9916
+  },
+  {
+    "file": "PL-051_Rotations.webp",
+    "contours": 21,
+    "replaced": 10,
+    "iou": 0.9978,
+    "components": 13,
+    "grammar": 8,
+    "agreement": 0.9991,
+    "pixelAgreement": 0.9992
+  },
+  {
+    "file": "PL-052_Misplaced.webp",
+    "contours": 37,
+    "replaced": 36,
+    "iou": 0.9988,
+    "components": 13,
+    "grammar": 12,
+    "agreement": 0.9978,
+    "pixelAgreement": 0.9996
+  },
+  {
+    "file": "PL-053_Rings.webp",
+    "contours": 79,
+    "replaced": 38,
+    "iou": 1,
+    "components": 34,
+    "grammar": 22,
+    "agreement": 0.9981,
+    "pixelAgreement": 1
+  },
+  {
+    "file": "PL-054_m011.webp",
+    "contours": 15,
+    "replaced": 15,
+    "iou": 0.9915,
+    "components": 10,
+    "grammar": 3,
+    "agreement": 0.9995,
+    "pixelAgreement": 0.9884
+  },
+  {
+    "file": "PL-055_United.webp",
+    "contours": 81,
+    "replaced": 63,
+    "iou": 0.99,
+    "components": 2,
+    "grammar": 18,
+    "agreement": 0.9861,
+    "pixelAgreement": 0.9916
+  },
+  {
+    "file": "PL-057_Water_and_Sand.webp",
+    "contours": 26,
+    "replaced": 23,
+    "iou": 0.9993,
+    "components": 6,
+    "grammar": 4,
+    "agreement": 1,
+    "pixelAgreement": 0.9947
+  },
+  {
+    "file": "PL-060_Spots.webp",
+    "contours": 8,
+    "replaced": 6,
+    "iou": 0.9975,
+    "components": 5,
+    "grammar": 1,
+    "agreement": 1,
+    "pixelAgreement": 0.9988
+  },
+  {
+    "file": "PL-061_Bauhaus_Neue.webp",
+    "contours": 18,
+    "replaced": 12,
+    "iou": 0.9979,
+    "components": 10,
+    "grammar": 3,
+    "agreement": 0.9996,
+    "pixelAgreement": 0.9987
+  },
+  {
+    "file": "PL-062_Spirala.webp",
+    "contours": 66,
+    "replaced": 56,
+    "iou": 0.9998,
+    "components": 27,
+    "grammar": 14,
+    "agreement": 0.9986,
+    "pixelAgreement": 0.9999
+  },
+  {
+    "file": "PL-063_Rainbow_Ribbon.webp",
+    "contours": 6,
+    "replaced": 6,
+    "iou": 0.9979,
+    "components": 6,
+    "grammar": 4,
+    "agreement": 0.9999,
+    "pixelAgreement": 0.9994
+  },
+  {
+    "file": "PL-065_m003.webp",
+    "contours": 11,
+    "replaced": 7,
+    "iou": 0.9959,
+    "components": 10,
+    "grammar": 2,
+    "agreement": 0.999,
+    "pixelAgreement": 0.9946
+  },
+  {
+    "file": "PL-066_Origami.webp",
+    "contours": 25,
+    "replaced": 22,
+    "iou": 0.9954,
+    "components": 12,
+    "grammar": 6,
+    "agreement": 1,
+    "pixelAgreement": 0.9944
+  },
+  {
+    "file": "PL-067_Connections.webp",
+    "contours": 76,
+    "replaced": 66,
+    "iou": 0.9964,
+    "components": 31,
+    "grammar": 12,
+    "agreement": 0.9952,
+    "pixelAgreement": 0.9972
+  },
+  {
+    "file": "PL-073_Elliptic.webp",
+    "contours": 9,
+    "replaced": 1,
+    "iou": 0.9998,
+    "components": 7,
+    "grammar": 1,
+    "agreement": 0.9999,
+    "pixelAgreement": 1
+  },
+  {
+    "file": "PL-074_Polychrome.webp",
+    "contours": 123,
+    "replaced": 122,
+    "iou": 0.9985,
+    "components": 109,
+    "grammar": 9,
+    "agreement": 1,
+    "pixelAgreement": 0.9738
+  },
+  {
+    "file": "PL-076_Parallela.webp",
+    "contours": 5,
+    "replaced": 4,
+    "iou": 0.9959,
+    "components": 5,
+    "grammar": 1,
+    "agreement": 0.9972,
+    "pixelAgreement": 0.9985
+  },
+  {
+    "file": "PL-077_Circus.webp",
+    "contours": 135,
+    "replaced": 116,
+    "iou": 0.9983,
+    "components": 40,
+    "grammar": 20,
+    "agreement": 0.9985,
+    "pixelAgreement": 0.9938
+  },
+  {
+    "file": "PL-078_Spinner.webp",
+    "contours": 38,
+    "replaced": 23,
+    "iou": 0.9996,
+    "components": 11,
+    "grammar": 5,
+    "agreement": 0.9948,
+    "pixelAgreement": 0.9999
+  },
+  {
+    "file": "PL-080_Golf.webp",
+    "contours": 14,
+    "replaced": 13,
+    "iou": 0.9971,
+    "components": 8,
+    "grammar": 1,
+    "agreement": 0.9992,
+    "pixelAgreement": 0.9976
+  },
+  {
+    "file": "PL-081_Gold.webp",
+    "contours": 174,
+    "replaced": 145,
+    "iou": 0.9936,
+    "components": 21,
+    "grammar": 27,
+    "agreement": 0.9948,
+    "pixelAgreement": 0.9608
+  },
+  {
+    "file": "PL-083_Waves.webp",
+    "contours": 56,
+    "replaced": 49,
+    "iou": 0.9995,
+    "components": 5,
+    "grammar": 13,
+    "agreement": 0.9999,
+    "pixelAgreement": 0.9998
+  },
+  {
+    "file": "PL-087_Joy_II.webp",
+    "contours": 57,
+    "replaced": 54,
+    "iou": 0.9983,
+    "components": 30,
+    "grammar": 16,
+    "agreement": 0.9994,
+    "pixelAgreement": 0.9957
+  },
+  {
+    "file": "PL-088_Discos.webp",
+    "contours": 42,
+    "replaced": 37,
+    "iou": 0.9995,
+    "components": 31,
+    "grammar": 10,
+    "agreement": 0.9996,
+    "pixelAgreement": 0.9997
+  },
+  {
+    "file": "PL-089_Storm.webp",
+    "contours": 30,
+    "replaced": 24,
+    "iou": 0.9946,
+    "components": 8,
+    "grammar": 6,
+    "agreement": 0.9999,
+    "pixelAgreement": 0.9924
+  },
+  {
+    "file": "PL-091_Vinyl.webp",
+    "contours": 100,
+    "replaced": 36,
+    "iou": 0.9995,
+    "components": 4,
+    "grammar": 32,
+    "agreement": 0.9897,
+    "pixelAgreement": 0.9998
+  },
+  {
+    "file": "PL-092_Hemispheres.webp",
+    "contours": 11,
+    "replaced": 6,
+    "iou": 0.9996,
+    "components": 8,
+    "grammar": 4,
+    "agreement": 0.9999,
+    "pixelAgreement": 1
+  },
+  {
+    "file": "PL-094_Reflections.webp",
+    "contours": 13,
+    "replaced": 9,
+    "iou": 0.998,
+    "components": 13,
+    "grammar": 2,
+    "agreement": 1,
+    "pixelAgreement": 1
+  },
+  {
+    "file": "PL-099_Bene.webp",
+    "contours": 17,
+    "replaced": 17,
+    "iou": 0.9922,
+    "components": 14,
+    "grammar": 6,
+    "agreement": 0.999,
+    "pixelAgreement": 0.9951
+  },
+  {
+    "file": "PL-102_Twist.webp",
+    "contours": 37,
+    "replaced": 13,
+    "iou": 0.9991,
+    "components": 37,
+    "grammar": 8,
+    "agreement": 0.9991,
+    "pixelAgreement": 0.9997
+  },
+  {
+    "file": "PL-103_Bauhaus_Eye.webp",
+    "contours": 12,
+    "replaced": 12,
+    "iou": 0.9923,
+    "components": 9,
+    "grammar": 3,
+    "agreement": 0.9984,
+    "pixelAgreement": 0.9919
+  },
+  {
+    "file": "PL-104_Twisted.webp",
+    "contours": 40,
+    "replaced": 7,
+    "iou": 0.9994,
+    "components": 2,
+    "grammar": 7,
+    "agreement": 0.9926,
+    "pixelAgreement": 0.9996
+  },
+  {
+    "file": "PL-105_Tangled.webp",
+    "contours": 140,
+    "replaced": 133,
+    "iou": 0.9999,
+    "components": 44,
+    "grammar": 13,
+    "agreement": 0.9998,
+    "pixelAgreement": 0.9999
+  },
+  {
+    "file": "PL-106_m020.webp",
+    "contours": 13,
+    "replaced": 12,
+    "iou": 0.9918,
+    "components": 10,
+    "grammar": 3,
+    "agreement": 0.9991,
+    "pixelAgreement": 0.9946
+  },
+  {
+    "file": "PL-112_Checkers.webp",
+    "contours": 70,
+    "replaced": 70,
+    "iou": 0.9982,
+    "components": 49,
+    "grammar": 12,
+    "agreement": 0.9992,
+    "pixelAgreement": 0.9954
+  },
+  {
+    "file": "PL-114_Blues.webp",
+    "contours": 41,
+    "replaced": 37,
+    "iou": 0.996,
+    "components": 27,
+    "grammar": 9,
+    "agreement": 0.9999,
+    "pixelAgreement": 0.996
+  },
+  {
+    "file": "PL-115_Camu.webp",
+    "contours": 63,
+    "replaced": 58,
+    "iou": 0.9978,
+    "components": 52,
+    "grammar": 14,
+    "agreement": 0.9998,
+    "pixelAgreement": 0.9967
+  },
+  {
+    "file": "PL-117_Rhythm.webp",
+    "contours": 11,
+    "replaced": 8,
+    "iou": 0.9989,
+    "components": 5,
+    "grammar": 2,
+    "agreement": 1,
+    "pixelAgreement": 0.9997
+  },
+  {
+    "file": "PL-118_Murano_II.webp",
+    "contours": 39,
+    "replaced": 39,
+    "iou": 0.995,
+    "components": 35,
+    "grammar": 11,
+    "agreement": 0.9999,
+    "pixelAgreement": 0.9964
+  },
+  {
+    "file": "PL-133_Monosphere.webp",
+    "contours": 62,
+    "replaced": 61,
+    "iou": 0.9963,
+    "components": 17,
+    "grammar": 5,
+    "agreement": 0.9926,
+    "pixelAgreement": 0.9709
+  },
+  {
+    "file": "PL-145_Gradience.webp",
+    "contours": 50,
+    "replaced": 46,
+    "iou": 0.9977,
+    "components": 39,
+    "grammar": 10,
+    "agreement": 0.9995,
+    "pixelAgreement": 0.9944
+  },
+  {
+    "file": "PL-148_Beats.webp",
+    "contours": 44,
+    "replaced": 31,
+    "iou": 0.9971,
+    "components": 30,
+    "grammar": 11,
+    "agreement": 0.998,
+    "pixelAgreement": 0.9967
+  }
+]

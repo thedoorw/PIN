@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://rec.local/schemas/REC_Generative_Recipe_v1.schema.json",
+  "title": "REC Generative Recipe v1",
+  "type": "object",
+  "required": ["kind", "schemaVersion", "generativeRecipeId", "parentCanonicalRecipeId", "parentSourceRecipeId", "parameterOverrides", "preservedConstraints", "validation", "objects", "variantHash", "recipe"],
+  "properties": {
+    "kind": {"const": "rec-generative-recipe"},
+    "schemaVersion": {"const": "1.0"},
+    "generativeRecipeId": {"type": "string", "minLength": 1},
+    "parentCanonicalRecipeId": {"type": "string", "minLength": 1},
+    "parentSourceRecipeId": {"type": "string", "minLength": 1},
+    "parameterOverrides": {"type": "object"},
+    "releasedConstraints": {"type": "array", "items": {"type": "string"}},
+    "preservedConstraints": {"type": "array", "items": {"type": "string"}},
+    "validation": {"type": "object"},
+    "objects": {"type": "array"},
+    "variantHash": {"type": "string", "minLength": 1},
+    "recipe": {"type": "object"}
+  },
+  "additionalProperties": true
+}

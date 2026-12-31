@@ -1,0 +1,121 @@
+{
+  "kind": "QA_REC",
+  "version": "0.8.x",
+  "packageRole": "UI second-round third-modification status-trust and Analysis-State-binding development candidate; version number unchanged",
+  "status": "PARTIAL",
+  "releaseBlocked": true,
+  "formalPassEligible": false,
+  "pipelineId": "rec-ultimate-production-v3-semantic-authority",
+  "productionBuildId": "semantic31-8f063148195a",
+  "evidence": {
+    "standard10": {
+      "source": "validation-evidence/current/standard10/REC_三層幾何補完_標準10圖總表.json",
+      "status": "PARTIAL",
+      "statusCounts": {
+        "PARTIAL": 10
+      },
+      "runtimePassCount": 10,
+      "schemaPassCount": 10,
+      "determinismPassCount": 10,
+      "sourcePixelIsolationPassCount": 10,
+      "legacyFallbackUsedCount": 0,
+      "averageGeometryIoU": 0.892983328980881,
+      "minimumGeometryIoU": 0.5095224528577481,
+      "iCADRoundTrip": "NOT TESTED"
+    },
+    "core3": {
+      "source": "validation-evidence/current/core3/REC_三項核心技術完成摘要.json",
+      "status": "PARTIAL",
+      "cases": [],
+      "releaseInterpretation": "technical paths executed on three target cases; none qualifies as formal completion"
+    },
+    "firstPass": {
+      "source": "validation-evidence/current/first-pass/REC_First_Pass_Test_Report.json",
+      "scope": "static integration and existing core tests; not full behavioral validation of new modules",
+      "summary": {
+        "total": 7,
+        "pass": 7,
+        "fail": 0,
+        "unavailable": 0
+      }
+    },
+    "uiWorkspace": {
+      "source": "validation-evidence/current/ui/REC_UI_Third_Modification_Smoke.json",
+      "status": "PASS",
+      "scope": "layout, interaction, status contract, and single Analysis State binding smoke only; no real-image post-analysis validation",
+      "dailyLayout": "equal-width 1:4:1; both sidebars independently collapsible",
+      "dailyFitToWorkspace": "PASS",
+      "dailyA4Ratio": "595:842",
+      "workModes": [
+        "analyze",
+        "recipe-preview",
+        "generate"
+      ],
+      "analyzeViews": [
+        "source",
+        "runtime",
+        "split",
+        "overlay"
+      ],
+      "technicalLayout": "4x2 independent canvases; no permanent sidebars",
+      "technicalViewOrder": [
+        "source-observation",
+        "boundary",
+        "primitive",
+        "topology",
+        "grammar",
+        "fill",
+        "runtime",
+        "difference-qa"
+      ],
+      "focusAndCompare": "PASS / explicit card controls",
+      "syncViewportPolicy": "overview individual fit; focus selected only; compare sync default",
+      "leftTechnicalDrawer": "PASS / default collapsed / overlay",
+      "rightInspectorDrawer": "PASS / default collapsed / Object-Evidence-QA tabs",
+      "autoInspectorPolicy": "overview blocked; focus/compare allowed",
+      "globalWorkspaceToggle": true,
+      "browserViewports": [
+        "1366x768",
+        "1920x1080"
+      ],
+      "browserJavascriptErrors": 0,
+      "javascriptSyntax": "157/157 PASS",
+      "firstPass": "7/7 PASS",
+      "realAnalysisRender": "VALIDATION REQUIRED",
+      "recipeEditing": "NOT COMPLETED",
+      "recipePreviewUI": "PASS",
+      "parametricRecipeEditing": "NOT COMPLETED",
+      "qualityWarningContract": {
+        "noWarningDetected": "only when validation executed and explicit warning data is present with zero issues",
+        "noData": "NO DATA / No warning data",
+        "notTested": "NOT TESTED / Validation not executed",
+        "unavailable": "UNAVAILABLE",
+        "runMismatch": "RUN MISMATCH blocks normal quality conclusions"
+      },
+      "sourcePixelIsolationTruthTable": "PASS / true-false semantics separated; missing field NOT TESTED; missing module UNAVAILABLE; conflicts VALIDATION REQUIRED",
+      "analysisStateBinding": "PASS / fixed analysisState paths with sourcePath, analysisRunId, status, evidenceState",
+      "sourcePixelIsolationRendererContract": {
+        "source": "validation-evidence/current/ui/REC_UI_Source_Isolation_Display_Contract.json",
+        "status": "PASS",
+        "checks": "20/20"
+      }
+    }
+  },
+  "claims": {
+    "threeCoreTechnologiesComplete": false,
+    "technicalPathsPresent": true,
+    "runtimeReleaseReady": false,
+    "stable": false,
+    "mature": false
+  },
+  "knownLimitations": [
+    "PL-036 retains residual contours and is not fully represented by Curve Grammar alone.",
+    "PL-145 native gradient binding is present, but semantic compression reduced geometry boundary metrics versus polygon baseline.",
+    "PL-051 rotation generator remains inaccurate; geometry IoU is 0.04833196428098254.",
+    "No iCAD round-trip has been executed.",
+    "No standard-10 regression has been executed after the core3 changes.",
+    "UI second-round third-modification smoke passed, but no real-image post-analysis eight-view browser run was completed in this iteration.",
+    "Recipe Preview UI passed layout/status smoke; parametric Recipe editing, local recompute, and live Runtime/QA closure remain NOT COMPLETED.",
+    "The UI adapter now binds quality metrics to fixed analysisState paths, but producer-side contracts are not yet fully normalized across all modules."
+  ]
+}

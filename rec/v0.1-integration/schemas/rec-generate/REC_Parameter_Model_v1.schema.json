@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://rec.local/schemas/REC_Parameter_Model_v1.schema.json",
+  "title": "REC Generate Parameter Record v1",
+  "type": "object",
+  "required": ["parameterId", "name", "type", "value", "defaultValue", "source", "editable", "constraintIds", "affectedObjectIds", "affectedGrammarIds", "target"],
+  "properties": {
+    "parameterId": {"type": "string", "minLength": 1},
+    "name": {"type": "string", "minLength": 1},
+    "type": {"enum": ["number", "integer", "angle", "color", "enum", "boolean"]},
+    "source": {"enum": ["measured", "derived", "canonical", "corrected", "inferred", "unknown"]},
+    "editable": {"type": "boolean"},
+    "constraintIds": {"type": "array", "items": {"type": "string"}},
+    "affectedObjectIds": {"type": "array", "items": {"type": "string"}},
+    "affectedGrammarIds": {"type": "array", "items": {"type": "string"}},
+    "target": {"type": "object"}
+  },
+  "additionalProperties": true
+}

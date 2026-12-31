@@ -1,0 +1,18 @@
+# REC 計畫
+- 來源：RA0.9 重啟改名 REC（2026-12-30 使用者定）
+- 目的：分析 PosterLad 風格，研究分析、拆解、重組
+- 預覽：PIN PAD 分支 rec/，rawcdn 連結，不動 PIN 本體
+- 預設：Full Workbench，AI Review Mode 手動切換
+- 測試清單：posterlad-archive/test-list.md，複雜類特別標明
+- 紀錄：先內部 workspace，穩定後再上 GitHub WORK
+- 方向（2026-12-30 使用者定）：成熟分析儀——自動找出幾何元素、拆成圖層元件、重新排列組合。路線 VTracer 輪廓→幾何取代→圖層元件→重排（依據 AmodalSVG 語意圖層剝離、Pixel2Primitives 幾何還原、SAM+DiffVG 圖層向量化）。
+- 幾何取代輪：PAD rec/ commit cfb3858（幾何引擎＋產生器 12 型＋代理自我測試），瀏覽器驗證通過（工作台渲染、幾何小節、產生器 12 型）。
+- 圖層輪（完成）：layer_component_engine 分組（同心/條紋場/格線/同色群組/單件）＋重排工作區（拖移/縮放/旋轉/換色/排序/隱藏/複製/匯出）。
+- VTracer 修復：inline 檔缺 src/client.js+options.js 導致模組載入失敗，補官方 0.1.1 src 後端到端通（commit 6dc1dc7，7 代理 IoU 0.9956–0.9999、重排全 OK）。
+- Arial 定位（2026-12-30 使用者定）：文字不用解析字形，TYPE_BLOCK 參數（內容/字體/字級/位置）即足夠；字形筆畫拆解降優先，僅保留給字形即圖形類作品。
+- 圖層拆解技術（2026-12-30 使用者定）：擁有技術、不接 Google；主線 REC 解析路線（色層剝離＋遮擋順序＋幾何擬合補全），Qwen-Image-Layered 開源自架留作參照。詳 RESEARCH-ASSETS.md。
+- 目標清單（2026-12-30 使用者定）：REC-GOAL.md。核心：主動最大化辨識海報幾何、拆解、還原；程度分級 描邊→形狀→構成→配方，目前形狀級成立、攻構成級（遮擋補全＋規律歸納）；AI 只裁決歧義、裁決寫回規則。
+- 存放決策（2026-12-30 使用者定）：REC 先集中在 Muse workspace 開發（v0.8.x 包已存 archive-v08/），GitHub 尚無正式 repo；之後再進 GitHub 讓 GPT 也能用。整合方向：v0.8.x 平台殼（八視圖 AI 校正區＋analysisState）＋現行實證引擎逐個接入驗證。
+- 版本習慣（2026-12-30 使用者定）：不喜歡半成品一直升版；維持 v0.1 加說明後綴代替升版，完成才升。
+- 全新 REC（2026-12-30 使用者定）：AI 圖像分析工具，v0.8.x 平台殼＋現行引擎整合（workspace/REC/v0.1-integration/），以 PosterLad 實測證明有效、持續優化；sees 按最能達成分析目的的方法進行。
+- 工作規則（2026-12-31 使用者定）：完成一階段自動接下一階段，不停等指示；只在刪除/push/費用/新授權時停並列待決，其餘繼續。

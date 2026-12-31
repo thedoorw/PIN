@@ -1,0 +1,18 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://rec.local/schemas/REC_Constraint_Record_v1.schema.json",
+  "title": "REC Generate Constraint Record v1",
+  "type": "object",
+  "required": ["constraintId", "type", "targets", "parameters", "hard", "source", "status", "tolerance"],
+  "properties": {
+    "constraintId": {"type": "string", "minLength": 1},
+    "type": {"type": "string", "minLength": 1},
+    "targets": {"type": "array", "items": {"type": "string"}},
+    "parameters": {"type": "object"},
+    "hard": {"type": "boolean"},
+    "source": {"enum": ["measured", "canonical", "user", "corrected", "inferred", "unknown"]},
+    "status": {"enum": ["satisfied", "violated", "released", "unresolved"]},
+    "tolerance": {"type": ["number", "null"]}
+  },
+  "additionalProperties": true
+}

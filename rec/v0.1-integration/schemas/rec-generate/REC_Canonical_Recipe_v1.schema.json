@@ -1,0 +1,21 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://rec.local/schemas/REC_Canonical_Recipe_v1.schema.json",
+  "title": "REC Canonical Recipe v1",
+  "type": "object",
+  "required": ["kind", "schemaVersion", "canonicalRecipeId", "sourceRecipeId", "sourceRecipeHash", "designSystem", "parameters", "constraints", "blockedElements", "canonicalHash"],
+  "properties": {
+    "kind": {"const": "rec-canonical-recipe"},
+    "schemaVersion": {"const": "1.0"},
+    "canonicalRecipeId": {"type": "string", "minLength": 1},
+    "sourceRecipeId": {"type": "string", "minLength": 1},
+    "sourceRecipeHash": {"type": "string", "minLength": 1},
+    "status": {"enum": ["PASS", "PARTIAL", "REVIEW", "FAIL", "VALIDATION REQUIRED", "NOT TESTED", "UNAVAILABLE"]},
+    "designSystem": {"type": "object"},
+    "parameters": {"type": "array", "items": {"$ref": "REC_Parameter_Model_v1.schema.json"}},
+    "constraints": {"type": "array", "items": {"$ref": "REC_Constraint_Record_v1.schema.json"}},
+    "blockedElements": {"type": "array"},
+    "canonicalHash": {"type": "string", "minLength": 1}
+  },
+  "additionalProperties": true
+}

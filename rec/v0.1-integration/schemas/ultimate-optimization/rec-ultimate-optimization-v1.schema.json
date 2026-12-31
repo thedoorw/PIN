@@ -1,0 +1,64 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://rec.local/schemas/ultimate-optimization-v1.json",
+  "title": "REC Ultimate Optimization Technical Contract",
+  "type": "object",
+  "required": [
+    "kind",
+    "version",
+    "status",
+    "modules"
+  ],
+  "properties": {
+    "kind": {
+      "const": "rec-ultimate-optimization"
+    },
+    "version": {
+      "const": "1.0"
+    },
+    "status": {
+      "enum": [
+        "NOT TESTED",
+        "VALIDATION REQUIRED",
+        "EXPERIMENTAL",
+        "UNAVAILABLE"
+      ]
+    },
+    "sourceRecipeHash": {
+      "type": "string"
+    },
+    "canonicalRecipeHash": {
+      "type": "string"
+    },
+    "modules": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "version",
+          "status",
+          "errors"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "version": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string"
+          },
+          "errors": {
+            "type": "array"
+          },
+          "provenance": {
+            "type": "array"
+          }
+        }
+      }
+    }
+  },
+  "additionalProperties": true
+}

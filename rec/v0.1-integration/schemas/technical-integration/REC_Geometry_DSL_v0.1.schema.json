@@ -1,0 +1,52 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://rec.local/schemas/REC_Geometry_DSL_v0.1.schema.json",
+  "title": "REC Geometry DSL v0.1",
+  "type": "object",
+  "required": ["kind", "dslVersion", "programId", "root"],
+  "properties": {
+    "kind": {"const": "rec-geometry-program"},
+    "dslVersion": {"const": "0.1"},
+    "programId": {"type": "string", "minLength": 1},
+    "document": {"type": ["object", "null"]},
+    "canvas": {"type": ["object", "null"]},
+    "root": {"$ref": "#/$defs/node"}
+  },
+  "$defs": {
+    "node": {
+      "type": "object",
+      "required": ["op"],
+      "properties": {
+        "op": {"enum": ["primitive", "transform", "repeat", "reflect", "rotateAround", "offset", "nest", "clip", "boolean", "bindParameter", "constrain", "styleRole", "group", "sequence"]},
+        "id": {"type": "string"},
+        "object": {"type": "object"},
+        "child": {"$ref": "#/$defs/node"},
+        "clip": {"$ref": "#/$defs/node"},
+        "children": {"type": "array", "items": {"$ref": "#/$defs/node"}},
+        "transform": {"type": "object"},
+        "step": {"type": "object"},
+        "count": {"type": "integer", "minimum": 1},
+        "axis": {"enum": ["vertical", "horizontal"]},
+        "value": {"type": "number"},
+        "center": {"type": "object"},
+        "startAngle": {"type": "number"},
+        "angleStep": {"type": ["number", "null"]},
+        "distance": {"type": "number"},
+        "join": {"enum": ["round", "miter", "bevel"]},
+        "operation": {"enum": ["union", "difference", "intersection", "xor"]},
+        "parameterId": {"type": "string"},
+        "path": {"type": "string"},
+        "expression": {},
+        "constraintId": {"type": "string"},
+        "type": {"type": "string"},
+        "targets": {"type": "array", "items": {"type": "string"}},
+        "parameters": {"type": "object"},
+        "hard": {"type": "boolean"},
+        "strength": {"enum": ["required", "strong", "medium", "weak"]},
+        "role": {"type": "string"}
+      },
+      "additionalProperties": true
+    }
+  },
+  "additionalProperties": true
+}

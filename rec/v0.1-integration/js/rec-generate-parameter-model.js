@@ -1,0 +1,29 @@
+(function(root,factory){
+'use strict';const api=factory(root);if(typeof module==='object'&&module.exports)module.exports=api;if(root)root.RECGenerateParameterModel=api;
+})(typeof globalThis!=='undefined'?globalThis:this,function(global){
+'use strict';const P={VERSION:'RECGenerateParameterModel/0.8.x-dev'};const C=()=>global.RECGenerateContracts||(typeof require==='function'?require('./rec-generate-contracts.js'):null);
+const finite=v=>Number.isFinite(Number(v));
+function range(v,kind){v=Number(v);if(kind==='angle')return{min:v-180,max:v+180,step:1};if(kind==='count')return{min:1,max:Math.max(2,Math.round(v*2)),step:1};if(kind==='opacity')return{min:0,max:1,step:.01};const span=Math.max(Math.abs(v),10);return{min:v-span*.75,max:v+span*.75,step:Math.max(span/100,.01)};}
+function make(id,name,type,value,source,editable,objectId,path,grammarIds=[]){const r=type==='integer'?range(value,'count'):type==='angle'?range(value,'angle'):range(value);return{parameterId:id,name,type,value,defaultValue:value,min:r.min,max:r.max,step:r.step,unit:type==='angle'?'deg':null,source,editable:!!editable,constraintIds:[],affectedObjectIds:objectId?[objectId]:[],affectedGrammarIds:grammarIds,target:{scope:objectId?'object':'recipe',objectId:objectId||null,path}};}
+function objectParameters(o){const out=[],id=o.id,source=C().evidenceState(o)==='unknown'?'canonical':C().evidenceState(o),editable=C().eligible(o),g=[o.groupId,o.grammarUnit].filter(Boolean);const add=(path,name,type='number')=>{const v=C().readPath(o,path);if(finite(v))out.push(make(`param-${id}-${path.replace(/\./g,'-')}`,`${id} ${name}`,type,Number(v),source,editable,id,path,g));};
+ switch(o.type){
+  case'circle':add('center.x','center x');add('center.y','center y');add('radius','radius');break;
+  case'ellipse':add('center.x','center x');add('center.y','center y');add('rx','radius x');add('ry','radius y');add('rotation','rotation','angle');break;
+  case'ring':case'annulus':add('center.x','center x');add('center.y','center y');add('innerRadius','inner radius');add('outerRadius','outer radius');break;
+  case'arc':case'sector':case'ringSegment':add('center.x','center x');add('center.y','center y');add('radius','radius');add('innerRadius','inner radius');add('outerRadius','outer radius');add('startAngle','start angle','angle');add('endAngle','end angle','angle');break;
+  case'rectangle':case'roundedRectangle':add('x','x');add('y','y');add('width','width');add('height','height');add('radius','corner radius');add('rotation','rotation','angle');break;
+  case'line':add('a.x','a x');add('a.y','a y');add('b.x','b x');add('b.y','b y');break;
+  default:{const c=C().center(o);if(c){out.push(make(`param-${id}-translateX`,`${id} translate x`,'number',0,source,editable,id,'$translateX',g));out.push(make(`param-${id}-translateY`,`${id} translate y`,'number',0,source,editable,id,'$translateY',g));}if(finite(o.rotation))add('rotation','rotation','angle');}
+ }
+ if(typeof o.style?.fill==='string')out.push({...make(`param-${id}-fill`,`${id} fill`,'color',o.style.fill,source,editable,id,'style.fill',g),min:null,max:null,step:null});
+ if(typeof o.style?.stroke==='string')out.push({...make(`param-${id}-stroke`,`${id} stroke`,'color',o.style.stroke,source,editable,id,'style.stroke',g),min:null,max:null,step:null});
+ if(finite(o.style?.opacity))out.push({...make(`param-${id}-opacity`,`${id} opacity`,'number',Number(o.style.opacity),source,editable,id,'style.opacity',g),min:0,max:1,step:.01});
+ return out;
+}
+P.build=function(recipe,objects){const out=[];const canvas=recipe?.canvas||recipe?.document||{};for(const [k,n] of [['width','canvas width'],['height','canvas height']])if(finite(canvas[k]))out.push({...make(`param-canvas-${k}`,n,'number',Number(canvas[k]),'measured',true,null,`canvas.${k}`),target:{scope:'canvas',objectId:null,path:k}});if(typeof canvas.background==='string')out.push({...make('param-canvas-background','background','color',canvas.background,'measured',true,null,'background'),target:{scope:'canvas',objectId:null,path:'background'},min:null,max:null,step:null});for(const o of objects||[])out.push(...objectParameters(o));return out;};
+P.apply=function(recipe,objects,parameters,overrides){const map=new Map((objects||[]).map(o=>[o.id,o]));for(const p of parameters||[]){if(!Object.prototype.hasOwnProperty.call(overrides||{},p.parameterId))continue;let value=overrides[p.parameterId];if(p.type==='number'||p.type==='integer'||p.type==='angle'){value=Number(value);if(!Number.isFinite(value))continue;if(Number.isFinite(p.min))value=Math.max(p.min,value);if(Number.isFinite(p.max))value=Math.min(p.max,value);if(p.type==='integer')value=Math.round(value);}const t=p.target||{};if(t.scope==='canvas'){recipe.canvas=recipe.canvas||{};recipe.document=recipe.document||{};recipe.canvas[t.path]=value;if(t.path==='width'||t.path==='height')recipe.document[t.path]=value;continue;}const o=map.get(t.objectId);if(!o)continue;if(t.path==='$translateX'||t.path==='$translateY'){const c=C().center(o);if(c)C().setCenter(o,{x:c.x+(t.path==='$translateX'?value:0),y:c.y+(t.path==='$translateY'?value:0)});}else C().writePath(o,t.path,value);}
+ return{recipe,objects};};
+P.validate=function(parameters,overrides){const errors=[];for(const p of parameters||[]){if(!Object.prototype.hasOwnProperty.call(overrides||{},p.parameterId))continue;const v=overrides[p.parameterId];if(!p.editable)errors.push({parameterId:p.parameterId,reason:'not-editable'});if(['number','integer','angle'].includes(p.type)){const n=Number(v);if(!Number.isFinite(n))errors.push({parameterId:p.parameterId,reason:'not-finite'});else if(Number.isFinite(p.min)&&n<p.min||Number.isFinite(p.max)&&n>p.max)errors.push({parameterId:p.parameterId,reason:'out-of-range'});}}
+ return{status:errors.length?'FAIL':'PASS',errors};};
+return P;
+});

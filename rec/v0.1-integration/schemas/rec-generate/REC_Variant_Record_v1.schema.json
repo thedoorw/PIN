@@ -1,0 +1,16 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://rec.local/schemas/REC_Variant_Record_v1.schema.json",
+  "title": "REC Generate Variant Record v1",
+  "type": "object",
+  "required": ["variantId", "parentCanonicalRecipeId", "seed", "parameterOverrides", "validation", "variantHash"],
+  "properties": {
+    "variantId": {"type": "string", "minLength": 1},
+    "parentCanonicalRecipeId": {"type": "string", "minLength": 1},
+    "seed": {"type": "integer"},
+    "parameterOverrides": {"type": "object"},
+    "validation": {"type": "object"},
+    "variantHash": {"type": "string", "minLength": 1}
+  },
+  "additionalProperties": true
+}

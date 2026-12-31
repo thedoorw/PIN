@@ -1,0 +1,346 @@
+// REC composition engine: analytic layer decomposition for flat geometric
+// design. Occlusion order inference + amodal geometric completion +
+// generator induction (concentric fields). Deterministic, measurable,
+// no generative model: a completion is accepted only when the occluded
+// region is actually covered by a front shape and recompositing the
+// completed layers reproduces the visible shapes.
+(function (global) {
+  'use strict';
+  const round = (v, d = 3) => Number(Number(v).toFixed(d));
+  const clone = v => JSON.parse(JSON.stringify(v));
+
+  function geometry() {
+    if (global.RECGeometry || global.RAGeometryReplacement) return global.RECGeometry || global.RAGeometryReplacement;
+    if (typeof require === 'function') {
+      try { return require('./geometry_replacement_engine.js'); } catch (e) { /* fall through */ }
+    }
+    throw new Error('RECGeometry is required');
+  }
+
+  // Propose the complete primitive behind a partial visible shape.
+  function completeShape(shape) {
+    const p = shape.parameters || {};
+    if (shape.type === 'ARC_SECTOR' && (p.innerRadius || 0) < 1 && p.spanDeg < 330) {
+      return { type: 'CIRCLE', parameters: { center: clone(p.center), radius: p.outerRadius },
+        completion: `arc sector span ${p.spanDeg}deg -> full circle` };
+    }
+    if (shape.type === 'ARC_BAND' && p.spanDeg < 330) {
+      return { type: 'RING', parameters: { center: clone(p.center),
+        outerRadius: p.outerRadius, innerRadius: p.innerRadius },
+        completion: `arc band span ${p.spanDeg}deg -> full ring` };
+    }
+    if (shape.type === 'ARC_SECTOR' && p.innerRadius >= 1 && p.spanDeg < 330) {
+      return { type: 'RING', parameters: { center: clone(p.center),
+        outerRadius: p.outerRadius, innerRadius: p.innerRadius },
+        completion: `annular sector span ${p.spanDeg}deg -> full ring` };
+    }
+    return null;
+  }
+
+  function shapeBBox(shape, G) {
+    if (shape.bbox) return shape.bbox;
+    const p = shape.parameters || {};
+    if (p.center && (p.radius || p.outerRadius)) {
+      const r = p.radius || p.outerRadius;
+      return { minX: p.center.x - r, minY: p.center.y - r, maxX: p.center.x + r, maxY: p.center.y + r,
+        width: 2 * r, height: 2 * r };
+    }
+    if (p.center && p.width) {
+      return { minX: p.center.x - p.width / 2, minY: p.center.y - p.height / 2,
+        maxX: p.center.x + p.width / 2, maxY: p.center.y + p.height / 2, width: p.width, height: p.height };
+    }
+    return { minX: 0, minY: 0, maxX: 400, maxY: 400, width: 400, height: 400 };
+  }
+
+  // Sampled overlap area between two shapes (parameters-level contains test).
+  function overlapArea(a, b, G) {
+    const ba = shapeBBox(a, G), bb = shapeBBox(b, G);
+    const minX = Math.max(ba.minX, bb.minX), minY = Math.max(ba.minY, bb.minY);
+    const maxX = Math.min(ba.maxX, bb.maxX), maxY = Math.min(ba.maxY, bb.maxY);
+    if (maxX <= minX || maxY <= minY) return 0;
+    const step = Math.max(maxX - minX, maxY - minY) / 140 || 1;
+    let hit = 0, total = 0;
+    for (let y = minY + step / 2; y < maxY; y += step) {
+      for (let x = minX + step / 2; x < maxX; x += step) {
+        total++;
+        if (G.shapeContains(a, x, y) && G.shapeContains(b, x, y)) hit++;
+      }
+    }
+    return total ? hit / total * (maxX - minX) * (maxY - minY) : 0;
+  }
+  function shapeArea(shape, G) {
+    const b = shapeBBox(shape, G);
+    const step = Math.max(b.width, b.height) / 140 || 1;
+    let hit = 0, total = 0;
+    for (let y = b.minY + step / 2; y < b.maxY; y += step) {
+      for (let x = b.minX + step / 2; x < b.maxX; x += step) {
+        total++;
+        if (G.shapeContains(shape, x, y)) hit++;
+      }
+    }
+    return total ? hit / total * b.width * b.height : 0;
+  }
+
+  // Concentric induction: shared-center shapes -> CONCENTRIC_ARC_FIELD params.
+  function induceConcentric(shapes) {
+    const centered = shapes.filter(s => s.parameters && s.parameters.center &&
+      (s.parameters.radius || s.parameters.outerRadius));
+    if (centered.length < 2) return [];
+    const groups = [];
+    for (const shape of centered) {
+      const c = shape.parameters.center;
+      let group = groups.find(g => Math.hypot(g.center.x - c.x, g.center.y - c.y) <= 4);
+      if (!group) { group = { center: clone(c), members: [] }; groups.push(group); }
+      group.members.push(shape);
+    }
+    return groups.filter(g => g.members.length >= 2).map(group => {
+      const items = group.members.map(s => {
+        const p = s.parameters;
+        const outer = p.outerRadius || p.radius;
+        const inner = p.innerRadius || 0;
+        return { id: s.id || null, type: s.type, fill: s.fill || null,
+          radius: round((outer + inner) / 2), width: round(outer - inner),
+          spanDeg: p.spanDeg != null ? round(p.spanDeg, 1) : 360,
+          startAngleDeg: p.startAngleDeg != null ? round(p.startAngleDeg, 1) : null };
+      }).sort((a, b) => a.radius - b.radius);
+      const diffs = [];
+      for (let i = 1; i < items.length; i++) diffs.push(items[i].radius - items[i - 1].radius);
+      const step = diffs.length ? diffs.reduce((a, b) => a + b, 0) / diffs.length : 0;
+      const stepError = diffs.length
+        ? Math.sqrt(diffs.reduce((a, d) => a + (d - step) ** 2, 0) / diffs.length) : 0;
+      const widths = items.map(i => i.width);
+      const meanWidth = widths.reduce((a, b) => a + b, 0) / widths.length;
+      return {
+        kind: 'CONCENTRIC_ARC_FIELD',
+        center: { x: round(group.center.x), y: round(group.center.y) },
+        radius: { start: items[0].radius, step: round(step), count: items.length },
+        width: round(meanWidth),
+        stepError: round(stepError),
+        arithmetic: stepError <= Math.max(1.5, step * 0.06),
+        items
+      };
+    });
+  }
+
+  // Stripe induction: parallel equal line segments -> STRIPE_FIELD params.
+  function induceStripeField(shapes) {
+    const lines = shapes.filter(s => s.type === 'LINE_SEGMENT' && s.parameters.start);
+    if (lines.length < 3) return [];
+    const angleOf = s => Math.atan2(s.parameters.end.y - s.parameters.start.y,
+      s.parameters.end.x - s.parameters.start.x);
+    const groups = [];
+    for (const line of lines) {
+      const angle = angleOf(line);
+      let group = groups.find(g => {
+        let d = Math.abs(g.angle - angle) % Math.PI;
+        if (d > Math.PI / 2) d = Math.PI - d;
+        return d < 0.06 && Math.abs(g.width - line.parameters.width) <=
+          Math.max(2, g.width * 0.2);
+      });
+      if (!group) { group = { angle, width: line.parameters.width, members: [] }; groups.push(group); }
+      group.members.push(line);
+    }
+    return groups.filter(g => g.members.length >= 3).map(group => {
+      const ux = Math.cos(group.angle), uy = Math.sin(group.angle);
+      const nx = -uy, ny = ux;
+      const items = group.members.map(s => {
+        const mid = { x: (s.parameters.start.x + s.parameters.end.x) / 2,
+          y: (s.parameters.start.y + s.parameters.end.y) / 2 };
+        return { id: s.id || null, fill: s.fill || null, mid,
+          offset: mid.x * nx + mid.y * ny,
+          length: Math.hypot(s.parameters.end.x - s.parameters.start.x,
+            s.parameters.end.y - s.parameters.start.y) };
+      }).sort((a, b) => a.offset - b.offset);
+      const diffs = [];
+      for (let i = 1; i < items.length; i++) diffs.push(items[i].offset - items[i - 1].offset);
+      const pitch = diffs.reduce((a, b) => a + b, 0) / diffs.length;
+      const pitchError = Math.sqrt(diffs.reduce((a, d) => a + (d - pitch) ** 2, 0) / diffs.length);
+      const first = group.members[0].parameters;
+      const originLine = items[0];
+      const origin = { x: originLine.mid.x - ux * originLine.length / 2,
+        y: originLine.mid.y - uy * originLine.length / 2 };
+      return {
+        kind: 'STRIPE_FIELD',
+        origin: { x: round(origin.x), y: round(origin.y) },
+        count: items.length, pitch: round(pitch), pitchError: round(pitchError),
+        regular: pitchError <= Math.max(1.5, pitch * 0.06),
+        length: round(items.reduce((a, i) => a + i.length, 0) / items.length),
+        width: round(group.width),
+        angleDeg: round(group.angle * 180 / Math.PI, 1),
+        items: items.map(i => ({ id: i.id, fill: i.fill, offset: round(i.offset) }))
+      };
+    });
+  }
+
+  // Grid induction: axis-aligned rectangles sharing coordinates ->
+  // RECTILINEAR_GRID params (x/y coordinate lines + selected cells).
+  function induceGrid(shapes) {
+    const rects = shapes.filter(s => s.type === 'RECTANGLE' && s.parameters.center &&
+      Math.abs(((s.parameters.angleDeg || 0) % 90)) < 2);
+    if (rects.length < 3) return [];
+    const clusterCoords = values => {
+      const sorted = [...values].sort((a, b) => a - b);
+      const clusters = [];
+      for (const v of sorted) {
+        const last = clusters[clusters.length - 1];
+        if (last && Math.abs(v - last.mean) <= 3) {
+          last.values.push(v);
+          last.mean = last.values.reduce((a, b) => a + b, 0) / last.values.length;
+        } else clusters.push({ mean: v, values: [v] });
+      }
+      return clusters.map(c => round(c.mean));
+    };
+    const xs = clusterCoords(rects.flatMap(s => [
+      s.parameters.center.x - s.parameters.width / 2,
+      s.parameters.center.x + s.parameters.width / 2]));
+    const ys = clusterCoords(rects.flatMap(s => [
+      s.parameters.center.y - s.parameters.height / 2,
+      s.parameters.center.y + s.parameters.height / 2]));
+    if (xs.length < 3 || ys.length < 3) return [];
+    const nearest = (coords, v) => coords.reduce((best, c, i) =>
+      Math.abs(c - v) < Math.abs(coords[best] - v) ? i : best, 0);
+    const cells = [];
+    let snapped = 0;
+    for (const s of rects) {
+      const x0 = nearest(xs, s.parameters.center.x - s.parameters.width / 2);
+      const x1 = nearest(xs, s.parameters.center.x + s.parameters.width / 2);
+      const y0 = nearest(ys, s.parameters.center.y - s.parameters.height / 2);
+      const y1 = nearest(ys, s.parameters.center.y + s.parameters.height / 2);
+      if (x1 > x0 && y1 > y0) {
+        for (let cx = x0; cx < x1; cx++) for (let cy = y0; cy < y1; cy++) cells.push([cx, cy]);
+        snapped++;
+      }
+    }
+    if (snapped < 3) return [];
+    return [{ kind: 'RECTILINEAR_GRID', x: xs, y: ys, selectedCells: cells,
+      snapped, total: rects.length }];
+  }
+
+  // Array induction: same type/size shapes at regular translation steps.
+  function induceArray(shapes) {
+    const sized = shapes.filter(s => s.parameters && s.parameters.center &&
+      (s.parameters.radius || s.parameters.width));
+    const groups = [];
+    for (const shape of sized) {
+      const sizeKey = shape.type + ':' + round(shape.parameters.radius ||
+        shape.parameters.width) + 'x' + round(shape.parameters.height ||
+        shape.parameters.radius || 0);
+      let group = groups.find(g => g.sizeKey === sizeKey);
+      if (!group) { group = { sizeKey, type: shape.type, members: [] }; groups.push(group); }
+      group.members.push(shape);
+    }
+    const results = [];
+    for (const group of groups.filter(g => g.members.length >= 3)) {
+      const centers = group.members.map(s => s.parameters.center)
+        .sort((a, b) => a.x - b.x || a.y - b.y);
+      const dxs = [], dys = [];
+      for (let i = 1; i < centers.length; i++) {
+        dxs.push(centers[i].x - centers[i - 1].x);
+        dys.push(centers[i].y - centers[i - 1].y);
+      }
+      const mean = a => a.reduce((x, y) => x + y, 0) / a.length;
+      const sd = a => Math.sqrt(mean(a.map(v => (v - mean(a)) ** 2)));
+      if (sd(dxs) <= 2 && sd(dys) <= 2 && (Math.abs(mean(dxs)) > 4 || Math.abs(mean(dys)) > 4)) {
+        results.push({ kind: 'ARRAY', primitiveType: group.type,
+          origin: { x: round(centers[0].x), y: round(centers[0].y) },
+          dx: round(mean(dxs)), dy: round(mean(dys)), count: centers.length,
+          stepError: round(Math.max(sd(dxs), sd(dys))) });
+      }
+    }
+    return results;
+  }
+
+  function analyzeComposition(shapes) {
+    const G = geometry();
+    const layers = shapes.map((shape, index) => {
+      const completed = completeShape(shape);
+      return {
+        index, id: shape.id || `shape-${index + 1}`, fill: shape.fill || null,
+        visibleType: shape.type,
+        visible: shape,
+        completed: completed ? { ...completed, fill: shape.fill || null } : null,
+        completion: completed ? completed.completion : null,
+        occludedArea: 0, evidence: []
+      };
+    });
+    // Occlusion evidence: completed area of A covered by visible B,
+    // beyond what visible A already overlaps, means B is in front of A.
+    const frontOf = layers.map(() => new Set()); // frontOf[i] = indices behind i
+    for (const a of layers) {
+      if (!a.completed) continue;
+      const completedArea = shapeArea(a.completed, G);
+      for (const b of layers) {
+        if (b.index === a.index) continue;
+        const covered = overlapArea(a.completed, b.visible, G) -
+          overlapArea(a.visible, b.visible, G);
+        if (covered > Math.max(40, completedArea * 0.02)) {
+          frontOf[b.index].add(a.index);
+          a.occludedArea += covered;
+          a.evidence.push({ occludedBy: b.id, area: round(covered),
+            ratio: round(covered / completedArea, 3) });
+        }
+      }
+      a.occludedRatio = completedArea ? round(a.occludedArea / completedArea, 3) : 0;
+      // Completion without an occluder is speculation: reject it.
+      if (!a.evidence.length) { a.completed = null; a.completion = null; a.occludedRatio = 0; }
+    }
+    // Front-to-back order: Kahn topological sort, strongest evidence first;
+    // cycles broken by dropping the weakest remaining constraint.
+    const remaining = new Set(layers.map(l => l.index));
+    const order = [];
+    const behindCount = i => [...remaining].filter(j => frontOf[j].has(i)).length;
+    while (remaining.size) {
+      const candidates = [...remaining].filter(i => behindCount(i) === 0);
+      const pick = (candidates.length ? candidates : [...remaining])
+        .sort((x, y) => frontOf[y].size - frontOf[x].size)[0];
+      order.push(pick);
+      remaining.delete(pick);
+    }
+    const ordered = order.map((i, rank) => ({ ...layers[i], layerRank: rank,
+      finalShape: layers[i].completed || layers[i].visible }));
+    // Recomposite agreement: painter back-to-front with completed shapes;
+    // each visible shape region must match completed-minus-front-shapes.
+    let agree = 0, checked = 0;
+    for (const layer of ordered) {
+      const b = shapeBBox(layer.finalShape, G);
+      const step = Math.max(b.width, b.height) / 100 || 1;
+      const fronts = ordered.filter(o => o.layerRank < layer.layerRank);
+      for (let y = b.minY + step / 2; y < b.maxY; y += step) {
+        for (let x = b.minX + step / 2; x < b.maxX; x += step) {
+          const inFinal = G.shapeContains(layer.finalShape, x, y);
+          if (!inFinal) continue;
+          const coveredByFront = fronts.some(o => G.shapeContains(o.finalShape, x, y));
+          const expectedVisible = !coveredByFront;
+          const actualVisible = G.shapeContains(layer.visible, x, y);
+          checked++;
+          if (expectedVisible === actualVisible) agree++;
+        }
+      }
+    }
+    return {
+      kind: 'REC_COMPOSITION',
+      status: 'candidate_requires_review',
+      layerOrder: ordered.map(l => l.id),
+      layers: ordered.map(l => ({
+        id: l.id, rank: l.layerRank, fill: l.fill,
+        visibleType: l.visibleType,
+        finalType: l.finalShape.type,
+        completed: Boolean(l.completed),
+        completion: l.completion,
+        occludedRatio: l.occludedRatio || 0,
+        evidence: l.evidence,
+        parameters: l.finalShape.parameters
+      })),
+      concentricFields: induceConcentric(shapes),
+      stripeFields: induceStripeField(shapes),
+      gridFields: induceGrid(shapes),
+      arrays: induceArray(shapes),
+      recompositeAgreement: checked ? round(agree / checked, 4) : null
+    };
+  }
+
+  const api = { completeShape, induceConcentric, induceStripeField, induceGrid, induceArray, analyzeComposition, overlapArea };
+  global.RECComposition = api;
+  if (typeof module !== 'undefined' && module.exports) module.exports = api;
+})(typeof window !== 'undefined' ? window : globalThis);
+export default globalThis.RECComposition;

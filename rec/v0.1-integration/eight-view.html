@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<title>REC v0.1-整合 八視圖</title>
+<style>
+body{margin:0;background:#0d1117;color:#e6edf3;font:14px/1.45 system-ui,sans-serif}
+header{padding:12px 16px;border-bottom:1px solid #30363d}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;padding:12px}
+.card{background:#161b22;border:1px solid #30363d;border-radius:8px;padding:10px}
+.card h3{margin:0 0 8px;font-size:13px}
+canvas{width:100%;background:#fff;border-radius:4px}
+.metric{font:11px ui-monospace,monospace;color:#8b949e;white-space:pre-wrap}
+@media(max-width:900px){.grid{grid-template-columns:repeat(2,1fr)}}
+</style></head><body>
+<header><h1 style="font-size:17px;margin:0">REC v0.1-整合｜AI 八視圖校正區</h1>
+<div style="color:#8b949e;font-size:12px">逐層拆解視窗：AI 與您看同一份。示範資料為合成代理，非 PosterLad 原作。</div></header>
+<div class="grid" id="grid"></div>
+<script src="js/analysis-state.js"></script>
+<script src="js/rec-current-geometry.js"></script>
+<script src="js/rec-current-layer.js"></script>
+<script src="js/rec-current-composition.js"></script>
+<script src="js/rec-engine-adapter.js"></script>
+<script>
+const views=[
+ ['Source / Observation','source'],['Boundary','boundary'],
+ ['Primitive','primitive'],['Topology','topology'],
+ ['Grammar','grammar'],['Fill','fill'],
+ ['Runtime','runtime'],['Difference / QA','difference']];
+const grid=document.getElementById('grid');
+const cards={};
+for(const [title,key] of views){
+  const d=document.createElement('div');d.className='card';
+  d.innerHTML=`<h3>${title}</h3><canvas width="400" height="400"></canvas><div class="metric">NOT TESTED</div>`;
+  grid.appendChild(d);
+  cards[key]={canvas:d.querySelector('canvas'),metric:d.querySelector('.metric')};
+}
+// synthetic proxy contours: concentric rings + stripes + occluded circle
+function circlePts(cx,cy,r,n=48){const p=[];for(let i=0;i<n;i++){const a=i/n*2*Math.PI;p.push({x:cx+r*Math.cos(a),y:cy+r*Math.sin(a)});}return p;}
+function ringPts(cx,cy,r,w){return{points:circlePts(cx,cy,r),holes:[circlePts(cx,cy,r-w)]};}
+const contours=[
+ {id:'ring1',fill:'#1a71af',...ringPts(130,140,90,18)},
+ {id:'ring2',fill:'#e74211',...ringPts(130,140,55,14)},
+ {id:'disc',fill:'#f8a90c',points:circlePts(290,120,55)},
+ {id:'bar',fill:'#111111',points:[{x:250,y:220},{x:370,y:220},{x:370,y:245},{x:250,y:245}]},
+ {id:'bar2',fill:'#111111',points:[{x:250,y:265},{x:370,y:265},{x:370,y:290},{x:250,y:290}]},
+ {id:'bar3',fill:'#111111',points:[{x:250,y:310},{x:370,y:310},{x:370,y:335},{x:250,y:335}]}
+];
+let contoursData=contours;
+const state=ReaderAnalysisState.create();
+ReaderAnalysisState.begin(state,{name:'synthetic-proxy'});
+RECEngineAdapter.analyzeContours(state,contours);
+window.REC_EIGHT_VIEW_STATE=state;
+
+function shapePath(ctx,s){
+  const p=s.parameters||{};
+  ctx.beginPath();
+  if(s.type==='CIRCLE'){ctx.arc(p.center.x,p.center.y,p.radius,0,7);}
+  else if(s.type==='RING'){ctx.arc(p.center.x,p.center.y,p.outerRadius,0,7);
+    ctx.arc(p.center.x,p.center.y,p.innerRadius,0,7,true);}
+  else if(s.type==='ELLIPSE'){ctx.ellipse(p.center.x,p.center.y,p.radiusX,p.radiusY,
+    (p.angleDeg||0)*Math.PI/180,0,7);}
+  else if(s.type==='RECTANGLE'){ctx.save();ctx.translate(p.center.x,p.center.y);
+    ctx.rotate((p.angleDeg||0)*Math.PI/180);
+    ctx.rect(-p.width/2,-p.height/2,p.width,p.height);ctx.restore();}
+  else if(s.type==='ROUNDED_RECTANGLE'){
+    if(ctx.roundRect)ctx.roundRect(p.center.x-p.width/2,p.center.y-p.height/2,p.width,p.height,p.cornerRadii?[p.cornerRadii.tl,p.cornerRadii.tr,p.cornerRadii.br,p.cornerRadii.bl]:p.radius);
+    else ctx.rect(p.center.x-p.width/2,p.center.y-p.height/2,p.width,p.height);}
+  else if(s.type==='ARC_BAND'||s.type==='ARC_SECTOR'){
+    const a0=p.startAngleDeg*Math.PI/180,a1=(p.startAngleDeg+p.spanDeg)*Math.PI/180;
+    ctx.arc(p.center.x,p.center.y,p.outerRadius,a0,a1);
+    if(p.innerRadius)ctx.arc(p.center.x,p.center.y,p.innerRadius,a1,a0,true);
+    else ctx.lineTo(p.center.x,p.center.y);
+    ctx.closePath();}
+  else if(p.points){p.points.forEach((pt,i)=>i?ctx.lineTo(pt.x,pt.y):ctx.moveTo(pt.x,pt.y));
+    ctx.closePath();}
+  for(const hole of (p.holes||[])){
+    hole.forEach((pt,i)=>i?ctx.lineTo(pt.x,pt.y):ctx.moveTo(pt.x,pt.y));
+    ctx.closePath();}
+}
+function drawShapes(canvas,shapes,mode,scale=1){
+  const ctx=canvas.getContext('2d');
+  ctx.setTransform(1,0,0,1,0,0);ctx.fillStyle='#fff';ctx.fillRect(0,0,400,400);
+  ctx.setTransform(scale,0,0,scale,0,0);
+  for(const s of shapes){
+    // mono: skip near-white background shape, it would cover the panel
+    if(mode==='mono'&&/^#(f[0-9a-f]){3}$/i.test(s.fill||''))continue;
+    const color=mode==='mono'?'#333':(s.fill||'#888');
+    const p=s.parameters||{};
+    if(s.type==='LINE_SEGMENT'){
+      ctx.strokeStyle=color;ctx.lineWidth=Math.max(1,p.width||1);ctx.beginPath();
+      ctx.moveTo(p.start.x,p.start.y);ctx.lineTo(p.end.x,p.end.y);ctx.stroke();}
+    else if(s.type==='STROKE_PATH'){
+      ctx.strokeStyle=color;ctx.lineCap='round';
+      for(const seg of p.segments){ctx.lineWidth=Math.max(1,seg.width||p.width||1);
+        ctx.beginPath();ctx.moveTo(seg.start.x,seg.start.y);
+        ctx.lineTo(seg.end.x,seg.end.y);ctx.stroke();}}
+    else{shapePath(ctx,s);ctx.fillStyle=color;ctx.fill('evenodd');}
+  }
+  ctx.setTransform(1,0,0,1,0,0);
+}
+function drawContours(canvas,cs,scale=1){
+  const ctx=canvas.getContext('2d');
+  ctx.setTransform(1,0,0,1,0,0);ctx.fillStyle='#fff';ctx.fillRect(0,0,400,400);
+  ctx.setTransform(scale,0,0,scale,0,0);
+  for(const c of cs){ctx.strokeStyle=c.fill||'#888';ctx.lineWidth=2/scale;
+    for(const ring of [c.points,...(c.holes||[])]){
+      ctx.beginPath();
+      ring.forEach((pt,i)=>i?ctx.lineTo(pt.x,pt.y):ctx.moveTo(pt.x,pt.y));
+      ctx.closePath();ctx.stroke();}}
+  ctx.setTransform(1,0,0,1,0,0);
+}
+function render(st,cs,label,scale=1){
+  const shapes=st.primitives.shapes;
+  drawShapes(cards.source.canvas,shapes,null,scale);
+  cards.source.metric.textContent=label;
+  drawContours(cards.boundary.canvas,cs,scale);
+  cards.boundary.metric.textContent='contours: '+st.boundary.contourCount;
+  drawShapes(cards.primitive.canvas,shapes,null,scale);
+  cards.primitive.metric.textContent=
+   `replaced ${st.primitives.metrics.replacedCount.value}/${st.primitives.metrics.shapeCount.value}\narea-weighted IoU ${st.primitives.metrics.meanIou.value}\n`+
+   shapes.slice(0,10).map(s=>`${s.id} ${s.type} ${s.iou?.toFixed(3)}`).join('\n');
+  drawShapes(cards.topology.canvas,shapes,'mono',scale);
+  cards.topology.metric.textContent=
+   `components: ${st.topology.metrics.componentCount.value}\ncompleted: ${st.topology.metrics.completedCount.value}\norder: ${(st.topology.layerOrder||[]).join(' > ')}`;
+  drawShapes(cards.grammar.canvas,shapes,null,scale);
+  cards.grammar.metric.textContent=
+   `fields: ${st.grammar.metrics.fieldCount.value}\nconcentric: ${st.grammar.posterlad.concentricFields.length}\nstripe: ${st.grammar.posterlad.stripeFields.length}`;
+  drawShapes(cards.fill.canvas,shapes,null,scale);
+  cards.fill.metric.textContent=JSON.stringify(st.fill.summary);
+  drawShapes(cards.runtime.canvas,shapes,null,scale);
+  cards.runtime.metric.textContent='components rearrangeable: '+st.runtime.componentCount;
+  drawShapes(cards.difference.canvas,shapes,'mono',scale);
+  cards.difference.metric.textContent=
+   `pixel agreement (color): ${st.difference.pixelAgreement}\ncoverage: ${st.difference.coverageAgreement}\nrecomposite: ${st.difference.recompositeAgreement}`;
+  window.REC_EIGHT_VIEW_STATE=st;
+  document.title='REC eight-view ready: '+label;
+}
+render(state,contours,'synthetic proxy, 6 contours (non-original)');
+// 真海報模式: ?poster=pl050 載入本機輪廓資料逐層檢視（不公開原圖）
+if(new URLSearchParams(location.search).get('poster')==='pl050'){
+  fetch('data/pl050-contours.json').then(r=>r.json()).then(d=>{
+    const st=ReaderAnalysisState.create();
+    ReaderAnalysisState.begin(st,{name:'PL-050 Basics (local)'});
+    const cs=d.contours.filter(c=>c.area<200000)
+      .map((c,i)=>({id:'c'+i,...c}));
+    RECEngineAdapter.analyzeContours(st,cs,{width:500,height:500});
+    render(st,cs,'PL-050 contours (local, original not shown)',400/500);
+  });
+}
+</script></body></html>

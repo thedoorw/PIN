@@ -1,0 +1,1185 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://icad.local/schemas/iCAD_Auto_Drawing_Recipe_v2.schema.json",
+  "title": "iCAD Auto Drawing Recipe v2",
+  "description": "Standard one-way contract from an external reader/generator into iCAD native editable 2D geometry.",
+  "type": "object",
+  "required": [
+    "kind",
+    "schemaVersion",
+    "recipeId",
+    "revision",
+    "producer",
+    "document",
+    "objects"
+  ],
+  "properties": {
+    "kind": {
+      "const": "icad-auto-drawing-recipe"
+    },
+    "schemaVersion": {
+      "const": "2.0"
+    },
+    "recipeId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "revision": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "producer": {
+      "type": "object",
+      "required": [
+        "name"
+      ],
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "version": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": true
+    },
+    "metadata": {
+      "type": "object"
+    },
+    "document": {
+      "$ref": "#/$defs/document"
+    },
+    "canvas": {
+      "$ref": "#/$defs/canvas"
+    },
+    "layers": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/layer"
+      }
+    },
+    "groups": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/group"
+      }
+    },
+    "blocks": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/blockDefinition"
+      }
+    },
+    "objects": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/object"
+      }
+    },
+    "operations": {
+      "type": "object",
+      "properties": {
+        "deleteIds": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
+        }
+      },
+      "additionalProperties": false
+    },
+    "options": {
+      "type": "object",
+      "properties": {
+        "atomic": {
+          "type": "boolean"
+        },
+        "allowPartial": {
+          "type": "boolean"
+        },
+        "optimize": {
+          "type": "boolean"
+        }
+      },
+      "additionalProperties": true
+    }
+  },
+  "additionalProperties": true,
+  "$defs": {
+    "point": {
+      "oneOf": [
+        {
+          "type": "object",
+          "required": [
+            "x",
+            "y"
+          ],
+          "properties": {
+            "x": {
+              "type": "number"
+            },
+            "y": {
+              "type": "number"
+            }
+          },
+          "additionalProperties": false
+        },
+        {
+          "type": "array",
+          "prefixItems": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            }
+          ],
+          "minItems": 2,
+          "maxItems": 2
+        }
+      ]
+    },
+    "style": {
+      "type": "object",
+      "properties": {
+        "stroke": {
+          "type": "string"
+        },
+        "fill": {
+          "type": "string"
+        },
+        "strokeWidth": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "opacity": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "linetype": {
+          "type": "string"
+        },
+        "fillRule": {
+          "enum": [
+            "evenodd",
+            "nonzero"
+          ]
+        },
+        "lineCap": {
+          "enum": [
+            "butt",
+            "round",
+            "square"
+          ]
+        },
+        "lineJoin": {
+          "enum": [
+            "miter",
+            "round",
+            "bevel"
+          ]
+        },
+        "dash": {
+          "type": "array",
+          "items": {
+            "type": "number",
+            "minimum": 0
+          }
+        },
+        "gradient": {
+          "type": "object",
+          "properties": {
+            "type": {
+              "enum": [
+                "linear",
+                "radial"
+              ]
+            },
+            "x1": {
+              "type": "number"
+            },
+            "y1": {
+              "type": "number"
+            },
+            "x2": {
+              "type": "number"
+            },
+            "y2": {
+              "type": "number"
+            },
+            "cx": {
+              "type": "number"
+            },
+            "cy": {
+              "type": "number"
+            },
+            "r": {
+              "type": "number"
+            },
+            "stops": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": [
+                  "offset",
+                  "color"
+                ],
+                "properties": {
+                  "offset": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 1
+                  },
+                  "color": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "additionalProperties": true
+    },
+    "baseObject": {
+      "type": "object",
+      "required": [
+        "id",
+        "type"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "type": {
+          "type": "string"
+        },
+        "layer": {
+          "type": "string"
+        },
+        "groupId": {
+          "type": "string"
+        },
+        "zIndex": {
+          "type": "number"
+        },
+        "visible": {
+          "type": "boolean"
+        },
+        "locked": {
+          "type": "boolean"
+        },
+        "style": {
+          "$ref": "#/$defs/style"
+        }
+      }
+    },
+    "line": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/baseObject"
+        },
+        {
+          "properties": {
+            "type": {
+              "const": "line"
+            },
+            "a": {
+              "$ref": "#/$defs/point"
+            },
+            "b": {
+              "$ref": "#/$defs/point"
+            }
+          },
+          "required": [
+            "a",
+            "b"
+          ]
+        }
+      ]
+    },
+    "rectangle": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/baseObject"
+        },
+        {
+          "properties": {
+            "type": {
+              "const": "rectangle"
+            },
+            "x": {
+              "type": "number"
+            },
+            "y": {
+              "type": "number"
+            },
+            "width": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "height": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "rotation": {
+              "type": "number"
+            }
+          },
+          "required": [
+            "x",
+            "y",
+            "width",
+            "height"
+          ]
+        }
+      ]
+    },
+    "circle": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/baseObject"
+        },
+        {
+          "properties": {
+            "type": {
+              "const": "circle"
+            },
+            "center": {
+              "$ref": "#/$defs/point"
+            },
+            "radius": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            }
+          },
+          "required": [
+            "center",
+            "radius"
+          ]
+        }
+      ]
+    },
+    "ellipse": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/baseObject"
+        },
+        {
+          "properties": {
+            "type": {
+              "const": "ellipse"
+            },
+            "center": {
+              "$ref": "#/$defs/point"
+            },
+            "rx": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "ry": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "rotation": {
+              "type": "number"
+            }
+          },
+          "required": [
+            "center",
+            "rx",
+            "ry"
+          ]
+        }
+      ]
+    },
+    "polyline": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/baseObject"
+        },
+        {
+          "properties": {
+            "type": {
+              "enum": [
+                "polyline",
+                "polygon"
+              ]
+            },
+            "points": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/point"
+              },
+              "minItems": 2
+            },
+            "closed": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "points"
+          ]
+        }
+      ]
+    },
+    "arcCenter": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/baseObject"
+        },
+        {
+          "properties": {
+            "type": {
+              "const": "arc"
+            },
+            "center": {
+              "$ref": "#/$defs/point"
+            },
+            "radius": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "startAngle": {
+              "type": "number"
+            },
+            "endAngle": {
+              "type": "number"
+            },
+            "ccw": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "center",
+            "radius",
+            "startAngle",
+            "endAngle"
+          ]
+        }
+      ]
+    },
+    "arcThreePoint": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/baseObject"
+        },
+        {
+          "properties": {
+            "type": {
+              "const": "arc"
+            },
+            "a": {
+              "$ref": "#/$defs/point"
+            },
+            "m": {
+              "$ref": "#/$defs/point"
+            },
+            "b": {
+              "$ref": "#/$defs/point"
+            }
+          },
+          "required": [
+            "a",
+            "m",
+            "b"
+          ]
+        }
+      ]
+    },
+    "text": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/baseObject"
+        },
+        {
+          "properties": {
+            "type": {
+              "enum": [
+                "text",
+                "mtext"
+              ]
+            },
+            "position": {
+              "$ref": "#/$defs/point"
+            },
+            "text": {
+              "type": "string"
+            },
+            "fontSize": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "font": {
+              "type": "string"
+            },
+            "align": {
+              "type": "string"
+            },
+            "rotation": {
+              "type": "number"
+            }
+          },
+          "required": [
+            "position",
+            "text"
+          ]
+        }
+      ]
+    },
+    "pointObject": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/baseObject"
+        },
+        {
+          "properties": {
+            "type": {
+              "const": "point"
+            },
+            "position": {
+              "$ref": "#/$defs/point"
+            }
+          },
+          "required": [
+            "position"
+          ]
+        }
+      ]
+    },
+    "blockRef": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/baseObject"
+        },
+        {
+          "properties": {
+            "type": {
+              "const": "blockRef"
+            },
+            "blockId": {
+              "type": "string",
+              "minLength": 1
+            },
+            "position": {
+              "$ref": "#/$defs/point"
+            },
+            "scaleX": {
+              "type": "number",
+              "not": {
+                "const": 0
+              }
+            },
+            "scaleY": {
+              "type": "number",
+              "not": {
+                "const": 0
+              }
+            },
+            "rotation": {
+              "type": "number"
+            },
+            "attributes": {
+              "type": "object"
+            }
+          },
+          "required": [
+            "blockId",
+            "position"
+          ]
+        }
+      ]
+    },
+    "object": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/line"
+        },
+        {
+          "$ref": "#/$defs/rectangle"
+        },
+        {
+          "$ref": "#/$defs/circle"
+        },
+        {
+          "$ref": "#/$defs/ellipse"
+        },
+        {
+          "$ref": "#/$defs/polyline"
+        },
+        {
+          "$ref": "#/$defs/arcCenter"
+        },
+        {
+          "$ref": "#/$defs/arcThreePoint"
+        },
+        {
+          "$ref": "#/$defs/text"
+        },
+        {
+          "$ref": "#/$defs/pointObject"
+        },
+        {
+          "$ref": "#/$defs/blockRef"
+        },
+        {
+          "$ref": "#/$defs/roundedRectangle"
+        },
+        {
+          "$ref": "#/$defs/sector"
+        },
+        {
+          "$ref": "#/$defs/ring"
+        },
+        {
+          "$ref": "#/$defs/ringSegment"
+        },
+        {
+          "$ref": "#/$defs/curve"
+        },
+        {
+          "$ref": "#/$defs/compoundPath"
+        },
+        {
+          "$ref": "#/$defs/radialArray"
+        },
+        {
+          "$ref": "#/$defs/boolean"
+        },
+        {
+          "$ref": "#/$defs/groupObject"
+        }
+      ]
+    },
+    "document": {
+      "type": "object",
+      "required": [
+        "id",
+        "units",
+        "coordinateSpace",
+        "width",
+        "height"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "name": {
+          "type": "string"
+        },
+        "units": {
+          "type": "string"
+        },
+        "coordinateSpace": {
+          "enum": [
+            "absolute",
+            "normalized"
+          ]
+        },
+        "width": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "height": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "orientation": {
+          "enum": [
+            "PORTRAIT",
+            "LANDSCAPE"
+          ]
+        },
+        "origin": {
+          "$ref": "#/$defs/point"
+        },
+        "background": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": true
+    },
+    "canvas": {
+      "type": "object",
+      "properties": {
+        "coordinateSpace": {
+          "enum": [
+            "absolute",
+            "normalized"
+          ]
+        },
+        "size": {
+          "type": "string"
+        },
+        "width": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "height": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "orientation": {
+          "enum": [
+            "PORTRAIT",
+            "LANDSCAPE"
+          ]
+        },
+        "origin": {
+          "$ref": "#/$defs/point"
+        },
+        "background": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": true
+    },
+    "layer": {
+      "type": "object",
+      "required": [
+        "id",
+        "name"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "color": {
+          "type": "string"
+        },
+        "visible": {
+          "type": "boolean"
+        },
+        "locked": {
+          "type": "boolean"
+        },
+        "linetype": {
+          "type": "string"
+        },
+        "lineweight": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        }
+      },
+      "additionalProperties": true
+    },
+    "group": {
+      "type": "object",
+      "required": [
+        "id"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "name": {
+          "type": "string"
+        },
+        "parentId": {
+          "type": "string"
+        },
+        "visible": {
+          "type": "boolean"
+        },
+        "locked": {
+          "type": "boolean"
+        }
+      },
+      "additionalProperties": true
+    },
+    "blockDefinition": {
+      "type": "object",
+      "required": [
+        "id",
+        "name",
+        "basePoint",
+        "objects"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "basePoint": {
+          "$ref": "#/$defs/point"
+        },
+        "objects": {
+          "type": "array",
+          "items": {
+            "oneOf": [
+              {
+                "$ref": "#/$defs/line"
+              },
+              {
+                "$ref": "#/$defs/rectangle"
+              },
+              {
+                "$ref": "#/$defs/circle"
+              },
+              {
+                "$ref": "#/$defs/ellipse"
+              },
+              {
+                "$ref": "#/$defs/polyline"
+              },
+              {
+                "$ref": "#/$defs/arcCenter"
+              },
+              {
+                "$ref": "#/$defs/arcThreePoint"
+              },
+              {
+                "$ref": "#/$defs/text"
+              },
+              {
+                "$ref": "#/$defs/pointObject"
+              }
+            ]
+          }
+        },
+        "attributes": {
+          "type": "array"
+        }
+      },
+      "additionalProperties": true
+    },
+    "roundedRectangle": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/baseObject"
+        },
+        {
+          "properties": {
+            "type": {
+              "const": "roundedRectangle"
+            },
+            "x": {
+              "type": "number"
+            },
+            "y": {
+              "type": "number"
+            },
+            "width": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "height": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "radius": {
+              "type": "number",
+              "minimum": 0
+            }
+          },
+          "required": [
+            "x",
+            "y",
+            "width",
+            "height",
+            "radius"
+          ]
+        }
+      ]
+    },
+    "sector": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/baseObject"
+        },
+        {
+          "properties": {
+            "type": {
+              "const": "sector"
+            },
+            "center": {
+              "$ref": "#/$defs/point"
+            },
+            "radius": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "startAngle": {
+              "type": "number"
+            },
+            "endAngle": {
+              "type": "number"
+            },
+            "ccw": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "center",
+            "radius",
+            "startAngle",
+            "endAngle"
+          ]
+        }
+      ]
+    },
+    "ring": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/baseObject"
+        },
+        {
+          "properties": {
+            "type": {
+              "enum": [
+                "ring",
+                "annulus"
+              ]
+            },
+            "center": {
+              "$ref": "#/$defs/point"
+            },
+            "innerRadius": {
+              "type": "number",
+              "minimum": 0
+            },
+            "outerRadius": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            }
+          },
+          "required": [
+            "center",
+            "innerRadius",
+            "outerRadius"
+          ]
+        }
+      ]
+    },
+    "ringSegment": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/baseObject"
+        },
+        {
+          "properties": {
+            "type": {
+              "const": "ringSegment"
+            },
+            "center": {
+              "$ref": "#/$defs/point"
+            },
+            "innerRadius": {
+              "type": "number",
+              "minimum": 0
+            },
+            "outerRadius": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "startAngle": {
+              "type": "number"
+            },
+            "endAngle": {
+              "type": "number"
+            },
+            "ccw": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "center",
+            "innerRadius",
+            "outerRadius",
+            "startAngle",
+            "endAngle"
+          ]
+        }
+      ]
+    },
+    "curve": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/baseObject"
+        },
+        {
+          "properties": {
+            "type": {
+              "enum": [
+                "bezier",
+                "spline"
+              ]
+            },
+            "points": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/point"
+              },
+              "minItems": 2
+            },
+            "closed": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "points"
+          ]
+        }
+      ]
+    },
+    "compoundPath": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/baseObject"
+        },
+        {
+          "properties": {
+            "type": {
+              "const": "compoundPath"
+            },
+            "contours": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "object",
+                "required": [
+                  "points"
+                ],
+                "properties": {
+                  "points": {
+                    "type": "array",
+                    "items": {
+                      "$ref": "#/$defs/point"
+                    },
+                    "minItems": 2
+                  },
+                  "closed": {
+                    "type": "boolean"
+                  },
+                  "role": {
+                    "enum": [
+                      "outer",
+                      "hole",
+                      "island"
+                    ]
+                  }
+                }
+              }
+            },
+            "fillRule": {
+              "enum": [
+                "evenodd",
+                "nonzero"
+              ]
+            }
+          },
+          "required": [
+            "contours"
+          ]
+        }
+      ]
+    },
+    "radialArray": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/baseObject"
+        },
+        {
+          "properties": {
+            "type": {
+              "const": "radialArray"
+            },
+            "sourceId": {
+              "type": "string"
+            },
+            "center": {
+              "$ref": "#/$defs/point"
+            },
+            "count": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "startAngle": {
+              "type": "number"
+            },
+            "angleStep": {
+              "type": "number"
+            }
+          },
+          "required": [
+            "sourceId",
+            "center",
+            "count"
+          ]
+        }
+      ]
+    },
+    "boolean": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/baseObject"
+        },
+        {
+          "properties": {
+            "type": {
+              "const": "boolean"
+            },
+            "operation": {
+              "enum": [
+                "union",
+                "difference",
+                "intersection",
+                "xor"
+              ]
+            },
+            "operands": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "minItems": 2
+            }
+          },
+          "required": [
+            "operation",
+            "operands"
+          ]
+        }
+      ]
+    },
+    "groupObject": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/baseObject"
+        },
+        {
+          "properties": {
+            "type": {
+              "const": "group"
+            },
+            "children": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          "required": [
+            "children"
+          ]
+        }
+      ]
+    }
+  }
+}

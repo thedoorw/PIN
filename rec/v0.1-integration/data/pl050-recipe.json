@@ -1,0 +1,763 @@
+{
+  "kind": "REC_RECIPE",
+  "version": "v0.1-整合",
+  "runId": "reader-run-1798678683983",
+  "shapes": [
+    {
+      "id": "c0",
+      "type": "RECTANGLE",
+      "fill": "#ffffff",
+      "parameters": {
+        "center": {
+          "x": 249.5,
+          "y": 249.5
+        },
+        "width": 499,
+        "height": 499,
+        "angleDeg": 0
+      },
+      "iou": 1,
+      "role": "structure"
+    },
+    {
+      "id": "c1",
+      "type": "ARC_SECTOR",
+      "fill": "#e94212",
+      "parameters": {
+        "center": {
+          "x": 248.926,
+          "y": 179.297
+        },
+        "outerRadius": 151.407,
+        "innerRadius": 0,
+        "startAngleDeg": 179.733,
+        "endAngleDeg": 360.267,
+        "spanDeg": 180.534
+      },
+      "iou": 0.9904,
+      "role": "structure"
+    },
+    {
+      "id": "c2",
+      "type": "ARC_SECTOR",
+      "fill": "#e94212",
+      "parameters": {
+        "center": {
+          "x": 248.661,
+          "y": 483.616
+        },
+        "outerRadius": 151.672,
+        "innerRadius": 0,
+        "startAngleDeg": 179.854,
+        "endAngleDeg": 359.767,
+        "spanDeg": 179.913
+      },
+      "iou": 0.9887,
+      "role": "structure"
+    },
+    {
+      "id": "c3",
+      "type": "ARC_SECTOR",
+      "fill": "#f8b7c4",
+      "parameters": {
+        "center": {
+          "x": 248.906,
+          "y": 181.007
+        },
+        "outerRadius": 151.659,
+        "innerRadius": 0,
+        "startAngleDeg": -0.003,
+        "endAngleDeg": 180.003,
+        "spanDeg": 180.005
+      },
+      "iou": 0.9886,
+      "role": "structure"
+    },
+    {
+      "id": "c4",
+      "type": "POLYGON",
+      "fill": "#1a71af",
+      "parameters": {
+        "points": [
+          {
+            "x": 401,
+            "y": 181
+          },
+          {
+            "x": 415,
+            "y": 181
+          },
+          {
+            "x": 415,
+            "y": 332
+          },
+          {
+            "x": 261,
+            "y": 332
+          },
+          {
+            "x": 292,
+            "y": 327
+          },
+          {
+            "x": 346,
+            "y": 298
+          },
+          {
+            "x": 379,
+            "y": 260
+          },
+          {
+            "x": 399,
+            "y": 208
+          }
+        ]
+      },
+      "iou": 0.9706,
+      "role": "structure"
+    },
+    {
+      "id": "c5",
+      "type": "POLYGON",
+      "fill": "#f9b724",
+      "parameters": {
+        "points": [
+          {
+            "x": 264,
+            "y": 333
+          },
+          {
+            "x": 415,
+            "y": 333
+          },
+          {
+            "x": 415,
+            "y": 484
+          },
+          {
+            "x": 400,
+            "y": 484
+          },
+          {
+            "x": 392,
+            "y": 432
+          },
+          {
+            "x": 366,
+            "y": 387
+          },
+          {
+            "x": 323,
+            "y": 351
+          },
+          {
+            "x": 293,
+            "y": 338
+          }
+        ]
+      },
+      "iou": 0.9715,
+      "role": "structure"
+    },
+    {
+      "id": "c6",
+      "type": "POLYGON",
+      "fill": "#1a71af",
+      "parameters": {
+        "points": [
+          {
+            "x": 83,
+            "y": 181
+          },
+          {
+            "x": 97,
+            "y": 181
+          },
+          {
+            "x": 100,
+            "y": 214
+          },
+          {
+            "x": 111,
+            "y": 246
+          },
+          {
+            "x": 124,
+            "y": 268
+          },
+          {
+            "x": 146,
+            "y": 293
+          },
+          {
+            "x": 187,
+            "y": 320
+          },
+          {
+            "x": 213,
+            "y": 329
+          },
+          {
+            "x": 236,
+            "y": 332
+          },
+          {
+            "x": 83,
+            "y": 332
+          }
+        ]
+      },
+      "iou": 0.9939,
+      "role": "structure"
+    },
+    {
+      "id": "c7",
+      "type": "POLYGON",
+      "fill": "#f9b724",
+      "parameters": {
+        "points": [
+          {
+            "x": 83,
+            "y": 333
+          },
+          {
+            "x": 234,
+            "y": 333
+          },
+          {
+            "x": 201,
+            "y": 339
+          },
+          {
+            "x": 174,
+            "y": 351
+          },
+          {
+            "x": 151,
+            "y": 367
+          },
+          {
+            "x": 132,
+            "y": 386
+          },
+          {
+            "x": 117,
+            "y": 407
+          },
+          {
+            "x": 106,
+            "y": 430
+          },
+          {
+            "x": 98,
+            "y": 459
+          },
+          {
+            "x": 97,
+            "y": 484
+          },
+          {
+            "x": 83,
+            "y": 484
+          }
+        ]
+      },
+      "iou": 1,
+      "role": "structure"
+    },
+    {
+      "id": "c8",
+      "type": "FREEFORM",
+      "fill": "#f8b7c4",
+      "parameters": {
+        "points": [
+          {
+            "x": 82,
+            "y": 181
+          },
+          {
+            "x": 82,
+            "y": 206
+          },
+          {
+            "x": 82,
+            "y": 231
+          },
+          {
+            "x": 82,
+            "y": 256
+          },
+          {
+            "x": 82,
+            "y": 281
+          },
+          {
+            "x": 82,
+            "y": 306
+          },
+          {
+            "x": 82,
+            "y": 331
+          },
+          {
+            "x": 82,
+            "y": 356
+          },
+          {
+            "x": 82,
+            "y": 381
+          },
+          {
+            "x": 82,
+            "y": 406
+          },
+          {
+            "x": 82,
+            "y": 431
+          },
+          {
+            "x": 82,
+            "y": 456
+          },
+          {
+            "x": 82,
+            "y": 481
+          },
+          {
+            "x": 82,
+            "y": 462
+          },
+          {
+            "x": 82,
+            "y": 437
+          },
+          {
+            "x": 82,
+            "y": 412
+          },
+          {
+            "x": 82,
+            "y": 387
+          },
+          {
+            "x": 82,
+            "y": 362
+          },
+          {
+            "x": 82,
+            "y": 337
+          },
+          {
+            "x": 82,
+            "y": 312
+          },
+          {
+            "x": 82,
+            "y": 287
+          },
+          {
+            "x": 82,
+            "y": 262
+          },
+          {
+            "x": 82,
+            "y": 237
+          },
+          {
+            "x": 82,
+            "y": 212
+          },
+          {
+            "x": 82,
+            "y": 187
+          }
+        ]
+      },
+      "iou": 0,
+      "role": "detail"
+    }
+  ],
+  "components": [
+    {
+      "id": "layer-01",
+      "kind": "SINGLE",
+      "name": "SINGLE 1",
+      "memberIds": [
+        "c0"
+      ],
+      "fills": [
+        "#ffffff"
+      ],
+      "types": [
+        "RECTANGLE"
+      ],
+      "bbox": {
+        "x": 0,
+        "y": 0,
+        "width": 499,
+        "height": 499,
+        "cx": 249.5,
+        "cy": 249.5
+      },
+      "evidence": {
+        "type": "RECTANGLE"
+      },
+      "order": 0,
+      "transform": {
+        "dx": 0,
+        "dy": 0,
+        "scale": 1,
+        "rotateDeg": 0,
+        "fill": null,
+        "hidden": false
+      }
+    },
+    {
+      "id": "layer-02",
+      "kind": "CONCENTRIC",
+      "name": "CONCENTRIC 2",
+      "memberIds": [
+        "c1",
+        "c3"
+      ],
+      "fills": [
+        "#e94212",
+        "#f8b7c4"
+      ],
+      "types": [
+        "ARC_SECTOR"
+      ],
+      "bbox": {
+        "x": 97.247,
+        "y": 27.89,
+        "width": 303.318,
+        "height": 304.776,
+        "cx": 248.906,
+        "cy": 180.278
+      },
+      "evidence": {
+        "center": {
+          "x": 248.926,
+          "y": 179.297
+        },
+        "radii": [
+          151.407,
+          151.659
+        ]
+      },
+      "order": 1,
+      "transform": {
+        "dx": 0,
+        "dy": 0,
+        "scale": 1,
+        "rotateDeg": 0,
+        "fill": null,
+        "hidden": false
+      }
+    },
+    {
+      "id": "layer-03",
+      "kind": "SINGLE",
+      "name": "SINGLE 3",
+      "memberIds": [
+        "c2"
+      ],
+      "fills": [
+        "#e94212"
+      ],
+      "types": [
+        "ARC_SECTOR"
+      ],
+      "bbox": {
+        "x": 96.989,
+        "y": 331.944,
+        "width": 303.344,
+        "height": 303.344,
+        "cx": 248.661,
+        "cy": 483.616
+      },
+      "evidence": {
+        "type": "ARC_SECTOR"
+      },
+      "order": 2,
+      "transform": {
+        "dx": 0,
+        "dy": 0,
+        "scale": 1,
+        "rotateDeg": 0,
+        "fill": null,
+        "hidden": false
+      }
+    },
+    {
+      "id": "layer-04",
+      "kind": "SINGLE",
+      "name": "SINGLE 4",
+      "memberIds": [
+        "c4"
+      ],
+      "fills": [
+        "#1a71af"
+      ],
+      "types": [
+        "POLYGON"
+      ],
+      "bbox": {
+        "x": 261,
+        "y": 181,
+        "width": 154,
+        "height": 151,
+        "cx": 338,
+        "cy": 256.5
+      },
+      "evidence": {
+        "type": "POLYGON"
+      },
+      "order": 3,
+      "transform": {
+        "dx": 0,
+        "dy": 0,
+        "scale": 1,
+        "rotateDeg": 0,
+        "fill": null,
+        "hidden": false
+      }
+    },
+    {
+      "id": "layer-05",
+      "kind": "SINGLE",
+      "name": "SINGLE 5",
+      "memberIds": [
+        "c5"
+      ],
+      "fills": [
+        "#f9b724"
+      ],
+      "types": [
+        "POLYGON"
+      ],
+      "bbox": {
+        "x": 264,
+        "y": 333,
+        "width": 151,
+        "height": 151,
+        "cx": 339.5,
+        "cy": 408.5
+      },
+      "evidence": {
+        "type": "POLYGON"
+      },
+      "order": 4,
+      "transform": {
+        "dx": 0,
+        "dy": 0,
+        "scale": 1,
+        "rotateDeg": 0,
+        "fill": null,
+        "hidden": false
+      }
+    },
+    {
+      "id": "layer-06",
+      "kind": "SINGLE",
+      "name": "SINGLE 6",
+      "memberIds": [
+        "c6"
+      ],
+      "fills": [
+        "#1a71af"
+      ],
+      "types": [
+        "POLYGON"
+      ],
+      "bbox": {
+        "x": 83,
+        "y": 181,
+        "width": 153,
+        "height": 151,
+        "cx": 159.5,
+        "cy": 256.5
+      },
+      "evidence": {
+        "type": "POLYGON"
+      },
+      "order": 5,
+      "transform": {
+        "dx": 0,
+        "dy": 0,
+        "scale": 1,
+        "rotateDeg": 0,
+        "fill": null,
+        "hidden": false
+      }
+    },
+    {
+      "id": "layer-07",
+      "kind": "SINGLE",
+      "name": "SINGLE 7",
+      "memberIds": [
+        "c7"
+      ],
+      "fills": [
+        "#f9b724"
+      ],
+      "types": [
+        "POLYGON"
+      ],
+      "bbox": {
+        "x": 83,
+        "y": 333,
+        "width": 151,
+        "height": 151,
+        "cx": 158.5,
+        "cy": 408.5
+      },
+      "evidence": {
+        "type": "POLYGON"
+      },
+      "order": 6,
+      "transform": {
+        "dx": 0,
+        "dy": 0,
+        "scale": 1,
+        "rotateDeg": 0,
+        "fill": null,
+        "hidden": false
+      }
+    },
+    {
+      "id": "layer-08",
+      "kind": "SINGLE",
+      "name": "SINGLE 8",
+      "memberIds": [
+        "c8"
+      ],
+      "fills": [
+        "#f8b7c4"
+      ],
+      "types": [
+        "FREEFORM"
+      ],
+      "bbox": {
+        "x": 82,
+        "y": 181,
+        "width": 0,
+        "height": 300,
+        "cx": 82,
+        "cy": 331
+      },
+      "evidence": {
+        "type": "FREEFORM"
+      },
+      "order": 7,
+      "transform": {
+        "dx": 0,
+        "dy": 0,
+        "scale": 1,
+        "rotateDeg": 0,
+        "fill": null,
+        "hidden": false
+      }
+    }
+  ],
+  "layerOrder": [
+    "c0",
+    "c2",
+    "c4",
+    "c5",
+    "c6",
+    "c7",
+    "c8",
+    "c1",
+    "c3"
+  ],
+  "fields": {
+    "concentricFields": [
+      {
+        "kind": "CONCENTRIC_ARC_FIELD",
+        "center": {
+          "x": 248.926,
+          "y": 179.297
+        },
+        "radius": {
+          "start": 75.704,
+          "step": 0.125,
+          "count": 2
+        },
+        "width": 151.533,
+        "stepError": 0,
+        "arithmetic": true,
+        "items": [
+          {
+            "id": "c1",
+            "type": "ARC_SECTOR",
+            "fill": "#e94212",
+            "radius": 75.704,
+            "width": 151.407,
+            "spanDeg": 180.5,
+            "startAngleDeg": 179.7
+          },
+          {
+            "id": "c3",
+            "type": "ARC_SECTOR",
+            "fill": "#f8b7c4",
+            "radius": 75.829,
+            "width": 151.659,
+            "spanDeg": 180,
+            "startAngleDeg": 0
+          }
+        ]
+      }
+    ],
+    "stripeFields": [],
+    "gridFields": [],
+    "arrays": []
+  },
+  "symmetryAndRepeats": {
+    "repeated": [
+      {
+        "key": "ARC_SECTOR|0|#e94212",
+        "ids": [
+          "c1",
+          "c2"
+        ],
+        "count": 2
+      },
+      {
+        "key": "POLYGON|0|#1a71af",
+        "ids": [
+          "c4",
+          "c6"
+        ],
+        "count": 2
+      },
+      {
+        "key": "POLYGON|0|#f9b724",
+        "ids": [
+          "c5",
+          "c7"
+        ],
+        "count": 2
+      }
+    ],
+    "symmetry": {
+      "verticalPairs": 0,
+      "horizontalPairs": 2
+    }
+  },
+  "corners": {
+    "total": 66,
+    "groups": {
+      "right": 16,
+      "acute": 6,
+      "obtuse": 44
+    }
+  },
+  "fill": {
+    "stroke": 0,
+    "fill": 9,
+    "unresolved": 1
+  },
+  "agreement": 0.5259,
+  "adjudications": []
+}

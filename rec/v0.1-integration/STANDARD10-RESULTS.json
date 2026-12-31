@@ -1,0 +1,243 @@
+[
+  {
+    "id": "PL-050",
+    "name": "Basics",
+    "contours": 8,
+    "replaced": 8,
+    "meanIou": 0.988,
+    "types": {
+      "ARC_SECTOR": 3,
+      "POLYGON": 4,
+      "LINE_SEGMENT": 1
+    },
+    "components": 7,
+    "completed": 2,
+    "grammarFields": 4,
+    "fill": {
+      "stroke": 0,
+      "fill": 8,
+      "unresolved": 0
+    },
+    "agreement": 0.6286,
+    "ms": 424
+  },
+  {
+    "id": "PL-017",
+    "name": "Arial",
+    "contours": 16,
+    "replaced": 14,
+    "meanIou": 0.9718,
+    "types": {
+      "POLYGON": 5,
+      "FREEFORM": 2,
+      "CIRCLE": 4,
+      "RECTANGLE": 3,
+      "ELLIPSE": 1,
+      "LINE_SEGMENT": 1
+    },
+    "components": 13,
+    "completed": 0,
+    "grammarFields": 7,
+    "fill": {
+      "stroke": 0,
+      "fill": 16,
+      "unresolved": 2
+    },
+    "agreement": 0.9783,
+    "ms": 1435
+  },
+  {
+    "id": "PL-020",
+    "name": "Maze",
+    "contours": 37,
+    "replaced": 36,
+    "meanIou": 0.9759,
+    "types": {
+      "POLYGON": 1,
+      "FREEFORM": 1,
+      "CIRCLE": 1,
+      "STROKE_PATH": 8,
+      "LINE_SEGMENT": 25,
+      "ELLIPSE": 1
+    },
+    "components": 29,
+    "completed": 0,
+    "grammarFields": 6,
+    "fill": {
+      "stroke": 8,
+      "fill": 29,
+      "unresolved": 1
+    },
+    "agreement": 0.9768,
+    "ms": 335
+  },
+  {
+    "id": "PL-074",
+    "name": "Polychrome",
+    "contours": 123,
+    "replaced": 122,
+    "meanIou": 0.9918,
+    "types": {
+      "LINE_SEGMENT": 94,
+      "POLYGON": 8,
+      "STROKE_PATH": 2,
+      "RECTANGLE": 16,
+      "ELLIPSE": 1,
+      "CIRCLE": 1,
+      "FREEFORM": 1
+    },
+    "components": 102,
+    "completed": 0,
+    "grammarFields": 12,
+    "fill": {
+      "stroke": 2,
+      "fill": 121,
+      "unresolved": 1
+    },
+    "agreement": 1,
+    "ms": 638
+  },
+  {
+    "id": "PL-051",
+    "name": "Rotations",
+    "contours": 21,
+    "replaced": 10,
+    "meanIou": 0.9756,
+    "types": {
+      "FREEFORM": 11,
+      "ELLIPSE": 1,
+      "POLYGON": 9
+    },
+    "components": 13,
+    "completed": 0,
+    "grammarFields": 7,
+    "fill": {
+      "stroke": 0,
+      "fill": 21,
+      "unresolved": 11
+    },
+    "agreement": 0.9956,
+    "ms": 1182
+  },
+  {
+    "id": "PL-148",
+    "name": "Beats",
+    "contours": 44,
+    "replaced": 29,
+    "meanIou": 0.9904,
+    "types": {
+      "RECTANGLE": 1,
+      "FREEFORM": 15,
+      "POLYGON": 21,
+      "STROKE_PATH": 2,
+      "ELLIPSE": 1,
+      "LINE_SEGMENT": 4
+    },
+    "components": 29,
+    "completed": 0,
+    "grammarFields": 13,
+    "fill": {
+      "stroke": 2,
+      "fill": 42,
+      "unresolved": 15
+    },
+    "agreement": 0.9982,
+    "ms": 1942
+  },
+  {
+    "id": "PL-145",
+    "name": "Gradience",
+    "contours": 50,
+    "replaced": 47,
+    "meanIou": 0.9803,
+    "types": {
+      "POLYGON": 38,
+      "FREEFORM": 3,
+      "LINE_SEGMENT": 2,
+      "RECTANGLE": 7
+    },
+    "components": 35,
+    "completed": 0,
+    "grammarFields": 9,
+    "fill": {
+      "stroke": 0,
+      "fill": 50,
+      "unresolved": 3
+    },
+    "agreement": 0.9955,
+    "ms": 1263
+  },
+  {
+    "id": "PL-036",
+    "name": "Curves",
+    "contours": 40,
+    "replaced": 31,
+    "meanIou": 0.9944,
+    "types": {
+      "FREEFORM": 9,
+      "POLYGON": 21,
+      "RECTANGLE": 3,
+      "LINE_SEGMENT": 7
+    },
+    "components": 9,
+    "completed": 0,
+    "grammarFields": 8,
+    "fill": {
+      "stroke": 0,
+      "fill": 40,
+      "unresolved": 9
+    },
+    "agreement": 0.9921,
+    "ms": 3415
+  },
+  {
+    "id": "PL-066",
+    "name": "Origami",
+    "contours": 25,
+    "replaced": 22,
+    "meanIou": 0.9871,
+    "types": {
+      "POLYGON": 11,
+      "CIRCLE": 1,
+      "FREEFORM": 3,
+      "ELLIPSE": 2,
+      "STROKE_PATH": 1,
+      "RECTANGLE": 3,
+      "LINE_SEGMENT": 4
+    },
+    "components": 14,
+    "completed": 0,
+    "grammarFields": 9,
+    "fill": {
+      "stroke": 1,
+      "fill": 24,
+      "unresolved": 3
+    },
+    "agreement": 1,
+    "ms": 611
+  },
+  {
+    "id": "PL-094",
+    "name": "Reflections",
+    "contours": 13,
+    "replaced": 9,
+    "meanIou": 0.926,
+    "types": {
+      "STROKE_PATH": 1,
+      "POLYGON": 5,
+      "FREEFORM": 4,
+      "CIRCLE": 1,
+      "LINE_SEGMENT": 2
+    },
+    "components": 13,
+    "completed": 0,
+    "grammarFields": 2,
+    "fill": {
+      "stroke": 1,
+      "fill": 12,
+      "unresolved": 4
+    },
+    "agreement": 1,
+    "ms": 739
+  }
+]

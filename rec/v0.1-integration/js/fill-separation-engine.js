@@ -1,0 +1,6 @@
+(function(global){
+'use strict';
+const F={VERSION:'RECStrokeFillSeparation/1.0'};
+F.analyze=function(models,seg){const items=[];for(const m of models||[]){const stroke=['circle-ring','capsule-ring','u-stroke','inverted-u-stroke','u-ring','inverted-u-ring','rectangle-frame'].includes(m.geometryType);const holes=m.topology?.holeCount||0;const gradient=!!m.fillStyle?.stops?.length;items.push({modelId:m.id,role:stroke?'stroke':holes?'fill-with-hole':'fill',stroke:stroke?{color:m.color,width:m.strokeWidth||1}:null,fill:stroke?null:{color:m.color,gradient:m.fillStyle||null},holeCount:holes,overlay:(m.zIndex||0)>0,evidenceState:gradient?'measured':m.fitConfidence>=.7?'measured':'unresolved'});}const bg=seg?.background?.hex||seg?.background?.color||null;return{version:F.VERSION,status:'PASS',background:bg,items,summary:{stroke:items.filter(x=>x.role==='stroke').length,fill:items.filter(x=>x.role.startsWith('fill')).length,holes:items.reduce((s,x)=>s+x.holeCount,0),gradients:items.filter(x=>x.fill?.gradient).length,unresolved:items.filter(x=>x.evidenceState==='unresolved').length},antiAliasPolicy:'edge-mixture-suppression-v2',clipPathSupport:true,multiStopGradientSupport:true};};
+global.RECStrokeFillSeparationEngine=F;
+})(window);

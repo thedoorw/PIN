@@ -1,0 +1,151 @@
+{
+  "kind": "rec-technical-implementation-inventory",
+  "release": "REC_v0.8.x_技術整合開發版_未驗證",
+  "status": "NOT TESTED",
+  "method": "static-file-inventory-only",
+  "behavioralValidationPerformed": false,
+  "excluded": [
+    "Rose Window Radial Solver development",
+    "PosterLad full-library completion"
+  ],
+  "modules": [
+    {
+      "file": "js/rec-robust-geometry-kernel.js",
+      "present": true,
+      "bytes": 11526,
+      "version": "RECRobustGeometryKernel/0.8.x-dev",
+      "declaredStatus": "NOT TESTED"
+    },
+    {
+      "file": "js/rec-topology-validation-engine.js",
+      "present": true,
+      "bytes": 5631,
+      "version": "RECTopologyValidationEngine/0.8.x-dev",
+      "declaredStatus": "NOT TESTED"
+    },
+    {
+      "file": "js/rec-boolean-normalizer.js",
+      "present": true,
+      "bytes": 2141,
+      "version": "RECBooleanNormalizer/0.8.x-dev",
+      "declaredStatus": "NOT TESTED"
+    },
+    {
+      "file": "js/rec-complex-boolean-engine.js",
+      "present": true,
+      "bytes": 5905,
+      "version": "RECComplexBooleanEngine/0.8.x-dev",
+      "declaredStatus": "NOT TESTED"
+    },
+    {
+      "file": "js/rec-failure-classifier.js",
+      "present": true,
+      "bytes": 2057,
+      "version": "RECFailureClassifier/0.8.x-dev",
+      "declaredStatus": "NOT TESTED"
+    },
+    {
+      "file": "js/rec-structural-phenomena-matrix.js",
+      "present": true,
+      "bytes": 2488,
+      "version": "RECStructuralPhenomenaMatrix/0.8.x-dev",
+      "declaredStatus": "NOT TESTED"
+    },
+    {
+      "file": "js/rec-geometry-dsl.js",
+      "present": true,
+      "bytes": 10986,
+      "version": "RECGeometryDSL/0.8.x-dev",
+      "declaredStatus": "NOT TESTED"
+    },
+    {
+      "file": "js/rec-parameter-dependency-graph.js",
+      "present": true,
+      "bytes": 3524,
+      "version": "RECParameterDependencyGraph/0.8.x-dev",
+      "declaredStatus": "NOT TESTED"
+    },
+    {
+      "file": "js/rec-incremental-constraint-solver.js",
+      "present": true,
+      "bytes": 8055,
+      "version": "RECIncrementalConstraintSolver/0.8.x-dev",
+      "declaredStatus": "NOT TESTED"
+    },
+    {
+      "file": "js/rec-design-history.js",
+      "present": true,
+      "bytes": 1196,
+      "version": "RECDesignHistory/0.8.x-dev",
+      "declaredStatus": "NOT TESTED"
+    },
+    {
+      "file": "js/rec-recipe-sync-engine.js",
+      "present": true,
+      "bytes": 1726,
+      "version": "RECRecipeSyncEngine/0.8.x-dev",
+      "declaredStatus": "NOT TESTED"
+    },
+    {
+      "file": "js/rec-interactive-geometry-editor.js",
+      "present": true,
+      "bytes": 3831,
+      "version": "RECInteractiveGeometryEditor/0.8.x-dev",
+      "declaredStatus": "NOT TESTED"
+    },
+    {
+      "file": "js/rec-variant-comparison.js",
+      "present": true,
+      "bytes": 1960,
+      "version": "RECVariantComparison/0.8.x-dev",
+      "declaredStatus": "NOT TESTED"
+    },
+    {
+      "file": "js/rec-segmented-spline-engine.js",
+      "present": true,
+      "bytes": 4531,
+      "version": "RECSegmentedSplineEngine/0.8.x-dev",
+      "declaredStatus": "NOT TESTED"
+    },
+    {
+      "file": "js/rec-gradient-paint-engine.js",
+      "present": true,
+      "bytes": 4009,
+      "version": "RECGradientPaintEngine/0.8.x-dev",
+      "declaredStatus": "NOT TESTED"
+    },
+    {
+      "file": "js/rec-organic-grammar-engine.js",
+      "present": true,
+      "bytes": 3340,
+      "version": "RECOrganicGrammarEngine/0.8.x-dev",
+      "declaredStatus": "NOT TESTED"
+    },
+    {
+      "file": "js/rec-icad-roundtrip-adapter.js",
+      "present": true,
+      "bytes": 1597,
+      "version": "RECiCADRoundTripAdapter/0.8.x-dev",
+      "declaredStatus": "UNAVAILABLE"
+    },
+    {
+      "file": "js/rec-technical-status.js",
+      "present": true,
+      "bytes": 1701,
+      "version": "RECTechnicalStatus/0.8.x-dev",
+      "declaredStatus": "VALIDATION REQUIRED"
+    },
+    {
+      "file": "js/rec-technical-integration-controller.js",
+      "present": true,
+      "bytes": 14399,
+      "version": "RECTechnicalIntegrationController/0.8.x-dev",
+      "declaredStatus": "NOT TESTED"
+    }
+  ],
+  "summary": {
+    "expected": 19,
+    "present": 19,
+    "missing": []
+  }
+}
