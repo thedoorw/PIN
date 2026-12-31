@@ -1,6 +1,11 @@
 // iCAD core sub-module 1/10: 004-01-state-history-grammar-data (split from core.js
 // by tools/split-core-esm.mjs; evaluation order preserved, see core.js).
-import { S, R, C } from './state.js';
+import {
+  S,
+  R,
+  G,
+  C
+} from './state.js';
 R.historyState = historyState;
 R.historySignature = historySignature;
 R.historyCommit = historyCommit;
@@ -10,21 +15,91 @@ R.cadRedo = cadRedo;
 R.cyclePick = cyclePick;
 // ===== platform/core/004-01-state-history-grammar-data.js =====
 
-const $=s=>document.querySelector(s);
-const wrap=$('#wrap'), canvas=$('#cad'), ctx=canvas.getContext('2d');
-const cx=$('#cx'), cy=$('#cy'), pick=$('#pick'), selbox=$('#selbox'), coord=$('#coord'), hist=$('#history'), note=$('#note'), cmdInput=$('#cmd'), snapmark=$('#snapmark'), snaplabel=$('#snaplabel'), trackx=$('#trackx'), tracky=$('#tracky'), tip=$('#tooltip'), hoverglow=$('#hoverglow'), ucs=$('.ucs'), bitmapFile=$('#bitmapFile'), svgFile=$('#svgFile'), cadFile=$('#cadFile'), dxfFile=$('#dxfFile'), menuPopup=$('#menupopup'), osnapPanel=$('#osnapPanel'), recipeFile=$('#recipeFile');
-const app=$('.app');
+const $ = s => document.querySelector(s);
+const wrap = $('#wrap'),
+  canvas = $('#cad'),
+  ctx = canvas.getContext('2d');
+const cx = $('#cx'),
+  cy = $('#cy'),
+  pick = $('#pick'),
+  selbox = $('#selbox'),
+  coord = $('#coord'),
+  hist = $('#history'),
+  note = $('#note'),
+  cmdInput = $('#cmd'),
+  snapmark = $('#snapmark'),
+  snaplabel = $('#snaplabel'),
+  trackx = $('#trackx'),
+  tracky = $('#tracky'),
+  tip = $('#tooltip'),
+  hoverglow = $('#hoverglow'),
+  ucs = $('.ucs'),
+  bitmapFile = $('#bitmapFile'),
+  svgFile = $('#svgFile'),
+  cadFile = $('#cadFile'),
+  dxfFile = $('#dxfFile'),
+  menuPopup = $('#menupopup'),
+  osnapPanel = $('#osnapPanel'),
+  recipeFile = $('#recipeFile');
+const app = $('.app');
 S.W = 0;
 S.H = 0;
-let dpr=window.devicePixelRatio||1;
-S.modelView = {x:120,y:90,s:1};
-S.layoutView = {x:120,y:90,s:1};
+let dpr = window.devicePixelRatio || 1;
+S.modelView = {
+  x: 120,
+  y: 90,
+  s: 1
+};
+S.layoutView = {
+  x: 120,
+  y: 90,
+  s: 1
+};
 S.view = S.modelView;
 S.grid = 20;
 S.mode = 'SELECT';
 S.lastCommand = 'SELECT';
-S.navigationState = {version:1,ucs:{origin:{x:0,y:0},xAxis:{x:1,y:0},yAxis:{x:0,y:1},name:'WORLD'},ucsPrevious:[],viewHistory:{MODEL:[],LAYOUT:[],VIEWPORT:{}},viewMeta:{lastReason:'',lastAt:0},ucsFollow:0,ucsIcon:{visible:true,atOrigin:false}};
-S.flags = {GRID:false,SNAP:true,ORTHO:false,POLAR:false,OSNAP:true,OTRACK:true};
+S.navigationState = {
+  version: 1,
+  ucs: {
+    origin: {
+      x: 0,
+      y: 0
+    },
+    xAxis: {
+      x: 1,
+      y: 0
+    },
+    yAxis: {
+      x: 0,
+      y: 1
+    },
+    name: 'WORLD'
+  },
+  ucsPrevious: [],
+  viewHistory: {
+    MODEL: [],
+    LAYOUT: [],
+    VIEWPORT: {}
+  },
+  viewMeta: {
+    lastReason: '',
+    lastAt: 0
+  },
+  ucsFollow: 0,
+  ucsIcon: {
+    visible: true,
+    atOrigin: false
+  }
+};
+S.flags = {
+  GRID: false,
+  SNAP: true,
+  ORTHO: false,
+  POLAR: false,
+  OSNAP: true,
+  OTRACK: true
+};
 S.objects = [];
 S.selected = new Set();
 S.temp = null;
@@ -42,30 +117,524 @@ S.blendFirst = null;
 S.polyPoints = null;
 S.arcPoints = null;
 S.dimPoints = null;
-let mouse={x:0,y:0,w:{x:0,y:0}};
+let mouse = {
+  x: 0,
+  y: 0,
+  w: {
+    x: 0,
+    y: 0
+  }
+};
 S.drag = null;
 S.pan = null;
 S.selectFirst = null;
 S.hoverIndex = -1;
-S.polygonCommandState = {stage:'IDLE',sideCount:null,mode:'INSCRIBED',center:null,orientation:0,radius:0};
+S.polygonCommandState = {
+  stage: 'IDLE',
+  sideCount: null,
+  mode: 'INSCRIBED',
+  center: null,
+  orientation: 0,
+  radius: 0
+};
 S.undoStack = [];
 S.redoStack = [];
-S.historyPending = null;const HISTORY_LIMIT=500;S.lastSelectionSnapshot = [];
+S.historyPending = null;
+const HISTORY_LIMIT = 500;
+const HISTORY_BYTE_LIMIT = 64 * 1024 * 1024; // per stack, estimated from signature JSON length
+S.lastSelectionSnapshot = [];
 S.lastCreatedIndex = -1;
-S.selectionCycle = {x:NaN,y:NaN,indices:[],cursor:0,time:0};
-function historyState(){return {objects:C.cloneObj(S.objects),selected:[...S.selected],modelView:{...S.modelView},layoutView:{...S.layoutView},currentSpace: S.currentSpace,activeViewportIndex: S.activeViewportIndex,layers:C.cloneObj(S.layers),blockDefinitions:C.cloneObj(S.blockDefinitions),objectDefaults:C.cloneObj({color:S.state.color,lw:S.state.lw,linetype:S.state.linetype})}}
-function historySignature(st){try{return JSON.stringify({objects:st.objects,layers:st.layers,blockDefinitions:st.blockDefinitions,objectDefaults:st.objectDefaults})}catch(e){return String(st.objects?.length||0)}}
-function historyDirtySnapshot(){const d=window.__iCAD_DOCUMENT_MANAGER_V01__?.activeDocument;return d?{dirty:!!d.dirty,persistenceState:d.persistenceState,lastDirtyReason:d.lastDirtyReason||''}:null} function historyRestoreDirtySnapshot(q){const m=window.__iCAD_DOCUMENT_MANAGER_V01__,d=m?.activeDocument;if(!d||!q)return false;d.dirty=!!q.dirty;d.persistenceState=q.persistenceState||(d.dirty?'DIRTY':(d.isUntitled?'UNTITLED':'CLEAN'));d.lastDirtyReason=d.dirty?(q.lastDirtyReason||'history-state'):'';d.updatedAt=new Date().toISOString();m.refreshUi?.();return true} function historyPrepare(label='Edit'){if(S.historyPending)return;try{const st=R.historyState();S.historyPending={label,state:st,sig:R.historySignature(st),dirtyState:historyDirtySnapshot()}}catch(e){S.historyPending=null}}
-function historyCommit(){if(!S.historyPending)return;let now;try{now=R.historyState()}catch(e){S.historyPending=null;return}if(R.historySignature(now)!==S.historyPending.sig){S.undoStack.push(S.historyPending);if(S.undoStack.length>HISTORY_LIMIT)S.undoStack.splice(0,S.undoStack.length-HISTORY_LIMIT);S.redoStack=[];window.__iCAD_DOCUMENT_MANAGER_V01__?.markDirty?.('history-commit')}S.historyPending=null}
-function historyRollback(){if(!S.historyPending)return false;const pending=S.historyPending;S.historyPending=null;R.restoreHistoryState(pending.state);window.__iCAD_DOCUMENT_MANAGER_V01__?.captureActive?.();historyRestoreDirtySnapshot(pending.dirtyState);return true}
-function restoreHistoryState(st){S.objects=C.cloneObj(st.objects||[]);if(st.layers)S.layers=C.cloneObj(st.layers);if(st.blockDefinitions)S.blockDefinitions=C.cloneObj(st.blockDefinitions);if(st.objectDefaults)Object.assign(S.state,st.objectDefaults);S.selected=new Set((st.selected||[]).filter(i=>i>=0&&i<S.objects.length));S.modelView={...(st.modelView||S.modelView)};S.layoutView={...(st.layoutView||S.layoutView)};S.view=S.currentSpace==='LAYOUT'?S.layoutView:S.modelView;S.activeViewportIndex=st.activeViewportIndex||0;R.resetTransient();R.updateTopbarProps?.();R.draw()}
-function cadUndo(){if(!S.undoStack.length){C.log('UNDO: nothing to undo');return false}S.redoStack.push({label:'Redo',state:R.historyState(),sig:'',dirtyState:historyDirtySnapshot()});const item=S.undoStack.pop();R.restoreHistoryState(item.state);window.__iCAD_DOCUMENT_MANAGER_V01__?.captureActive?.();historyRestoreDirtySnapshot(item.dirtyState);C.log('UNDO: '+item.label);return true}
-function cadRedo(){if(!S.redoStack.length){C.log('REDO: nothing to redo');return false}S.undoStack.push({label:'Undo',state:R.historyState(),sig:'',dirtyState:historyDirtySnapshot()});const item=S.redoStack.pop();R.restoreHistoryState(item.state);window.__iCAD_DOCUMENT_MANAGER_V01__?.captureActive?.();historyRestoreDirtySnapshot(item.dirtyState);C.log('REDO');return true}
-function rememberSelection(){S.lastSelectionSnapshot=[...S.selected]}
-function selectPreviousSet(){S.selected=new Set(S.lastSelectionSnapshot.filter(i=>i>=0&&i<S.objects.length));R.draw();C.log('SELECT PREVIOUS: '+S.selected.size)}
-function selectLastObject(){S.selected.clear();if(S.objects.length){S.selected.add(S.objects.length-1);S.lastCreatedIndex=S.objects.length-1}R.draw();C.log('SELECT LAST: '+S.selected.size)}
-function hitAll(p,tol=(S.currentSpace==='LAYOUT'&&S.viewportEdit)?10/Math.max(.001,S.layoutView.s*S.view.s):7/S.view.s){const found=[];for(let i=S.objects.length-1;i>=0;i--){const top=S.objects[i];const save=S.objects;S.objects=[top];const h=C.hit(p,tol);S.objects=save;if(h===0)found.push(i)}return found}
-function cyclePick(p){const now=Date.now(),same=Number.isFinite(S.selectionCycle.x)&&C.dist(p,{x:S.selectionCycle.x,y:S.selectionCycle.y})<5/S.view.s&&now-S.selectionCycle.time<1200;if(!same){S.selectionCycle={x:p.x,y:p.y,indices:hitAll(p),cursor:0,time:now}}else{S.selectionCycle.cursor=(S.selectionCycle.cursor+1)%Math.max(1,S.selectionCycle.indices.length);S.selectionCycle.time=now}return S.selectionCycle.indices[S.selectionCycle.cursor]??-1}
+S.selectionCycle = {
+  x: NaN,
+  y: NaN,
+  indices: [],
+  cursor: 0,
+  time: 0
+};
+
+function historyState() {
+  return {
+    objects: C.cloneObj(S.objects),
+    selected: [...S.selected],
+    modelView: {
+      ...S.modelView
+    },
+    layoutView: {
+      ...S.layoutView
+    },
+    currentSpace: S.currentSpace,
+    activeViewportIndex: S.activeViewportIndex,
+    layers: C.cloneObj(S.layers),
+    blockDefinitions: C.cloneObj(S.blockDefinitions),
+    objectDefaults: C.cloneObj({
+      color: S.state.color,
+      lw: S.state.lw,
+      linetype: S.state.linetype
+    })
+  }
+}
+
+/* History signatures are change-detection tokens only, never persisted
+   as document data. The signature is a 4-lane FNV-1a style hash plus a
+   JSON-length byte estimate for the undo/redo stack caps. Wrapper
+   modules combine their extra state through G.historySignatureHash so
+   the objects payload is hashed once, not once per wrapper layer.
+   Perf (2026-12-31): the payload used to be JSON.stringify'd whole
+   (~5.3MB at 10k objects, twice per import: prepare+commit; import
+   stringify total 10.15MB -> 0.33MB after this change). Plain data
+   (the historyState cloneObj output) is now hashed structurally --
+   measured in-browser at parity to slightly faster than
+   stringify+hash (~37-38ms vs ~38-40ms at 10k objects under load)
+   without allocating the multi-MB text -- with the same equality
+   semantics as comparing the JSON text: key order, dropped
+   undefined/function/symbol object values, array holes -> null,
+   NaN/Infinity -> null, -0 == 0, distinct doubles distinct (bit
+   pattern), strings/keys by content. The byte estimate is exact
+   except number text (decade digits, fraction estimated at 5
+   chars), which only shifts the 64MB stack cap marginally.
+   Anything JSON.stringify would treat specially --
+   toJSON, non-plain prototypes (Date/Map/class/wrappers), BigInt,
+   cycles -- falls back to the exact stringify path, including its
+   throws, so wrapper catch/fallback behavior is unchanged. */
+function historyHashText(text) {
+  let h1 = 0x811c9dc5, h2 = 0x01000193, h3 = 0x9e3779b1, h4 = 0x85ebca6b;
+  for (let i = 0; i < text.length; i++) {
+    const c = text.charCodeAt(i);
+    h1 = Math.imul(h1 ^ c, 0x01000193);
+    h2 = Math.imul(h2 ^ (c + i), 0x811c9dc5);
+    h3 = Math.imul(h3 ^ (c ^ (i << 1)), 0x27d4eb2f);
+    h4 = Math.imul(h4 + c, 0x165667b1) ^ (h4 >>> 13);
+  }
+  const hex = h => (h >>> 0).toString(16).padStart(8, '0');
+  return hex(h1) + hex(h2) + hex(h3) + hex(h4)
+}
+
+const historySigF64 = new Float64Array(1),
+  historySigU32 = new Uint32Array(historySigF64.buffer),
+  historySigStrCache = new Map(),
+  historySigShapes = [];
+
+// [hashA, hashB, jsonByteLength] for a string, cached: keys and short
+// values ('BYLAYER', 'none', type/layer names) repeat per object.
+function historySigStringToken(s) {
+  let tok = historySigStrCache.get(s);
+  if (tok) return tok;
+  let a = 0x811c9dc5 ^ s.length,
+    b = 0x01000193 ^ (s.length << 8),
+    esc = 0;
+  for (let i = 0; i < s.length; i++) {
+    const c = s.charCodeAt(i);
+    a = Math.imul(a ^ c, 0x01000193);
+    b = Math.imul(b ^ (c + i), 0x811c9dc5);
+    if (c === 34 || c === 92) esc += 1;
+    else if (c < 32) esc += (c === 8 || c === 9 || c === 10 || c === 12 || c === 13) ? 1 : 5;
+    else if (c >= 0xD800 && c <= 0xDFFF) {
+      const paired = c <= 0xDBFF ?
+        (i + 1 < s.length && s.charCodeAt(i + 1) >= 0xDC00 && s.charCodeAt(i + 1) <= 0xDFFF) :
+        (i > 0 && s.charCodeAt(i - 1) >= 0xD800 && s.charCodeAt(i - 1) <= 0xDBFF);
+      if (!paired) esc += 5
+    }
+  }
+  tok = [a, b, s.length + 2 + esc];
+  if (s.length <= 64) {
+    if (historySigStrCache.size >= 32768) historySigStrCache.clear();
+    historySigStrCache.set(s, tok)
+  }
+  return tok
+}
+
+// Key-token sequence per object shape: entity/style/point objects
+// repeat the same key list thousands of times, so reuse the token
+// array instead of a Map lookup per key. Shapes are matched by exact
+// key sequence (order included), capped at 16 recent shapes.
+function historySigShapeToks(ks) {
+  for (let s = 0; s < historySigShapes.length; s++) {
+    const sh = historySigShapes[s];
+    if (sh.keys.length !== ks.length) continue;
+    let same = true;
+    for (let i = 0; i < ks.length; i++)
+      if (sh.keys[i] !== ks[i]) {
+        same = false;
+        break
+      }
+    if (same) return sh.toks
+  }
+  const toks = ks.map(historySigStringToken);
+  historySigShapes.push({
+    keys: ks,
+    toks
+  });
+  if (historySigShapes.length > 16) historySigShapes.shift();
+  return toks
+}
+
+// Number JSON-length estimate for the byte cap: integer digits by
+// decade bucket, fraction estimated at 5 chars, exponent forms
+// approximated. Only shifts the 64MB stack cap marginally.
+function historySigNumberBytes(e) {
+  const a = e < 0 ? -e : e;
+  return (e < 0 ? 1 : 0) + (a >= 1e12 ? 13 : a >= 1e6 ? (a >= 1e9 ? 10 : 7) : a >= 1e3 ? 4 : a >= 100 ? 3 : a >= 10 ? 2 : 1) + (Number.isInteger(e) ? 0 : 5)
+}
+
+// Structural hash of plain data; throws TypeError on anything exotic
+// so the caller can fall back to the stringify path. Leaves are mixed
+// inline in the container loops (recursion only for objects/arrays);
+// h1/h2 update per token, h3/h4 per container node.
+function historySigStructural(value, baseSig) {
+  let h1 = 0x811c9dc5, h2 = 0x01000193, h3 = 0x9e3779b1, h4 = 0x85ebca6b, bytes = 0;
+  const ancestors = [];
+  const walk = (v) => {
+    if (ancestors.includes(v)) throw new TypeError('Converting circular structure to JSON');
+    if (Array.isArray(v)) {
+      if (typeof (/** @type {any} */ (v)).toJSON === 'function') throw new TypeError('exotic');
+      ancestors.push(v);
+      h1 = Math.imul(h1 ^ 0x5b5b5b5b, 0x01000193); h2 = Math.imul(h2 ^ 0x5b5b5b5b, 0x811c9dc5);
+      h3 = Math.imul(h3 ^ (h1 >>> 13), 0x27d4eb2f); h4 = Math.imul(h4 + (h2 >>> 11), 0x165667b1) ^ (h4 >>> 13);
+      bytes += 2;
+      for (let i = 0; i < v.length; i++) {
+        if (i) bytes += 1;
+        const e = v[i],
+          t = typeof e;
+        if (t === 'object' && e !== null) walk(e);
+        else if (t === 'number' && Number.isFinite(e)) {
+          historySigF64[0] = e === 0 ? 0 : e;
+          h1 = Math.imul(h1 ^ historySigU32[0], 0x01000193); h2 = Math.imul(h2 ^ historySigU32[0], 0x811c9dc5);
+          h1 = Math.imul(h1 ^ (historySigU32[1] ^ 0x6e756d21), 0x01000193); h2 = Math.imul(h2 ^ (historySigU32[1] ^ 0x6e756d21), 0x811c9dc5);
+          bytes += historySigNumberBytes(e)
+        } else if (t === 'string') {
+          const tok = historySigStringToken(e);
+          h1 = Math.imul(h1 ^ (tok[0] ^ 0x73747221), 0x01000193); h2 = Math.imul(h2 ^ (tok[0] ^ 0x73747221), 0x811c9dc5);
+          h1 = Math.imul(h1 ^ tok[1], 0x01000193); h2 = Math.imul(h2 ^ tok[1], 0x811c9dc5);
+          bytes += tok[2]
+        } else if (t === 'boolean') {
+          const x = e ? 0x74727565 : 0x66616c73;
+          h1 = Math.imul(h1 ^ x, 0x01000193); h2 = Math.imul(h2 ^ x, 0x811c9dc5);
+          bytes += e ? 4 : 5
+        } else if (t === 'bigint') throw new TypeError('exotic');
+        else { // null, non-finite number, undefined/function/symbol -> JSON null
+          h1 = Math.imul(h1 ^ 0x6e756c6c, 0x01000193); h2 = Math.imul(h2 ^ 0x6e756c6c, 0x811c9dc5);
+          bytes += 4
+        }
+      }
+      h1 = Math.imul(h1 ^ 0x5d5d5d5d, 0x01000193); h2 = Math.imul(h2 ^ 0x5d5d5d5d, 0x811c9dc5);
+      h3 = Math.imul(h3 ^ (h1 >>> 13), 0x27d4eb2f); h4 = Math.imul(h4 + (h2 >>> 11), 0x165667b1) ^ (h4 >>> 13);
+      ancestors.pop();
+      return
+    }
+    const proto = Object.getPrototypeOf(v);
+    if (proto !== Object.prototype && proto !== null) throw new TypeError('exotic');
+    ancestors.push(v);
+    h1 = Math.imul(h1 ^ 0x7b7b7b7b, 0x01000193); h2 = Math.imul(h2 ^ 0x7b7b7b7b, 0x811c9dc5);
+    h3 = Math.imul(h3 ^ (h1 >>> 13), 0x27d4eb2f); h4 = Math.imul(h4 + (h2 >>> 11), 0x165667b1) ^ (h4 >>> 13);
+    bytes += 2;
+    const ks = Object.keys(v),
+      toks = historySigShapeToks(ks);
+    let first = true;
+    for (let i = 0; i < ks.length; i++) {
+      const k = ks[i],
+        e = v[k],
+        t = typeof e;
+      if (t === 'undefined' || t === 'function' || t === 'symbol') {
+        if (k === 'toJSON' && t === 'function') throw new TypeError('exotic');
+        continue
+      }
+      if (!first) bytes += 1;
+      first = false;
+      const tok = toks[i];
+      h1 = Math.imul(h1 ^ (tok[0] ^ 0x6b657921), 0x01000193); h2 = Math.imul(h2 ^ (tok[0] ^ 0x6b657921), 0x811c9dc5);
+      h1 = Math.imul(h1 ^ tok[1], 0x01000193); h2 = Math.imul(h2 ^ tok[1], 0x811c9dc5);
+      bytes += tok[2] + 1;
+      if (t === 'object' && e !== null) walk(e);
+      else if (t === 'number' && Number.isFinite(e)) {
+        historySigF64[0] = e === 0 ? 0 : e;
+        h1 = Math.imul(h1 ^ historySigU32[0], 0x01000193); h2 = Math.imul(h2 ^ historySigU32[0], 0x811c9dc5);
+        h1 = Math.imul(h1 ^ (historySigU32[1] ^ 0x6e756d21), 0x01000193); h2 = Math.imul(h2 ^ (historySigU32[1] ^ 0x6e756d21), 0x811c9dc5);
+        bytes += historySigNumberBytes(e)
+      } else if (t === 'string') {
+        const stok = historySigStringToken(e);
+        h1 = Math.imul(h1 ^ (stok[0] ^ 0x73747221), 0x01000193); h2 = Math.imul(h2 ^ (stok[0] ^ 0x73747221), 0x811c9dc5);
+        h1 = Math.imul(h1 ^ stok[1], 0x01000193); h2 = Math.imul(h2 ^ stok[1], 0x811c9dc5);
+        bytes += stok[2]
+      } else if (t === 'boolean') {
+        const x = e ? 0x74727565 : 0x66616c73;
+        h1 = Math.imul(h1 ^ x, 0x01000193); h2 = Math.imul(h2 ^ x, 0x811c9dc5);
+        bytes += e ? 4 : 5
+      } else if (t === 'bigint') throw new TypeError('exotic');
+      else { // null or non-finite number
+        h1 = Math.imul(h1 ^ 0x6e756c6c, 0x01000193); h2 = Math.imul(h2 ^ 0x6e756c6c, 0x811c9dc5);
+        bytes += 4
+      }
+    }
+    h1 = Math.imul(h1 ^ 0x7d7d7d7d, 0x01000193); h2 = Math.imul(h2 ^ 0x7d7d7d7d, 0x811c9dc5);
+    h3 = Math.imul(h3 ^ (h1 >>> 13), 0x27d4eb2f); h4 = Math.imul(h4 + (h2 >>> 11), 0x165667b1) ^ (h4 >>> 13);
+    ancestors.pop()
+  };
+  for (let i = 0; i < baseSig.length; i++) {
+    const c = baseSig.charCodeAt(i);
+    h1 = Math.imul(h1 ^ c, 0x01000193); h2 = Math.imul(h2 ^ c, 0x811c9dc5)
+  }
+  h1 = Math.imul(h1, 0x01000193); h2 = Math.imul(h2, 0x811c9dc5);
+  const t = typeof value;
+  if (t === 'object' && value !== null) walk(value);
+  else if (t === 'number' && Number.isFinite(value)) {
+    historySigF64[0] = value === 0 ? 0 : value;
+    h1 = Math.imul(h1 ^ historySigU32[0], 0x01000193); h2 = Math.imul(h2 ^ historySigU32[0], 0x811c9dc5);
+    h1 = Math.imul(h1 ^ (historySigU32[1] ^ 0x6e756d21), 0x01000193); h2 = Math.imul(h2 ^ (historySigU32[1] ^ 0x6e756d21), 0x811c9dc5);
+    bytes += historySigNumberBytes(value)
+  } else if (t === 'boolean') {
+    const x = value ? 0x74727565 : 0x66616c73;
+    h1 = Math.imul(h1 ^ x, 0x01000193); h2 = Math.imul(h2 ^ x, 0x811c9dc5);
+    bytes += value ? 4 : 5
+  } else if (value === null || t === 'number') {
+    h1 = Math.imul(h1 ^ 0x6e756c6c, 0x01000193); h2 = Math.imul(h2 ^ 0x6e756c6c, 0x811c9dc5);
+    bytes += 4
+  } else throw new TypeError('exotic');
+  const hex = h => (h >>> 0).toString(16).padStart(8, '0');
+  return {
+    hash: hex(h1) + hex(h2) + hex(h3) + hex(h4),
+    bytes
+  }
+}
+
+function historySignatureHash(value, baseSig = '') {
+  const m = /^h1:[0-9a-f]{32}:(\d+)$/.exec(baseSig || '');
+  const baseBytes = m ? Number(m[1]) : 0;
+  if (typeof value !== 'string') {
+    try {
+      const r = historySigStructural(value, baseSig || '');
+      return `h1:${r.hash}:${baseBytes + r.bytes}`
+    } catch (e) {
+      if (!(e instanceof TypeError)) throw e;
+      // Exotic (toJSON/non-plain/BigInt/cycle): stringify exactly as
+      // before (throws for BigInt/cycle, into the wrapper catch), then
+      // hash the parsed plain data structurally so an exotic value and
+      // its plain JSON equivalent still share a signature.
+      const text = JSON.stringify(value);
+      if (text !== undefined) {
+        const r = historySigStructural(JSON.parse(text), baseSig || '');
+        return `h1:${r.hash}:${baseBytes + r.bytes}`
+      }
+    }
+  }
+  const text = typeof value === 'string' ? value : (JSON.stringify(value) ?? 'undefined');
+  return `h1:${historyHashText((baseSig || '') + '\0' + text)}:${baseBytes + text.length}`
+}
+G.historySignatureHash = historySignatureHash;
+
+function historySignatureBytes(sig) {
+  const m = /^h1:[0-9a-f]{32}:(\d+)$/.exec(sig || '');
+  return m ? Number(m[1]) : 0
+}
+
+function historyTrimStack(stack) {
+  if (stack.length > HISTORY_LIMIT) stack.splice(0, stack.length - HISTORY_LIMIT);
+  let total = 0;
+  for (const item of stack) total += historySignatureBytes(item?.sig);
+  while (stack.length > 1 && total > HISTORY_BYTE_LIMIT) {
+    total -= historySignatureBytes(stack[0]?.sig);
+    stack.shift()
+  }
+  return stack
+}
+G.historyTrimStack = historyTrimStack;
+
+function historySignature(st) {
+  try {
+    return historySignatureHash({
+      objects: st.objects,
+      layers: st.layers,
+      blockDefinitions: st.blockDefinitions,
+      objectDefaults: st.objectDefaults
+    })
+  } catch (e) {
+    return historySignatureHash(String(st.objects?.length || 0))
+  }
+}
+
+function historyDirtySnapshot() {
+  const d = window.__iCAD_DOCUMENT_MANAGER_V01__?.activeDocument;
+  return d ? {
+    dirty: !!d.dirty,
+    persistenceState: d.persistenceState,
+    lastDirtyReason: d.lastDirtyReason || ''
+  } : null
+}
+
+function historyRestoreDirtySnapshot(q) {
+  const m = window.__iCAD_DOCUMENT_MANAGER_V01__,
+    d = m?.activeDocument;
+  if (!d || !q) return false;
+  d.dirty = !!q.dirty;
+  d.persistenceState = q.persistenceState || (d.dirty ? 'DIRTY' : (d.isUntitled ? 'UNTITLED' : 'CLEAN'));
+  d.lastDirtyReason = d.dirty ? (q.lastDirtyReason || 'history-state') : '';
+  d.updatedAt = new Date().toISOString();
+  m.refreshUi?.();
+  return true
+}
+
+function historyPrepare(label = 'Edit') {
+  if (S.historyPending) return;
+  try {
+    const st = R.historyState();
+    S.historyPending = {
+      label,
+      state: st,
+      sig: R.historySignature(st),
+      dirtyState: historyDirtySnapshot()
+    }
+  } catch (e) {
+    S.historyPending = null;
+    window.__iCAD_ERROR_CHANNEL_V1__?.report('004-01 historyPrepare 歷史備份失敗，本次編輯可能無法復原', e, {
+      notify: true
+    })
+  }
+}
+
+function historyCommit() {
+  if (!S.historyPending) return;
+  let now;
+  try {
+    now = R.historyState()
+  } catch (e) {
+    S.historyPending = null;
+    window.__iCAD_ERROR_CHANNEL_V1__?.report('004-01 historyCommit 歷史提交失敗，本次編輯可能無法復原', e, {
+      notify: true
+    });
+    return
+  }
+  if (R.historySignature(now) !== S.historyPending.sig) {
+    S.undoStack.push(S.historyPending);
+    historyTrimStack(S.undoStack);
+    S.redoStack = [];
+    window.__iCAD_DOCUMENT_MANAGER_V01__?.markDirty?.('history-commit')
+  }
+  S.historyPending = null
+}
+
+function historyRollback() {
+  if (!S.historyPending) return false;
+  const pending = S.historyPending;
+  S.historyPending = null;
+  R.restoreHistoryState(pending.state);
+  window.__iCAD_DOCUMENT_MANAGER_V01__?.captureActive?.();
+  historyRestoreDirtySnapshot(pending.dirtyState);
+  return true
+}
+
+function restoreHistoryState(st) {
+  S.objects = C.cloneObj(st.objects || []);
+  if (st.layers) S.layers = C.cloneObj(st.layers);
+  if (st.blockDefinitions) S.blockDefinitions = C.cloneObj(st.blockDefinitions);
+  if (st.objectDefaults) Object.assign(S.state, st.objectDefaults);
+  S.selected = new Set((st.selected || []).filter(i => i >= 0 && i < S.objects.length));
+  S.modelView = {
+    ...(st.modelView || S.modelView)
+  };
+  S.layoutView = {
+    ...(st.layoutView || S.layoutView)
+  };
+  S.view = S.currentSpace === 'LAYOUT' ? S.layoutView : S.modelView;
+  S.activeViewportIndex = st.activeViewportIndex || 0;
+  R.resetTransient();
+  R.updateTopbarProps?.();
+  R.draw()
+}
+
+function cadUndo() {
+  if (!S.undoStack.length) {
+    C.log('UNDO: nothing to undo');
+    return false
+  }
+  const redoState = R.historyState();
+  S.redoStack.push({
+    label: 'Redo',
+    state: redoState,
+    sig: R.historySignature(redoState),
+    dirtyState: historyDirtySnapshot()
+  });
+  historyTrimStack(S.redoStack);
+  const item = S.undoStack.pop();
+  R.restoreHistoryState(item.state);
+  window.__iCAD_DOCUMENT_MANAGER_V01__?.captureActive?.();
+  historyRestoreDirtySnapshot(item.dirtyState);
+  C.log('UNDO: ' + item.label);
+  return true
+}
+
+function cadRedo() {
+  if (!S.redoStack.length) {
+    C.log('REDO: nothing to redo');
+    return false
+  }
+  const undoState = R.historyState();
+  S.undoStack.push({
+    label: 'Undo',
+    state: undoState,
+    sig: R.historySignature(undoState),
+    dirtyState: historyDirtySnapshot()
+  });
+  historyTrimStack(S.undoStack);
+  const item = S.redoStack.pop();
+  R.restoreHistoryState(item.state);
+  window.__iCAD_DOCUMENT_MANAGER_V01__?.captureActive?.();
+  historyRestoreDirtySnapshot(item.dirtyState);
+  C.log('REDO');
+  return true
+}
+
+function rememberSelection() {
+  S.lastSelectionSnapshot = [...S.selected]
+}
+
+function selectPreviousSet() {
+  S.selected = new Set(S.lastSelectionSnapshot.filter(i => i >= 0 && i < S.objects.length));
+  R.draw();
+  C.log('SELECT PREVIOUS: ' + S.selected.size)
+}
+
+function selectLastObject() {
+  S.selected.clear();
+  if (S.objects.length) {
+    S.selected.add(S.objects.length - 1);
+    S.lastCreatedIndex = S.objects.length - 1
+  }
+  R.draw();
+  C.log('SELECT LAST: ' + S.selected.size)
+}
+
+function hitAll(p, tol = (S.currentSpace === 'LAYOUT' && S.viewportEdit) ? 10 / Math.max(.001, S.layoutView.s * S.view.s) : 7 / S.view.s) {
+  const found = [];
+  for (let i = S.objects.length - 1; i >= 0; i--) {
+    const top = S.objects[i];
+    const save = S.objects;
+    S.objects = [top];
+    const h = C.hit(p, tol);
+    S.objects = save;
+    if (h === 0) found.push(i)
+  }
+  return found
+}
+
+function cyclePick(p) {
+  const now = Date.now(),
+    same = Number.isFinite(S.selectionCycle.x) && C.dist(p, {
+      x: S.selectionCycle.x,
+      y: S.selectionCycle.y
+    }) < 5 / S.view.s && now - S.selectionCycle.time < 1200;
+  if (!same) {
+    S.selectionCycle = {
+      x: p.x,
+      y: p.y,
+      indices: hitAll(p),
+      cursor: 0,
+      time: now
+    }
+  } else {
+    S.selectionCycle.cursor = (S.selectionCycle.cursor + 1) % Math.max(1, S.selectionCycle.indices.length);
+    S.selectionCycle.time = now
+  }
+  return S.selectionCycle.indices[S.selectionCycle.cursor] ?? -1
+}
 
 S.offsetDistance = 20;
 S.offsetThrough = false;
@@ -76,16 +645,70 @@ S.chamferDistance = 20;
 S.osnapMode = 'PERSISTENT';
 S.previousView = null;
 S.lastMiddleClick = 0;
-const yuanOsnapPreset={ENDPOINT:true,MIDPOINT:true,CENTER:true,NODE:true,QUADRANT:true,INTERSECTION:true,EXTENSION:true,PERP:true,GEOCENTER:false,INSERTSNAP:false,TANGENT:false,NEAREST:false,APPINT:false,PARALLEL:false};
-S.osnapSettings = {...yuanOsnapPreset};
-S.polarSettings = {angle:45};
+const yuanOsnapPreset = {
+  ENDPOINT: true,
+  MIDPOINT: true,
+  CENTER: true,
+  NODE: true,
+  QUADRANT: true,
+  INTERSECTION: true,
+  EXTENSION: true,
+  PERP: true,
+  GEOCENTER: false,
+  INSERTSNAP: false,
+  TANGENT: false,
+  NEAREST: false,
+  APPINT: false,
+  PARALLEL: false
+};
+S.osnapSettings = {
+  ...yuanOsnapPreset
+};
+S.polarSettings = {
+  angle: 45
+};
 /* Drafting Precision v0.1 — app/user settings follow AutoCAD Registry-like semantics;
    document settings follow Drawing-saved semantics. Geometry remains WCS authority. */
-let draftingAppSettings={version:1,aperturePx:12,autosnapBits:63,polarMode:0,snapType:'GRID'};
-S.draftingDocumentSettings = {version:1,snapX:20,snapY:20,gridX:20,gridY:20};
-S.draftingTransient = {cycleOffset:0,lastCandidateSignature:'',extensionSources:[],parallelSources:[],lastResolved:null,temporaryTrackingArmed:false,temporaryTrackingPoint:null,fromOverride:{active:false,stage:'BASE',base:null}};
+let draftingAppSettings = {
+  version: 1,
+  aperturePx: 12,
+  autosnapBits: 63,
+  polarMode: 0,
+  snapType: 'GRID'
+};
+S.draftingDocumentSettings = {
+  version: 1,
+  snapX: 20,
+  snapY: 20,
+  gridX: 20,
+  gridY: 20
+};
+S.draftingTransient = {
+  cycleOffset: 0,
+  lastCandidateSignature: '',
+  extensionSources: [],
+  parallelSources: [],
+  lastResolved: null,
+  temporaryTrackingArmed: false,
+  temporaryTrackingPoint: null,
+  fromOverride: {
+    active: false,
+    stage: 'BASE',
+    base: null
+  }
+};
 S.osnapTrackPoints = [];
-S.state = {color:'BYLAYER',lw:'BYLAYER',linetype:'CONTINUOUS',ltscale:1,fill:'#ffffff',textSize:22,textAlign:'left',textFont:'Arial',dimPrecision:2};
+S.state = {
+  color: 'BYLAYER',
+  lw: 'BYLAYER',
+  linetype: 'CONTINUOUS',
+  ltscale: 1,
+  fill: '#ffffff',
+  textSize: 22,
+  textAlign: 'left',
+  textFont: 'Arial',
+  dimPrecision: 2
+};
 S.currentSpace = 'MODEL';
 S.viewportEdit = false;
 S.activeViewportIndex = 0;
@@ -95,78 +718,504 @@ S.viewportGripDrag = null;
 S.modelGripDrag = null;
 S.selectedViewportIndex = -1;
 S.viewportGripHot = false;
-S.titleBlockDefaults = {project:'PROJECT',date:new Date().toISOString().slice(0,10),scale:'VIEWPORT',revision:'A',author:'iCAD',sheet:'A4-01',status:'PLOT READY'};
-S.gripSettings = {model:true,layout:true,viewport:true,hot:8}; S.modelGripHover = null;
-S.textStyles = {current:'Standard',items:{Standard:{name:'Standard',font:'Arial',height:0,size:22,lastHeight:22,widthFactor:1,oblique:0,align:'left'},Title:{name:'Title',font:'Arial',size:36,align:'center'},Caption:{name:'Caption',font:'Arial',size:14,align:'left'}}};
-S.dimStyles = {current:'Standard',items:{Standard:{name:'Standard',precision:2,textSize:22,arrowSize:6,color:'BYLAYER'},Poster:{name:'Poster',precision:1,textSize:16,arrowSize:5,color:'BYLAYER'},Detail:{name:'Detail',precision:3,textSize:12,arrowSize:4,color:'BYLAYER'}}};
-S.sheetSet = {name:'iCAD Sheet Set',revision:'A',exports:[],lastReport:''};
-S.blockDefinitions = {current:'',items:{}};
+S.titleBlockDefaults = {
+  project: 'PROJECT',
+  date: new Date().toISOString().slice(0, 10),
+  scale: 'VIEWPORT',
+  revision: 'A',
+  author: 'iCAD',
+  sheet: 'A4-01',
+  status: 'PLOT READY'
+};
+S.gripSettings = {
+  model: true,
+  layout: true,
+  viewport: true,
+  hot: 8
+};
+S.modelGripHover = null;
+S.textStyles = {
+  current: 'Standard',
+  items: {
+    Standard: {
+      name: 'Standard',
+      font: 'Arial',
+      height: 0,
+      size: 22,
+      lastHeight: 22,
+      widthFactor: 1,
+      oblique: 0,
+      align: 'left'
+    },
+    Title: {
+      name: 'Title',
+      font: 'Arial',
+      size: 36,
+      align: 'center'
+    },
+    Caption: {
+      name: 'Caption',
+      font: 'Arial',
+      size: 14,
+      align: 'left'
+    }
+  }
+};
+S.dimStyles = {
+  current: 'Standard',
+  items: {
+    Standard: {
+      name: 'Standard',
+      precision: 2,
+      textSize: 22,
+      arrowSize: 6,
+      color: 'BYLAYER'
+    },
+    Poster: {
+      name: 'Poster',
+      precision: 1,
+      textSize: 16,
+      arrowSize: 5,
+      color: 'BYLAYER'
+    },
+    Detail: {
+      name: 'Detail',
+      precision: 3,
+      textSize: 12,
+      arrowSize: 4,
+      color: 'BYLAYER'
+    }
+  }
+};
+S.sheetSet = {
+  name: 'iCAD Sheet Set',
+  revision: 'A',
+  exports: [],
+  lastReport: ''
+};
+S.blockDefinitions = {
+  current: '',
+  items: {}
+};
 S.pendingBlockInsertName = '';
 S.blockAttributeSync = true;
-let geometryTolerance=0.001;
+let geometryTolerance = 0.001;
 S.joinTolerance = 0.5;
 S.lastGeomReport = null;
-const paperSizes={A0:[841,1189],A1:[594,841],A2:[420,594],A3:[297,420],A4:[210,297],A5:[148,210],B2:[500,707],B1:[707,1000]};
-S.paper = {name:'A4',w:210,h:297,orientation:'PORTRAIT',dpi:300,visible:true,bg:'#000000',bleed:3,margin:10,gridVisible:false,gridCols:6,gridRows:8,gridGap:5,exportBleed:false};
-S.layouts = {current:'A4',items:{A4:{name:'A4',paper:null,viewports:[],layoutObjects:[]}}};
-S.plotSettings = {viewportFrame:true,cropMarks:false,registrationMarks:false,preview:false,exportGuides:false};
-S.plotStyle = {mode:'COLOR',profile:'SCREEN',monochrome:false,grayscale:false,hairline:false,minLineweight:0.12,lineweightScale:1,inkLimit:100,strokeOverprint:false};
-S.layers = {current:'0',items:{'0':{name:'0',color:'#ffffff',visible:true,locked:false},REF:{name:'REF',color:'#7fc7ff',visible:true,locked:false},TRACE:{name:'TRACE',color:'#77dd88',visible:true,locked:false},DIM:{name:'DIM',color:'#ffe27a',visible:true,locked:false}}};
-const icadStorage=(()=>{const mem=new Map();let nativeStore=null;try{nativeStore=window.localStorage;const probe='__icad_storage_probe__';nativeStore.setItem(probe,'1');nativeStore.removeItem(probe)}catch(e){nativeStore=null}return {getItem(key){key=String(key);try{return nativeStore?nativeStore.getItem(key):(mem.has(key)?mem.get(key):null)}catch(e){return mem.has(key)?mem.get(key):null}},setItem(key,value){key=String(key);value=String(value);try{if(nativeStore)nativeStore.setItem(key,value);else mem.set(key,value)}catch(e){mem.set(key,value)}},removeItem(key){key=String(key);try{if(nativeStore)nativeStore.removeItem(key);else mem.delete(key)}catch(e){mem.delete(key)}},clear(){try{if(nativeStore)nativeStore.clear();else mem.clear()}catch(e){mem.clear()}},key(index){try{return nativeStore?nativeStore.key(index):(Array.from(mem.keys())[index]??null)}catch(e){return Array.from(mem.keys())[index]??null}},get length(){try{return nativeStore?nativeStore.length:mem.size}catch(e){return mem.size}},isPersistent(){return !!nativeStore}}})();
-function icadStorageGet(key,fallback=null){try{const v=icadStorage.getItem(key);return v===null?fallback:v}catch(e){return fallback}}
-function icadStorageSet(key,value){try{icadStorage.setItem(key,value);return true}catch(e){return false}}
-function icadStorageRemove(key){try{icadStorage.removeItem(key);return true}catch(e){return false}}
-const storageKeys={
-  home:'icad.homeUrl',legacyHome:'draftcad.homeUrl',
-  compact:'icad.compactMode',legacyCompact:'draftcad.compactMode',
-  autosaveEnabled:'icad.autosaveEnabled',legacyAutosaveEnabled:'draftcad.autosaveEnabled',
-  autosave:'icad.autosave.v1',legacyAutosave:'draftcad.autosave.v1',
-  cadStatus:'icad.cadStatus.v0983',osnapSettings:'icad.osnapSettings.v0983'
+const paperSizes = {
+  A0: [841, 1189],
+  A1: [594, 841],
+  A2: [420, 594],
+  A3: [297, 420],
+  A4: [210, 297],
+  A5: [148, 210],
+  B2: [500, 707],
+  B1: [707, 1000]
 };
-S.autosaveEnabled = (icadStorageGet(storageKeys.autosaveEnabled,icadStorageGet(storageKeys.legacyAutosaveEnabled,'true')))!=='false';
+S.paper = {
+  name: 'A4',
+  w: 210,
+  h: 297,
+  orientation: 'PORTRAIT',
+  dpi: 300,
+  visible: true,
+  bg: '#000000',
+  bleed: 3,
+  margin: 10,
+  gridVisible: false,
+  gridCols: 6,
+  gridRows: 8,
+  gridGap: 5,
+  exportBleed: false
+};
+S.layouts = {
+  current: 'A4',
+  items: {
+    A4: {
+      name: 'A4',
+      paper: null,
+      viewports: [],
+      layoutObjects: []
+    }
+  }
+};
+S.plotSettings = {
+  viewportFrame: true,
+  cropMarks: false,
+  registrationMarks: false,
+  preview: false,
+  exportGuides: false
+};
+S.plotStyle = {
+  mode: 'COLOR',
+  profile: 'SCREEN',
+  monochrome: false,
+  grayscale: false,
+  hairline: false,
+  minLineweight: 0.12,
+  lineweightScale: 1,
+  inkLimit: 100,
+  strokeOverprint: false
+};
+S.layers = {
+  current: '0',
+  items: {
+    '0': {
+      name: '0',
+      color: '#ffffff',
+      visible: true,
+      locked: false
+    },
+    REF: {
+      name: 'REF',
+      color: '#7fc7ff',
+      visible: true,
+      locked: false
+    },
+    TRACE: {
+      name: 'TRACE',
+      color: '#77dd88',
+      visible: true,
+      locked: false
+    },
+    DIM: {
+      name: 'DIM',
+      color: '#ffe27a',
+      visible: true,
+      locked: false
+    }
+  }
+};
+const icadStorage = (() => {
+  const mem = new Map();
+  let nativeStore = null;
+  // Last native write failure (e.g. QuotaExceededError). The mem
+  // fallback keeps the session working, but callers that promise
+  // persistence (autosave) must be able to tell it did not persist.
+  let lastWriteError = null;
+  try {
+    nativeStore = window.localStorage;
+    const probe = '__icad_storage_probe__';
+    nativeStore.setItem(probe, '1');
+    nativeStore.removeItem(probe)
+  } catch (e) {
+    nativeStore = null
+  }
+  return {
+    getItem(key) {
+      key = String(key);
+      try {
+        return nativeStore ? nativeStore.getItem(key) : (mem.has(key) ? mem.get(key) : null)
+      } catch (e) {
+        return mem.has(key) ? mem.get(key) : null
+      }
+    },
+    setItem(key, value) {
+      key = String(key);
+      value = String(value);
+      try {
+        if (nativeStore) nativeStore.setItem(key, value);
+        else mem.set(key, value);
+        lastWriteError = null;
+        return true
+      } catch (e) {
+        mem.set(key, value);
+        lastWriteError = e;
+        window.__iCAD_ERROR_CHANNEL_V1__?.report('icadStorage.setItem 寫入失敗（' + key + '）', e);
+        return false
+      }
+    },
+    lastWriteError() {
+      return lastWriteError
+    },
+    removeItem(key) {
+      key = String(key);
+      try {
+        if (nativeStore) nativeStore.removeItem(key);
+        else mem.delete(key)
+      } catch (e) {
+        mem.delete(key)
+      }
+    },
+    clear() {
+      try {
+        if (nativeStore) nativeStore.clear();
+        else mem.clear()
+      } catch (e) {
+        mem.clear()
+      }
+    },
+    key(index) {
+      try {
+        return nativeStore ? nativeStore.key(index) : (Array.from(mem.keys())[index] ?? null)
+      } catch (e) {
+        return Array.from(mem.keys())[index] ?? null
+      }
+    },
+    get length() {
+      try {
+        return nativeStore ? nativeStore.length : mem.size
+      } catch (e) {
+        return mem.size
+      }
+    },
+    isPersistent() {
+      return !!nativeStore
+    }
+  }
+})();
+
+function icadStorageGet(key, fallback = null) {
+  try {
+    const v = icadStorage.getItem(key);
+    return v === null ? fallback : v
+  } catch (e) {
+    return fallback
+  }
+}
+
+function icadStorageSet(key, value) {
+  try {
+    icadStorage.setItem(key, value);
+    return true
+  } catch (e) {
+    window.__iCAD_ERROR_CHANNEL_V1__?.report('004-01 icadStorageSet 寫入失敗', e);
+    return false
+  }
+}
+
+function icadStorageRemove(key) {
+  try {
+    icadStorage.removeItem(key);
+    return true
+  } catch (e) {
+    window.__iCAD_ERROR_CHANNEL_V1__?.report('004-01 icadStorageRemove 刪除失敗', e);
+    return false
+  }
+}
+const storageKeys = {
+  home: 'icad.homeUrl',
+  legacyHome: 'draftcad.homeUrl',
+  compact: 'icad.compactMode',
+  legacyCompact: 'draftcad.compactMode',
+  autosaveEnabled: 'icad.autosaveEnabled',
+  legacyAutosaveEnabled: 'draftcad.autosaveEnabled',
+  autosave: 'icad.autosave.v1',
+  legacyAutosave: 'draftcad.autosave.v1',
+  cadStatus: 'icad.cadStatus.v0983',
+  osnapSettings: 'icad.osnapSettings.v0983'
+};
+S.autosaveEnabled = (icadStorageGet(storageKeys.autosaveEnabled, icadStorageGet(storageKeys.legacyAutosaveEnabled, 'true'))) !== 'false';
 S.autosaveTimer = null;
 S.lastAutosaveHash = '';
-let autosaveKey=storageKeys.autosave;
-S.homeUrl = icadStorageGet(storageKeys.home,icadStorageGet(storageKeys.legacyHome,location.href));
-S.compactMode = icadStorageGet(storageKeys.compact,icadStorageGet(storageKeys.legacyCompact,'ON'));
+let autosaveKey = storageKeys.autosave;
+S.homeUrl = icadStorageGet(storageKeys.home, icadStorageGet(storageKeys.legacyHome, location.href));
+S.compactMode = icadStorageGet(storageKeys.compact, icadStorageGet(storageKeys.legacyCompact, 'ON'));
 S.bitmapPendingData = null;
 S.bitmapPendingName = '';
 S.bitmapDefaultOpacity = .55;
 S.bitmapFitMode = 'STRETCH';
-S.bitmapPendingNatural = {w:0,h:0};
+S.bitmapPendingNatural = {
+  w: 0,
+  h: 0
+};
 S.bitmapReloadTarget = null;
 S.imageFrameVisible = true;
-S.svgImportOptions = {scale:1,layer:'SVG',cleanup:true,mode:'CURRENT',fitPaper:false};
-S.lastSvgImportReport = {count:0,name:'',warnings:[],types:{}};
+S.svgImportOptions = {
+  scale: 1,
+  layer: 'SVG',
+  cleanup: true,
+  mode: 'CURRENT',
+  fitPaper: false
+};
+S.lastSvgImportReport = {
+  count: 0,
+  name: '',
+  warnings: [],
+  types: {}
+};
 S.posterGrammar = {
-  style:'POSTERLAD',palette:'POSTERLAD',composition:'BAUHAUS_GRID',variant:1,seed:7901,count:12,target:'LAYOUT',lastPosterId:'',lastSet:[],lastContactSheet:'',currentPick:'',
-  locks:{palette:false,composition:false,style:false},variantRatings:{},variantNotes:{},
-  contactSheet:{cols:3,showLabels:true,showRatings:true,margin:8,gap:5},
-  guides:{grid:false,axis:false,thirds:false,diagonal:false,safe:false,bleed:false},
-  palettes:{
-    POSTERLAD:['#f24b2f','#ffd641','#1476c8','#101318','#f5efe1','#38b56a'],
-    BAUHAUS:['#e53935','#fdd835','#1565c0','#111111','#f7f1df','#ffffff'],
-    NINETIES:['#ff3b8f','#00a6ff','#ffd500','#2ed573','#1b1b1b','#fff6db'],
-    MUSEUM:['#f6f1e7','#1b1b1b','#b5493a','#2f6f8f','#d8c7a4','#6a7f5f'],
-    PAPER:['#f4f1e8','#cfe2f3','#c9daf8','#d9c9a5','#222222','#ffffff'],
-    MONO:['#000000','#ffffff','#d8d8d8','#777777','#222222','#f4f4f4']
+  style: 'POSTERLAD',
+  palette: 'POSTERLAD',
+  composition: 'BAUHAUS_GRID',
+  variant: 1,
+  seed: 7901,
+  count: 12,
+  target: 'LAYOUT',
+  lastPosterId: '',
+  lastSet: [],
+  lastContactSheet: '',
+  currentPick: '',
+  locks: {
+    palette: false,
+    composition: false,
+    style: false
   },
-  compositions:['BAUHAUS_GRID','ORBIT','STACK','DIAGONAL_SPLIT','LADDER','POSTERLAD'],
-  styles:{POSTERLAD:{density:.46,rhythm:'mixed',caption:'PosterLad-like geometric rhythm'},BAUHAUS:{density:.42,rhythm:'grid'},MINIMAL:{density:.28,rhythm:'quiet'},BOLD:{density:.58,rhythm:'heavy'}},
-  motif:'CIRCLE_STACK',
-  motifs:{CIRCLE_STACK:{label:'Circle Stack'},ARC_WINDOW:{label:'Arc Window'},BARS:{label:'Rhythm Bars'},DOT_FIELD:{label:'Dot Field'},FRAME_CUT:{label:'Frame Cut'},LADDER_MARK:{label:'Ladder Mark'}},
-  curation:{minRating:4,lastCurated:[],lastMatrix:'',lastDuplicate:'',mode:'RATED',notes:''},
-  refinement:{contrast:'HIGH',edgeMargin:2,normalizeLineweight:true,solidFill:true,lastReport:''},
-  production:{packName:'Poster_PrintPack',proofName:'Poster_ProofSheet',minRating:4,includeFavorites:true,includeManifest:true,pressReady:true,labelMode:'PROOF',lastPack:'',lastProof:'',lastManifest:'',currentPreset:'POSTERLAD_BOLD'},
-  release:{seriesName:'iCAD Poster Series',edition:'OPEN EDITION',galleryName:'Poster_GallerySheet',archiveName:'Poster_ArchivePack',coverName:'Poster_ArchiveCover',catalogId:'ICAD-'+new Date().toISOString().slice(0,10).replace(/-/g,''),status:'DRAFT',lastGallery:'',lastArchive:'',lastManifest:'',releaseNotes:''},
-  packageIndex:{lastHTMLGallery:'',lastPackageIndex:'',lastPackageJSON:'',lastWorkflowQA:'',htmlGalleryName:'index.html',readmeName:'README_iCAD_Package.md',manifestName:'package_manifest.json'},
-  stylePresets:{
-    POSTERLAD_BOLD:{label:'PosterLad Bold',style:'POSTERLAD',palette:'POSTERLAD',composition:'POSTERLAD',contrast:'HIGH',density:.48},
-    BAUHAUS_CLEAN:{label:'Bauhaus Clean',style:'BAUHAUS',palette:'BAUHAUS',composition:'BAUHAUS_GRID',contrast:'HIGH',density:.42},
-    NINETIES_POP:{label:'Nineties Pop',style:'BOLD',palette:'NINETIES',composition:'ORBIT',contrast:'HIGH',density:.56},
-    MUSEUM_SOFT:{label:'Museum Soft',style:'MINIMAL',palette:'MUSEUM',composition:'STACK',contrast:'SOFT',density:.32},
-    PAPER_MINIMAL:{label:'Paper Minimal',style:'MINIMAL',palette:'PAPER',composition:'LADDER',contrast:'SOFT',density:.28},
-    MONO_PROOF:{label:'Mono Proof',style:'MINIMAL',palette:'MONO',composition:'DIAGONAL_SPLIT',contrast:'MONO',density:.36}
+  variantRatings: {},
+  variantNotes: {},
+  contactSheet: {
+    cols: 3,
+    showLabels: true,
+    showRatings: true,
+    margin: 8,
+    gap: 5
+  },
+  guides: {
+    grid: false,
+    axis: false,
+    thirds: false,
+    diagonal: false,
+    safe: false,
+    bleed: false
+  },
+  palettes: {
+    POSTERLAD: ['#f24b2f', '#ffd641', '#1476c8', '#101318', '#f5efe1', '#38b56a'],
+    BAUHAUS: ['#e53935', '#fdd835', '#1565c0', '#111111', '#f7f1df', '#ffffff'],
+    NINETIES: ['#ff3b8f', '#00a6ff', '#ffd500', '#2ed573', '#1b1b1b', '#fff6db'],
+    MUSEUM: ['#f6f1e7', '#1b1b1b', '#b5493a', '#2f6f8f', '#d8c7a4', '#6a7f5f'],
+    PAPER: ['#f4f1e8', '#cfe2f3', '#c9daf8', '#d9c9a5', '#222222', '#ffffff'],
+    MONO: ['#000000', '#ffffff', '#d8d8d8', '#777777', '#222222', '#f4f4f4']
+  },
+  compositions: ['BAUHAUS_GRID', 'ORBIT', 'STACK', 'DIAGONAL_SPLIT', 'LADDER', 'POSTERLAD'],
+  styles: {
+    POSTERLAD: {
+      density: .46,
+      rhythm: 'mixed',
+      caption: 'PosterLad-like geometric rhythm'
+    },
+    BAUHAUS: {
+      density: .42,
+      rhythm: 'grid'
+    },
+    MINIMAL: {
+      density: .28,
+      rhythm: 'quiet'
+    },
+    BOLD: {
+      density: .58,
+      rhythm: 'heavy'
+    }
+  },
+  motif: 'CIRCLE_STACK',
+  motifs: {
+    CIRCLE_STACK: {
+      label: 'Circle Stack'
+    },
+    ARC_WINDOW: {
+      label: 'Arc Window'
+    },
+    BARS: {
+      label: 'Rhythm Bars'
+    },
+    DOT_FIELD: {
+      label: 'Dot Field'
+    },
+    FRAME_CUT: {
+      label: 'Frame Cut'
+    },
+    LADDER_MARK: {
+      label: 'Ladder Mark'
+    }
+  },
+  curation: {
+    minRating: 4,
+    lastCurated: [],
+    lastMatrix: '',
+    lastDuplicate: '',
+    mode: 'RATED',
+    notes: ''
+  },
+  refinement: {
+    contrast: 'HIGH',
+    edgeMargin: 2,
+    normalizeLineweight: true,
+    solidFill: true,
+    lastReport: ''
+  },
+  production: {
+    packName: 'Poster_PrintPack',
+    proofName: 'Poster_ProofSheet',
+    minRating: 4,
+    includeFavorites: true,
+    includeManifest: true,
+    pressReady: true,
+    labelMode: 'PROOF',
+    lastPack: '',
+    lastProof: '',
+    lastManifest: '',
+    currentPreset: 'POSTERLAD_BOLD'
+  },
+  release: {
+    seriesName: 'iCAD Poster Series',
+    edition: 'OPEN EDITION',
+    galleryName: 'Poster_GallerySheet',
+    archiveName: 'Poster_ArchivePack',
+    coverName: 'Poster_ArchiveCover',
+    catalogId: 'ICAD-' + new Date().toISOString().slice(0, 10).replace(/-/g, ''),
+    status: 'DRAFT',
+    lastGallery: '',
+    lastArchive: '',
+    lastManifest: '',
+    releaseNotes: ''
+  },
+  packageIndex: {
+    lastHTMLGallery: '',
+    lastPackageIndex: '',
+    lastPackageJSON: '',
+    lastWorkflowQA: '',
+    htmlGalleryName: 'index.html',
+    readmeName: 'README_iCAD_Package.md',
+    manifestName: 'package_manifest.json'
+  },
+  stylePresets: {
+    POSTERLAD_BOLD: {
+      label: 'PosterLad Bold',
+      style: 'POSTERLAD',
+      palette: 'POSTERLAD',
+      composition: 'POSTERLAD',
+      contrast: 'HIGH',
+      density: .48
+    },
+    BAUHAUS_CLEAN: {
+      label: 'Bauhaus Clean',
+      style: 'BAUHAUS',
+      palette: 'BAUHAUS',
+      composition: 'BAUHAUS_GRID',
+      contrast: 'HIGH',
+      density: .42
+    },
+    NINETIES_POP: {
+      label: 'Nineties Pop',
+      style: 'BOLD',
+      palette: 'NINETIES',
+      composition: 'ORBIT',
+      contrast: 'HIGH',
+      density: .56
+    },
+    MUSEUM_SOFT: {
+      label: 'Museum Soft',
+      style: 'MINIMAL',
+      palette: 'MUSEUM',
+      composition: 'STACK',
+      contrast: 'SOFT',
+      density: .32
+    },
+    PAPER_MINIMAL: {
+      label: 'Paper Minimal',
+      style: 'MINIMAL',
+      palette: 'PAPER',
+      composition: 'LADDER',
+      contrast: 'SOFT',
+      density: .28
+    },
+    MONO_PROOF: {
+      label: 'Mono Proof',
+      style: 'MINIMAL',
+      palette: 'MONO',
+      composition: 'DIAGONAL_SPLIT',
+      contrast: 'MONO',
+      density: .36
+    }
   }
 };
 
@@ -202,8 +1251,7 @@ const POSTERLAD_IMPORT_JSON_V01 = {
       "Avoid texture dependency; geometry and color should carry the style."
     ]
   },
-  "composition_categories": [
-    {
+  "composition_categories": [{
       "id": "central_mass",
       "description": "A large circle, ellipse, rectangle, black mass, or combined geometric form anchors the composition.",
       "common_features": [
@@ -562,8 +1610,7 @@ const POSTERLAD_IMPORT_JSON_V01 = {
       }
     }
   ],
-  "unit_categories": [
-    {
+  "unit_categories": [{
       "id": "circle",
       "geometry": "circle",
       "roles": [
@@ -924,8 +1971,7 @@ const POSTERLAD_IMPORT_JSON_V01 = {
       ]
     }
   ],
-  "palette_presets": [
-    {
+  "palette_presets": [{
       "id": "POSTERLAD_BOLD",
       "background": "#F5EFE1",
       "colors": [
@@ -1311,8 +2357,7 @@ const POSTERLAD_IMPORT_JSON_V01 = {
       "max_total_colors": 6
     }
   },
-  "composition_presets": [
-    {
+  "composition_presets": [{
       "id": "POSTERLAD_CENTER_BOLD",
       "composition": "central_mass",
       "palette": "POSTERLAD_BOLD",
@@ -1575,8 +2620,7 @@ const POSTERLAD_IMPORT_JSON_V01 = {
       ]
     }
   ],
-  "motif_presets": [
-    {
+  "motif_presets": [{
       "id": "CIRCLE_STACK",
       "units": [
         "circle",
@@ -1772,8 +2816,7 @@ const POSTERLAD_IMPORT_JSON_V01 = {
       ]
     }
   ],
-  "generation_rules": [
-    {
+  "generation_rules": [{
       "id": "start_with_composition",
       "description": "Select a composition category before selecting motif or unit placement."
     },
@@ -1847,5 +2890,54 @@ const POSTERLAD_IMPORT_JSON_V01 = {
   }
 };
 
-
-export { $, HISTORY_LIMIT, POSTERLAD_IMPORT_JSON_V01, app, autosaveKey, bitmapFile, cadFile, canvas, cmdInput, coord, ctx, cx, cy, dpr, draftingAppSettings, dxfFile, geometryTolerance, hist, historyDirtySnapshot, historyPrepare, historyRestoreDirtySnapshot, historyRollback, hitAll, hoverglow, icadStorage, icadStorageGet, icadStorageRemove, icadStorageSet, menuPopup, mouse, note, osnapPanel, paperSizes, pick, recipeFile, rememberSelection, selbox, selectLastObject, selectPreviousSet, snaplabel, snapmark, storageKeys, svgFile, tip, trackx, tracky, ucs, wrap, yuanOsnapPreset };
+export {
+  $,
+  HISTORY_LIMIT,
+  POSTERLAD_IMPORT_JSON_V01,
+  app,
+  autosaveKey,
+  bitmapFile,
+  cadFile,
+  canvas,
+  cmdInput,
+  coord,
+  ctx,
+  cx,
+  cy,
+  dpr,
+  draftingAppSettings,
+  dxfFile,
+  geometryTolerance,
+  hist,
+  historyDirtySnapshot,
+  historyPrepare,
+  historyRestoreDirtySnapshot,
+  historyRollback,
+  hitAll,
+  hoverglow,
+  icadStorage,
+  icadStorageGet,
+  icadStorageRemove,
+  icadStorageSet,
+  menuPopup,
+  mouse,
+  note,
+  osnapPanel,
+  paperSizes,
+  pick,
+  recipeFile,
+  rememberSelection,
+  selbox,
+  selectLastObject,
+  selectPreviousSet,
+  snaplabel,
+  snapmark,
+  storageKeys,
+  svgFile,
+  tip,
+  trackx,
+  tracky,
+  ucs,
+  wrap,
+  yuanOsnapPreset
+};

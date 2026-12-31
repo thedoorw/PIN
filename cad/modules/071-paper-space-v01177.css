@@ -1,6 +1,4 @@
 
-.canvasWrap.icad-paper-space .cross-x,.canvasWrap.icad-paper-space .cross-y{background:rgba(0,0,0,.82)!important}
-.canvasWrap.icad-paper-space .pickbox{border-color:#111!important;background:transparent!important;box-shadow:none!important}
 .canvasWrap.icad-paper-space .ucs,.canvasWrap.icad-paper-space.app.compact-tools .ucs,.canvasWrap.icad-paper-space.app.ultra-compact-tools .ucs{
   left:16px!important;right:auto!important;top:auto!important;bottom:14px!important;width:40px!important;height:62px!important;transform:none!important;
   background:none!important;

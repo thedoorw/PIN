@@ -8,9 +8,16 @@
 
   function ensureWorker() {
     if (worker) return worker;
-    worker = new Worker(new URL('./113-dwg-worker.js', import.meta.url), { type: 'module' });
+    worker = new Worker(new URL('./113-dwg-worker.js', import.meta.url), {
+      type: 'module'
+    });
     worker.onmessage = (e) => {
-      const { id, ok, dxfText, error } = e.data || {};
+      const {
+        id,
+        ok,
+        dxfText,
+        error
+      } = e.data || {};
       const p = pending.get(id);
       if (!p) return;
       pending.delete(id);
@@ -23,7 +30,11 @@
       pending.clear();
       worker.terminate();
       worker = null;
-      try { window.__iCAD_ERROR_CHANNEL_V1__?.report?.('DWG', err); } catch (_) { /* error channel optional */ }
+      try {
+        window.__iCAD_ERROR_CHANNEL_V1__?.report?.('DWG', err);
+      } catch (_) {
+        /* error channel optional */
+      }
     };
     return worker;
   }
@@ -35,10 +46,20 @@
     const w = ensureWorker();
     const id = ++seq;
     return new Promise((resolve, reject) => {
-      pending.set(id, { resolve, reject });
-      w.postMessage({ id, buffer, name: file.name }, [buffer]);
+      pending.set(id, {
+        resolve,
+        reject
+      });
+      w.postMessage({
+        id,
+        buffer,
+        name: file.name
+      }, [buffer]);
     });
   }
 
-  window.iCADDwgBridge = { convert, engine: 'LibreDWG WASM (@mlightcad/libredwg-web 0.10.4)' };
+  window.iCADDwgBridge = {
+    convert,
+    engine: 'LibreDWG WASM (@mlightcad/libredwg-web 0.10.4)'
+  };
 })();

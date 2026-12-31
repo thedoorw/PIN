@@ -1,6 +1,4 @@
 
-
-.classicbar{overflow:hidden!important;padding:3px 5px!important;gap:2px!important}
 .icad-top-group{display:flex;align-items:center;gap:2px;border-right:1px solid rgba(255,255,255,.22);padding-right:4px;margin-right:2px;height:23px;flex:0 0 auto}
 .icad-top-group:last-child{border-right:0;margin-right:0;padding-right:0}
 .icad-top-btn,.icad-top-group:not(.u1-property-group) .icad-top-select{height:21px!important;min-height:21px!important;border:1px solid #64758a;background:#39485c;color:#e6f2ff;border-radius:1px;font-size:11px;line-height:19px;padding:0 5px;white-space:nowrap}

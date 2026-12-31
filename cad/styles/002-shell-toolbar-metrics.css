@@ -1,29 +1,29 @@
 
 
 :root{
-  --icad-toolbar-cell:23px;
-  --icad-toolbar-button:21px;
+  
+  
   --icad-toolbar-gap:5px;
   --icad-toolbar-pad-x:3px;
-  --icad-rail-total:57px;
-  --icad-toolbar-shell-h:29px;
+  
+  
   --icad-shell-bg:#344357;
   --icad-shell-bg-low:#2f4053;
   --icad-shell-seam:#111b28;
 }
 .classicbar{
-  height:var(--icad-toolbar-shell-h) !important;
-  min-height:var(--icad-toolbar-shell-h) !important;
-  max-height:var(--icad-toolbar-shell-h) !important;
-  padding:0 5px !important;
+  
+  
+  
+  
   display:flex !important;
-  align-items:center !important;
+  
   align-content:center !important;
-  background:linear-gradient(180deg,var(--icad-shell-bg) 0%,var(--icad-shell-bg) 48%,var(--icad-shell-bg-low) 100%) !important;
-  border:0 !important;
+  
+  
   border-bottom:1px solid var(--icad-shell-seam) !important;
-  box-shadow:none !important;
-  overflow:hidden !important;
+  
+  
   position:relative !important;
   z-index:2 !important;
 }
@@ -49,41 +49,33 @@
 }
 .classicbar .ico{width:var(--icad-toolbar-button) !important;min-width:var(--icad-toolbar-button) !important}
 .main{
-  grid-template-columns:var(--icad-rail-total) minmax(0,1fr) var(--icad-rail-total) !important;
-  column-gap:0 !important;
+  
+  
   border:0 !important;
-  background:#000 !important;
+  
   position:relative !important;
   z-index:1 !important;
 }
 .side{
   grid-template-columns:var(--icad-toolbar-cell) var(--icad-toolbar-gap) var(--icad-toolbar-cell) !important;
-  grid-auto-rows:var(--icad-toolbar-cell) !important;
-  gap:0 !important;
+  
+  
   padding:3px var(--icad-toolbar-pad-x) !important;
   margin:0 !important;
   border-top:0 !important;
-  background:linear-gradient(180deg,var(--icad-shell-bg) 0%,var(--icad-shell-bg-low) 100%) !important;
+  
   box-shadow:none !important;
   position:relative !important;
   z-index:1 !important;
 }
 .left{border-left:0 !important;border-right:1px solid #172231 !important}
 .right{border-right:0 !important;border-left:1px solid #172231 !important}
-.side .tool{
-  width:var(--icad-toolbar-button) !important;
-  height:var(--icad-toolbar-button) !important;
-  min-width:var(--icad-toolbar-button) !important;
-  margin:1px !important;
-  align-self:center !important;
-  justify-self:center !important;
-}
 .canvasWrap{
   border-top:0 !important;
   border-bottom:0 !important;
-  border-left:0 !important;
-  border-right:0 !important;
-  background:#000 !important;
+  
+  
+  
   position:relative !important;
   z-index:0 !important;
 }

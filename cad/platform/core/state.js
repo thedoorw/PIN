@@ -79,8 +79,9 @@
  * @property {Object} lastV250Report
  * @property {{current:string,items:Object<string,Object>}} layers
  * @property {any} layoutGripDrag
- * @property {{current:string,items:Object<string,Object>}} layouts
+ * @property {{current:string,items:Object<string,Object>,order?:string[],currentId?:string,plotStateV1?:any}} layouts
  * @property {Object} layoutView
+ * @property {Object<string,Object>} linetypeDefinitions
  * @property {any} matchSource
  * @property {any} mirrorP1
  * @property {string} mode
@@ -97,7 +98,7 @@
  * @property {Object} osnapSettings
  * @property {Array<Object>} osnapTrackPoints
  * @property {any} pan
- * @property {{name:string,w:number,h:number,orientation:string,dpi:number,visible:boolean,bg:string}} paper
+ * @property {{name:string,w:number,h:number,orientation:string,dpi:number,visible:boolean,bg:string,bleed?:number,margin?:number,exportBleed?:boolean,gridVisible?:boolean,gridCols?:number,gridRows?:number,gridGap?:number}} paper
  * @property {string} pendingBlockInsertName
  * @property {string} pendingRecipeAction
  * @property {string} pendingRecipeImportMode
@@ -275,19 +276,23 @@
 /**
  * Module declarations shared across modules.
  * @typedef {Object} ICADGlobals
+ * @property {(...args: any[]) => any} a1DxfPropCodes
+ * @property {(...args: any[]) => any} c1RestoreState
+ * @property {(...args: any[]) => any} c1Serializable
+ * @property {(...args: any[]) => any} dxfHexToAci
  * @property {(...args: any[]) => any} f1HasFill
  * @property {(...args: any[]) => any} f1NormalizeFillSpec
  * @property {(...args: any[]) => any} f1SetCanvasFill
  * @property {string} ICAD_AD_RECIPE_VERSION
- * @property {Array<string>} ICAD_AD_SUPPORTED_TYPES
- * @property {Array<string>} ICAD_V097_BUILTIN_STYLE_GRAMMARS
+ * @property {any} ICAD_AD_SUPPORTED_TYPES
+ * @property {any} ICAD_V097_BUILTIN_STYLE_GRAMMARS
  * @property {(...args: any[]) => any} icadAd1Issue
  * @property {(...args: any[]) => any} icadAdClone
  * @property {(...args: any[]) => any} icadAdNow
  * @property {(...args: any[]) => any} icadAdPointOk
  * @property {(...args: any[]) => any} icadAdRestore
  * @property {(...args: any[]) => any} icadAdSnapshot
- * @property {(...args: any[]) => any} iCADAutoDrawingSDK
+ * @property {any} iCADAutoDrawingSDK
  * @property {string} V300_VERSION
  * @property {(...args: any[]) => any} v300BaseLoadDraftJSONText
  * @property {(...args: any[]) => any} v300DownloadName
@@ -312,15 +317,15 @@
  * @property {(...args: any[]) => any} v312RestoreProbe
  * @property {(...args: any[]) => any} v312RunQa
  * @property {(...args: any[]) => any} v312SaveProbe
- * @property {(...args: any[]) => any} v312State
+ * @property {any} v312State
  * @property {(...args: any[]) => any} v313ClearHot
- * @property {(...args: any[]) => any} v313DynAngle
- * @property {(...args: any[]) => any} v313DynValue
+ * @property {any} v313DynAngle
+ * @property {any} v313DynValue
  * @property {(...args: any[]) => any} v313GripId
  * @property {(...args: any[]) => any} v313HideDyn
- * @property {(...args: any[]) => any} v313State
+ * @property {any} v313State
  * @property {(...args: any[]) => any} v31CycleGripMode
- * @property {(...args: any[]) => any} v31Dyn
+ * @property {any} v31Dyn
  * @property {(...args: any[]) => any} v31ExpectsPoint
  * @property {(...args: any[]) => any} v31ObjectSignature
  * @property {(...args: any[]) => any} v31OsnapOverrideMenu
@@ -356,6 +361,9 @@
  * @property {(...args: any[]) => any} navZoomPrevious
  * @property {(...args: any[]) => any} showAutosaveRecoveryNotice
  * @property {(...args: any[]) => any} ui20MTextDialog
+ * @property {(...args: any[]) => any} historySignatureHash
+ * @property {(...args: any[]) => any} historyTrimStack
+ * @property {(...args: any[]) => any} viewportCulled
  */
 /**
  * Core-internal forward-reference registry.
@@ -382,13 +390,11 @@
  * @property {any} __iCADRunMenuLifecycle
  * @property {any} __iCADTooltipCommandFromElement
  * @property {any} __iCADTooltipText
- * @property {any} acceptPoint
  * @property {any} addPlotStamp
  * @property {any} addPosterMotif
  * @property {any} addPosterProductionLabels
  * @property {any} addTitleBlock
  * @property {any} addViewport
- * @property {any} aliases
  * @property {any} angleOnArc
  * @property {any} applyActiveLayoutPaper
  * @property {any} applyPlotPreset
@@ -402,7 +408,6 @@
  * @property {any} boolFromArg
  * @property {any} bringForward
  * @property {any} bringFront
- * @property {any} cancel
  * @property {any} circleCircleIntersections
  * @property {any} cleanPolylinePoints
  * @property {any} cleanSelectedPolylines
@@ -413,7 +418,6 @@
  * @property {any} clonePaperState
  * @property {any} closeGaps
  * @property {any} cmd
- * @property {any} commands
  * @property {any} compareVariantsPanel
  * @property {any} curatePosterSet
  * @property {any} currentViewport
@@ -431,8 +435,6 @@
  * @property {any} ensureDefaultViewport
  * @property {any} ensureObjectLayer
  * @property {any} ensureRecipeLayer
- * @property {any} enter
- * @property {any} explode
  * @property {any} exportActiveGrammarDatabase
  * @property {any} exportAllLayoutsPNG
  * @property {any} exportArchiveManifest
@@ -470,6 +472,7 @@
  * @property {any} handleDimStyle
  * @property {any} handleLayerCommand
  * @property {any} handleLayoutCommand
+ * @property {any} handlePaperCommand
  * @property {any} handlePaperJpgCommand
  * @property {any} handlePaperPngCommand
  * @property {any} handlePlotStyle
@@ -557,7 +560,6 @@
  * @property {any} promptGrammarDbImport
  * @property {any} promptPosterDbImport
  * @property {any} propertyManagerPanel
- * @property {any} qa
  * @property {any} qaStatus
  * @property {any} rateVariant
  * @property {any} recipeInfoPanel
@@ -614,14 +616,12 @@
  * @property {any} sizeActiveViewport
  * @property {any} snapMagnetConfig
  * @property {any} snapMagnetState
- * @property {any} start
  * @property {any} startAutoDrawImport
  * @property {any} startPaperImageAttach
  * @property {any} startRecipeImport
  * @property {any} startRecipePreflight
  * @property {any} startRecipeRepair
  * @property {any} startSvgImport
- * @property {any} state
  * @property {any} styledEntity
  * @property {any} svgEsc
  * @property {any} svgImportQaStatus
@@ -643,17 +643,11 @@
  * @property {any} vectorImportPanel
  * @property {any} viewportModelScr
  * @property {any} viewportModelWrd
- * @property {any} x
- * @property {any} y
  * @property {any} zoomExtents
  * @property {any} zoomPaper
  * @property {any} zoomPrevious
  */
-/** @type {ICADState} */
-export const S = {};
-/** @type {ICADRegistry} */
-export const R = {};
-/** @type {ICADGlobals} */
-export const G = {};
-/** @type {ICADCoreInternal} */
-export const C = {};
+export const S = /** @type {ICADState} */ (/** @type {any} */ ({})); // filled by modules at load
+export const R = /** @type {ICADRegistry} */ (/** @type {any} */ ({})); // filled by modules at load
+export const G = /** @type {ICADGlobals} */ (/** @type {any} */ ({})); // filled by modules at load
+export const C = /** @type {ICADCoreInternal} */ (/** @type {any} */ ({})); // filled by modules at load
