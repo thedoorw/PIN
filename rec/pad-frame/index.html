@@ -1,0 +1,308 @@
+<!doctype html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>REC — PAD Frame / Eight View v0.1</title>
+<style>
+/* PAD template tokens (fixed-raw pad-01-3): --u 16px, ink #242b27, muted #626b64,
+   paper #f2f0eb, guide #437896. Frame measured: header 56px, footer 32px. */
+:root{--u:16px;--ink:#242b27;--muted:#626b64;--paper:#f2f0eb;--line:rgba(36,43,39,.22);
+--guide:rgba(67,120,150,.18);--cardline:#9aa39c}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:var(--paper);color:var(--ink);
+font:400 13px/24px Arial,"Noto Sans TC","Microsoft JhengHei",sans-serif;
+background-image:linear-gradient(var(--guide) 1px,transparent 1px),
+linear-gradient(90deg,var(--guide) 1px,transparent 1px);
+background-size:var(--u) var(--u)}
+header{height:56px;position:sticky;top:0;z-index:5;display:flex;align-items:flex-start;
+justify-content:space-between;padding:8px 16px 0;border-bottom:1px solid var(--line);
+background:var(--paper);
+background-image:linear-gradient(var(--guide) 1px,transparent 1px),
+linear-gradient(90deg,var(--guide) 1px,transparent 1px);background-size:var(--u) var(--u)}
+.frame{font:400 20px/24px Arial,sans-serif;letter-spacing:.02em}
+.frame small{display:block;color:var(--muted);font:400 10px/14px Arial,"Noto Sans TC",sans-serif;letter-spacing:.06em}
+.frame.r{text-align:right}
+.squares{width:24px;height:24px;margin-top:4px;display:grid;
+grid-template-columns:repeat(2,1fr);grid-template-rows:repeat(2,1fr);gap:4px}
+.squares i{border:1px solid var(--ink);display:block}
+main{width:min(1296px,100%);margin:0 auto;padding:16px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.card{min-width:0}
+.view{border:1px solid var(--cardline);background:#fff;aspect-ratio:1/1}
+.view canvas{display:block;width:100%;height:100%}
+.cap{height:48px;padding-top:8px}
+.cap .t{font-size:13px;line-height:24px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cap .t b{font-weight:400;letter-spacing:.04em}
+.cap .m{font-size:11px;line-height:16px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+footer{height:32px;position:sticky;bottom:0;z-index:5;display:flex;align-items:center;
+justify-content:space-between;padding:0 16px;border-top:1px solid var(--line);
+background:var(--paper);font:400 11px/16px Arial,"Noto Sans TC",sans-serif;color:var(--muted);
+background-image:linear-gradient(var(--guide) 1px,transparent 1px),
+linear-gradient(90deg,var(--guide) 1px,transparent 1px);background-size:var(--u) var(--u)}
+footer .c{color:var(--ink)}
+.toolbar{height:32px;display:flex;align-items:center;gap:16px;margin-bottom:16px}
+.toolbar button{font:400 11px/16px Arial,"Noto Sans TC",sans-serif;color:var(--ink);
+background:transparent;border:1px solid var(--cardline);padding:3px 12px;cursor:pointer}
+.toolbar button:hover{border-color:var(--ink)}
+.toolbar .hint{font-size:11px;color:var(--muted)}
+body.drag{outline:2px dashed var(--ink);outline-offset:-8px}
+@media(max-width:900px){.grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:520px){.grid{grid-template-columns:1fr}.frame.r{display:none}}
+</style></head><body>
+<header>
+  <div class="frame">REC<small>PAD FRAME / 八視圖分析</small></div>
+  <div class="squares" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+  <div class="frame r">ANALYZE<small id="srcname">PL-050 / Basics</small></div>
+</header>
+<main>
+<div class="toolbar">
+  <button id="pick" type="button">選圖分析</button>
+  <button id="sample" type="button">PL-050 範例</button>
+  <button id="download" type="button">下載分析 JSON</button>
+  <span class="hint">或拖放／貼上影像，八視圖即時更新</span>
+  <input id="file" type="file" accept="image/*" hidden>
+</div>
+<div class="grid" id="grid"></div></main>
+<footer>
+  <span id="status">—</span>
+  <span class="c">01 — 08</span>
+  <span id="footmetric">—</span>
+</footer>
+<pre id="measure" hidden></pre>
+<script src="../v0.1-integration/js/analysis-state.js"></script>
+<script src="../v0.1-integration/js/rec-current-geometry.js"></script>
+<script src="../v0.1-integration/js/rec-current-layer.js"></script>
+<script src="../v0.1-integration/js/rec-current-composition.js"></script>
+<script src="../v0.1-integration/js/image-segmentation.js"></script>
+<script src="../v0.1-integration/js/rec-engine-adapter.js"></script>
+<script>
+const DATA={"width":500,"height":500,"contours":[{"fill":"#ffffff","area":110960,"points":[{"x":0,"y":0},{"x":499,"y":0},{"x":499,"y":499},{"x":0,"y":499}]},{"fill":"#e94212","area":36340,"points":[{"x":233,"y":29},{"x":265,"y":29},{"x":294,"y":35},{"x":324,"y":48},{"x":348,"y":65},{"x":368,"y":86},{"x":385,"y":113},{"x":397,"y":148},{"x":400,"y":180},{"x":98,"y":180},{"x":100,"y":152},{"x":108,"y":124},{"x":120,"y":100},{"x":134,"y":81},{"x":151,"y":64},{"x":174,"y":48},{"x":207,"y":34}]},{"fill":"#e94212","area":36274,"points":[{"x":235,"y":333},{"x":263,"y":333},{"x":293,"y":339},{"x":323,"y":352},{"x":345,"y":367},{"x":369,"y":392},{"x":386,"y":420},{"x":397,"y":453},{"x":400,"y":483},{"x":98,"y":484},{"x":99,"y":459},{"x":107,"y":430},{"x":118,"y":407},{"x":133,"y":386},{"x":151,"y":368},{"x":174,"y":352},{"x":201,"y":340}]},{"fill":"#f8b7c4","area":36178,"points":[{"x":98,"y":181},{"x":400,"y":181},{"x":400,"y":194},{"x":395,"y":221},{"x":382,"y":253},{"x":365,"y":278},{"x":346,"y":297},{"x":321,"y":314},{"x":292,"y":326},{"x":260,"y":332},{"x":237,"y":332},{"x":213,"y":328},{"x":187,"y":319},{"x":158,"y":302},{"x":138,"y":284},{"x":121,"y":262},{"x":107,"y":234},{"x":99,"y":204}]},{"fill":"#1a71af","area":7240,"points":[{"x":401,"y":181},{"x":415,"y":181},{"x":415,"y":332},{"x":261,"y":332},{"x":292,"y":327},{"x":321,"y":315},{"x":346,"y":298},{"x":366,"y":278},{"x":379,"y":260},{"x":391,"y":236},{"x":399,"y":208}]},{"fill":"#f9b724","area":7233,"points":[{"x":264,"y":333},{"x":415,"y":333},{"x":415,"y":484},{"x":400,"y":484},{"x":399,"y":458},{"x":392,"y":432},{"x":379,"y":405},{"x":366,"y":387},{"x":345,"y":366},{"x":323,"y":351},{"x":293,"y":338}]},{"fill":"#1a71af","area":7198,"points":[{"x":83,"y":181},{"x":97,"y":181},{"x":100,"y":214},{"x":111,"y":246},{"x":124,"y":268},{"x":146,"y":293},{"x":170,"y":311},{"x":187,"y":320},{"x":213,"y":329},{"x":236,"y":332},{"x":83,"y":332}]},{"fill":"#f9b724","area":7107,"points":[{"x":83,"y":333},{"x":234,"y":333},{"x":201,"y":339},{"x":174,"y":351},{"x":151,"y":367},{"x":132,"y":386},{"x":117,"y":407},{"x":106,"y":430},{"x":98,"y":459},{"x":97,"y":484},{"x":83,"y":484}]},{"fill":"#f8b7c4","area":304,"points":[{"x":82,"y":181},{"x":82,"y":206},{"x":82,"y":231},{"x":82,"y":256},{"x":82,"y":281},{"x":82,"y":306},{"x":82,"y":331},{"x":82,"y":356},{"x":82,"y":381},{"x":82,"y":406},{"x":82,"y":431},{"x":82,"y":456},{"x":82,"y":481},{"x":82,"y":462},{"x":82,"y":437},{"x":82,"y":412},{"x":82,"y":387},{"x":82,"y":362},{"x":82,"y":337},{"x":82,"y":312},{"x":82,"y":287},{"x":82,"y":262},{"x":82,"y":237},{"x":82,"y":212},{"x":82,"y":187}]}]};
+const views=[
+ ['01','SOURCE','原圖','source'],
+ ['02','BOUNDARY','輪廓','boundary'],
+ ['03','PRIMITIVE','幾何形狀','primitive'],
+ ['04','TOPOLOGY','圖層元件','topology'],
+ ['05','GRAMMAR','產生規律','grammar'],
+ ['06','FILL','填色角色','fill'],
+ ['07','RUNTIME','可重排元件','runtime'],
+ ['08','DIFFERENCE / QA','對照檢查','difference']];
+const grid=document.getElementById('grid'),cards={};
+for(const [no,en,zh,key] of views){
+  const d=document.createElement('section');d.className='card';
+  d.innerHTML=`<div class="view"><canvas width="500" height="500"></canvas></div>
+  <div class="cap"><div class="t"><b>${en}</b> ${zh}</div><div class="m">${no} / —</div></div>`;
+  grid.appendChild(d);
+  cards[key]={canvas:d.querySelector('canvas'),meta:d.querySelector('.m'),no};
+}
+const statusEl=document.getElementById('status');
+const srcNameEl=document.getElementById('srcname');
+const footEl=document.getElementById('footmetric');
+let st=null,contours=[],shapes=[],ordered=[],comps=[],sourceCanvas=null,currentName='PL-050 / Basics';
+
+function shapePath(ctx,s){
+  const p=s.parameters||{};ctx.beginPath();
+  if(s.type==='CIRCLE')ctx.arc(p.center.x,p.center.y,p.radius,0,7);
+  else if(s.type==='RING'){ctx.arc(p.center.x,p.center.y,p.outerRadius,0,7);
+    ctx.arc(p.center.x,p.center.y,p.innerRadius,0,7,true);}
+  else if(s.type==='ELLIPSE')ctx.ellipse(p.center.x,p.center.y,p.radiusX,p.radiusY,(p.angleDeg||0)*Math.PI/180,0,7);
+  else if(s.type==='RECTANGLE'){ctx.save();ctx.translate(p.center.x,p.center.y);
+    ctx.rotate((p.angleDeg||0)*Math.PI/180);ctx.rect(-p.width/2,-p.height/2,p.width,p.height);ctx.restore();}
+  else if(s.type==='ARC_BAND'||s.type==='ARC_SECTOR'){
+    const a0=p.startAngleDeg*Math.PI/180,a1=(p.startAngleDeg+p.spanDeg)*Math.PI/180;
+    ctx.arc(p.center.x,p.center.y,p.outerRadius,a0,a1);
+    if(p.innerRadius)ctx.arc(p.center.x,p.center.y,p.innerRadius,a1,a0,true);
+    else ctx.lineTo(p.center.x,p.center.y);
+    ctx.closePath();}
+  else if(p.points){p.points.forEach((pt,i)=>i?ctx.lineTo(pt.x,pt.y):ctx.moveTo(pt.x,pt.y));ctx.closePath();}
+  for(const hole of (p.holes||[])){hole.forEach((pt,i)=>i?ctx.lineTo(pt.x,pt.y):ctx.moveTo(pt.x,pt.y));ctx.closePath();}
+}
+function drawShape(ctx,s,mode){
+  const p=s.parameters||{};
+  const nearWhite=/^#(f[0-9a-f]){3}$/i.test(s.fill||'');
+  if(mode==='mono'&&nearWhite)return;
+  const color=mode==='mono'?'#3a423d':(s.fill||'#888');
+  if(s.type==='LINE_SEGMENT'){ctx.strokeStyle=color;ctx.lineWidth=Math.max(1,p.width||1);
+    ctx.beginPath();ctx.moveTo(p.start.x,p.start.y);ctx.lineTo(p.end.x,p.end.y);ctx.stroke();return;}
+  if(s.type==='STROKE_PATH'){ctx.strokeStyle=color;ctx.lineCap='round';
+    for(const seg of p.segments){ctx.lineWidth=Math.max(1,seg.width||p.width||1);
+      ctx.beginPath();ctx.moveTo(seg.start.x,seg.start.y);ctx.lineTo(seg.end.x,seg.end.y);ctx.stroke();}return;}
+  shapePath(ctx,s);
+  if(mode==='outline'){ctx.strokeStyle=nearWhite?'#9aa39c':color;ctx.lineWidth=2;ctx.stroke();}
+  else{ctx.fillStyle=color;ctx.fill('evenodd');}
+}
+function base(key){const ctx=cards[key].canvas.getContext('2d');
+  ctx.setTransform(1,0,0,1,0,0);ctx.fillStyle='#fff';ctx.fillRect(0,0,500,500);return ctx;}
+function filled(key,list,mode){const ctx=base(key);for(const s of (list||ordered))drawShape(ctx,s,mode);return ctx;}
+function contourStrokes(ctx,color,width){
+  for(const c of contours){if(color&&/^#(f[0-9a-f]){3}$/i.test(c.fill||''))continue;
+    ctx.strokeStyle=color||c.fill;ctx.lineWidth=width||2;
+    for(const ring of [c.points,...(c.holes||[])]){
+      ctx.beginPath();ring.forEach((pt,i)=>i?ctx.lineTo(pt.x,pt.y):ctx.moveTo(pt.x,pt.y));
+      ctx.closePath();ctx.stroke();}}
+}
+function clipBox(b0){const b={x:Math.max(0,b0.x),y:Math.max(0,b0.y)};
+  b.width=Math.min(500,b0.x+b0.width)-b.x;b.height=Math.min(500,b0.y+b0.height)-b.y;return b;}
+function bbox(ctx,b0,style,label){
+  const b=clipBox(b0);ctx.save();ctx.strokeStyle=style;ctx.lineWidth=1.5;ctx.setLineDash([6,5]);
+  ctx.strokeRect(b.x,b.y,b.width,b.height);ctx.setLineDash([]);
+  if(label){ctx.fillStyle=style;ctx.font='15px Arial';ctx.fillText(label,b.x+4,Math.max(16,b.y+16));}
+  ctx.restore();return b;
+}
+const fmt=v=>v==null?'—':Number(v).toFixed(4);
+
+function renderAll(sourceMeta){
+  // 01 Source: actual selected image, or reconstruction for the PL-050 sample
+  if(sourceCanvas){const ctx=base('source');ctx.drawImage(sourceCanvas,0,0);}
+  else filled('source');
+  cards.source.meta.textContent=`${cards.source.no} / ${sourceMeta}`;
+  // 02 Boundary
+  {const ctx=base('boundary');contourStrokes(ctx);
+   cards.boundary.meta.textContent=`${cards.boundary.no} / contours ${st.boundary.contourCount}`;}
+  // 03 Primitive
+  {const ctx=base('primitive');for(const s of shapes)drawShape(ctx,s,'outline');
+   const types={};shapes.forEach(s=>types[s.type]=(types[s.type]||0)+1);
+   const top=Object.entries(types).sort((a,b)=>b[1]-a[1]).slice(0,2)
+     .map(([k,v])=>`${k.replace('ARC_SECTOR','ARC').replace('POLYGON','POLY').replace('RECTANGLE','RECT').replace('FREEFORM','FREE')}×${v}`).join(' ');
+   cards.primitive.meta.textContent=`${cards.primitive.no} / ${st.primitives.metrics.replacedCount.value}/${st.primitives.metrics.shapeCount.value} replaced · IoU ${fmt(st.primitives.metrics.meanIou.value)} · ${top}`;}
+  // 04 Topology
+  {const ctx=filled('topology',ordered,'mono');
+   comps.forEach((c,i)=>{if(c.memberIds.length===1&&/^#(f[0-9a-f]){3}$/i.test((shapes.find(s=>s.id===c.memberIds[0])||{}).fill||''))return;
+     bbox(ctx,c.bbox,'#b03a1e',String(i));});
+   cards.topology.meta.textContent=`${cards.topology.no} / components ${st.topology.metrics.componentCount.value} · completed ${st.topology.metrics.completedCount.value}`;}
+  // 05 Grammar
+  {const ctx=filled('grammar');
+   const f=(st.grammar.posterlad.concentricFields||[])[0];
+   if(f){ctx.save();ctx.strokeStyle='#242b27';ctx.lineWidth=1.5;ctx.setLineDash([6,5]);
+     ctx.beginPath();ctx.arc(f.center.x,f.center.y,f.width,0,7);ctx.stroke();
+     ctx.beginPath();ctx.moveTo(250,0);ctx.lineTo(250,500);ctx.stroke();ctx.setLineDash([]);
+     ctx.beginPath();ctx.moveTo(f.center.x-10,f.center.y);ctx.lineTo(f.center.x+10,f.center.y);
+     ctx.moveTo(f.center.x,f.center.y-10);ctx.lineTo(f.center.x,f.center.y+10);ctx.stroke();ctx.restore();}
+   const rep=(st.grammar.symmetryAndRepeats?.repeated||[]).slice(0,2)
+     .map(r=>`${r.key.split('|')[0].replace('ARC_SECTOR','ARC').replace('POLYGON','POLY')}×${r.count}`).join(' ');
+   cards.grammar.meta.textContent=`${cards.grammar.no} / concentric ${(st.grammar.posterlad.concentricFields||[]).length} · ${rep||'—'} · v-pairs ${st.grammar.symmetryAndRepeats?.symmetry?.verticalPairs??'—'}`;}
+  // 06 Fill
+  {const ctx=filled('fill');
+   const colors=[...new Set(shapes.map(s=>s.fill).filter(Boolean))].slice(0,12);
+   if(colors.length){const w=500/colors.length;
+     colors.forEach((c,i)=>{ctx.fillStyle=c;ctx.fillRect(i*w,468,w,32);
+       ctx.strokeStyle='#9aa39c';ctx.lineWidth=1;ctx.strokeRect(i*w+.5,468.5,w-1,31);});}
+   cards.fill.meta.textContent=`${cards.fill.no} / fill ${st.fill.summary.fill} · stroke ${st.fill.summary.stroke} · ${colors.length} colours`;}
+  // 07 Runtime
+  {const ctx=filled('runtime');
+   comps.forEach(c=>{if(c.memberIds.length===1&&/^#(f[0-9a-f]){3}$/i.test((shapes.find(s=>s.id===c.memberIds[0])||{}).fill||''))return;
+     const b=bbox(ctx,c.bbox,'#242b27');
+     ctx.fillStyle='#fff';ctx.strokeStyle='#242b27';ctx.lineWidth=1.5;
+     for(const [x,y] of [[b.x,b.y],[b.x+b.width,b.y],[b.x,b.y+b.height],[b.x+b.width,b.y+b.height]]){
+       ctx.fillRect(x-5,y-5,10,10);ctx.strokeRect(x-5,y-5,10,10);}});
+   cards.runtime.meta.textContent=`${cards.runtime.no} / components rearrangeable ${st.runtime.componentCount}`;}
+  // 08 Difference/QA
+  {const ctx=filled('difference',ordered,'mono');contourStrokes(ctx,'#e94212',1.5);
+   cards.difference.meta.textContent=`${cards.difference.no} / pixel agreement ${fmt(st.difference.pixelAgreement)} · coverage ${fmt(st.difference.coverageAgreement)}`;}
+  footEl.textContent=`IoU ${fmt(st.primitives.metrics.meanIou.value)} / pixel ${fmt(st.difference.pixelAgreement)}`;
+  window.REC_EIGHT_VIEW_STATE=st;
+}
+
+function runAnalysis(name, contourList, sourceMeta){
+  const t0=performance.now();
+  contours=contourList;
+  st=ReaderAnalysisState.create();
+  ReaderAnalysisState.begin(st,{name});
+  RECEngineAdapter.analyzeContours(st,contours,{width:500,height:500});
+  shapes=st.primitives.shapes;
+  const byId=Object.fromEntries(shapes.map(s=>[s.id,s]));
+  ordered=(st.topology.layerOrder||shapes.map(s=>s.id)).map(id=>byId[id]).filter(Boolean);
+  comps=st.topology.components||[];
+  currentName=name;srcNameEl.textContent=name;
+  renderAll(sourceMeta);
+  const ms=Math.round(performance.now()-t0);
+  statusEl.textContent=`${name} · ${contours.length} contours · ${ms} ms`;
+  return ms;
+}
+
+function contoursFromSegmentation(seg, cap=300){
+  const all=[];
+  for(const cl of seg.clusters){
+    for(const comp of cl.components){
+      if(!comp.outer||comp.outer.length<3)continue;
+      all.push({fill:cl.hex,area:comp.area,points:comp.outer,holes:comp.holes||[]});
+    }
+  }
+  all.sort((a,b)=>b.area-a.area);
+  const kept=all.slice(0,cap);
+  return {list:kept.map((c,i)=>({id:'c'+i,...c})),total:all.length,truncated:all.length>cap};
+}
+
+function analyzeImageData(imageData,name){
+  let seg=ReaderSegmentation.segmentCrop(imageData,
+    {maxColors:8,minAreaRatio:.00008,simplifyTolerance:.6,minComponentArea:4});
+  if(seg.profile.type==='line-art'){
+    seg=ReaderSegmentation.segmentLineArt(imageData,
+      {backgroundColor:seg.background.color,maxInkColors:4,backgroundDistance:11,
+       simplifyTolerance:.3,minComponentArea:4});
+  }
+  const {list,total,truncated}=contoursFromSegmentation(seg);
+  if(!list.length)throw new Error('未找到輪廓，請換一張圖');
+  runAnalysis(name,list,`${name} · ${seg.profile.type}${truncated?` · 取最大 ${list.length}/${total}`:''}`);
+}
+
+async function handleFile(file){
+  if(!file)return;
+  if(!/^image\//.test(file.type)){statusEl.textContent='失敗：不是影像檔';return;}
+  statusEl.textContent=`分析中 ${file.name} …`;
+  try{
+    const bmp=await createImageBitmap(file);
+    const c=document.createElement('canvas');c.width=500;c.height=500;
+    const ctx=c.getContext('2d',{willReadFrequently:true});
+    ctx.fillStyle='#fff';ctx.fillRect(0,0,500,500);
+    const scale=Math.min(500/bmp.width,500/bmp.height);
+    const w=bmp.width*scale,h=bmp.height*scale;
+    ctx.drawImage(bmp,(500-w)/2,(500-h)/2,w,h);
+    sourceCanvas=c;
+    // yield so status paints before the synchronous engine run
+    await new Promise(r=>setTimeout(r,30));
+    analyzeImageData(ctx.getImageData(0,0,500,500),file.name);
+  }catch(err){
+    statusEl.textContent='失敗：'+err.message;
+  }
+}
+
+function loadSample(){
+  sourceCanvas=null;
+  const list=DATA.contours.filter(c=>c.area<200000).map((c,i)=>({id:'c'+i,...c}));
+  runAnalysis('PL-050 / Basics',list,'PL-050 · 9 contours · 原圖未嵌入');
+}
+
+document.getElementById('pick').addEventListener('click',()=>document.getElementById('file').click());
+document.getElementById('file').addEventListener('change',e=>handleFile(e.target.files[0]));
+document.getElementById('sample').addEventListener('click',loadSample);
+document.getElementById('download').addEventListener('click',()=>{
+  if(!st)return;
+  const out={name:currentName,exportedAt:new Date().toISOString(),
+    boundary:st.boundary,primitives:st.primitives,topology:{components:st.topology.components,
+    layerOrder:st.topology.layerOrder,metrics:st.topology.metrics},
+    grammar:st.grammar,fill:st.fill,runtime:st.runtime,difference:st.difference};
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob([JSON.stringify(out,null,2)],{type:'application/json'}));
+  a.download='rec-analysis.json';a.click();
+  setTimeout(()=>URL.revokeObjectURL(a.href),2000);
+});
+addEventListener('dragover',e=>{e.preventDefault();document.body.classList.add('drag');});
+addEventListener('dragleave',()=>document.body.classList.remove('drag'));
+addEventListener('drop',e=>{e.preventDefault();document.body.classList.remove('drag');
+  handleFile(e.dataTransfer.files[0]);});
+addEventListener('paste',e=>{const f=[...(e.clipboardData?.files||[])][0];if(f)handleFile(f);});
+
+loadSample();
+// self-measurement for verification (not displayed)
+requestAnimationFrame(()=>{
+  const r=el=>{const b=el.getBoundingClientRect();
+    return{x:+b.x.toFixed(1),y:+b.y.toFixed(1),w:+b.width.toFixed(1),h:+b.height.toFixed(1)};};
+  const m={viewport:[innerWidth,innerHeight],header:r(document.querySelector('header')),
+    footer:r(document.querySelector('footer')),toolbar:r(document.querySelector('.toolbar')),
+    cards:[...document.querySelectorAll('.card')].map(r),
+    scrollH:document.documentElement.scrollHeight,
+    overflowX:document.documentElement.scrollWidth>innerWidth};
+  document.getElementById('measure').textContent=JSON.stringify(m);
+  document.title='REC pad-frame ready';
+});
+</script></body></html>
