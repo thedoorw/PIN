@@ -53,7 +53,7 @@ for(const p of PIECES){
  const g=state.grammar.posterlad||{};
  const fields=(state.grammar.metrics.fieldCount.value||0)+
   (g.typeBlocks?.length||0)+(g.massingFields?.length||0)+(g.glyphFields?.length||0);
- if(p.designer!==lastDesigner){cards+=`<h2 class="group">${p.designer} <a href="${p.site}" target="_blank" rel="noopener">官網 ↗</a></h2><div class="wall">`;if(lastDesigner)cards='</div>'+cards;lastDesigner=p.designer;}
+ if(p.designer!==lastDesigner){if(lastDesigner)cards+='</div>';cards+=`<h2 class="group">${p.designer} <a href="${p.site}" target="_blank" rel="noopener">官網 ↗</a></h2><div class="wall">`;lastDesigner=p.designer;}
  cards+=`<button class="cell" data-title="${p.designer} — ${p.title}"
   data-stats="IoU ${state.primitives.metrics.meanIou.value}｜語意取代 ${state.primitives.metrics.replacedCount.value}/${count}｜像素 ${state.difference.pixelAgreement}｜重組 ${state.difference.recompositeAgreement}｜產生場 ${fields}｜${Object.entries(types).map(([k,v])=>k+'×'+v).join('、')}">
  <span class="pair"><svg viewBox="0 0 ${width} ${height}">${decomp}</svg><svg viewBox="0 0 ${width} ${height}"><rect width="${width}" height="${height}" fill="#fff"/>${repro}</svg></span>
@@ -66,11 +66,11 @@ const html=`<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8">
 <title>REC 三位設計師 分解→重現索引牆</title>
 <style>body{font-family:system-ui,sans-serif;margin:20px;background:#f7f7f5;color:#222}
 .group{margin:28px 0 10px}.group a{font-size:14px}
-.wall{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
-.cell{background:#fff;border:1px solid #ddd;border-radius:8px;padding:6px;cursor:pointer;text-align:center}
+.wall{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:8px;align-items:start}
+.cell{background:#fff;border:1px solid #ddd;border-radius:8px;padding:6px;cursor:pointer;text-align:center;aspect-ratio:4/3.4;display:flex;flex-direction:column}
 .cell:hover{border-color:#999}
-.pair{display:grid;grid-template-columns:1fr 1fr;gap:2px}
-.pair svg{width:100%;height:110px;background:#fff}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:2px;flex:1;min-height:0}
+.pair svg{width:100%;height:100%;background:#fff;display:block}
 .cap{display:block;font-size:11px;color:#555;margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 dialog{border:1px solid #ccc;border-radius:12px;max-width:min(920px,94vw);padding:20px}
 dialog .pair svg{height:auto;max-height:62vh}
