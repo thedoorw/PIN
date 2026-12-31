@@ -84,7 +84,7 @@
             body.pad-stamp-type .a4-scroll {top:calc(48px + var(--pad-grid-remainder,0px));bottom:32px;}
             body.pad-stamp-type.guide .sheet:after {display:none;}
             body.pad-stamp-type.guide .a4-paper {outline:none;}
-            body.pad-stamp-type.guide .leaf:after {content:"";position:absolute;inset:var(--pad-grid-remainder,0px) 0 0;z-index:6;pointer-events:none;background-image:linear-gradient(90deg,transparent calc(var(--pad-cell,16px) - 1px),#43789635 0),linear-gradient(transparent 15px,#43789635 15px);background-size:var(--pad-cell,16px) 16px;background-position:center top;}
+            body.pad-stamp-type.guide .leaf:after {content:"";position:absolute;inset:calc(48px + var(--pad-grid-remainder,0px)) 0 32px;z-index:6;pointer-events:none;background-image:linear-gradient(90deg,transparent calc(var(--pad-cell,16px) - 1px),#43789635 0),linear-gradient(transparent 15px,#43789635 15px);background-size:var(--pad-cell,16px) 16px;background-position:center top;}
             body.pad-stamp-type.guide .pad-topbar-mask {background:transparent;}
             @media print {body.pad-stamp-type.guide .leaf:after {display:none;}}
           `;
