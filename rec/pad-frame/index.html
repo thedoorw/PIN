@@ -62,6 +62,16 @@ footer .r{text-align:right}
 footer button{background:transparent;border:0;padding:0;cursor:pointer;color:inherit;font:inherit}
 footer button:hover{text-decoration:underline;text-underline-offset:3px}
 body.drag{outline:2px dashed var(--ink);outline-offset:-8px}
+.panel{position:fixed;z-index:13;top:64px;right:16px;width:min(352px,calc(100vw - 32px));
+max-height:calc(100dvh - 112px);overflow:auto;padding:16px;background:var(--paper);
+border:1px solid #aeb5ac;box-shadow:0 6px 18px rgba(36,43,39,.08);
+font:400 12px/20px Arial,"Noto Sans TC",sans-serif}
+.panel[hidden]{display:none}
+.panel h2{font:400 13px/24px Arial,"Noto Sans TC",sans-serif;margin:0 0 8px;letter-spacing:.04em}
+.panel pre{white-space:pre-wrap;word-break:break-word;margin:0;font:400 11px/18px Arial,"Noto Sans TC",sans-serif}
+.panel button{background:transparent;border:1px solid var(--cardline);padding:3px 10px;cursor:pointer;
+color:inherit;font:400 11px/16px Arial,"Noto Sans TC",sans-serif;margin-top:12px}
+.panel button:hover{border-color:var(--ink)}
 @media(max-width:900px){.grid{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:520px){.grid{grid-template-columns:1fr}.frame.r{display:none}}
 </style></head><body>
@@ -78,11 +88,17 @@ body.drag{outline:2px dashed var(--ink);outline-offset:-8px}
   <button id="download" type="button">下載分析 JSON</button>
   <button id="dl-recipe" type="button">下載 Recipe（CAD）</button>
   <button id="dl-svg" type="button">下載 SVG</button>
+  <button id="compare-wall" type="button">對照牆（83 件）</button>
+  <div class="mh" style="margin-top:8px">設計家檔案</div>
+  <button class="opt-designer" type="button" data-designer="PosterLad" aria-pressed="true">PosterLad</button>
+  <button class="opt-designer" type="button" data-designer="Tony Sjöman" aria-pressed="false">Tony Sjöman</button>
+  <button class="opt-designer" type="button" data-designer="Evan Hecox" aria-pressed="false">Evan Hecox</button>
 </nav>
 <nav class="menu c" id="menu-center" hidden>
   <div class="mh">設定</div>
   <button id="opt-grid" type="button" aria-pressed="true">網格</button>
   <button id="opt-dark" type="button" aria-pressed="false">墨面</button>
+  <button id="opt-texture" type="button" aria-pressed="false">紋理模式</button>
 </nav>
 <nav class="menu r" id="menu-right" hidden>
   <div class="mh">ANALYZE / 色數</div>
@@ -92,8 +108,16 @@ body.drag{outline:2px dashed var(--ink);outline-offset:-8px}
   <button id="reanalyze" type="button">重新分析</button>
   <button id="variant" type="button">變體生成（換色縮放）</button>
   <button id="adjudicate" type="button">AI 裁決低信心件</button>
+  <button id="ai-occlusion" type="button">AI 遮擋模式：balanced</button>
+  <button id="adj-history" type="button">裁決歷史</button>
+  <button id="recipe-diff" type="button">配方 diff</button>
+  <button id="perspective" type="button">透視校正：關</button>
 </nav>
 <input id="file" type="file" accept="image/*" hidden>
+<aside class="panel" id="panel" hidden>
+  <h2 id="panel-title">—</h2><pre id="panel-body"></pre>
+  <button id="panel-close" type="button">關閉</button>
+</aside>
 <footer>
   <span id="status">—</span>
   <span class="c"><button id="page1" type="button">01 — 04</button><button id="page2" type="button">05 — 08</button></span>
@@ -105,6 +129,7 @@ body.drag{outline:2px dashed var(--ink);outline-offset:-8px}
 <script src="../v0.1-integration/js/rec-current-layer.js"></script>
 <script src="../v0.1-integration/js/rec-current-composition.js"></script>
 <script src="../v0.1-integration/js/image-segmentation.js"></script>
+<script src="../v0.1-integration/js/rec-ai-occlusion.js"></script>
 <script src="../v0.1-integration/js/rec-engine-adapter.js"></script>
 <script>
 const DATA={"width":500,"height":500,"contours":[{"fill":"#ffffff","area":110960,"points":[{"x":0,"y":0},{"x":499,"y":0},{"x":499,"y":499},{"x":0,"y":499}]},{"fill":"#e94212","area":36340,"points":[{"x":233,"y":29},{"x":265,"y":29},{"x":294,"y":35},{"x":324,"y":48},{"x":348,"y":65},{"x":368,"y":86},{"x":385,"y":113},{"x":397,"y":148},{"x":400,"y":180},{"x":98,"y":180},{"x":100,"y":152},{"x":108,"y":124},{"x":120,"y":100},{"x":134,"y":81},{"x":151,"y":64},{"x":174,"y":48},{"x":207,"y":34}]},{"fill":"#e94212","area":36274,"points":[{"x":235,"y":333},{"x":263,"y":333},{"x":293,"y":339},{"x":323,"y":352},{"x":345,"y":367},{"x":369,"y":392},{"x":386,"y":420},{"x":397,"y":453},{"x":400,"y":483},{"x":98,"y":484},{"x":99,"y":459},{"x":107,"y":430},{"x":118,"y":407},{"x":133,"y":386},{"x":151,"y":368},{"x":174,"y":352},{"x":201,"y":340}]},{"fill":"#f8b7c4","area":36178,"points":[{"x":98,"y":181},{"x":400,"y":181},{"x":400,"y":194},{"x":395,"y":221},{"x":382,"y":253},{"x":365,"y":278},{"x":346,"y":297},{"x":321,"y":314},{"x":292,"y":326},{"x":260,"y":332},{"x":237,"y":332},{"x":213,"y":328},{"x":187,"y":319},{"x":158,"y":302},{"x":138,"y":284},{"x":121,"y":262},{"x":107,"y":234},{"x":99,"y":204}]},{"fill":"#1a71af","area":7240,"points":[{"x":401,"y":181},{"x":415,"y":181},{"x":415,"y":332},{"x":261,"y":332},{"x":292,"y":327},{"x":321,"y":315},{"x":346,"y":298},{"x":366,"y":278},{"x":379,"y":260},{"x":391,"y":236},{"x":399,"y":208}]},{"fill":"#f9b724","area":7233,"points":[{"x":264,"y":333},{"x":415,"y":333},{"x":415,"y":484},{"x":400,"y":484},{"x":399,"y":458},{"x":392,"y":432},{"x":379,"y":405},{"x":366,"y":387},{"x":345,"y":366},{"x":323,"y":351},{"x":293,"y":338}]},{"fill":"#1a71af","area":7198,"points":[{"x":83,"y":181},{"x":97,"y":181},{"x":100,"y":214},{"x":111,"y":246},{"x":124,"y":268},{"x":146,"y":293},{"x":170,"y":311},{"x":187,"y":320},{"x":213,"y":329},{"x":236,"y":332},{"x":83,"y":332}]},{"fill":"#f9b724","area":7107,"points":[{"x":83,"y":333},{"x":234,"y":333},{"x":201,"y":339},{"x":174,"y":351},{"x":151,"y":367},{"x":132,"y":386},{"x":117,"y":407},{"x":106,"y":430},{"x":98,"y":459},{"x":97,"y":484},{"x":83,"y":484}]},{"fill":"#f8b7c4","area":304,"points":[{"x":82,"y":181},{"x":82,"y":206},{"x":82,"y":231},{"x":82,"y":256},{"x":82,"y":281},{"x":82,"y":306},{"x":82,"y":331},{"x":82,"y":356},{"x":82,"y":381},{"x":82,"y":406},{"x":82,"y":431},{"x":82,"y":456},{"x":82,"y":481},{"x":82,"y":462},{"x":82,"y":437},{"x":82,"y":412},{"x":82,"y":387},{"x":82,"y":362},{"x":82,"y":337},{"x":82,"y":312},{"x":82,"y":287},{"x":82,"y":262},{"x":82,"y":237},{"x":82,"y":212},{"x":82,"y":187}]}]};
@@ -130,6 +155,7 @@ const srcNameEl=document.getElementById('srcname');
 const footEl=document.getElementById('footmetric');
 let st=null,contours=[],shapes=[],ordered=[],comps=[],sourceCanvas=null,currentName='PL-050 / Basics';
 let maxColors=8,lastImageData=null,lastName=null;
+let aiMode='balanced',textureMode=false,perspectiveK=0,recipeSnapshot=null,designer='PosterLad',baseContours=null;
 
 function shapePath(ctx,s){
   const p=s.parameters||{};ctx.beginPath();
@@ -216,14 +242,14 @@ function renderAll(sourceMeta){
      .map(r=>`${r.key.split('|')[0].replace('ARC_SECTOR','ARC').replace('POLYGON','POLY')}×${r.count}`).join(' ');
    cards.grammar.meta.textContent=`${cards.grammar.no} / concentric ${(st.grammar.posterlad.concentricFields||[]).length} · ${rep||'—'} · v-pairs ${st.grammar.symmetryAndRepeats?.symmetry?.verticalPairs??'—'}`;}
   // 06 Fill
-  {const ctx=filled('fill');
+  {const ctx=filled('fill');if(textureMode)drawTexture(ctx);
    const colors=[...new Set(shapes.map(s=>s.fill).filter(Boolean))].slice(0,12);
    if(colors.length){const w=500/colors.length;
      colors.forEach((c,i)=>{ctx.fillStyle=c;ctx.fillRect(i*w,468,w,32);
        ctx.strokeStyle='#9aa39c';ctx.lineWidth=1;ctx.strokeRect(i*w+.5,468.5,w-1,31);});}
    cards.fill.meta.textContent=`${cards.fill.no} / fill ${st.fill.summary.fill} · stroke ${st.fill.summary.stroke} · ${colors.length} colours`;}
   // 07 Runtime
-  {const ctx=filled('runtime');
+  {const ctx=filled('runtime');if(textureMode)drawTexture(ctx);
    comps.forEach(c=>{if(c.memberIds.length===1&&/^#(f[0-9a-f]){3}$/i.test((shapes.find(s=>s.id===c.memberIds[0])||{}).fill||''))return;
      const b=bbox(ctx,c.bbox,'#242b27');
      ctx.fillStyle='#fff';ctx.strokeStyle='#242b27';ctx.lineWidth=1.5;
@@ -238,12 +264,12 @@ function renderAll(sourceMeta){
 }
 
 function runAnalysis(name, contourList, sourceMeta){
-  selectedComp=-1;
+  selectedComp=-1;baseContours=contourList;
   const t0=performance.now();
   contours=contourList;
   st=ReaderAnalysisState.create();
   ReaderAnalysisState.begin(st,{name});
-  RECEngineAdapter.analyzeContours(st,contours,{width:500,height:500});
+  RECEngineAdapter.analyzeContours(st,contours,{width:500,height:500,aiMode});
   shapes=st.primitives.shapes;
   const byId=Object.fromEntries(shapes.map(s=>[s.id,s]));
   ordered=(st.topology.layerOrder||shapes.map(s=>s.id)).map(id=>byId[id]).filter(Boolean);
@@ -538,6 +564,101 @@ document.getElementById('adjudicate').addEventListener('click',()=>{
       note:cand?`候選 ${cand.type} IoU ${cand.iou}`:'維持原判定，標記已裁決'};});
   RECEngineAdapter.adjudicate(st,decisions);
   statusEl.textContent=`AI 裁決完成：${low.length} 件低信心（${low.map(x=>x.id+' IoU '+(x.iou??0).toFixed(3)).join('、')}）已寫回裁決紀錄`;
+});
+
+// ===== seven menu functions =====
+const panel=document.getElementById('panel');
+function showPanel(title,body){
+  document.getElementById('panel-title').textContent=title;
+  document.getElementById('panel-body').textContent=body;
+  panel.hidden=false;
+}
+document.getElementById('panel-close').addEventListener('click',()=>panel.hidden=true);
+function drawTexture(ctx){
+  ctx.save();ctx.strokeStyle='rgba(36,43,39,.20)';ctx.lineWidth=1;
+  for(const sh of ordered){ if(/^#(f[0-9a-f]){3}$/i.test(sh.fill||''))continue;
+    ctx.save();shapePath(ctx,sh);ctx.clip();
+    const b=shapeBBox(sh)||{x:0,y:0,width:500,height:500};
+    ctx.beginPath();
+    for(let x=b.x-b.height;x<b.x+b.width;x+=7){ctx.moveTo(x,b.y+b.height);ctx.lineTo(x+b.height,b.y);}
+    ctx.stroke();ctx.restore(); }
+  ctx.restore();
+}
+document.getElementById('opt-texture').addEventListener('click',e=>{
+  textureMode=!textureMode;
+  e.currentTarget.setAttribute('aria-pressed',String(textureMode));
+  if(st)renderAll(cards.source.meta.textContent.replace(/^\d+ \/ /,''));
+  statusEl.textContent='紋理模式 '+(textureMode?'開（Fill/Runtime 斜紋疊加）':'關');
+});
+document.getElementById('compare-wall').addEventListener('click',()=>{
+  closeMenus();window.open('../v0.1-integration/compare.html','_blank');
+  statusEl.textContent='對照牆已開啟（83 件分解→重現）';});
+const DESIGNERS={
+ 'PosterLad':'PosterLad\n對照牆 75 件\n語言：幾何海報、弧扇／半圓／矩形構成、同心場、平塗色塊\nREC 重點：遮擋補全、圖層順序、產生規律歸納',
+ 'Tony Sjöman':'Tony Sjöman\n對照牆 4 件\n語言：透視空間、紋理表面、建築幾何\nREC 重點：透視校正、紋理遮罩（IoU 0.9953）',
+ 'Evan Hecox':'Evan Hecox\n對照牆 4 件\n語言：城市景觀、線條與色塊、招牌文字\nREC 重點：筆畫拆解、TYPE_BLOCK、線藝術分割'};
+for(const b of document.querySelectorAll('.opt-designer')){
+  b.addEventListener('click',()=>{
+    designer=b.dataset.designer;
+    for(const x of document.querySelectorAll('.opt-designer'))
+      x.setAttribute('aria-pressed',String(x===b));
+    closeMenus();showPanel('設計家檔案',DESIGNERS[designer]);
+    statusEl.textContent='設計家檔案：'+designer;});
+}
+document.getElementById('ai-occlusion').addEventListener('click',e=>{
+  const modes=['balanced','deep','manual'];
+  aiMode=modes[(modes.indexOf(aiMode)+1)%modes.length];
+  e.currentTarget.textContent='AI 遮擋模式：'+aiMode;
+  closeMenus();
+  if(baseContours){runAnalysis(currentName,baseContours,
+    cards.source.meta.textContent.replace(/^\d+ \/ /,''));
+    const d=st.aiOcclusion?.decisions||[];
+    statusEl.textContent=`AI 遮擋模式 ${aiMode}：${d.length} 件假設、接受 ${d.filter(x=>x.accepted).length}`;}
+});
+document.getElementById('adj-history').addEventListener('click',()=>{
+  closeMenus();
+  const hist=st?.humanCorrections||[], occ=st?.aiOcclusion?.decisions||[];
+  const lines=[`人工／AI 裁決 ${hist.length} 筆`];
+  hist.forEach(h=>lines.push(`${h.id} → ${h.targetId}：${h.claim?.type||''}（${h.evidenceState}）${h.createdAt||''}`));
+  lines.push('',`AI 遮擋決策 ${occ.length} 筆（模式 ${st?.aiOcclusion?.mode||aiMode}）`);
+  occ.slice(0,40).forEach(d=>lines.push(`${d.id||d.shapeId||''} ${d.accepted?'接受':'拒絕'} ${d.hypothesis?.type||d.type||''} IoU ${d.iou??d.visibleIou??'—'}`));
+  if(!hist.length&&!occ.length)lines.push('尚無裁決紀錄。先跑「AI 裁決低信心件」或切換遮擋模式。');
+  showPanel('裁決歷史',lines.join('\n'));
+});
+document.getElementById('recipe-diff').addEventListener('click',()=>{
+  closeMenus();if(!st)return;
+  const cur=buildRecipe();
+  if(!recipeSnapshot){recipeSnapshot=cur;
+    showPanel('配方 diff','已存快照 A：'+cur.objects.length+' objects / '+cur.groups.length+' groups\n重排、換色或變體後再點一次看差異。');
+    return;}
+  const a=new Map(recipeSnapshot.objects.map(o=>[o.id,o]));
+  const lines=[`A ${recipeSnapshot.objects.length} objects → B ${cur.objects.length} objects`];
+  let changed=0;
+  for(const o of cur.objects){const old=a.get(o.id);
+    if(!old){lines.push('+ 新增 '+o.id+' '+o.type);changed++;continue;}
+    const diffs=[];
+    if(old.type!==o.type)diffs.push('type '+old.type+'→'+o.type);
+    if(old.fill!==o.fill)diffs.push('fill '+old.fill+'→'+o.fill);
+    if(JSON.stringify(old.parameters)!==JSON.stringify(o.parameters))diffs.push('parameters 已變');
+    if(diffs.length){lines.push('~ '+o.id+'：'+diffs.join('、'));changed++;}}
+  for(const id of a.keys())if(!cur.objects.find(o=>o.id===id)){lines.push('- 移除 '+id);changed++;}
+  if(!changed)lines.push('無差異。');
+  lines.push('','（快照已更新為目前配方）');
+  recipeSnapshot=cur;showPanel('配方 diff',lines.join('\n'));
+});
+document.getElementById('perspective').addEventListener('click',e=>{
+  const steps=[0,0.08,0.16];
+  perspectiveK=steps[(steps.indexOf(perspectiveK)+1)%steps.length];
+  e.currentTarget.textContent='透視校正：'+(perspectiveK?perspectiveK.toFixed(2):'關');
+  closeMenus();if(!baseContours)return;
+  const warp=pt=>{const f=1+perspectiveK*(250-pt.y)/250;
+    return {x:250+(pt.x-250)*f,y:pt.y};};
+  const warped=baseContours.map(c=>({...c,points:c.points.map(warp),
+    holes:(c.holes||[]).map(h=>h.map(warp))}));
+  const keep=baseContours;
+  runAnalysis(currentName,warped,cards.source.meta.textContent.replace(/^\d+ \/ /,''));
+  baseContours=keep;
+  statusEl.textContent='透視校正 k='+perspectiveK.toFixed(2)+'（梯形校正後重分析）';
 });
 
 loadSample();
