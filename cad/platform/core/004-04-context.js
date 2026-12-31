@@ -1,0 +1,5 @@
+// 004-04 array-image-svg context.
+// Module-local registry: forward references and mutable declarations route
+// through it; backward references use named imports. Parts evaluate in
+// original statement order via the barrel.
+export const AI = {};

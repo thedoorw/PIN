@@ -28,7 +28,7 @@
   left:0;top:0;width:54px;height:18px;z-index:-2;background:#3b4453;
   clip-path:path('M 0.00 1 L 0.63 1.50 L 1.77 2.50 L 2.68 3.50 L 3.19 4.50 L 3.78 5.50 L 4.35 6.50 L 4.69 7.50 L 4.91 8.50 L 5.43 9.50 L 5.65 10.50 L 5.76 11.50 L 5.93 12.50 L 6.62 13.50 L 6.64 14.50 L 7.56 15.50 L 8.01 16.50 L 8.01 17.50 L 43.25 18.00 L 43.25 17.50 L 45.78 16.50 L 46.56 15.50 L 47.30 14.50 L 47.52 13.50 L 47.63 12.50 L 48.29 11.50 L 48.43 10.50 L 48.63 9.50 L 48.93 8.50 L 49.42 7.50 L 49.64 6.50 L 50.18 5.50 L 50.26 4.50 L 51.08 3.50 L 51.92 2.50 L 53.05 1.50 L 54.00 1 Z');
 }
-.status #TAB_MODEL.active{color:#f5f5f5!important;font-weight:500!important;z-index:6!important}
+.status #TAB_MODEL.active{color:#f5f5f5!important;font-weight:500!important;}
 .status #TAB_MODEL.active::before{background:#505761}
 .status #TAB_MODEL.active::after{background:#3b4453}
 /* A4: independently reconstructed symmetric taper. Its left side is intentionally under Model; x=65 seam is measured, not inferred from a generic tab shape. */
@@ -97,6 +97,5 @@
 
 .status #SNAP{justify-self:start!important}
 .status .status-split .toggle{border-right-color:transparent!important}
-.status .status-split .status-caret,.status .status-split .osnap-caret{border-left-color:transparent!important}
 .status .status-split.active .toggle,.status .status-split #OSNAP.active,.status .status-split #POLAR.active{background:#608fbf!important;border-color:#7aa2c8!important;border-right-color:transparent!important}
 .status .status-split .status-caret,.status .status-split .osnap-caret{border-left-color:transparent!important}

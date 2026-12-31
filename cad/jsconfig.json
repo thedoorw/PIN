@@ -9,6 +9,6 @@
     "allowJs": true,
     "types": []
   },
-  "include": ["platform/core/state.js", "main.js"],
+  "include": ["platform/core/state.js", "main.js", "types.d.ts"],
   "exclude": ["node_modules"]
 }

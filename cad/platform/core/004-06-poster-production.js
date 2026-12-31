@@ -1,10 +1,35 @@
 // iCAD core sub-module 6/10: 004-06-poster-production (split from core.js
 // by tools/split-core-esm.mjs; evaluation order preserved, see core.js).
-import { S, R, C } from './state.js';
-import { $, cadFile, icadStorage, storageKeys } from './004-01-state-history-grammar-data.js';
-import { currentLayoutObjects, grammarSystemSync, log, updateCompactMode } from './004-02-grammar-shell-mode.js';
-import { icadArraySetAssociativity } from './004-04-array-image-svg.js';
-import { curatePosterSet, makeContactSheet, makePoster, makePosterSet, posterVariantNames, productionLayoutNames, productionStatsForLayout, safeCloneForSave } from './004-05-posterdb-controls.js';
+import {
+  S,
+  R,
+  C
+} from './state.js';
+import {
+  $,
+  cadFile,
+  icadStorage,
+  storageKeys
+} from './004-01-state-history-grammar-data.js';
+import {
+  currentLayoutObjects,
+  grammarSystemSync,
+  log,
+  updateCompactMode
+} from './004-02-grammar-shell-mode.js';
+import {
+  icadArraySetAssociativity
+} from './004-04-array-image-svg.js';
+import {
+  curatePosterSet,
+  makeContactSheet,
+  makePoster,
+  makePosterSet,
+  posterVariantNames,
+  productionLayoutNames,
+  productionStatsForLayout,
+  safeCloneForSave
+} from './004-05-posterdb-controls.js';
 C.makeProofSheet = makeProofSheet;
 C.addPosterProductionLabels = addPosterProductionLabels;
 C.finalizePoster = finalizePoster;
@@ -30,237 +55,732 @@ C.saveDraftJSON = saveDraftJSON;
 C.openDraftJSON = openDraftJSON;
 R.loadDraftJSONText = loadDraftJSONText;
 // ===== platform/core/004-06-poster-production.js =====
-function makeProofSheet(minRating=S.posterGrammar.production.minRating||4){
-  minRating=Math.max(0,Math.min(5,parseInt(minRating)||S.posterGrammar.production.minRating||4));
-  const names=productionLayoutNames(minRating);
-  if(!names.length){log('PROOFSHEET: no poster variants. Use POSTERSET first.');return}
-  const oldSet=S.posterGrammar.lastSet,oldCols=S.posterGrammar.contactSheet.cols;
-  S.posterGrammar.lastSet=names.slice();S.posterGrammar.contactSheet.cols=Math.min(4,Math.max(2,Math.ceil(Math.sqrt(names.length))));
+function makeProofSheet(minRating = S.posterGrammar.production.minRating || 4) {
+  minRating = Math.max(0, Math.min(5, parseInt(minRating) || S.posterGrammar.production.minRating || 4));
+  const names = productionLayoutNames(minRating);
+  if (!names.length) {
+    log('PROOFSHEET: no poster variants. Use POSTERSET first.');
+    return
+  }
+  const oldSet = S.posterGrammar.lastSet,
+    oldCols = S.posterGrammar.contactSheet.cols;
+  S.posterGrammar.lastSet = names.slice();
+  S.posterGrammar.contactSheet.cols = Math.min(4, Math.max(2, Math.ceil(Math.sqrt(names.length))));
   makeContactSheet(names.length);
-  S.posterGrammar.contactSheet.cols=oldCols;S.posterGrammar.lastSet=oldSet;
-  const oldName=S.posterGrammar.lastContactSheet,newName=S.posterGrammar.production.proofName||'Poster_ProofSheet';
-  if(S.layouts.items[oldName]){S.layouts.items[newName]=S.layouts.items[oldName];S.layouts.items[newName].name=newName;delete S.layouts.items[oldName];S.layouts.current=newName;S.posterGrammar.lastContactSheet=newName;S.posterGrammar.production.lastProof=newName;C.applyActiveLayoutPaper();}
+  S.posterGrammar.contactSheet.cols = oldCols;
+  S.posterGrammar.lastSet = oldSet;
+  const oldName = S.posterGrammar.lastContactSheet,
+    newName = S.posterGrammar.production.proofName || 'Poster_ProofSheet';
+  if (S.layouts.items[oldName]) {
+    S.layouts.items[newName] = S.layouts.items[oldName];
+    S.layouts.items[newName].name = newName;
+    delete S.layouts.items[oldName];
+    S.layouts.current = newName;
+    S.posterGrammar.lastContactSheet = newName;
+    S.posterGrammar.production.lastProof = newName;
+    C.applyActiveLayoutPaper();
+  }
   addPosterProductionLabels('PROOF');
   log(`PROOFSHEET: ${names.length} candidate(s) arranged in ${newName}`);
 }
-function addPosterProductionLabels(mode='PROOF'){
+
+function addPosterProductionLabels(mode = 'PROOF') {
   R.switchToLayoutSpace();
-  const lay=R.getActiveLayout(),arr=currentLayoutObjects(),d=C.paperDims(),label=String(mode||S.posterGrammar.production.labelMode||'PROOF').toUpperCase();
+  const lay = R.getActiveLayout(),
+    arr = currentLayoutObjects(),
+    d = C.paperDims(),
+    label = String(mode || S.posterGrammar.production.labelMode || 'PROOF').toUpperCase();
   // Remove previous production labels on this layout.
-  for(let i=arr.length-1;i>=0;i--)if(arr[i]&&arr[i].source==='productionLabel')arr.splice(i,1);
-  const txt=`${label} / ${S.layouts.current} / ${S.posterGrammar.production.currentPreset} / ${new Date().toISOString().slice(0,10)}`;
-  arr.push(R.applyDefaults({type:'text',p:{x:S.paper.margin||10,y:d.h-(S.paper.margin||10)*.45},text:txt,size:5,font:'Arial',align:'left',color:'#666666',lw:.15,layer:'DIM',source:'productionLabel'}));
-  arr.push(R.applyDefaults({type:'text',p:{x:d.w-(S.paper.margin||10),y:d.h-(S.paper.margin||10)*.45},text:`rating ${S.posterGrammar.variantRatings[S.layouts.current]||'-'} / bleed ${S.paper.bleed}mm / ${C.plotStyleSummary()}`,size:5,font:'Arial',align:'right',color:'#666666',lw:.15,layer:'DIM',source:'productionLabel'}));
-  R.draw();log(`POSTERLABELS: ${label} labels added to ${S.layouts.current}`);
+  for (let i = arr.length - 1; i >= 0; i--)
+    if (arr[i] && arr[i].source === 'productionLabel') arr.splice(i, 1);
+  const txt = `${label} / ${S.layouts.current} / ${S.posterGrammar.production.currentPreset} / ${new Date().toISOString().slice(0,10)}`;
+  arr.push(R.applyDefaults({
+    type: 'text',
+    p: {
+      x: S.paper.margin || 10,
+      y: d.h - (S.paper.margin || 10) * .45
+    },
+    text: txt,
+    size: 5,
+    font: 'Arial',
+    align: 'left',
+    color: '#666666',
+    lw: .15,
+    layer: 'DIM',
+    source: 'productionLabel'
+  }));
+  arr.push(R.applyDefaults({
+    type: 'text',
+    p: {
+      x: d.w - (S.paper.margin || 10),
+      y: d.h - (S.paper.margin || 10) * .45
+    },
+    text: `rating ${S.posterGrammar.variantRatings[S.layouts.current]||'-'} / bleed ${S.paper.bleed}mm / ${C.plotStyleSummary()}`,
+    size: 5,
+    font: 'Arial',
+    align: 'right',
+    color: '#666666',
+    lw: .15,
+    layer: 'DIM',
+    source: 'productionLabel'
+  }));
+  R.draw();
+  log(`POSTERLABELS: ${label} labels added to ${S.layouts.current}`);
 }
-function finalizePoster(label=''){
+
+function finalizePoster(label = '') {
   R.switchToLayoutSpace();
-  const lay=R.getActiveLayout();
-  if(!lay.titleFields)lay.titleFields={...S.titleBlockDefaults};
-  lay.titleFields.status='FINAL / PLOT READY';
-  lay.titleFields.sheet=label||S.layouts.current;
-  S.titleBlockDefaults.status='FINAL / PLOT READY';S.titleBlockDefaults.sheet=label||S.layouts.current;
-  if(typeof C.applyPlotPreset==='function')C.applyPlotPreset('PRESS');
-  S.plotStyle.profile='PRESS';S.plotStyle.mode=S.plotStyle.mode||'COLOR';S.plotStyle.hairline=false;S.plotStyle.minLineweight=Math.max(.08,S.plotStyle.minLineweight||.12);
+  const lay = R.getActiveLayout();
+  if (!lay.titleFields) lay.titleFields = {
+    ...S.titleBlockDefaults
+  };
+  lay.titleFields.status = 'FINAL / PLOT READY';
+  lay.titleFields.sheet = label || S.layouts.current;
+  S.titleBlockDefaults.status = 'FINAL / PLOT READY';
+  S.titleBlockDefaults.sheet = label || S.layouts.current;
+  if (typeof C.applyPlotPreset === 'function') C.applyPlotPreset('PRESS');
+  S.plotStyle.profile = 'PRESS';
+  S.plotStyle.mode = S.plotStyle.mode || 'COLOR';
+  S.plotStyle.hairline = false;
+  S.plotStyle.minLineweight = Math.max(.08, S.plotStyle.minLineweight || .12);
   addPosterProductionLabels('FINAL');
-  if(typeof C.updateTitleBlockObjects==='function')C.updateTitleBlockObjects();
-  S.posterGrammar.production.lastPack=S.posterGrammar.production.lastPack||S.layouts.current;
+  if (typeof C.updateTitleBlockObjects === 'function') C.updateTitleBlockObjects();
+  S.posterGrammar.production.lastPack = S.posterGrammar.production.lastPack || S.layouts.current;
   log(`FINALIZEPOSTER: ${S.layouts.current} marked FINAL / PRESS READY`);
 }
-function makePrintPack(minRating=S.posterGrammar.production.minRating||4){
-  minRating=Math.max(0,Math.min(5,parseInt(minRating)||S.posterGrammar.production.minRating||4));
-  S.posterGrammar.production.minRating=minRating;
-  if(typeof C.applyPlotPreset==='function')C.applyPlotPreset('PRESS');
-  S.plotStyle.profile='PRESS';S.plotSettings.cropMarks=true;S.plotSettings.registrationMarks=true;S.plotSettings.viewportFrame=false;
-  const names=productionLayoutNames(minRating);
-  if(!names.length){log('PRINTPACK: no variants. Use POSTERSET / CURATESET first.');return}
-  const oldSet=S.posterGrammar.lastSet,oldCols=S.posterGrammar.contactSheet.cols;
-  S.posterGrammar.lastSet=names.slice();S.posterGrammar.contactSheet.cols=Math.min(4,Math.max(2,Math.ceil(Math.sqrt(names.length))));
+
+function makePrintPack(minRating = S.posterGrammar.production.minRating || 4) {
+  minRating = Math.max(0, Math.min(5, parseInt(minRating) || S.posterGrammar.production.minRating || 4));
+  S.posterGrammar.production.minRating = minRating;
+  if (typeof C.applyPlotPreset === 'function') C.applyPlotPreset('PRESS');
+  S.plotStyle.profile = 'PRESS';
+  S.plotSettings.cropMarks = true;
+  S.plotSettings.registrationMarks = true;
+  S.plotSettings.viewportFrame = false;
+  const names = productionLayoutNames(minRating);
+  if (!names.length) {
+    log('PRINTPACK: no variants. Use POSTERSET / CURATESET first.');
+    return
+  }
+  const oldSet = S.posterGrammar.lastSet,
+    oldCols = S.posterGrammar.contactSheet.cols;
+  S.posterGrammar.lastSet = names.slice();
+  S.posterGrammar.contactSheet.cols = Math.min(4, Math.max(2, Math.ceil(Math.sqrt(names.length))));
   makeContactSheet(names.length);
-  S.posterGrammar.contactSheet.cols=oldCols;S.posterGrammar.lastSet=oldSet;
-  const oldName=S.posterGrammar.lastContactSheet,newName=S.posterGrammar.production.packName||'Poster_PrintPack';
-  if(S.layouts.items[oldName]){S.layouts.items[newName]=S.layouts.items[oldName];S.layouts.items[newName].name=newName;delete S.layouts.items[oldName];S.layouts.current=newName;S.posterGrammar.lastContactSheet=newName;S.posterGrammar.production.lastPack=newName;C.applyActiveLayoutPaper();}
+  S.posterGrammar.contactSheet.cols = oldCols;
+  S.posterGrammar.lastSet = oldSet;
+  const oldName = S.posterGrammar.lastContactSheet,
+    newName = S.posterGrammar.production.packName || 'Poster_PrintPack';
+  if (S.layouts.items[oldName]) {
+    S.layouts.items[newName] = S.layouts.items[oldName];
+    S.layouts.items[newName].name = newName;
+    delete S.layouts.items[oldName];
+    S.layouts.current = newName;
+    S.posterGrammar.lastContactSheet = newName;
+    S.posterGrammar.production.lastPack = newName;
+    C.applyActiveLayoutPaper();
+  }
   addPosterProductionLabels('PRINTPACK');
   productionQaPanel(false);
   log(`PRINTPACK: ${names.length} poster layout(s) packed into ${newName}`);
 }
-function printPackManifest(minRating=S.posterGrammar.production.minRating||4){
-  const names=productionLayoutNames(minRating);
-  const items=names.map((n,i)=>{const meta=layoutThumbnailMetadata(n);return {index:i+1,...meta}});
-  return {app:'iCAD',version:'V0.98',manifestVersion:'0.84',type:'poster-print-pack-manifest',createdAt:new Date().toISOString(),packName:S.posterGrammar.production.packName,preset:S.posterGrammar.production.currentPreset,minRating,pressReady:S.posterGrammar.production.pressReady,style:S.posterGrammar.style,palette:S.posterGrammar.palette,composition:S.posterGrammar.composition,seed:S.posterGrammar.seed,plotStyle: S.plotStyle,plotSettings: S.plotSettings,paper: S.paper,contactSheet:S.posterGrammar.lastContactSheet,proofSheet:S.posterGrammar.production.lastProof,thumbnailMetadata:items.map(i=>i.thumbnail),workflowQa:posterWorkflowQaReport(),items};
+
+function printPackManifest(minRating = S.posterGrammar.production.minRating || 4) {
+  const names = productionLayoutNames(minRating);
+  const items = names.map((n, i) => {
+    const meta = layoutThumbnailMetadata(n);
+    return {
+      index: i + 1,
+      ...meta
+    }
+  });
+  return {
+    app: 'iCAD',
+    version: 'V0.98',
+    manifestVersion: '0.84',
+    type: 'poster-print-pack-manifest',
+    createdAt: new Date().toISOString(),
+    packName: S.posterGrammar.production.packName,
+    preset: S.posterGrammar.production.currentPreset,
+    minRating,
+    pressReady: S.posterGrammar.production.pressReady,
+    style: S.posterGrammar.style,
+    palette: S.posterGrammar.palette,
+    composition: S.posterGrammar.composition,
+    seed: S.posterGrammar.seed,
+    plotStyle: S.plotStyle,
+    plotSettings: S.plotSettings,
+    paper: S.paper,
+    contactSheet: S.posterGrammar.lastContactSheet,
+    proofSheet: S.posterGrammar.production.lastProof,
+    thumbnailMetadata: items.map(i => i.thumbnail),
+    workflowQa: posterWorkflowQaReport(),
+    items
+  };
 }
-function exportPrintPackManifest(minRating=S.posterGrammar.production.minRating||4){
-  const payload=printPackManifest(minRating);S.posterGrammar.production.lastManifest=payload.createdAt;
-  downloadText('iCAD_poster_print_pack_'+new Date().toISOString().replace(/[:.]/g,'-').slice(0,19)+'.json',JSON.stringify(payload,null,2),'application/json');
+
+function exportPrintPackManifest(minRating = S.posterGrammar.production.minRating || 4) {
+  const payload = printPackManifest(minRating);
+  S.posterGrammar.production.lastManifest = payload.createdAt;
+  downloadText('iCAD_poster_print_pack_' + new Date().toISOString().replace(/[:.]/g, '-').slice(0, 19) + '.json', JSON.stringify(payload, null, 2), 'application/json');
   log(`EXPORTPACK: ${payload.items.length} item(s) exported in print pack manifest`);
 }
-function productionQaPanel(show=true){
-  const names=productionLayoutNames();const issues=[];
-  if(!names.length)issues.push('no poster variants');
-  if((S.paper.dpi||300)<300)issues.push('dpi below 300');
-  if((S.paper.bleed||0)<3)issues.push('bleed below 3mm for press');
-  if(S.posterGrammar.production.pressReady&&!S.plotSettings.cropMarks)issues.push('crop marks OFF');
-  if(S.posterGrammar.production.pressReady&&!S.plotSettings.registrationMarks)issues.push('registration marks OFF');
-  if(S.plotSettings.viewportFrame)issues.push('viewport frame ON for final output');
-  const low=names.filter(n=>(S.posterGrammar.variantRatings[n]||0)<S.posterGrammar.production.minRating);
-  if(S.posterGrammar.production.includeFavorites&&low.length===names.length&&names.length>1)issues.push('no rated favorites meet min rating');
-  const lines=[issues.length?`Needs review: ${issues.join('; ')}`:'Ready: production QA passed.',`Candidates: ${names.length}`,`Preset: ${S.posterGrammar.production.currentPreset}`,`Paper: ${S.paper.name} ${S.paper.orientation} / ${S.paper.dpi}dpi / bleed ${S.paper.bleed}mm`,C.plotStyleSummary(),`Crop ${S.plotSettings.cropMarks?'ON':'OFF'} / Reg ${S.plotSettings.registrationMarks?'ON':'OFF'} / Frame ${S.plotSettings.viewportFrame?'ON':'OFF'}`];
-  if(show)C.showHelpPanel('iCAD V0.98 Production QA', [{heading:'Result',lines},{heading:'Next Commands',lines:['`PRINTPACK 4` build final print pack.','`PROOFSHEET 4` build proof sheet.','`FINALIZEPOSTER` mark current layout final.','`EXPORTPACK` export print pack manifest.']}]);
-  log(`PRODUCTIONQA: ${issues.length?issues.join('; '):'ready'} / ${names.length} candidate(s)`);
-  return {issues,names};
-}
-function productionStatus(){const q=productionQaPanel(false);log(`PACKSTATUS: pack ${S.posterGrammar.production.packName}, preset ${S.posterGrammar.production.currentPreset}, candidates ${q.names.length}, issues ${q.issues.length}`)}
 
-function posterReleaseState(){
-  if(!S.posterGrammar.release)S.posterGrammar.release={seriesName:'iCAD Poster Series',edition:'OPEN EDITION',galleryName:'Poster_GallerySheet',archiveName:'Poster_ArchivePack',coverName:'Poster_ArchiveCover',catalogId:'ICAD-'+new Date().toISOString().slice(0,10).replace(/-/g,''),status:'DRAFT',lastGallery:'',lastArchive:'',lastManifest:'',releaseNotes:''};
-  S.posterGrammar.release={seriesName:'iCAD Poster Series',edition:'OPEN EDITION',galleryName:'Poster_GallerySheet',archiveName:'Poster_ArchivePack',coverName:'Poster_ArchiveCover',catalogId:'ICAD-'+new Date().toISOString().slice(0,10).replace(/-/g,''),status:'DRAFT',lastGallery:'',lastArchive:'',lastManifest:'',releaseNotes:'',...S.posterGrammar.release};
+function productionQaPanel(show = true) {
+  const names = productionLayoutNames();
+  const issues = [];
+  if (!names.length) issues.push('no poster variants');
+  if ((S.paper.dpi || 300) < 300) issues.push('dpi below 300');
+  if ((S.paper.bleed || 0) < 3) issues.push('bleed below 3mm for press');
+  if (S.posterGrammar.production.pressReady && !S.plotSettings.cropMarks) issues.push('crop marks OFF');
+  if (S.posterGrammar.production.pressReady && !S.plotSettings.registrationMarks) issues.push('registration marks OFF');
+  if (S.plotSettings.viewportFrame) issues.push('viewport frame ON for final output');
+  const low = names.filter(n => (S.posterGrammar.variantRatings[n] || 0) < S.posterGrammar.production.minRating);
+  if (S.posterGrammar.production.includeFavorites && low.length === names.length && names.length > 1) issues.push('no rated favorites meet min rating');
+  const lines = [issues.length ? `Needs review: ${issues.join('; ')}` : 'Ready: production QA passed.', `Candidates: ${names.length}`, `Preset: ${S.posterGrammar.production.currentPreset}`, `Paper: ${S.paper.name} ${S.paper.orientation} / ${S.paper.dpi}dpi / bleed ${S.paper.bleed}mm`, C.plotStyleSummary(), `Crop ${S.plotSettings.cropMarks?'ON':'OFF'} / Reg ${S.plotSettings.registrationMarks?'ON':'OFF'} / Frame ${S.plotSettings.viewportFrame?'ON':'OFF'}`];
+  if (show) C.showHelpPanel('iCAD V0.98 Production QA', [{
+    heading: 'Result',
+    lines
+  }, {
+    heading: 'Next Commands',
+    lines: ['`PRINTPACK 4` build final print pack.', '`PROOFSHEET 4` build proof sheet.', '`FINALIZEPOSTER` mark current layout final.', '`EXPORTPACK` export print pack manifest.']
+  }]);
+  log(`PRODUCTIONQA: ${issues.length?issues.join('; '):'ready'} / ${names.length} candidate(s)`);
+  return {
+    issues,
+    names
+  };
+}
+
+function productionStatus() {
+  const q = productionQaPanel(false);
+  log(`PACKSTATUS: pack ${S.posterGrammar.production.packName}, preset ${S.posterGrammar.production.currentPreset}, candidates ${q.names.length}, issues ${q.issues.length}`)
+}
+
+function posterReleaseState() {
+  if (!S.posterGrammar.release) S.posterGrammar.release = {
+    seriesName: 'iCAD Poster Series',
+    edition: 'OPEN EDITION',
+    galleryName: 'Poster_GallerySheet',
+    archiveName: 'Poster_ArchivePack',
+    coverName: 'Poster_ArchiveCover',
+    catalogId: 'ICAD-' + new Date().toISOString().slice(0, 10).replace(/-/g, ''),
+    status: 'DRAFT',
+    lastGallery: '',
+    lastArchive: '',
+    lastManifest: '',
+    releaseNotes: ''
+  };
+  S.posterGrammar.release = {
+    seriesName: 'iCAD Poster Series',
+    edition: 'OPEN EDITION',
+    galleryName: 'Poster_GallerySheet',
+    archiveName: 'Poster_ArchivePack',
+    coverName: 'Poster_ArchiveCover',
+    catalogId: 'ICAD-' + new Date().toISOString().slice(0, 10).replace(/-/g, ''),
+    status: 'DRAFT',
+    lastGallery: '',
+    lastArchive: '',
+    lastManifest: '',
+    releaseNotes: '',
+    ...S.posterGrammar.release
+  };
   return S.posterGrammar.release;
 }
-function posterReleaseCandidates(minRating=S.posterGrammar.production.minRating||4){
-  const names=productionLayoutNames(minRating).filter(n=>S.layouts.items[n]);
-  const unique=[];names.forEach(n=>{if(!unique.includes(n)&&!/^Poster_(ContactSheet|ProofSheet|PrintPack|Curated|MatrixBoard|GallerySheet|ArchivePack|ArchiveCover)/.test(n))unique.push(n)});
-  return unique.length?unique:names;
+
+function posterReleaseCandidates(minRating = S.posterGrammar.production.minRating || 4) {
+  const names = productionLayoutNames(minRating).filter(n => S.layouts.items[n]);
+  const unique = [];
+  names.forEach(n => {
+    if (!unique.includes(n) && !/^Poster_(ContactSheet|ProofSheet|PrintPack|Curated|MatrixBoard|GallerySheet|ArchivePack|ArchiveCover)/.test(n)) unique.push(n)
+  });
+  return unique.length ? unique : names;
 }
-function setPosterSeriesName(name=''){
-  const rel=posterReleaseState();const v=String(name||prompt('Series name',rel.seriesName)||'').trim();
-  if(!v){log('SERIESNAME: enter a series name');return}
-  rel.seriesName=v;S.sheetSet.name=v;S.titleBlockDefaults.project=v;log('SERIESNAME: '+v);
+
+function setPosterSeriesName(name = '') {
+  const rel = posterReleaseState();
+  const v = String(name || prompt('Series name', rel.seriesName) || '').trim();
+  if (!v) {
+    log('SERIESNAME: enter a series name');
+    return
+  }
+  rel.seriesName = v;
+  S.sheetSet.name = v;
+  S.titleBlockDefaults.project = v;
+  log('SERIESNAME: ' + v);
 }
-function setEditionLabel(label=''){
-  const rel=posterReleaseState();const v=String(label||prompt('Edition label',rel.edition)||'').trim();
-  if(!v){log('EDITIONLABEL: enter edition label');return}
-  rel.edition=v;log('EDITIONLABEL: '+v);
+
+function setEditionLabel(label = '') {
+  const rel = posterReleaseState();
+  const v = String(label || prompt('Edition label', rel.edition) || '').trim();
+  if (!v) {
+    log('EDITIONLABEL: enter edition label');
+    return
+  }
+  rel.edition = v;
+  log('EDITIONLABEL: ' + v);
 }
-function posterCatalogRows(minRating=S.posterGrammar.production.minRating||4){
-  const rel=posterReleaseState();return posterReleaseCandidates(minRating).map((n,i)=>{const s=productionStatsForLayout(n);return `${String(i+1).padStart(2,'0')} / ${n} / ★${s.rating||'-'} / ${s.objects} objects / ${s.colors.length} colors / ${rel.edition}`});
+
+function posterCatalogRows(minRating = S.posterGrammar.production.minRating || 4) {
+  const rel = posterReleaseState();
+  return posterReleaseCandidates(minRating).map((n, i) => {
+    const s = productionStatsForLayout(n);
+    return `${String(i+1).padStart(2,'0')} / ${n} / ★${s.rating||'-'} / ${s.objects} objects / ${s.colors.length} colors / ${rel.edition}`
+  });
 }
-function posterCatalogPanel(){
-  const rel=posterReleaseState();const rows=posterCatalogRows();
-  C.showHelpPanel('iCAD V0.98 Poster Catalog',[
-    {heading:'Release',lines:[`Series: ${rel.seriesName}`,`Catalog ID: ${rel.catalogId}`,`Edition: ${rel.edition}`,`Status: ${rel.status}`,`Gallery: ${rel.lastGallery||'-'}`,`Archive: ${rel.lastArchive||'-'}`]},
-    {heading:'Catalog Items',lines:rows.length?rows:['No release candidates yet. Use POSTERSET / RATEVARIANT / PRINTPACK first.']},
-    {heading:'Commands',lines:['`SERIESNAME My Series` sets the release series name.','`GALLERYSHEET 4` builds a portfolio/gallery sheet from rated variants.','`ARCHIVEPACK 4` builds an archive pack board.','`EXPORTARCHIVE` exports release/archive manifest JSON.','`RELEASEQA` checks release readiness.']}
+
+function posterCatalogPanel() {
+  const rel = posterReleaseState();
+  const rows = posterCatalogRows();
+  C.showHelpPanel('iCAD V0.98 Poster Catalog', [{
+      heading: 'Release',
+      lines: [`Series: ${rel.seriesName}`, `Catalog ID: ${rel.catalogId}`, `Edition: ${rel.edition}`, `Status: ${rel.status}`, `Gallery: ${rel.lastGallery||'-'}`, `Archive: ${rel.lastArchive||'-'}`]
+    },
+    {
+      heading: 'Catalog Items',
+      lines: rows.length ? rows : ['No release candidates yet. Use POSTERSET / RATEVARIANT / PRINTPACK first.']
+    },
+    {
+      heading: 'Commands',
+      lines: ['`SERIESNAME My Series` sets the release series name.', '`GALLERYSHEET 4` builds a portfolio/gallery sheet from rated variants.', '`ARCHIVEPACK 4` builds an archive pack board.', '`EXPORTARCHIVE` exports release/archive manifest JSON.', '`RELEASEQA` checks release readiness.']
+    }
   ]);
   log(`CATALOG: ${rows.length} release candidate(s), ${rel.seriesName}`);
 }
-function makeGallerySheet(minRating=S.posterGrammar.production.minRating||4){
-  const rel=posterReleaseState();minRating=Math.max(0,Math.min(5,parseInt(minRating)||S.posterGrammar.production.minRating||4));
-  const names=posterReleaseCandidates(minRating);if(!names.length){log('GALLERYSHEET: no candidates. Use POSTERSET / RATEVARIANT first.');return}
-  const oldSet=S.posterGrammar.lastSet,oldCols=S.posterGrammar.contactSheet.cols;
-  S.posterGrammar.lastSet=names.slice();S.posterGrammar.contactSheet.cols=Math.min(4,Math.max(2,Math.ceil(Math.sqrt(names.length))));
+
+function makeGallerySheet(minRating = S.posterGrammar.production.minRating || 4) {
+  const rel = posterReleaseState();
+  minRating = Math.max(0, Math.min(5, parseInt(minRating) || S.posterGrammar.production.minRating || 4));
+  const names = posterReleaseCandidates(minRating);
+  if (!names.length) {
+    log('GALLERYSHEET: no candidates. Use POSTERSET / RATEVARIANT first.');
+    return
+  }
+  const oldSet = S.posterGrammar.lastSet,
+    oldCols = S.posterGrammar.contactSheet.cols;
+  S.posterGrammar.lastSet = names.slice();
+  S.posterGrammar.contactSheet.cols = Math.min(4, Math.max(2, Math.ceil(Math.sqrt(names.length))));
   makeContactSheet(names.length);
-  S.posterGrammar.contactSheet.cols=oldCols;S.posterGrammar.lastSet=oldSet;
-  const oldName=S.posterGrammar.lastContactSheet,newName=rel.galleryName||'Poster_GallerySheet';
-  if(S.layouts.items[oldName]){S.layouts.items[newName]=S.layouts.items[oldName];S.layouts.items[newName].name=newName;delete S.layouts.items[oldName];S.layouts.current=newName;rel.lastGallery=newName;S.posterGrammar.lastContactSheet=newName;C.applyActiveLayoutPaper();}
+  S.posterGrammar.contactSheet.cols = oldCols;
+  S.posterGrammar.lastSet = oldSet;
+  const oldName = S.posterGrammar.lastContactSheet,
+    newName = rel.galleryName || 'Poster_GallerySheet';
+  if (S.layouts.items[oldName]) {
+    S.layouts.items[newName] = S.layouts.items[oldName];
+    S.layouts.items[newName].name = newName;
+    delete S.layouts.items[oldName];
+    S.layouts.current = newName;
+    rel.lastGallery = newName;
+    S.posterGrammar.lastContactSheet = newName;
+    C.applyActiveLayoutPaper();
+  }
   addPosterProductionLabels('GALLERY');
-  const arr=currentLayoutObjects(),d=C.paperDims();
-  arr.push(R.applyDefaults({type:'text',p:{x:S.paper.margin||10,y:(S.paper.margin||10)*.9},text:rel.seriesName,size:8,font:'Arial',align:'left',color:'#111111',lw:.15,layer:'DIM',source:'releaseLabel'}));
-  arr.push(R.applyDefaults({type:'text',p:{x:d.w-(S.paper.margin||10),y:(S.paper.margin||10)*.9},text:`${rel.catalogId} / ${rel.edition}`,size:5,font:'Arial',align:'right',color:'#666666',lw:.15,layer:'DIM',source:'releaseLabel'}));
-  R.draw();log(`GALLERYSHEET: ${names.length} poster(s) arranged in ${newName}`);
+  const arr = currentLayoutObjects(),
+    d = C.paperDims();
+  arr.push(R.applyDefaults({
+    type: 'text',
+    p: {
+      x: S.paper.margin || 10,
+      y: (S.paper.margin || 10) * .9
+    },
+    text: rel.seriesName,
+    size: 8,
+    font: 'Arial',
+    align: 'left',
+    color: '#111111',
+    lw: .15,
+    layer: 'DIM',
+    source: 'releaseLabel'
+  }));
+  arr.push(R.applyDefaults({
+    type: 'text',
+    p: {
+      x: d.w - (S.paper.margin || 10),
+      y: (S.paper.margin || 10) * .9
+    },
+    text: `${rel.catalogId} / ${rel.edition}`,
+    size: 5,
+    font: 'Arial',
+    align: 'right',
+    color: '#666666',
+    lw: .15,
+    layer: 'DIM',
+    source: 'releaseLabel'
+  }));
+  R.draw();
+  log(`GALLERYSHEET: ${names.length} poster(s) arranged in ${newName}`);
 }
-function makeArchiveCover(){
-  const rel=posterReleaseState();C.syncActiveLayoutPaper();
-  const name=rel.coverName||'Poster_ArchiveCover';S.layouts.items[name]={name,paper:C.clonePaperState(),viewports:[],layoutObjects:[],titleFields:{...S.titleBlockDefaults,project:rel.seriesName,sheet:name,status:'ARCHIVE COVER'}};
-  S.layouts.current=name;C.applyActiveLayoutPaper();R.switchToLayoutSpace(false);
-  const arr=currentLayoutObjects(),d=C.paperDims(),m=S.paper.margin||10;
-  arr.length=0;
-  arr.push(R.applyDefaults({type:'rect',a:{x:m,y:m},b:{x:d.w-m,y:d.h-m},color:'#111111',lw:.5,linetype:'CONTINUOUS',layer:'DIM',source:'archiveCover'}));
-  arr.push(R.applyDefaults({type:'text',p:{x:m*1.5,y:d.h*.36},text:rel.seriesName,size:14,font:'Arial',align:'left',color:'#111111',lw:.2,layer:'DIM',source:'archiveCover'}));
-  arr.push(R.applyDefaults({type:'text',p:{x:m*1.5,y:d.h*.36+14},text:`${rel.catalogId} / ${rel.edition}`,size:6,font:'Arial',align:'left',color:'#555555',lw:.15,layer:'DIM',source:'archiveCover'}));
-  arr.push(R.applyDefaults({type:'text',p:{x:m*1.5,y:d.h-m*2},text:`Generated by iCAD V0.98 / ${new Date().toISOString().slice(0,10)}`,size:5,font:'Arial',align:'left',color:'#777777',lw:.15,layer:'DIM',source:'archiveCover'}));
-  rel.lastArchive=name;R.draw();log('ARCHIVECOVER: '+name+' created');
+
+function makeArchiveCover() {
+  const rel = posterReleaseState();
+  C.syncActiveLayoutPaper();
+  const name = rel.coverName || 'Poster_ArchiveCover';
+  S.layouts.items[name] = {
+    name,
+    paper: C.clonePaperState(),
+    viewports: [],
+    layoutObjects: [],
+    titleFields: {
+      ...S.titleBlockDefaults,
+      project: rel.seriesName,
+      sheet: name,
+      status: 'ARCHIVE COVER'
+    }
+  };
+  S.layouts.current = name;
+  C.applyActiveLayoutPaper();
+  R.switchToLayoutSpace(false);
+  const arr = currentLayoutObjects(),
+    d = C.paperDims(),
+    m = S.paper.margin || 10;
+  arr.length = 0;
+  arr.push(R.applyDefaults({
+    type: 'rect',
+    a: {
+      x: m,
+      y: m
+    },
+    b: {
+      x: d.w - m,
+      y: d.h - m
+    },
+    color: '#111111',
+    lw: .5,
+    linetype: 'CONTINUOUS',
+    layer: 'DIM',
+    source: 'archiveCover'
+  }));
+  arr.push(R.applyDefaults({
+    type: 'text',
+    p: {
+      x: m * 1.5,
+      y: d.h * .36
+    },
+    text: rel.seriesName,
+    size: 14,
+    font: 'Arial',
+    align: 'left',
+    color: '#111111',
+    lw: .2,
+    layer: 'DIM',
+    source: 'archiveCover'
+  }));
+  arr.push(R.applyDefaults({
+    type: 'text',
+    p: {
+      x: m * 1.5,
+      y: d.h * .36 + 14
+    },
+    text: `${rel.catalogId} / ${rel.edition}`,
+    size: 6,
+    font: 'Arial',
+    align: 'left',
+    color: '#555555',
+    lw: .15,
+    layer: 'DIM',
+    source: 'archiveCover'
+  }));
+  arr.push(R.applyDefaults({
+    type: 'text',
+    p: {
+      x: m * 1.5,
+      y: d.h - m * 2
+    },
+    text: `Generated by iCAD V0.98 / ${new Date().toISOString().slice(0,10)}`,
+    size: 5,
+    font: 'Arial',
+    align: 'left',
+    color: '#777777',
+    lw: .15,
+    layer: 'DIM',
+    source: 'archiveCover'
+  }));
+  rel.lastArchive = name;
+  R.draw();
+  log('ARCHIVECOVER: ' + name + ' created');
 }
-function makeArchivePack(minRating=S.posterGrammar.production.minRating||4){
-  const rel=posterReleaseState();minRating=Math.max(0,Math.min(5,parseInt(minRating)||S.posterGrammar.production.minRating||4));
+
+function makeArchivePack(minRating = S.posterGrammar.production.minRating || 4) {
+  const rel = posterReleaseState();
+  minRating = Math.max(0, Math.min(5, parseInt(minRating) || S.posterGrammar.production.minRating || 4));
   makeGallerySheet(minRating);
-  const gallery=rel.lastGallery||S.posterGrammar.lastContactSheet;
+  const gallery = rel.lastGallery || S.posterGrammar.lastContactSheet;
   makeArchiveCover();
-  rel.lastArchive=rel.archiveName||'Poster_ArchivePack';rel.status='ARCHIVE READY';
-  S.posterGrammar.production.lastPack=gallery||S.posterGrammar.production.lastPack;
+  rel.lastArchive = rel.archiveName || 'Poster_ArchivePack';
+  rel.status = 'ARCHIVE READY';
+  S.posterGrammar.production.lastPack = gallery || S.posterGrammar.production.lastPack;
   log(`ARCHIVEPACK: cover + gallery prepared; archive ${rel.lastArchive}, candidates ${posterReleaseCandidates(minRating).length}`);
 }
-function archiveManifest(minRating=S.posterGrammar.production.minRating||4){
-  const rel=posterReleaseState();const items=posterReleaseCandidates(minRating).map((n,i)=>{const meta=layoutThumbnailMetadata(n);return {index:i+1,...meta,status:S.layouts.items[n]?.titleFields?.status||'',edition:rel.edition}});
-  return {app:'iCAD',version:'V0.98',manifestVersion:'0.84',type:'poster-release-archive-manifest',createdAt:new Date().toISOString(),seriesName:rel.seriesName,catalogId:rel.catalogId,edition:rel.edition,status:rel.status,gallerySheet:rel.lastGallery,archivePack:rel.lastArchive,cover:rel.coverName,production:S.posterGrammar.production,style:S.posterGrammar.style,palette:S.posterGrammar.palette,composition:S.posterGrammar.composition,seed:S.posterGrammar.seed,plotStyle: S.plotStyle,plotSettings: S.plotSettings,paper: S.paper,refinement:releaseManifestRefinement(minRating),items};
+
+function archiveManifest(minRating = S.posterGrammar.production.minRating || 4) {
+  const rel = posterReleaseState();
+  const items = posterReleaseCandidates(minRating).map((n, i) => {
+    const meta = layoutThumbnailMetadata(n);
+    return {
+      index: i + 1,
+      ...meta,
+      status: S.layouts.items[n]?.titleFields?.status || '',
+      edition: rel.edition
+    }
+  });
+  return {
+    app: 'iCAD',
+    version: 'V0.98',
+    manifestVersion: '0.84',
+    type: 'poster-release-archive-manifest',
+    createdAt: new Date().toISOString(),
+    seriesName: rel.seriesName,
+    catalogId: rel.catalogId,
+    edition: rel.edition,
+    status: rel.status,
+    gallerySheet: rel.lastGallery,
+    archivePack: rel.lastArchive,
+    cover: rel.coverName,
+    production: S.posterGrammar.production,
+    style: S.posterGrammar.style,
+    palette: S.posterGrammar.palette,
+    composition: S.posterGrammar.composition,
+    seed: S.posterGrammar.seed,
+    plotStyle: S.plotStyle,
+    plotSettings: S.plotSettings,
+    paper: S.paper,
+    refinement: releaseManifestRefinement(minRating),
+    items
+  };
 }
-function exportArchiveManifest(minRating=S.posterGrammar.production.minRating||4){
-  const rel=posterReleaseState(),payload=archiveManifest(minRating);rel.lastManifest=payload.createdAt;rel.status='MANIFEST EXPORTED';
-  downloadText('iCAD_poster_release_archive_'+new Date().toISOString().replace(/[:.]/g,'-').slice(0,19)+'.json',JSON.stringify(payload,null,2),'application/json');
+
+function exportArchiveManifest(minRating = S.posterGrammar.production.minRating || 4) {
+  const rel = posterReleaseState(),
+    payload = archiveManifest(minRating);
+  rel.lastManifest = payload.createdAt;
+  rel.status = 'MANIFEST EXPORTED';
+  downloadText('iCAD_poster_release_archive_' + new Date().toISOString().replace(/[:.]/g, '-').slice(0, 19) + '.json', JSON.stringify(payload, null, 2), 'application/json');
   log(`EXPORTARCHIVE: ${payload.items.length} item(s), ${rel.seriesName}`);
 }
-function releaseQaPanel(show=true){
-  const rel=posterReleaseState(),prod=productionQaPanel(false),names=posterReleaseCandidates();const issues=[];
-  if(!rel.seriesName||rel.seriesName==='iCAD Poster Series')issues.push('series name still generic');
-  if(!names.length)issues.push('no release candidates');
-  if(!rel.lastGallery)issues.push('gallery sheet not generated');
-  if(!rel.lastArchive)issues.push('archive pack not generated');
-  if(!rel.lastManifest)issues.push('archive manifest not exported');
-  if(prod.issues.length)issues.push('production QA: '+prod.issues.join(', '));
-  const lines=[issues.length?`Needs review: ${issues.join('; ')}`:'Ready: release/archive QA passed.',`Series: ${rel.seriesName}`,`Catalog ID: ${rel.catalogId}`,`Edition: ${rel.edition}`,`Candidates: ${names.length}`,`Gallery: ${rel.lastGallery||'-'}`,`Archive: ${rel.lastArchive||'-'}`,`Manifest: ${rel.lastManifest||'-'}`];
-  if(show)C.showHelpPanel('iCAD V0.98 Release QA',[{heading:'Result',lines},{heading:'Next Commands',lines:['`SERIESNAME My Series` set final name.','`GALLERYSHEET 4` make portfolio comparison sheet.','`ARCHIVEPACK 4` create archive cover + gallery.','`EXPORTARCHIVE` export release manifest.']}]);
+
+function releaseQaPanel(show = true) {
+  const rel = posterReleaseState(),
+    prod = productionQaPanel(false),
+    names = posterReleaseCandidates();
+  const issues = [];
+  if (!rel.seriesName || rel.seriesName === 'iCAD Poster Series') issues.push('series name still generic');
+  if (!names.length) issues.push('no release candidates');
+  if (!rel.lastGallery) issues.push('gallery sheet not generated');
+  if (!rel.lastArchive) issues.push('archive pack not generated');
+  if (!rel.lastManifest) issues.push('archive manifest not exported');
+  if (prod.issues.length) issues.push('production QA: ' + prod.issues.join(', '));
+  const lines = [issues.length ? `Needs review: ${issues.join('; ')}` : 'Ready: release/archive QA passed.', `Series: ${rel.seriesName}`, `Catalog ID: ${rel.catalogId}`, `Edition: ${rel.edition}`, `Candidates: ${names.length}`, `Gallery: ${rel.lastGallery||'-'}`, `Archive: ${rel.lastArchive||'-'}`, `Manifest: ${rel.lastManifest||'-'}`];
+  if (show) C.showHelpPanel('iCAD V0.98 Release QA', [{
+    heading: 'Result',
+    lines
+  }, {
+    heading: 'Next Commands',
+    lines: ['`SERIESNAME My Series` set final name.', '`GALLERYSHEET 4` make portfolio comparison sheet.', '`ARCHIVEPACK 4` create archive cover + gallery.', '`EXPORTARCHIVE` export release manifest.']
+  }]);
   log(`RELEASEQA: ${issues.length?issues.join('; '):'ready'} / ${names.length} candidate(s)`);
-  return {issues,names};
+  return {
+    issues,
+    names
+  };
 }
-function posterReleaseManager(){
-  const rel=posterReleaseState(),rows=posterCatalogRows();
-  C.showHelpPanel('iCAD V0.98 Poster Release Manager',[
-    {heading:'Release State',lines:[`Series: ${rel.seriesName}`,`Catalog ID: ${rel.catalogId}`,`Edition: ${rel.edition}`,`Status: ${rel.status}`,`Gallery: ${rel.lastGallery||'-'}`,`Archive: ${rel.lastArchive||'-'}`,`Manifest: ${rel.lastManifest||'-'}`]},
-    {heading:'Release Items',lines:rows.length?rows:['No release candidates yet.']},
-    {heading:'Commands',lines:['`CATALOG` opens release catalog.','`SERIESNAME name` names the poster series.','`EDITIONLABEL OPEN EDITION` sets edition label.','`GALLERYSHEET 4` creates portfolio sheet.','`ARCHIVEPACK 4` creates archive cover/gallery state.','`EXPORTARCHIVE` exports release manifest.','`RELEASEQA` checks readiness.']}
+
+function posterReleaseManager() {
+  const rel = posterReleaseState(),
+    rows = posterCatalogRows();
+  C.showHelpPanel('iCAD V0.98 Poster Release Manager', [{
+      heading: 'Release State',
+      lines: [`Series: ${rel.seriesName}`, `Catalog ID: ${rel.catalogId}`, `Edition: ${rel.edition}`, `Status: ${rel.status}`, `Gallery: ${rel.lastGallery||'-'}`, `Archive: ${rel.lastArchive||'-'}`, `Manifest: ${rel.lastManifest||'-'}`]
+    },
+    {
+      heading: 'Release Items',
+      lines: rows.length ? rows : ['No release candidates yet.']
+    },
+    {
+      heading: 'Commands',
+      lines: ['`CATALOG` opens release catalog.', '`SERIESNAME name` names the poster series.', '`EDITIONLABEL OPEN EDITION` sets edition label.', '`GALLERYSHEET 4` creates portfolio sheet.', '`ARCHIVEPACK 4` creates archive cover/gallery state.', '`EXPORTARCHIVE` exports release manifest.', '`RELEASEQA` checks readiness.']
+    }
   ]);
   log(`RELEASEMAN: ${rows.length} item(s), ${rel.status}`);
 }
 
-
-function packageIndexState(){
-  if(!S.posterGrammar.packageIndex)S.posterGrammar.packageIndex={lastHTMLGallery:'',lastPackageIndex:'',lastPackageJSON:'',lastWorkflowQA:'',htmlGalleryName:'index.html',readmeName:'README_iCAD_Package.md',manifestName:'package_manifest.json'};
-  S.posterGrammar.packageIndex={lastHTMLGallery:'',lastPackageIndex:'',lastPackageJSON:'',lastWorkflowQA:'',htmlGalleryName:'index.html',readmeName:'README_iCAD_Package.md',manifestName:'package_manifest.json',...S.posterGrammar.packageIndex};
+function packageIndexState() {
+  if (!S.posterGrammar.packageIndex) S.posterGrammar.packageIndex = {
+    lastHTMLGallery: '',
+    lastPackageIndex: '',
+    lastPackageJSON: '',
+    lastWorkflowQA: '',
+    htmlGalleryName: 'index.html',
+    readmeName: 'README_iCAD_Package.md',
+    manifestName: 'package_manifest.json'
+  };
+  S.posterGrammar.packageIndex = {
+    lastHTMLGallery: '',
+    lastPackageIndex: '',
+    lastPackageJSON: '',
+    lastWorkflowQA: '',
+    htmlGalleryName: 'index.html',
+    readmeName: 'README_iCAD_Package.md',
+    manifestName: 'package_manifest.json',
+    ...S.posterGrammar.packageIndex
+  };
   return S.posterGrammar.packageIndex;
 }
-function layoutThumbnailMetadata(name){
-  const lay=S.layouts.items[name]||{},p=lay.paper||S.paper,s=productionStatsForLayout(name),lo=lay.layoutObjects||[];
-  const bboxInfo=lo.length?lo.map(R.bbox).reduce((a,b)=>({minx:Math.min(a.minx,b.minx),miny:Math.min(a.miny,b.miny),maxx:Math.max(a.maxx,b.maxx),maxy:Math.max(a.maxy,b.maxy)})):null;
-  return {name,rating:s.rating,note:s.note,objectCount:s.objects,layoutObjectCount:lo.length,filled:s.filled,colors:s.colors.slice(0,12),paper:p.name,orientation:p.orientation,thumbnail:{kind:'metadata-placeholder',source:'layout-objects',swatches:s.colors.slice(0,8),bbox:bboxInfo}};
+
+function layoutThumbnailMetadata(name) {
+  const lay = S.layouts.items[name] || {},
+    p = lay.paper || S.paper,
+    s = productionStatsForLayout(name),
+    lo = lay.layoutObjects || [];
+  const bboxInfo = lo.length ? lo.map(R.bbox).reduce((a, b) => ({
+    minx: Math.min(a.minx, b.minx),
+    miny: Math.min(a.miny, b.miny),
+    maxx: Math.max(a.maxx, b.maxx),
+    maxy: Math.max(a.maxy, b.maxy)
+  })) : null;
+  return {
+    name,
+    rating: s.rating,
+    note: s.note,
+    objectCount: s.objects,
+    layoutObjectCount: lo.length,
+    filled: s.filled,
+    colors: s.colors.slice(0, 12),
+    paper: p.name,
+    orientation: p.orientation,
+    thumbnail: {
+      kind: 'metadata-placeholder',
+      source: 'layout-objects',
+      swatches: s.colors.slice(0, 8),
+      bbox: bboxInfo
+    }
+  };
 }
-function posterWorkflowQaReport(){
-  const rel=posterReleaseState(),pkg=packageIndexState(),names=posterVariantNames(),candidates=posterReleaseCandidates(S.posterGrammar.production.minRating||4);
-  const checks=[
-    ['MAKEPOSTER',typeof makePoster==='function'],['POSTERSET',typeof makePosterSet==='function'],['CONTACTSHEET',typeof makeContactSheet==='function'],['CURATESET',typeof curatePosterSet==='function'],['PRINTPACK',typeof makePrintPack==='function'],['GALLERYSHEET',typeof makeGallerySheet==='function'],['ARCHIVEPACK',typeof makeArchivePack==='function'],['EXPORTARCHIVE',typeof exportArchiveManifest==='function'],['EXPORTGALLERYHTML',typeof exportGalleryHTML==='function'],['PACKAGEINDEX',typeof exportPackageIndex==='function'],['SAVEJSON',typeof saveDraftJSON==='function'],['AUTOSAVE',typeof C.autosavePayload==='function'],['PNG/JPG',typeof C.exportPaperPNG==='function'&&typeof C.exportPaperJPG==='function'],['SVG/DXF',typeof C.exportSVG==='function'&&typeof R.exportDXF==='function']
+
+function posterWorkflowQaReport() {
+  const rel = posterReleaseState(),
+    pkg = packageIndexState(),
+    names = posterVariantNames(),
+    candidates = posterReleaseCandidates(S.posterGrammar.production.minRating || 4);
+  const checks = [
+    ['MAKEPOSTER', typeof makePoster === 'function'],
+    ['POSTERSET', typeof makePosterSet === 'function'],
+    ['CONTACTSHEET', typeof makeContactSheet === 'function'],
+    ['CURATESET', typeof curatePosterSet === 'function'],
+    ['PRINTPACK', typeof makePrintPack === 'function'],
+    ['GALLERYSHEET', typeof makeGallerySheet === 'function'],
+    ['ARCHIVEPACK', typeof makeArchivePack === 'function'],
+    ['EXPORTARCHIVE', typeof exportArchiveManifest === 'function'],
+    ['EXPORTGALLERYHTML', typeof exportGalleryHTML === 'function'],
+    ['PACKAGEINDEX', typeof exportPackageIndex === 'function'],
+    ['SAVEJSON', typeof saveDraftJSON === 'function'],
+    ['AUTOSAVE', typeof C.autosavePayload === 'function'],
+    ['PNG/JPG', typeof C.exportPaperPNG === 'function' && typeof C.exportPaperJPG === 'function'],
+    ['SVG/DXF', typeof C.exportSVG === 'function' && typeof R.exportDXF === 'function']
   ];
-  const missing=checks.filter(x=>!x[1]).map(x=>x[0]);
-  const payload=R.drawingPayload(),pg=(payload.settings&&payload.settings.posterGrammar)||{};
-  const requiredPersist=['variantRatings','variantNotes','production','release','packageIndex','stylePresets','curation','refinement','contactSheet','palettes','composition','palette','style'];
-  const missingPersist=requiredPersist.filter(k=>pg[k]===undefined);
-  const issues=[]; const warnings=[];
-  if(missing.length)issues.push('missing command functions: '+missing.join(', '));
-  if(missingPersist.length)issues.push('JSON persistence missing: '+missingPersist.join(', '));
-  if(!names.length)warnings.push('no poster variants yet; run POSTERSET 12 for end-to-end workflow test');
-  if(names.length&&!Object.keys(S.posterGrammar.variantRatings||{}).length)warnings.push('variants exist but ratings are empty; run RATEVARIANT / FAVORITE');
-  if(candidates.length&&!S.posterGrammar.production.lastPack)warnings.push('release candidates exist but PRINTPACK not generated');
-  if(!rel.lastGallery)warnings.push('gallery sheet not generated');
-  if(!rel.lastArchive)warnings.push('archive pack not generated');
-  if(!rel.lastManifest)warnings.push('archive manifest not exported');
-  return {version:'V0.98',testedAt:new Date().toISOString(),checks:checks.map(([name,pass])=>({name,pass})),issues,warnings,workflow:{variants:names.length,candidates:candidates.length,currentLayout:S.layouts.current,seriesName:rel.seriesName,edition:rel.edition,productionPack:S.posterGrammar.production.lastPack||'',gallerySheet:rel.lastGallery||'',archivePack:rel.lastArchive||'',archiveManifest:rel.lastManifest||'',htmlGallery:pkg.lastHTMLGallery||'',packageIndex:pkg.lastPackageIndex||'',packageJSON:pkg.lastPackageJSON||''},persistence:{version:payload.version,posterGrammarKeys:Object.keys(pg),autosaveVersion:C.autosavePayload().version},exports:{json:true,autosave:true,png:typeof C.exportPaperPNG==='function',jpg:typeof C.exportPaperJPG==='function',svg:typeof C.exportSVG==='function',dxf:typeof R.exportDXF==='function'}};
+  const missing = checks.filter(x => !x[1]).map(x => x[0]);
+  const payload = R.drawingPayload(),
+    pg = (payload.settings && payload.settings.posterGrammar) || {};
+  const requiredPersist = ['variantRatings', 'variantNotes', 'production', 'release', 'packageIndex', 'stylePresets', 'curation', 'refinement', 'contactSheet', 'palettes', 'composition', 'palette', 'style'];
+  const missingPersist = requiredPersist.filter(k => pg[k] === undefined);
+  const issues = [];
+  const warnings = [];
+  if (missing.length) issues.push('missing command functions: ' + missing.join(', '));
+  if (missingPersist.length) issues.push('JSON persistence missing: ' + missingPersist.join(', '));
+  if (!names.length) warnings.push('no poster variants yet; run POSTERSET 12 for end-to-end workflow test');
+  if (names.length && !Object.keys(S.posterGrammar.variantRatings || {}).length) warnings.push('variants exist but ratings are empty; run RATEVARIANT / FAVORITE');
+  if (candidates.length && !S.posterGrammar.production.lastPack) warnings.push('release candidates exist but PRINTPACK not generated');
+  if (!rel.lastGallery) warnings.push('gallery sheet not generated');
+  if (!rel.lastArchive) warnings.push('archive pack not generated');
+  if (!rel.lastManifest) warnings.push('archive manifest not exported');
+  return {
+    version: 'V0.98',
+    testedAt: new Date().toISOString(),
+    checks: checks.map(([name, pass]) => ({
+      name,
+      pass
+    })),
+    issues,
+    warnings,
+    workflow: {
+      variants: names.length,
+      candidates: candidates.length,
+      currentLayout: S.layouts.current,
+      seriesName: rel.seriesName,
+      edition: rel.edition,
+      productionPack: S.posterGrammar.production.lastPack || '',
+      gallerySheet: rel.lastGallery || '',
+      archivePack: rel.lastArchive || '',
+      archiveManifest: rel.lastManifest || '',
+      htmlGallery: pkg.lastHTMLGallery || '',
+      packageIndex: pkg.lastPackageIndex || '',
+      packageJSON: pkg.lastPackageJSON || ''
+    },
+    persistence: {
+      version: payload.version,
+      posterGrammarKeys: Object.keys(pg),
+      autosaveVersion: C.autosavePayload().version
+    },
+    exports: {
+      json: true,
+      autosave: true,
+      png: typeof C.exportPaperPNG === 'function',
+      jpg: typeof C.exportPaperJPG === 'function',
+      svg: typeof C.exportSVG === 'function',
+      dxf: typeof R.exportDXF === 'function'
+    }
+  };
 }
-function posterWorkflowQaPanel(){
-  const r=posterWorkflowQaReport();packageIndexState().lastWorkflowQA=r.testedAt;
-  const checkLines=r.checks.map(c=>`${c.pass?'PASS':'FAIL'} / ${c.name}`);
-  C.showHelpPanel('iCAD V0.98 Poster Workflow QA',[
-    {heading:'Result',lines:[r.issues.length?`Needs fix: ${r.issues.join('; ')}`:'Core command functions and persistence fields are present.',r.warnings.length?`Warnings: ${r.warnings.join('; ')}`:'No workflow warnings for current state.']},
-    {heading:'Workflow State',lines:[`Variants: ${r.workflow.variants}`,`Candidates: ${r.workflow.candidates}`,`Current Layout: ${r.workflow.currentLayout}`,`Series: ${r.workflow.seriesName}`,`Gallery: ${r.workflow.gallerySheet||'-'}`,`Archive: ${r.workflow.archivePack||'-'}`,`HTML Gallery: ${r.workflow.htmlGallery||'-'}`]},
-    {heading:'Command Smoke Test',lines:checkLines},
-    {heading:'Recommended Sequence',lines:['`MAKEPOSTER` → `POSTERSET 12` → `RATEVARIANT 3 5` → `CONTACTSHEET` → `CURATESET 4` → `PRINTPACK 4` → `GALLERYSHEET 4` → `ARCHIVEPACK 4` → `EXPORTARCHIVE` → `EXPORTGALLERYHTML` → `PACKAGEINDEX`']}
+
+function posterWorkflowQaPanel() {
+  const r = posterWorkflowQaReport();
+  packageIndexState().lastWorkflowQA = r.testedAt;
+  const checkLines = r.checks.map(c => `${c.pass?'PASS':'FAIL'} / ${c.name}`);
+  C.showHelpPanel('iCAD V0.98 Poster Workflow QA', [{
+      heading: 'Result',
+      lines: [r.issues.length ? `Needs fix: ${r.issues.join('; ')}` : 'Core command functions and persistence fields are present.', r.warnings.length ? `Warnings: ${r.warnings.join('; ')}` : 'No workflow warnings for current state.']
+    },
+    {
+      heading: 'Workflow State',
+      lines: [`Variants: ${r.workflow.variants}`, `Candidates: ${r.workflow.candidates}`, `Current Layout: ${r.workflow.currentLayout}`, `Series: ${r.workflow.seriesName}`, `Gallery: ${r.workflow.gallerySheet||'-'}`, `Archive: ${r.workflow.archivePack||'-'}`, `HTML Gallery: ${r.workflow.htmlGallery||'-'}`]
+    },
+    {
+      heading: 'Command Smoke Test',
+      lines: checkLines
+    },
+    {
+      heading: 'Recommended Sequence',
+      lines: ['`MAKEPOSTER` → `POSTERSET 12` → `RATEVARIANT 3 5` → `CONTACTSHEET` → `CURATESET 4` → `PRINTPACK 4` → `GALLERYSHEET 4` → `ARCHIVEPACK 4` → `EXPORTARCHIVE` → `EXPORTGALLERYHTML` → `PACKAGEINDEX`']
+    }
   ]);
   log(`POSTERFLOWQA: ${r.issues.length?'issues '+r.issues.length:'pass'} / warnings ${r.warnings.length}`);
   return r;
 }
-function releaseManifestRefinement(minRating=S.posterGrammar.production.minRating||4){
-  const names=posterReleaseCandidates(minRating),qa=posterWorkflowQaReport();
-  return {manifestVersion:'0.84',pass:'Stabilization / Poster Workflow QA / HTML Gallery Pack',qa:{issues:qa.issues,warnings:qa.warnings,checkedAt:qa.testedAt},thumbnailMetadata:names.map(layoutThumbnailMetadata),htmlGalleryCommand:'EXPORTGALLERYHTML',packageIndexCommand:'PACKAGEINDEX',packageManifestCommand:'EXPORTPACKAGEJSON'};
+
+function releaseManifestRefinement(minRating = S.posterGrammar.production.minRating || 4) {
+  const names = posterReleaseCandidates(minRating),
+    qa = posterWorkflowQaReport();
+  return {
+    manifestVersion: '0.84',
+    pass: 'Stabilization / Poster Workflow QA / HTML Gallery Pack',
+    qa: {
+      issues: qa.issues,
+      warnings: qa.warnings,
+      checkedAt: qa.testedAt
+    },
+    thumbnailMetadata: names.map(layoutThumbnailMetadata),
+    htmlGalleryCommand: 'EXPORTGALLERYHTML',
+    packageIndexCommand: 'PACKAGEINDEX',
+    packageManifestCommand: 'EXPORTPACKAGEJSON'
+  };
 }
-function galleryHtmlDocument(minRating=S.posterGrammar.production.minRating||4){
-  const rel=posterReleaseState(),names=posterReleaseCandidates(minRating),qa=posterWorkflowQaReport(),items=names.map(layoutThumbnailMetadata),esc=C.svgEsc;
-  const cards=items.map((it,i)=>`<article class="card"><div class="thumb">${(it.colors.length?it.colors:['#222']).slice(0,6).map(c=>`<span style="background:${esc(c)}"></span>`).join('')}</div><h2>${String(i+1).padStart(2,'0')} ${esc(it.name)}</h2><p>★ ${it.rating||'-'} · ${it.objectCount} poster objects · ${it.colors.length} colors</p><p>${esc(it.paper)} / ${esc(it.orientation)} / ${esc(it.note||'')}</p></article>`).join('\n');
+
+function galleryHtmlDocument(minRating = S.posterGrammar.production.minRating || 4) {
+  const rel = posterReleaseState(),
+    names = posterReleaseCandidates(minRating),
+    qa = posterWorkflowQaReport(),
+    items = names.map(layoutThumbnailMetadata),
+    esc = C.svgEsc;
+  const cards = items.map((it, i) => `<article class="card"><div class="thumb">${(it.colors.length?it.colors:['#222']).slice(0,6).map(c=>`<span style="background:${esc(c)}"></span>`).join('')}</div><h2>${String(i+1).padStart(2,'0')} ${esc(it.name)}</h2><p>★ ${it.rating||'-'} · ${it.objectCount} poster objects · ${it.colors.length} colors</p><p>${esc(it.paper)} / ${esc(it.orientation)} / ${esc(it.note||'')}</p></article>`).join('\n');
   return `<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(rel.seriesName)} - iCAD Gallery</title><style>body{margin:0;background:#111;color:#eee;font:14px/1.5 Arial,'Microsoft JhengHei',sans-serif}header{padding:32px 36px;border-bottom:1px solid #333}h1{margin:0 0 6px;font-size:28px}.meta{color:#aaa}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;padding:24px 36px}.card{background:#1b1b1b;border:1px solid #333;padding:14px}.card h2{font-size:15px;margin:10px 0 4px}.card p{margin:3px 0;color:#bbb}.thumb{height:130px;display:grid;grid-template-columns:repeat(3,1fr);grid-auto-rows:1fr;border:1px solid #444;background:#000}.thumb span{display:block}.qa{padding:0 36px 32px;color:#999;font-size:12px}
 
 /* V0.98 Toolbar Rail Restore / Seam Stabilization + Grammar DB Foundation
@@ -413,90 +933,345 @@ html,body{font:11px/1.20 Arial,"Microsoft JhengHei",sans-serif}
 
 </body></html>`;
 }
-function exportGalleryHTML(minRating=S.posterGrammar.production.minRating||4){
-  const pkg=packageIndexState(),rel=posterReleaseState(),html=galleryHtmlDocument(minRating),ts=new Date().toISOString();
-  pkg.lastHTMLGallery=ts;rel.status=rel.status==='DRAFT'?'HTML GALLERY EXPORTED':rel.status;
-  downloadText(pkg.htmlGalleryName||'index.html',html,'text/html');
+
+function exportGalleryHTML(minRating = S.posterGrammar.production.minRating || 4) {
+  const pkg = packageIndexState(),
+    rel = posterReleaseState(),
+    html = galleryHtmlDocument(minRating),
+    ts = new Date().toISOString();
+  pkg.lastHTMLGallery = ts;
+  rel.status = rel.status === 'DRAFT' ? 'HTML GALLERY EXPORTED' : rel.status;
+  downloadText(pkg.htmlGalleryName || 'index.html', html, 'text/html');
   log(`EXPORTGALLERYHTML: ${posterReleaseCandidates(minRating).length} item(s) exported to ${pkg.htmlGalleryName||'index.html'}`);
 }
-function packageIndexPayload(minRating=S.posterGrammar.production.minRating||4){
-  const rel=posterReleaseState(),pkg=packageIndexState(),qa=posterWorkflowQaReport(),items=posterReleaseCandidates(minRating).map(layoutThumbnailMetadata);
-  return {app:'iCAD',version:'V0.98',type:'poster-package-index',createdAt:new Date().toISOString(),seriesName:rel.seriesName,catalogId:rel.catalogId,edition:rel.edition,status:rel.status,minRating,files:{htmlGallery:pkg.htmlGalleryName,readme:pkg.readmeName,packageManifest:pkg.manifestName,archiveManifest:'iCAD_poster_release_archive_*.json',printPackManifest:'iCAD_poster_print_pack_*.json'},commands:['POSTERFLOWQA','EXPORTARCHIVE','EXPORTGALLERYHTML','PACKAGEINDEX','EXPORTPACKAGEJSON'],workflowQa:qa,items};
-}
-function packageIndexMarkdown(payload){
-  const lines=[];lines.push(`# ${payload.seriesName}`,'',`Catalog: ${payload.catalogId}`,`Edition: ${payload.edition}`,`Generated by iCAD ${payload.version} at ${payload.createdAt}`,'',`Status: ${payload.status}`,'',`Workflow QA: ${payload.workflowQa.issues.length?'Needs fix - '+payload.workflowQa.issues.join('; '):'PASS'}`);if(payload.workflowQa.warnings.length)lines.push(`Warnings: ${payload.workflowQa.warnings.join('; ')}`);lines.push('','## Files',...Object.entries(payload.files).map(([k,v])=>`- ${k}: ${v}`),'','## Commands',...payload.commands.map(c=>`- \`${c}\``),'','## Items');payload.items.forEach(it=>lines.push(`- ${it.name}: rating ${it.rating||'-'}, ${it.objectCount} poster objects, ${it.colors.length} colors, ${it.paper} ${it.orientation}`));return lines.join('\n');
-}
-function exportPackageIndex(kind='md',minRating=S.posterGrammar.production.minRating||4){
-  const pkg=packageIndexState(),payload=packageIndexPayload(minRating),isJson=String(kind||'md').toLowerCase()==='json',ts=new Date().toISOString();
-  if(isJson){pkg.lastPackageJSON=ts;downloadText(pkg.manifestName||'package_manifest.json',JSON.stringify(payload,null,2),'application/json');log(`EXPORTPACKAGEJSON: ${payload.items.length} item(s) package manifest exported`);return}
-  pkg.lastPackageIndex=ts;downloadText(pkg.readmeName||'README_iCAD_Package.md',packageIndexMarkdown(payload),'text/markdown');log(`PACKAGEINDEX: ${payload.items.length} item(s) README/package index exported`);
+
+function packageIndexPayload(minRating = S.posterGrammar.production.minRating || 4) {
+  const rel = posterReleaseState(),
+    pkg = packageIndexState(),
+    qa = posterWorkflowQaReport(),
+    items = posterReleaseCandidates(minRating).map(layoutThumbnailMetadata);
+  return {
+    app: 'iCAD',
+    version: 'V0.98',
+    type: 'poster-package-index',
+    createdAt: new Date().toISOString(),
+    seriesName: rel.seriesName,
+    catalogId: rel.catalogId,
+    edition: rel.edition,
+    status: rel.status,
+    minRating,
+    files: {
+      htmlGallery: pkg.htmlGalleryName,
+      readme: pkg.readmeName,
+      packageManifest: pkg.manifestName,
+      archiveManifest: 'iCAD_poster_release_archive_*.json',
+      printPackManifest: 'iCAD_poster_print_pack_*.json'
+    },
+    commands: ['POSTERFLOWQA', 'EXPORTARCHIVE', 'EXPORTGALLERYHTML', 'PACKAGEINDEX', 'EXPORTPACKAGEJSON'],
+    workflowQa: qa,
+    items
+  };
 }
 
-function drawingPayload(){
+function packageIndexMarkdown(payload) {
+  const lines = [];
+  lines.push(`# ${payload.seriesName}`, '', `Catalog: ${payload.catalogId}`, `Edition: ${payload.edition}`, `Generated by iCAD ${payload.version} at ${payload.createdAt}`, '', `Status: ${payload.status}`, '', `Workflow QA: ${payload.workflowQa.issues.length?'Needs fix - '+payload.workflowQa.issues.join('; '):'PASS'}`);
+  if (payload.workflowQa.warnings.length) lines.push(`Warnings: ${payload.workflowQa.warnings.join('; ')}`);
+  lines.push('', '## Files', ...Object.entries(payload.files).map(([k, v]) => `- ${k}: ${v}`), '', '## Commands', ...payload.commands.map(c => `- \`${c}\``), '', '## Items');
+  payload.items.forEach(it => lines.push(`- ${it.name}: rating ${it.rating||'-'}, ${it.objectCount} poster objects, ${it.colors.length} colors, ${it.paper} ${it.orientation}`));
+  return lines.join('\n');
+}
+
+function exportPackageIndex(kind = 'md', minRating = S.posterGrammar.production.minRating || 4) {
+  const pkg = packageIndexState(),
+    payload = packageIndexPayload(minRating),
+    isJson = String(kind || 'md').toLowerCase() === 'json',
+    ts = new Date().toISOString();
+  if (isJson) {
+    pkg.lastPackageJSON = ts;
+    downloadText(pkg.manifestName || 'package_manifest.json', JSON.stringify(payload, null, 2), 'application/json');
+    log(`EXPORTPACKAGEJSON: ${payload.items.length} item(s) package manifest exported`);
+    return
+  }
+  pkg.lastPackageIndex = ts;
+  downloadText(pkg.readmeName || 'README_iCAD_Package.md', packageIndexMarkdown(payload), 'text/markdown');
+  log(`PACKAGEINDEX: ${payload.items.length} item(s) README/package index exported`);
+}
+
+function drawingPayload() {
   C.syncActiveLayoutPaper();
-  return {app:'iCAD',version:'V0.98',savedAt:new Date().toISOString(),view:safeCloneForSave(S.view),flags:{GRID:!!S.flags.GRID,SNAP:!!S.flags.SNAP,ORTHO:!!S.flags.ORTHO},state:safeCloneForSave(S.state),spaces:{currentSpace: S.currentSpace,viewportEdit:false,activeViewportIndex: S.activeViewportIndex,modelView:safeCloneForSave(S.modelView),layoutView:safeCloneForSave(S.layoutView),layouts:safeCloneForSave(S.layouts)},settings:{draftingPrecision:safeCloneForSave(S.draftingDocumentSettings),arrayAssociativity:S.icadArrayAssociativity,bitmapDefaultOpacity: S.bitmapDefaultOpacity,bitmapFitMode: S.bitmapFitMode,imageFrameVisible: S.imageFrameVisible,compactMode: S.compactMode,paper:safeCloneForSave(S.paper),layers:safeCloneForSave(S.layers),plotSettings:safeCloneForSave(S.plotSettings),plotStyle:safeCloneForSave(S.plotStyle),gripSettings:safeCloneForSave(S.gripSettings),textStyles:safeCloneForSave(S.textStyles),dimStyles:safeCloneForSave(S.dimStyles),sheetSet:safeCloneForSave(S.sheetSet),blockDefinitions:safeCloneForSave(S.blockDefinitions),blockAttributeSync: S.blockAttributeSync,svgImportOptions:safeCloneForSave(S.svgImportOptions),posterGrammar:safeCloneForSave(S.posterGrammar),posterGrammarDatabase:safeCloneForSave(S.posterGrammarDatabase),grammarDatabaseSystem:safeCloneForSave(S.grammarDatabaseSystem),lastSvgImportReport:safeCloneForSave(S.lastSvgImportReport)},objects:S.objects.map(safeCloneForSave)};
+  return {
+    app: 'iCAD',
+    version: 'V0.98',
+    savedAt: new Date().toISOString(),
+    view: safeCloneForSave(S.view),
+    flags: {
+      GRID: !!S.flags.GRID,
+      SNAP: !!S.flags.SNAP,
+      ORTHO: !!S.flags.ORTHO
+    },
+    state: safeCloneForSave(S.state),
+    spaces: {
+      currentSpace: S.currentSpace,
+      viewportEdit: false,
+      activeViewportIndex: S.activeViewportIndex,
+      modelView: safeCloneForSave(S.modelView),
+      layoutView: safeCloneForSave(S.layoutView),
+      layouts: safeCloneForSave(S.layouts)
+    },
+    settings: {
+      draftingPrecision: safeCloneForSave(S.draftingDocumentSettings),
+      arrayAssociativity: S.icadArrayAssociativity,
+      bitmapDefaultOpacity: S.bitmapDefaultOpacity,
+      bitmapFitMode: S.bitmapFitMode,
+      imageFrameVisible: S.imageFrameVisible,
+      compactMode: S.compactMode,
+      paper: safeCloneForSave(S.paper),
+      layers: safeCloneForSave(S.layers),
+      plotSettings: safeCloneForSave(S.plotSettings),
+      plotStyle: safeCloneForSave(S.plotStyle),
+      gripSettings: safeCloneForSave(S.gripSettings),
+      textStyles: safeCloneForSave(S.textStyles),
+      dimStyles: safeCloneForSave(S.dimStyles),
+      sheetSet: safeCloneForSave(S.sheetSet),
+      blockDefinitions: safeCloneForSave(S.blockDefinitions),
+      blockAttributeSync: S.blockAttributeSync,
+      svgImportOptions: safeCloneForSave(S.svgImportOptions),
+      posterGrammar: safeCloneForSave(S.posterGrammar),
+      posterGrammarDatabase: safeCloneForSave(S.posterGrammarDatabase),
+      grammarDatabaseSystem: safeCloneForSave(S.grammarDatabaseSystem),
+      lastSvgImportReport: safeCloneForSave(S.lastSvgImportReport)
+    },
+    objects: S.objects.map(safeCloneForSave)
+  };
 }
-function downloadText(filename,text,mime='text/plain'){
-  const blob=new Blob([text],{type:mime});
-  const url=URL.createObjectURL(blob);
-  const a=document.createElement('a');a.href=url;a.download=filename;document.body.appendChild(a);a.click();
-  setTimeout(()=>{URL.revokeObjectURL(url);a.remove()},400);
+
+function downloadText(filename, text, mime = 'text/plain') {
+  const blob = new Blob([text], {
+    type: mime
+  });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = filename;
+  document.body.appendChild(a);
+  a.click();
+  setTimeout(() => {
+    URL.revokeObjectURL(url);
+    a.remove()
+  }, 400);
 }
-function saveDraftJSON(){
-  const name='iCAD_'+new Date().toISOString().replace(/[:.]/g,'-').slice(0,19)+'.json';
-  downloadText(name,JSON.stringify(R.drawingPayload(),null,2),'application/json');
+
+function saveDraftJSON() {
+  const name = 'iCAD_' + new Date().toISOString().replace(/[:.]/g, '-').slice(0, 19) + '.json';
+  downloadText(name, JSON.stringify(R.drawingPayload(), null, 2), 'application/json');
   log('SAVEJSON: iCAD JSON downloaded');
 }
-function openDraftJSON(){
-  if(!cadFile){log('OPENJSON: file input unavailable');return}
-  cadFile.value='';cadFile.click();log('OPENJSON: choose iCAD JSON');
+
+function openDraftJSON() {
+  if (!cadFile) {
+    log('OPENJSON: file input unavailable');
+    return
+  }
+  cadFile.value = '';
+  cadFile.click();
+  log('OPENJSON: choose iCAD JSON');
 }
-function loadDraftJSONText(text){
-  try{
-    const data=JSON.parse(text);
-    if(!data||!Array.isArray(data.objects)){log('OPENJSON: invalid iCAD JSON');return}
-    S.objects=data.objects;
-    if(data.view)S.view={...S.view,...data.view};
-    if(data.flags){for(const k of ['GRID','SNAP','ORTHO'])if(typeof data.flags[k]==='boolean')S.flags[k]=data.flags[k]};
-    if(data.state)S.state={...S.state,...data.state};
-    if(data.settings){
-      if(data.settings.draftingPrecision)S.draftingDocumentSettings={...S.draftingDocumentSettings,...data.settings.draftingPrecision};
-      if(Number.isFinite(Number(data.settings.arrayAssociativity)))icadArraySetAssociativity(Number(data.settings.arrayAssociativity));
-      if(Number.isFinite(data.settings.bitmapDefaultOpacity))S.bitmapDefaultOpacity=data.settings.bitmapDefaultOpacity;
-      if(data.settings.bitmapFitMode)S.bitmapFitMode=data.settings.bitmapFitMode;
-      if(typeof data.settings.imageFrameVisible==='boolean')S.imageFrameVisible=data.settings.imageFrameVisible;
-      if(data.settings.compactMode){S.compactMode=data.settings.compactMode;icadStorage.setItem(storageKeys.compact,S.compactMode)}
-      if(data.settings.paper)S.paper={...S.paper,...data.settings.paper};
-      if(data.settings.layers)S.layers={...S.layers,...data.settings.layers};
-      if(data.settings.plotSettings)S.plotSettings={...S.plotSettings,...data.settings.plotSettings};
-      if(data.settings.plotStyle)S.plotStyle={...S.plotStyle,...data.settings.plotStyle};
-      if(data.settings.gripSettings)S.gripSettings={...S.gripSettings,...data.settings.gripSettings};
-      if(data.settings.textStyles)S.textStyles=data.settings.textStyles;
-      if(data.settings.dimStyles)S.dimStyles=data.settings.dimStyles;
-      if(data.settings.sheetSet)S.sheetSet={...S.sheetSet,...data.settings.sheetSet};
-      if(data.settings.blockDefinitions)S.blockDefinitions=data.settings.blockDefinitions;
-      if(data.settings.svgImportOptions)S.svgImportOptions={...S.svgImportOptions,...data.settings.svgImportOptions};
-      if(data.settings.posterGrammarDatabase)S.posterGrammarDatabase={...S.posterGrammarDatabase,...data.settings.posterGrammarDatabase,artists:{...S.posterGrammarDatabase.artists,...(data.settings.posterGrammarDatabase.artists||{})}};
-      if(data.settings.grammarDatabaseSystem)S.grammarDatabaseSystem={...S.grammarDatabaseSystem,...data.settings.grammarDatabaseSystem,databases:{...(S.grammarDatabaseSystem.databases||{}),...(data.settings.grammarDatabaseSystem.databases||{})}};
-      grammarSystemSync();
-      if(data.settings.posterGrammar)S.posterGrammar={...S.posterGrammar,...data.settings.posterGrammar,palettes:{...S.posterGrammar.palettes,...(data.settings.posterGrammar.palettes||{})},guides:{...S.posterGrammar.guides,...(data.settings.posterGrammar.guides||{})},locks:{...S.posterGrammar.locks,...(data.settings.posterGrammar.locks||{})},contactSheet:{...S.posterGrammar.contactSheet,...(data.settings.posterGrammar.contactSheet||{})},motifs:{...S.posterGrammar.motifs,...(data.settings.posterGrammar.motifs||{})},curation:{...S.posterGrammar.curation,...(data.settings.posterGrammar.curation||{})},refinement:{...S.posterGrammar.refinement,...(data.settings.posterGrammar.refinement||{})},production:{...S.posterGrammar.production,...(data.settings.posterGrammar.production||{})},stylePresets:{...S.posterGrammar.stylePresets,...(data.settings.posterGrammar.stylePresets||{})},release:{...S.posterGrammar.release,...(data.settings.posterGrammar.release||{})},packageIndex:{...S.posterGrammar.packageIndex,...(data.settings.posterGrammar.packageIndex||{})},variantRatings:{...(S.posterGrammar.variantRatings||{}),...(data.settings.posterGrammar.variantRatings||{})},variantNotes:{...(S.posterGrammar.variantNotes||{}),...(data.settings.posterGrammar.variantNotes||{})}};
-      if(data.settings.lastSvgImportReport)S.lastSvgImportReport={...S.lastSvgImportReport,...data.settings.lastSvgImportReport};
-      if(typeof data.settings.blockAttributeSync==='boolean')S.blockAttributeSync=data.settings.blockAttributeSync;
+
+function loadDraftJSONText(text) {
+  try {
+    const data = JSON.parse(text);
+    if (!data || !Array.isArray(data.objects)) {
+      log('OPENJSON: invalid iCAD JSON');
+      return
     }
-    if(data.spaces){
-      if(data.spaces.modelView)S.modelView={...S.modelView,...data.spaces.modelView};
-      if(data.spaces.layoutView)S.layoutView={...S.layoutView,...data.spaces.layoutView};
-      if(data.spaces.layouts)S.layouts=data.spaces.layouts;
+    S.objects = data.objects;
+    if (data.view) S.view = {
+      ...S.view,
+      ...data.view
+    };
+    if (data.flags) {
+      for (const k of ['GRID', 'SNAP', 'ORTHO'])
+        if (typeof data.flags[k] === 'boolean') S.flags[k] = data.flags[k]
+    };
+    if (data.state) S.state = {
+      ...S.state,
+      ...data.state
+    };
+    if (data.settings) {
+      if (data.settings.draftingPrecision) S.draftingDocumentSettings = {
+        ...S.draftingDocumentSettings,
+        ...data.settings.draftingPrecision
+      };
+      if (Number.isFinite(Number(data.settings.arrayAssociativity))) icadArraySetAssociativity(Number(data.settings.arrayAssociativity));
+      if (Number.isFinite(data.settings.bitmapDefaultOpacity)) S.bitmapDefaultOpacity = data.settings.bitmapDefaultOpacity;
+      if (data.settings.bitmapFitMode) S.bitmapFitMode = data.settings.bitmapFitMode;
+      if (typeof data.settings.imageFrameVisible === 'boolean') S.imageFrameVisible = data.settings.imageFrameVisible;
+      if (data.settings.compactMode) {
+        S.compactMode = data.settings.compactMode;
+        icadStorage.setItem(storageKeys.compact, S.compactMode)
+      }
+      if (data.settings.paper) S.paper = {
+        ...S.paper,
+        ...data.settings.paper
+      };
+      if (data.settings.layers) S.layers = {
+        ...S.layers,
+        ...data.settings.layers
+      };
+      if (data.settings.plotSettings) S.plotSettings = {
+        ...S.plotSettings,
+        ...data.settings.plotSettings
+      };
+      if (data.settings.plotStyle) S.plotStyle = {
+        ...S.plotStyle,
+        ...data.settings.plotStyle
+      };
+      if (data.settings.gripSettings) S.gripSettings = {
+        ...S.gripSettings,
+        ...data.settings.gripSettings
+      };
+      if (data.settings.textStyles) S.textStyles = data.settings.textStyles;
+      if (data.settings.dimStyles) S.dimStyles = data.settings.dimStyles;
+      if (data.settings.sheetSet) S.sheetSet = {
+        ...S.sheetSet,
+        ...data.settings.sheetSet
+      };
+      if (data.settings.blockDefinitions) S.blockDefinitions = data.settings.blockDefinitions;
+      if (data.settings.svgImportOptions) S.svgImportOptions = {
+        ...S.svgImportOptions,
+        ...data.settings.svgImportOptions
+      };
+      if (data.settings.posterGrammarDatabase) S.posterGrammarDatabase = {
+        ...S.posterGrammarDatabase,
+        ...data.settings.posterGrammarDatabase,
+        artists: {
+          ...S.posterGrammarDatabase.artists,
+          ...(data.settings.posterGrammarDatabase.artists || {})
+        }
+      };
+      if (data.settings.grammarDatabaseSystem) S.grammarDatabaseSystem = {
+        ...S.grammarDatabaseSystem,
+        ...data.settings.grammarDatabaseSystem,
+        databases: {
+          ...(S.grammarDatabaseSystem.databases || {}),
+          ...(data.settings.grammarDatabaseSystem.databases || {})
+        }
+      };
+      grammarSystemSync();
+      if (data.settings.posterGrammar) S.posterGrammar = {
+        ...S.posterGrammar,
+        ...data.settings.posterGrammar,
+        palettes: {
+          ...S.posterGrammar.palettes,
+          ...(data.settings.posterGrammar.palettes || {})
+        },
+        guides: {
+          ...S.posterGrammar.guides,
+          ...(data.settings.posterGrammar.guides || {})
+        },
+        locks: {
+          ...S.posterGrammar.locks,
+          ...(data.settings.posterGrammar.locks || {})
+        },
+        contactSheet: {
+          ...S.posterGrammar.contactSheet,
+          ...(data.settings.posterGrammar.contactSheet || {})
+        },
+        motifs: {
+          ...S.posterGrammar.motifs,
+          ...(data.settings.posterGrammar.motifs || {})
+        },
+        curation: {
+          ...S.posterGrammar.curation,
+          ...(data.settings.posterGrammar.curation || {})
+        },
+        refinement: {
+          ...S.posterGrammar.refinement,
+          ...(data.settings.posterGrammar.refinement || {})
+        },
+        production: {
+          ...S.posterGrammar.production,
+          ...(data.settings.posterGrammar.production || {})
+        },
+        stylePresets: {
+          ...S.posterGrammar.stylePresets,
+          ...(data.settings.posterGrammar.stylePresets || {})
+        },
+        release: {
+          ...S.posterGrammar.release,
+          ...(data.settings.posterGrammar.release || {})
+        },
+        packageIndex: {
+          ...S.posterGrammar.packageIndex,
+          ...(data.settings.posterGrammar.packageIndex || {})
+        },
+        variantRatings: {
+          ...(S.posterGrammar.variantRatings || {}),
+          ...(data.settings.posterGrammar.variantRatings || {})
+        },
+        variantNotes: {
+          ...(S.posterGrammar.variantNotes || {}),
+          ...(data.settings.posterGrammar.variantNotes || {})
+        }
+      };
+      if (data.settings.lastSvgImportReport) S.lastSvgImportReport = {
+        ...S.lastSvgImportReport,
+        ...data.settings.lastSvgImportReport
+      };
+      if (typeof data.settings.blockAttributeSync === 'boolean') S.blockAttributeSync = data.settings.blockAttributeSync;
+    }
+    if (data.spaces) {
+      if (data.spaces.modelView) S.modelView = {
+        ...S.modelView,
+        ...data.spaces.modelView
+      };
+      if (data.spaces.layoutView) S.layoutView = {
+        ...S.layoutView,
+        ...data.spaces.layoutView
+      };
+      if (data.spaces.layouts) S.layouts = data.spaces.layouts;
       C.applyActiveLayoutPaper();
-      S.activeViewportIndex=data.spaces.activeViewportIndex||0;
-      S.currentSpace=data.spaces.currentSpace||'MODEL'; S.viewportEdit=false; S.view=S.currentSpace==='LAYOUT'?S.layoutView:S.modelView;
-    }else if(data.view){S.modelView={...S.modelView,...data.view};S.view=S.modelView;S.currentSpace='MODEL';S.viewportEdit=false;}
-    C.applyActiveLayoutPaper();C.ensureDefaultViewport();C.updateSpaceTabs();
-    S.selected.clear();R.resetTransient();R.setMode('SELECT');updateCompactMode();R.draw();
-    ['GRID','SNAP','ORTHO','OSNAP'].forEach(k=>$('#'+k)?.classList.toggle('active',!!S.flags[k]));
+      S.activeViewportIndex = data.spaces.activeViewportIndex || 0;
+      S.currentSpace = data.spaces.currentSpace || 'MODEL';
+      S.viewportEdit = false;
+      S.view = S.currentSpace === 'LAYOUT' ? S.layoutView : S.modelView;
+    } else if (data.view) {
+      S.modelView = {
+        ...S.modelView,
+        ...data.view
+      };
+      S.view = S.modelView;
+      S.currentSpace = 'MODEL';
+      S.viewportEdit = false;
+    }
+    C.applyActiveLayoutPaper();
+    C.ensureDefaultViewport();
+    C.updateSpaceTabs();
+    S.selected.clear();
+    R.resetTransient();
+    R.setMode('SELECT');
+    updateCompactMode();
+    R.draw();
+    ['GRID', 'SNAP', 'ORTHO', 'OSNAP'].forEach(k => $('#' + k)?.classList.toggle('active', !!S.flags[k]));
     log(`OPENJSON: loaded ${S.objects.length} object(s)`);
-  }catch(err){log('OPENJSON: '+err.message)}
+  } catch (err) {
+    log('OPENJSON: ' + err.message)
+  }
 }
 
-
-export { archiveManifest, downloadText, galleryHtmlDocument, layoutThumbnailMetadata, packageIndexMarkdown, packageIndexPayload, packageIndexState, posterCatalogRows, posterReleaseCandidates, posterReleaseState, posterWorkflowQaReport, printPackManifest, releaseManifestRefinement };
+export {
+  archiveManifest,
+  downloadText,
+  galleryHtmlDocument,
+  layoutThumbnailMetadata,
+  packageIndexMarkdown,
+  packageIndexPayload,
+  packageIndexState,
+  posterCatalogRows,
+  posterReleaseCandidates,
+  posterReleaseState,
+  posterWorkflowQaReport,
+  printPackManifest,
+  releaseManifestRefinement
+};

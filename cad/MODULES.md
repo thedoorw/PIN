@@ -144,3 +144,14 @@ DWG→DXF 文字餵既有 DXF 匯入核心。寫出 DWG 不支援。c1 DXF audit
 
 ## Recipe schema 1.2（2026-12-30）
 格式名不變 `icad-auto-drawing-recipe`，schemaVersion 1.1→1.2、SDK 1.3.0。新增四型：`hatch`{loops:[{points,role,depth}],pattern,patternType,angle,scale,spacing,origin,gradientColor2,transparency,islandMode}、`array`{arrayType:RECT|POLAR|PATH,associative,basePoint,params,sources:[{sourceKey,object}]}、`dimension`{dim:linear|aligned|angle|radius|diameter|arcLength|ordinate,definition|a/b/p/c/v,dimStyle,text/textOverride,size,arrowSize,precision}、`leader`{points,text,height,arrowSize,arrowEnabled,leaderPathType,landingLength,dimStyle}。正規化/驗證在 modules/013＋028（實際生效 preflight），匯入/匯出在 core 004-07 recipeEntity/recipeObjectToJson。相容：0.1/0.2/1.0/1.1 仍匯入並正規化至 1.2；匯出恆 1.2。驗證 `tools/verify-recipe-v12.mjs` 16/16（roundtrip 新舊版、壞型別 preflight 拒絕）。
+
+## 健康度收尾：近上限拆分＋盲區第二批＋fallback catch（2026-12-30，未 push）
+
+- 近上限模組全拆至 ≤70KB：core 004-09/02/07/08/04（04 盤點時 73KB 一併）、ui/031、modules/006、091，各拆 barrel＋2 parts（＋context registry）；工具 `tools/split-top-level-module.mjs`＋`tools/split-configs/`，備份 `backup-pre-split2/`。拆後非 vendor JS 100 檔、最大 64.4KB。未做全檔格式化（保留 statement 文字、只依邊界拆）。006 exported mutable `v300LastQa` barrel 為 snapshot（無外部 importer）。
+- 互動驗證 53→73 步（70 斷言）：JOIN/BREAK/STRETCH/DIVIDE/BLEND、grip 拖曳、ATTDEF/WBLOCK、DIMORDINATE/ARC/CONTINUE/BASELINE、ARRAYPATH、UCS/OSNAP/GRID、圖紙空間、多文件、PNG/SVG 匯出、MATCHPROP。抓修 grip 裸引用 bug（`v31GripPoints` 等 6 處改走 R/G）。
+- 非空 fallback catch 56 處分類：(a) 43、(b) 11 接錯誤通道記錄、(c) 2（historyPrepare/Commit）notify。分類表與總評（B+→A-）見 `HEALTH-AUDIT.md` 附錄六。
+- 驗證：等價 11/11、錯誤注入 10/10、互動 state/extra/assert 全 PASS（截圖 72/73 byte-identical，1 步 AA flake）、啟動截圖 53,878 bytes 不變。
+
+## 鍵盤完整性收尾（2026-12-31，未 push）
+
+新模組 `modules/115-keyboard-accessibility-v01.js`（main.js 最後 import，不改既有模組）：Ctrl+C/X/V 剪貼簿＋COPYCLIP/CUTCLIP/PASTECLIP/PASTEORIG 命令（先前無此命令，僅 SVGPASTE）、有文件時 Ctrl+N/O 與 F1/F2/F11、F4/F5/F6 明示不可用（無 tablet/等角/動態 UCS 子系統）、menubar roving tabindex＋選單鍵盤操作＋Alt+字母、canvas tabindex=0、aria-modal 對話框通用 focus trap/初始焦點/焦點回傳。詳見 HEALTH-AUDIT 附錄十九。一般按鈕 Space/Enter 與 CAD 重複慣例衝突未改，待使用者裁決。

@@ -1,5 +1,7 @@
 // ES module (migrated by tools/esm-codemod-stage2.mjs, batch 4).
-import { G } from '../platform/core/state.js';
+import {
+  G
+} from '../platform/core/state.js';
 
 const ICAD_V097_BUILTIN_STYLE_GRAMMARS = {
   "BAUHAUS": {
@@ -81,8 +83,7 @@ const ICAD_V097_BUILTIN_STYLE_GRAMMARS = {
         ]
       }
     },
-    "composition_categories": [
-      {
+    "composition_categories": [{
         "id": "central_mass",
         "description": "Single dominant poster mass with controlled counterweights.",
         "parameters": {
@@ -137,8 +138,7 @@ const ICAD_V097_BUILTIN_STYLE_GRAMMARS = {
         }
       }
     ],
-    "unit_categories": [
-      {
+    "unit_categories": [{
         "id": "circle",
         "geometry": "circle",
         "roles": [
@@ -226,8 +226,7 @@ const ICAD_V097_BUILTIN_STYLE_GRAMMARS = {
         "crop_allowed": false
       }
     ],
-    "palette_presets": [
-      {
+    "palette_presets": [{
         "id": "BAUHAUS_PRIMARY_CLEAN",
         "background": "#F7F1DF",
         "colors": [
@@ -280,8 +279,7 @@ const ICAD_V097_BUILTIN_STYLE_GRAMMARS = {
         ]
       }
     ],
-    "composition_presets": [
-      {
+    "composition_presets": [{
         "id": "BAUHAUS_GRID_PRIMARY",
         "composition": "mosaic_grid",
         "palette": "BAUHAUS_PRIMARY_CLEAN",
@@ -346,8 +344,7 @@ const ICAD_V097_BUILTIN_STYLE_GRAMMARS = {
         ]
       }
     ],
-    "motif_presets": [
-      {
+    "motif_presets": [{
         "id": "BAUHAUS_CIRCLE_BAR",
         "units": [
           "circle",
@@ -384,8 +381,7 @@ const ICAD_V097_BUILTIN_STYLE_GRAMMARS = {
         ]
       }
     ],
-    "generation_rules": [
-      {
+    "generation_rules": [{
         "id": "start_with_style_structure",
         "description": "Select the style-specific composition preset before placing motifs."
       },
@@ -500,8 +496,7 @@ const ICAD_V097_BUILTIN_STYLE_GRAMMARS = {
         ]
       }
     },
-    "composition_categories": [
-      {
+    "composition_categories": [{
         "id": "central_mass",
         "description": "Single dominant poster mass with controlled counterweights.",
         "parameters": {
@@ -556,8 +551,7 @@ const ICAD_V097_BUILTIN_STYLE_GRAMMARS = {
         }
       }
     ],
-    "unit_categories": [
-      {
+    "unit_categories": [{
         "id": "circle",
         "geometry": "circle",
         "roles": [
@@ -645,8 +639,7 @@ const ICAD_V097_BUILTIN_STYLE_GRAMMARS = {
         "crop_allowed": false
       }
     ],
-    "palette_presets": [
-      {
+    "palette_presets": [{
         "id": "SWISS_GRID_NEUTRAL",
         "background": "#F4F2EA",
         "colors": [
@@ -699,8 +692,7 @@ const ICAD_V097_BUILTIN_STYLE_GRAMMARS = {
         ]
       }
     ],
-    "composition_presets": [
-      {
+    "composition_presets": [{
         "id": "SWISS_ASYMMETRIC_GRID",
         "composition": "rect_stack",
         "palette": "SWISS_GRID_NEUTRAL",
@@ -753,8 +745,7 @@ const ICAD_V097_BUILTIN_STYLE_GRAMMARS = {
         ]
       }
     ],
-    "motif_presets": [
-      {
+    "motif_presets": [{
         "id": "SWISS_TEXT_BLOCKS",
         "units": [
           "rectangle_block",
@@ -789,8 +780,7 @@ const ICAD_V097_BUILTIN_STYLE_GRAMMARS = {
         ]
       }
     ],
-    "generation_rules": [
-      {
+    "generation_rules": [{
         "id": "start_with_style_structure",
         "description": "Select the style-specific composition preset before placing motifs."
       },
@@ -905,8 +895,7 @@ const ICAD_V097_BUILTIN_STYLE_GRAMMARS = {
         ]
       }
     },
-    "composition_categories": [
-      {
+    "composition_categories": [{
         "id": "central_mass",
         "description": "Single dominant poster mass with controlled counterweights.",
         "parameters": {
@@ -961,8 +950,7 @@ const ICAD_V097_BUILTIN_STYLE_GRAMMARS = {
         }
       }
     ],
-    "unit_categories": [
-      {
+    "unit_categories": [{
         "id": "circle",
         "geometry": "circle",
         "roles": [
@@ -1050,8 +1038,7 @@ const ICAD_V097_BUILTIN_STYLE_GRAMMARS = {
         "crop_allowed": false
       }
     ],
-    "palette_presets": [
-      {
+    "palette_presets": [{
         "id": "JAPANESE_QUIET_PAPER",
         "background": "#F7F1E6",
         "colors": [
@@ -1104,8 +1091,7 @@ const ICAD_V097_BUILTIN_STYLE_GRAMMARS = {
         ]
       }
     ],
-    "composition_presets": [
-      {
+    "composition_presets": [{
         "id": "JAPANESE_EMPTY_FIELD_MARK",
         "composition": "top_bottom_weight",
         "palette": "JAPANESE_QUIET_PAPER",
@@ -1159,8 +1145,7 @@ const ICAD_V097_BUILTIN_STYLE_GRAMMARS = {
         ]
       }
     ],
-    "motif_presets": [
-      {
+    "motif_presets": [{
         "id": "JAPANESE_SINGLE_MARK",
         "units": [
           "circle",
@@ -1194,8 +1179,7 @@ const ICAD_V097_BUILTIN_STYLE_GRAMMARS = {
         ]
       }
     ],
-    "generation_rules": [
-      {
+    "generation_rules": [{
         "id": "start_with_style_structure",
         "description": "Select the style-specific composition preset before placing motifs."
       },
@@ -1233,4 +1217,6 @@ const ICAD_V097_BUILTIN_STYLE_GRAMMARS = {
   }
 };
 G.ICAD_V097_BUILTIN_STYLE_GRAMMARS = ICAD_V097_BUILTIN_STYLE_GRAMMARS;
-export { ICAD_V097_BUILTIN_STYLE_GRAMMARS };
+export {
+  ICAD_V097_BUILTIN_STYLE_GRAMMARS
+};

@@ -18,7 +18,10 @@
 // order and semantics match the former single core.js module exactly.
 // This barrel installs the window bridge and re-exports the public names
 // external modules import from './platform/core/core.js'.
-import { S, C } from './state.js';
+import {
+  S,
+  C
+} from './state.js';
 import './004-01-state-history-grammar-data.js';
 import './004-02-grammar-shell-mode.js';
 import './004-03-dxf-command-kernel.js';
@@ -29,49 +32,1091 @@ import './004-07-file-recipe.js';
 import './004-08-viewport-layout.js';
 import './004-09-render-input.js';
 import './004-10-selection-modify-init.js';
-import { __iCADModeModules, __iCADTopRenderers } from './004-02-grammar-shell-mode.js';
-import { __iCADCommandModules, __iCADInputRouter } from './004-03-dxf-command-kernel.js';
-import { __iCADDrawModules } from './004-09-render-input.js';
+import {
+  __iCADModeModules,
+  __iCADTopRenderers
+} from './004-02-grammar-shell-mode.js';
+import {
+  __iCADCommandModules,
+  __iCADInputRouter
+} from './004-03-dxf-command-kernel.js';
+import {
+  __iCADDrawModules
+} from './004-09-render-input.js';
 
-Object.defineProperty(window, "__iCADBaseCommand", { configurable: true, enumerable: true, get: () => C.__iCADBaseCommand, set: v => { C.__iCADBaseCommand = v; } });
-Object.defineProperty(window, "__iCADBaseDraw", { configurable: true, enumerable: true, get: () => C.__iCADBaseDraw, set: v => { C.__iCADBaseDraw = v; } });
-Object.defineProperty(window, "__iCADBaseSetMode", { configurable: true, enumerable: true, get: () => C.__iCADBaseSetMode, set: v => { C.__iCADBaseSetMode = v; } });
-Object.defineProperty(window, "__iCADClassicBuildTop", { configurable: true, enumerable: true, get: () => C.__iCADClassicBuildTop, set: v => { C.__iCADClassicBuildTop = v; } });
-Object.defineProperty(window, "__iCADCommandModules", { configurable: true, enumerable: false, get: () => __iCADCommandModules, set: () => { throw new TypeError('Assignment to constant variable.'); } });
-Object.defineProperty(window, "__iCADCommandSnapshot", { configurable: true, enumerable: true, get: () => C.__iCADCommandSnapshot, set: v => { C.__iCADCommandSnapshot = v; } });
-Object.defineProperty(window, "__iCADCommandToken", { configurable: true, enumerable: true, get: () => C.__iCADCommandToken, set: v => { C.__iCADCommandToken = v; } });
-Object.defineProperty(window, "__iCADCommandTooltip", { configurable: true, enumerable: true, get: () => C.__iCADCommandTooltip, set: v => { C.__iCADCommandTooltip = v; } });
-Object.defineProperty(window, "__iCADCurrentTopRenderer", { configurable: true, enumerable: true, get: () => C.__iCADCurrentTopRenderer, set: v => { C.__iCADCurrentTopRenderer = v; } });
-Object.defineProperty(window, "__iCADDispatchCommand", { configurable: true, enumerable: true, get: () => C.__iCADDispatchCommand, set: v => { C.__iCADDispatchCommand = v; } });
-Object.defineProperty(window, "__iCADDispatchDraw", { configurable: true, enumerable: true, get: () => C.__iCADDispatchDraw, set: v => { C.__iCADDispatchDraw = v; } });
-Object.defineProperty(window, "__iCADDispatchMode", { configurable: true, enumerable: true, get: () => C.__iCADDispatchMode, set: v => { C.__iCADDispatchMode = v; } });
-Object.defineProperty(window, "__iCADDrawModules", { configurable: true, enumerable: false, get: () => __iCADDrawModules, set: () => { throw new TypeError('Assignment to constant variable.'); } });
-Object.defineProperty(window, "__iCADDrawSnapshot", { configurable: true, enumerable: true, get: () => C.__iCADDrawSnapshot, set: v => { C.__iCADDrawSnapshot = v; } });
-Object.defineProperty(window, "__iCADHideTooltip", { configurable: true, enumerable: true, get: () => C.__iCADHideTooltip, set: v => { C.__iCADHideTooltip = v; } });
-Object.defineProperty(window, "__iCADInputRouter", { configurable: true, enumerable: false, get: () => __iCADInputRouter, set: () => { throw new TypeError('Assignment to constant variable.'); } });
-Object.defineProperty(window, "__iCADMenuEl", { configurable: true, enumerable: true, get: () => C.__iCADMenuEl, set: v => { C.__iCADMenuEl = v; } });
-Object.defineProperty(window, "__iCADModeModules", { configurable: true, enumerable: false, get: () => __iCADModeModules, set: () => { throw new TypeError('Assignment to constant variable.'); } });
-Object.defineProperty(window, "__iCADModeSnapshot", { configurable: true, enumerable: true, get: () => C.__iCADModeSnapshot, set: v => { C.__iCADModeSnapshot = v; } });
-Object.defineProperty(window, "__iCADRegisterCommandModule", { configurable: true, enumerable: true, get: () => C.__iCADRegisterCommandModule, set: v => { C.__iCADRegisterCommandModule = v; } });
-Object.defineProperty(window, "__iCADRegisterDrawModule", { configurable: true, enumerable: true, get: () => C.__iCADRegisterDrawModule, set: v => { C.__iCADRegisterDrawModule = v; } });
-Object.defineProperty(window, "__iCADRegisterModeModule", { configurable: true, enumerable: true, get: () => C.__iCADRegisterModeModule, set: v => { C.__iCADRegisterModeModule = v; } });
-Object.defineProperty(window, "__iCADRegisterTopRenderer", { configurable: true, enumerable: true, get: () => C.__iCADRegisterTopRenderer, set: v => { C.__iCADRegisterTopRenderer = v; } });
-Object.defineProperty(window, "__iCADRunMenuLifecycle", { configurable: true, enumerable: true, get: () => C.__iCADRunMenuLifecycle, set: v => { C.__iCADRunMenuLifecycle = v; } });
-Object.defineProperty(window, "__iCADTooltipCommandFromElement", { configurable: true, enumerable: true, get: () => C.__iCADTooltipCommandFromElement, set: v => { C.__iCADTooltipCommandFromElement = v; } });
-Object.defineProperty(window, "__iCADTooltipPoint", { configurable: true, enumerable: false, get: () => S.__iCADTooltipPoint, set: v => { S.__iCADTooltipPoint = v; } });
-Object.defineProperty(window, "__iCADTooltipTarget", { configurable: true, enumerable: false, get: () => S.__iCADTooltipTarget, set: v => { S.__iCADTooltipTarget = v; } });
-Object.defineProperty(window, "__iCADTooltipText", { configurable: true, enumerable: true, get: () => C.__iCADTooltipText, set: v => { C.__iCADTooltipText = v; } });
-Object.defineProperty(window, "__iCADTooltipTimer", { configurable: true, enumerable: false, get: () => S.__iCADTooltipTimer, set: v => { S.__iCADTooltipTimer = v; } });
-Object.defineProperty(window, "__iCADTopRenderers", { configurable: true, enumerable: false, get: () => __iCADTopRenderers, set: () => { throw new TypeError('Assignment to constant variable.'); } });
+Object.defineProperty(window, "__iCADBaseCommand", {
+  configurable: true,
+  enumerable: true,
+  get: () => C.__iCADBaseCommand,
+  set: v => {
+    C.__iCADBaseCommand = v;
+  }
+});
+Object.defineProperty(window, "__iCADBaseDraw", {
+  configurable: true,
+  enumerable: true,
+  get: () => C.__iCADBaseDraw,
+  set: v => {
+    C.__iCADBaseDraw = v;
+  }
+});
+Object.defineProperty(window, "__iCADBaseSetMode", {
+  configurable: true,
+  enumerable: true,
+  get: () => C.__iCADBaseSetMode,
+  set: v => {
+    C.__iCADBaseSetMode = v;
+  }
+});
+Object.defineProperty(window, "__iCADClassicBuildTop", {
+  configurable: true,
+  enumerable: true,
+  get: () => C.__iCADClassicBuildTop,
+  set: v => {
+    C.__iCADClassicBuildTop = v;
+  }
+});
+Object.defineProperty(window, "__iCADCommandModules", {
+  configurable: true,
+  enumerable: false,
+  get: () => __iCADCommandModules,
+  set: () => {
+    throw new TypeError('Assignment to constant variable.');
+  }
+});
+Object.defineProperty(window, "__iCADCommandSnapshot", {
+  configurable: true,
+  enumerable: true,
+  get: () => C.__iCADCommandSnapshot,
+  set: v => {
+    C.__iCADCommandSnapshot = v;
+  }
+});
+Object.defineProperty(window, "__iCADCommandToken", {
+  configurable: true,
+  enumerable: true,
+  get: () => C.__iCADCommandToken,
+  set: v => {
+    C.__iCADCommandToken = v;
+  }
+});
+Object.defineProperty(window, "__iCADCommandTooltip", {
+  configurable: true,
+  enumerable: true,
+  get: () => C.__iCADCommandTooltip,
+  set: v => {
+    C.__iCADCommandTooltip = v;
+  }
+});
+Object.defineProperty(window, "__iCADCurrentTopRenderer", {
+  configurable: true,
+  enumerable: true,
+  get: () => C.__iCADCurrentTopRenderer,
+  set: v => {
+    C.__iCADCurrentTopRenderer = v;
+  }
+});
+Object.defineProperty(window, "__iCADDispatchCommand", {
+  configurable: true,
+  enumerable: true,
+  get: () => C.__iCADDispatchCommand,
+  set: v => {
+    C.__iCADDispatchCommand = v;
+  }
+});
+Object.defineProperty(window, "__iCADDispatchDraw", {
+  configurable: true,
+  enumerable: true,
+  get: () => C.__iCADDispatchDraw,
+  set: v => {
+    C.__iCADDispatchDraw = v;
+  }
+});
+Object.defineProperty(window, "__iCADDispatchMode", {
+  configurable: true,
+  enumerable: true,
+  get: () => C.__iCADDispatchMode,
+  set: v => {
+    C.__iCADDispatchMode = v;
+  }
+});
+Object.defineProperty(window, "__iCADDrawModules", {
+  configurable: true,
+  enumerable: false,
+  get: () => __iCADDrawModules,
+  set: () => {
+    throw new TypeError('Assignment to constant variable.');
+  }
+});
+Object.defineProperty(window, "__iCADDrawSnapshot", {
+  configurable: true,
+  enumerable: true,
+  get: () => C.__iCADDrawSnapshot,
+  set: v => {
+    C.__iCADDrawSnapshot = v;
+  }
+});
+Object.defineProperty(window, "__iCADHideTooltip", {
+  configurable: true,
+  enumerable: true,
+  get: () => C.__iCADHideTooltip,
+  set: v => {
+    C.__iCADHideTooltip = v;
+  }
+});
+Object.defineProperty(window, "__iCADInputRouter", {
+  configurable: true,
+  enumerable: false,
+  get: () => __iCADInputRouter,
+  set: () => {
+    throw new TypeError('Assignment to constant variable.');
+  }
+});
+Object.defineProperty(window, "__iCADMenuEl", {
+  configurable: true,
+  enumerable: true,
+  get: () => C.__iCADMenuEl,
+  set: v => {
+    C.__iCADMenuEl = v;
+  }
+});
+Object.defineProperty(window, "__iCADModeModules", {
+  configurable: true,
+  enumerable: false,
+  get: () => __iCADModeModules,
+  set: () => {
+    throw new TypeError('Assignment to constant variable.');
+  }
+});
+Object.defineProperty(window, "__iCADModeSnapshot", {
+  configurable: true,
+  enumerable: true,
+  get: () => C.__iCADModeSnapshot,
+  set: v => {
+    C.__iCADModeSnapshot = v;
+  }
+});
+Object.defineProperty(window, "__iCADRegisterCommandModule", {
+  configurable: true,
+  enumerable: true,
+  get: () => C.__iCADRegisterCommandModule,
+  set: v => {
+    C.__iCADRegisterCommandModule = v;
+  }
+});
+Object.defineProperty(window, "__iCADRegisterDrawModule", {
+  configurable: true,
+  enumerable: true,
+  get: () => C.__iCADRegisterDrawModule,
+  set: v => {
+    C.__iCADRegisterDrawModule = v;
+  }
+});
+Object.defineProperty(window, "__iCADRegisterModeModule", {
+  configurable: true,
+  enumerable: true,
+  get: () => C.__iCADRegisterModeModule,
+  set: v => {
+    C.__iCADRegisterModeModule = v;
+  }
+});
+Object.defineProperty(window, "__iCADRegisterTopRenderer", {
+  configurable: true,
+  enumerable: true,
+  get: () => C.__iCADRegisterTopRenderer,
+  set: v => {
+    C.__iCADRegisterTopRenderer = v;
+  }
+});
+Object.defineProperty(window, "__iCADRunMenuLifecycle", {
+  configurable: true,
+  enumerable: true,
+  get: () => C.__iCADRunMenuLifecycle,
+  set: v => {
+    C.__iCADRunMenuLifecycle = v;
+  }
+});
+Object.defineProperty(window, "__iCADTooltipCommandFromElement", {
+  configurable: true,
+  enumerable: true,
+  get: () => C.__iCADTooltipCommandFromElement,
+  set: v => {
+    C.__iCADTooltipCommandFromElement = v;
+  }
+});
+Object.defineProperty(window, "__iCADTooltipPoint", {
+  configurable: true,
+  enumerable: false,
+  get: () => S.__iCADTooltipPoint,
+  set: v => {
+    S.__iCADTooltipPoint = v;
+  }
+});
+Object.defineProperty(window, "__iCADTooltipTarget", {
+  configurable: true,
+  enumerable: false,
+  get: () => S.__iCADTooltipTarget,
+  set: v => {
+    S.__iCADTooltipTarget = v;
+  }
+});
+Object.defineProperty(window, "__iCADTooltipText", {
+  configurable: true,
+  enumerable: true,
+  get: () => C.__iCADTooltipText,
+  set: v => {
+    C.__iCADTooltipText = v;
+  }
+});
+Object.defineProperty(window, "__iCADTooltipTimer", {
+  configurable: true,
+  enumerable: false,
+  get: () => S.__iCADTooltipTimer,
+  set: v => {
+    S.__iCADTooltipTimer = v;
+  }
+});
+Object.defineProperty(window, "__iCADTopRenderers", {
+  configurable: true,
+  enumerable: false,
+  get: () => __iCADTopRenderers,
+  set: () => {
+    throw new TypeError('Assignment to constant variable.');
+  }
+});
 
-export { $, HISTORY_LIMIT, POSTERLAD_IMPORT_JSON_V01, app, autosaveKey, bitmapFile, cadFile, canvas, cmdInput, coord, ctx, cx, cy, dpr, draftingAppSettings, dxfFile, geometryTolerance, hist, historyDirtySnapshot, historyPrepare, historyRestoreDirtySnapshot, historyRollback, hitAll, hoverglow, icadStorage, icadStorageGet, icadStorageRemove, icadStorageSet, menuPopup, mouse, note, osnapPanel, paperSizes, pick, recipeFile, rememberSelection, selbox, selectLastObject, selectPreviousSet, snaplabel, snapmark, storageKeys, svgFile, tip, trackx, tracky, ucs, wrap, yuanOsnapPreset } from './004-01-state-history-grammar-data.js';
-export { DIRECT_ROUTE_COMMANDS, SIDE_TOOL_COMMANDS, __ICAD_TOOLTIP_COMMAND_ZH, __ICAD_TOOLTIP_HOVER_DELAY_MS, __iCADModeModules, __iCADTopRenderers, acceptTemporaryTrackingPoint, activeEditObjects, activeHit, activeObjectAt, activeObjectCount, activeSelectedObjects, activeSelectionLabel, addSelectionWithGroup, alignSelected, applyCurrentPropertiesToSelected, applyLineType, applyObjectTrack, applyPalette, applyPolarTrack, arrowHead, beginTemporaryTrackingPoint, bitmapCache, blockDefBBox, blockListSummary, blockManagerPanel, blockQaStatus, btn, builtinStyleGrammarPanelV097, cadStabilityQaPanel, clearFillSelected, clearTemporaryTrackingPoint, closeMenuPopup, closeOsnapPanel, closePolylineFromCommand, currentLayoutObjects, currentPropertyTx, densityValue, dimColor, dimFmt, dimStyleStub, dimTextSize, distributeSelected, drawCenterMarkObject, drawModes, drawTextAt, effectiveLtscale, eraseActiveSelection, eraseObjectProtected, eraseSelectHit, finishOpenDrawCommand, getBlockDefinition, goBackPage, grammarBuiltInSmokeV097, grammarKeyFromText, grammarSystemKeys, grammarSystemSync, groupSelected, hitDimension, importPaletteGeneratorColors, importStyleGrammarDatabaseObject, inferGrammarKeyFromImport, initChromeControls, initMenuDropdowns, initToolbarWheelScroll, isDimensionMode, isLayoutObjectEditing, layerRecord, leftDraw, leftModify, lineTypeDash, loadCadTrackingSettings, ltscaleStub, makeSelectedByLayer, mapImportCompositionToGenerator, mapImportMotifToGenerator, menuDefs, namedColors, normalizeBlockObject, normalizeColor, normalizePosterImportToDatabase, normalizeStyleImportToDatabase, normalizeUrl, objectColor, openHomeUrl, openMenuPopup, openUrl, osnapLabels, osnapSettingAllows, osnapTypeMap, pauseNonPosterLadStylePacks, perpUnit, placeTip, posterLadWorkflowPanel, posterPalettes, preloadBuiltinStyleGrammarPacksV097, promptOpenUrl, propertyAdapter, purgeUnusedBlocks, rangeAvg, registerBuiltinStyleGrammarV097, reloadPage, rememberOsnapTrack, resetOsnapToYuanPreset, resize, resolveColor, rightA, rightB, runMenuCommand, safeBlockName, saveCadTrackingSettings, scheduleResize, scr, selectedBBox, setCompactMode, setCurrentColor, setCurrentLineType, setCurrentLineweight, setDimPrecision, setFillSelected, setHomeUrl, setSelectedColor, setSelectedLineweight, setTextAlign, setTextFont, setTextSize, showTrackGuides, snapGrid, spaceLabel, temporaryTrackingCanArm, textAnchorOffset, textStyleStub, topCommandFor, topGroups, topTipFor, undoOpenDrawVertex, ungroupSelected, updateCompactMode, updateDimensionPreview, wrd } from './004-02-grammar-shell-mode.js';
-export { __ICAD_CMD_PASS, __iCADCommandModules, __iCADInputRouter, createIntersectionMarks, dxfEntityFromPairs, dxfImportQaPanel, dxfNum, dxfPairs, kernelCrossAudit, kernelCrossQaPanel, osnapQa, polygonAcceptSideCount, polygonHandleCommandInput, polygonModeName, polygonPreviewObject, polygonSelectMode, regularPolygon, regularPolygonVertices, selectAllVisible, selectByLayerName, selectByType, selectInvert, selectNone, selectionQa, splitLinesAtIntersections, updateUCS, v220Qa, v230EntityIntersections, v230LineLike, v230PointKey, v230PrimitiveSegments, v230QaPanel, v230ScopeIndices, v230UniquePoints, v2PlatformQa } from './004-03-dxf-command-kernel.js';
-export { ICAD_ARRAY_LIMITS, bitmapImage, ensureSvgLayer, grammarDbStatsForKey, grammarRemove, grammarSmokeClone, grammarSmokePanel, grammarSmokeReport, icadArrayBBox, icadArrayCommit, icadArrayCount, icadArrayCreate, icadArrayEdit, icadArrayEditCandidate, icadArrayExplodeAt, icadArrayHit, icadArrayMaterialize, icadArrayMemberKey, icadArrayMembers, icadArrayPathClosed, icadArrayPathObject, icadArrayPathSupported, icadArraySetAssociativity, icadArraySourceRecord, icadArrayTransform, imageDisplayRect, imageRefIndexes, importPosterGrammarDatabaseObject, importSvgText, parseSvgNum, parseSvgStyle, posterDbCompositionCycleNames, posterDbCompositionKey, posterDbCompositionMeta, posterDbControls, posterDbCountsLine, posterDbCurrent, posterDbMotifKey, posterDbMotifMeta, posterDbPaletteKey, posterDbPaletteMeta, posterDbPresetInfo, posterDbUsageLines, selectedImageIndexes, svgApplyMatrix, svgColorValue, svgElementToObjects, svgMatrixMultiply, svgObjDefaults, svgPoints } from './004-04-array-image-svg.js';
-export { addPosterCompositionBranchExpansion, addPosterMosaicBranch, addPosterRhythmBandsBranch, addPosterUrbanStructureBranch, applyPosterDbControlsToObjects, applyPosterDbGenerationLayer, applyPosterPaletteToSelection, applyStylePreset, clearPosterGrammarObjects, drawPosterGrammarGuides, pgArc, pgCapsule, pgChamferBlock, pgCircle, pgEllipse, pgFrame, pgLine, pgNestedCircles, pgPoly, pgQuarterCircle, pgRect, pgSemiCircle, pgStairShape, pgUnitPoly, pgWaveLine, posterApproxArea, posterCompositionObjects, posterCurationNames, posterDbAccentCount, posterDbBranchKind, posterDbControlShift, posterDrawUnit, posterEnsureLayer, posterLayoutObjects, posterMotifNames, posterObj, posterObjects, posterPaletteNames, posterRand, posterSafeRect, posterVariantByArg, posterVariantNames, posterVariantStats, productionLayoutNames, productionStatsForLayout, scaleClonePosterObj, stylePresetNames } from './004-05-posterdb-controls.js';
-export { archiveManifest, galleryHtmlDocument, layoutThumbnailMetadata, packageIndexMarkdown, packageIndexPayload, packageIndexState, posterCatalogRows, posterReleaseCandidates, posterReleaseState, posterWorkflowQaReport, printPackManifest, releaseManifestRefinement } from './004-06-poster-production.js';
-export { ICAD_TABLE_V01, POSTER_RECIPE_SCHEMA_VERSION, RECIPE_TYPE_ALIASES, arcApproxPoints, autoRectFromPline, autosaveDraft, cancelInquiryForSpaceTransition, cancelViewportGripEdit, checkAutosaveOnStartup, cloneLayoutObject, commitViewportGripEdit, defaultViewport, drawLayoutGrips, drawLayoutObjects, drawViewportSelectionGrips, drawingBBox, dxfCircleEnt, dxfFooter, dxfHeader, dxfLineEnt, dxfObj, dxfPair, dxfPointEnt, dxfPolylineEnt, dxfTextEnt, ellipseApproxPoints, flattenRecipeObjects, gripInteractionConfig, hitLayoutGrip, hitModelGrip, hitViewportFrame, hitViewportGrip, icadTableCreate, icadTableGridLines, importPosterRecipeObject, isLayoutDrawingMode, layerInfo, layoutDimensionAtPoint, layoutWrd, normalizePosterRecipeData, normalizeRecipeObject, normalizeRecipePointValue, paperDrawingObjectFromTemp, recipeApplyContainerTransform, recipeArcFromCenter, recipeCanvasContext, recipeColor, recipeMergeStyle, recipeNum, recipeObjectToJson, recipePoint, recipePreflightObject, recipeRepairPanel, recipeSize, recipeStableId, recipeStyle, recipeTransformPointRaw, repairRecipeObject, resetDefaultViewport, rotatePt, sameAutoStyle, startAutosaveTimer, svgObj, updateViewportGripDrag, validatePosterRecipe, viewportAtPoint, viewportGripPoints, viewportScreenRect, xlineClipToBox } from './004-07-file-recipe.js';
-export { areaAtPoint, cloneObjectTransformed, colorToRgbValue, drawExportPlotMarks, drawGuideRect, drawPaperArtboard, drawPaperGrid, getTitleFields, grayFromColor, isBadPoint, layerObjectCounts, makeViewport, measureAtPoint, paperExportSpec, paperRasterCanvas, parseRasterArgs, pathForObj, plotLineweight, plotStrokeColor, polygonArea, polylineLength, renderPaperLayoutForExport, rgbHex, titleFieldsInfo, titleTextForField } from './004-08-viewport-layout.js';
-export { __iCADDrawModules, adjustLineEnd, arcFromParams, arcParamForPoint, arcSegments, arcSweepData, blendAtPoint, boundaryIndexes, breakAtPickedPointOnLine, breakAtPoint, circleSegments, cleanupPolyline, clearSnapMagnet, curveBoundaryIntersections, divideAtPoint, draftingArcMidpoint, draftingArcPoint, draftingCurveRelationRoots, draftingEllipseArcAngleEligible, draftingNormAngle, draftingPolygonCentroid, draftingReferencePoint, draftingRegisterParallelSource, draftingSamePoint, draftingTangentPoints, drawLayoutPlotPreview, entityStyleFrom, explodeSelectionOrHit, joinSelectionOrHit, lengthenAtPoint, lineEndpointNearestIndex, mirrorObj, mirrorPoint, nearestEndpoint, nearestIntersectionWithBoundary, normAng, objPath, offsetPolyline, osnap, pickedSegment, pointOnCircleAngle, polylineEndpointExtension, rankSnapCandidates, rectToPline, removeSelfIntersectionSpikes, reorderSelectedOneStep, reorderSelectedToEdge, resolveSnapMagnet, reversePath, segmentIntersectionsWithBoundaries, snapCandidateContextPenalty, snapCandidateId, snapCandidateTier, snapEntityNearPointer, snapModeAllowed, snapPriority, trimArcAtPoint, trimCircleAtPoint, trimLineAtPoint, trimPolylineAtPoint, uniqueHits, updateSelectPreview, v05MapCurveArrays, zoomToRect } from './004-09-render-input.js';
-export { ICAD_V210_VERSION, initCadStatusButtons, v210Atomic, v210CancelOriginal, v210FinitePoint, v210IntegrityReport, v210ObjectValid, v210PurgeInvalid, v210QaPanel, v210ResetCommandState, v210Runtime, v210WrapMutation, v240AsPolyline, v240BoundaryInfo, v240BoundaryQa, v240CatmullRom, v240CreateCurveMarks, v240CurveAudit, v240CurveQa, v240CurveSamples, v240EllipseSamples, v240Lerp, v240NearestOnSegment, v240ProjectSelected, v240ProjectToObject, v240Qa, v240SplineSamples, v240SplitCurves, v250EntityFamily, v250ModifyAudit, v250ModifyCapability, v250NormalizeObject, v250PrepareModify, v250PurgeAndNormalize, v250Qa, v250Scope } from './004-10-selection-modify-init.js';
-export const { __iCADBaseCommand, __iCADBaseDraw, __iCADBaseSetMode, __iCADClassicBuildTop, __iCADCommandSnapshot, __iCADCommandToken, __iCADCommandTooltip, __iCADCurrentTopRenderer, __iCADDispatchCommand, __iCADDispatchDraw, __iCADDispatchMode, __iCADDrawSnapshot, __iCADHideTooltip, __iCADMenuEl, __iCADModeSnapshot, __iCADRegisterCommandModule, __iCADRegisterDrawModule, __iCADRegisterModeModule, __iCADRegisterTopRenderer, __iCADRunMenuLifecycle, __iCADTooltipCommandFromElement, __iCADTooltipText, addPlotStamp, addPosterMotif, addPosterProductionLabels, addTitleBlock, addViewport, angleOnArc, applyActiveLayoutPaper, applyPlotPreset, applyPosterLadQuickStart, arcData, argsToRest, autoDrawQaPanel, autoGeometryOptimize, autosavePayload, batchExportReport, boolFromArg, bringForward, bringFront, circleCircleIntersections, cleanPolylinePoints, cleanSelectedPolylines, clearAutosaveDraft, clearLayoutObjects, clearRecipeObjects, cloneObj, clonePaperState, closeGaps, compareVariantsPanel, curatePosterSet, currentViewport, cycleViewport, deleteActiveViewport, dist, downloadText, draftingClearTransient, draftingRegisterExtensionSource, drawGhost, drawLayoutSpace, duplicateCurrentVariant, duplicateKey, endpointNear, ensureDefaultViewport, ensureObjectLayer, ensureRecipeLayer, exportActiveGrammarDatabase, exportAllLayoutsPNG, exportArchiveManifest, exportFavoriteManifest, exportGalleryHTML, exportGrammarDatabaseSystem, exportManifestJson, exportNormalizedLastRecipe, exportPackageIndex, exportPaperJPG, exportPaperPNG, exportPosterBoardManifest, exportPosterGrammarDatabase, exportPosterRecipe, exportPrintPackManifest, exportSVG, exportStylePresetManifest, finalizePoster, fitActiveViewportToModel, fitSelectedToPaperSafe, fitViewportFrameToSafe, flattenDrawing, geometryKernelQa, geometryQaReport, geometryQaStatus, geometryRepair, grammarCommand, grammarDbQaPanel, grammarHubPanel, grammarInfoPanel, grammarSelect, grammarSmokeCommand, gripQaStatus, handleAutosaveCommand, handleDimStyle, handleLayerCommand, handleLayoutCommand, handlePaperJpgCommand, handlePaperPngCommand, handlePlotStyle, handlePosterComposition, handlePosterPalette, handlePosterStyle, handleStylePreset, handleSvgOptions, handleTextStyle, handleTitleFields, handleViewportCommand, hit, hitLayoutObject, isZeroObject, joinAllLines, layerManagerPanel, layerQaStatus, layoutInfo, layoutManagerInfo, layoutObjectsInfo, layoutScr, lineCircleIntersections, lineInt, listImageReferences, loadPosterLadImportV01, log, makeArchiveCover, makeArchivePack, makeContactSheet, makeGallerySheet, makePoster, makePosterMatrixBoard, makePosterSet, makePrintPack, makeProofSheet, managerHubPanel, modelGripQaStatus, moveActiveViewport, objSegments, objectListPanel, openDraftJSON, overkillDuplicates, paperDims, paperInfo, paramOnSegment, pasteSvgImport, pickVariant, plotQaStatus, plotStyleSummary, pointSegDist, posterBalanceQa, posterCatalogPanel, posterColorQa, posterDatabasePanel, posterDbBoard, posterDbBranchQaPanel, posterDbControlPanel, posterDbGenerationQaPanel, posterDbImportQaPanel, posterDbRatioQaPanel, posterDbSelectComposition, posterDbSelectMotif, posterDbSelectPalette, posterDbSetBalance, posterDbSetCaption, posterDbSetIntensity, posterDensityQa, posterGrammarPanel, posterMotifPanel, posterMotifQa, posterPalette, posterPaletteRefine, posterProductionManager, posterQaStatus, posterRefine, posterReleaseManager, posterRemix, posterStats, posterVariantManager, posterWhitespaceQa, posterWorkflowQaPanel, preflightReport, productionQaPanel, productionStatus, promptGrammarDbImport, promptPosterDbImport, propertyManagerPanel, qaStatus, rateVariant, recipeInfoPanel, recipeIssuesPanel, recipeMapPanel, recipeQaPanel, recoverAutosaveDraft, releaseCheck, releaseQaPanel, relinkSelectedImage, resetPolygonCommandState, rotatePoint, safeCloneForSave, sanitizeLayoutName, saveCurrentStylePreset, saveDraftJSON, scalePoint, selectByLayer, selectRecipeSource, selectViewport, sendBack, sendBackward, setActiveViewportLock, setActiveViewportScale, setCropMarks, setEditionLabel, setGripMode, setImageFit, setImageFrame, setImageOpacity, setJoinTolerance, setPaperBackground, setPaperBleed, setPaperGrid, setPaperMargin, setPaperOrientation, setPlotPreview, setPosterLock, setPosterSeed, setPosterSeriesName, setRegistrationMarks, setViewportFrame, setViewportTiling, sheetReportPanel, sheetSetPanel, showDeliveryRules, showHelpPanel, showQuickHelp, showReleaseInfo, shufflePoster, simplifyObjectGeometry, simplifyPolylines, simplifyPts, sizeActiveViewport, snapMagnetConfig, snapMagnetState, startAutoDrawImport, startPaperImageAttach, startRecipeImport, startRecipePreflight, startRecipeRepair, startSvgImport, styledEntity, svgEsc, svgImportQaStatus, svgVectorCleanup, switchLayoutByName, syncActiveLayoutPaper, syncPosterDatabaseToGrammar, titleTemplateManager, toggle, toggleLockSelected, togglePosterGuide, toggleSelectedImageLock, toolbarPolishQaPanel, toolbarUsabilityQaPanel, updateSpaceTabs, updateTitleBlockObjects, v240EntityIntersections, variatePoster, vectorImportPanel, viewportModelScr, viewportModelWrd, zoomExtents, zoomPaper, zoomPrevious } = C;
+export {
+  $,
+  HISTORY_LIMIT,
+  POSTERLAD_IMPORT_JSON_V01,
+  app,
+  autosaveKey,
+  bitmapFile,
+  cadFile,
+  canvas,
+  cmdInput,
+  coord,
+  ctx,
+  cx,
+  cy,
+  dpr,
+  draftingAppSettings,
+  dxfFile,
+  geometryTolerance,
+  hist,
+  historyDirtySnapshot,
+  historyPrepare,
+  historyRestoreDirtySnapshot,
+  historyRollback,
+  hitAll,
+  hoverglow,
+  icadStorage,
+  icadStorageGet,
+  icadStorageRemove,
+  icadStorageSet,
+  menuPopup,
+  mouse,
+  note,
+  osnapPanel,
+  paperSizes,
+  pick,
+  recipeFile,
+  rememberSelection,
+  selbox,
+  selectLastObject,
+  selectPreviousSet,
+  snaplabel,
+  snapmark,
+  storageKeys,
+  svgFile,
+  tip,
+  trackx,
+  tracky,
+  ucs,
+  wrap,
+  yuanOsnapPreset
+}
+from './004-01-state-history-grammar-data.js';
+export {
+  DIRECT_ROUTE_COMMANDS,
+  SIDE_TOOL_COMMANDS,
+  __ICAD_TOOLTIP_COMMAND_ZH,
+  __ICAD_TOOLTIP_HOVER_DELAY_MS,
+  __iCADModeModules,
+  __iCADTopRenderers,
+  acceptTemporaryTrackingPoint,
+  activeEditObjects,
+  activeHit,
+  activeObjectAt,
+  activeObjectCount,
+  activeSelectedObjects,
+  activeSelectionLabel,
+  addSelectionWithGroup,
+  alignSelected,
+  applyCurrentPropertiesToSelected,
+  applyLineType,
+  applyObjectTrack,
+  applyPalette,
+  applyPolarTrack,
+  arrowHead,
+  beginTemporaryTrackingPoint,
+  bitmapCache,
+  blockDefBBox,
+  blockListSummary,
+  blockManagerPanel,
+  blockQaStatus,
+  btn,
+  builtinStyleGrammarPanelV097,
+  cadStabilityQaPanel,
+  clearFillSelected,
+  clearTemporaryTrackingPoint,
+  closeMenuPopup,
+  closeOsnapPanel,
+  closePolylineFromCommand,
+  currentLayoutObjects,
+  currentPropertyTx,
+  densityValue,
+  dimColor,
+  dimFmt,
+  dimStyleStub,
+  dimTextSize,
+  distributeSelected,
+  drawCenterMarkObject,
+  drawModes,
+  drawTextAt,
+  effectiveLtscale,
+  eraseActiveSelection,
+  eraseObjectProtected,
+  eraseSelectHit,
+  finishOpenDrawCommand,
+  getBlockDefinition,
+  goBackPage,
+  grammarBuiltInSmokeV097,
+  grammarKeyFromText,
+  grammarSystemKeys,
+  grammarSystemSync,
+  groupSelected,
+  hitDimension,
+  importPaletteGeneratorColors,
+  importStyleGrammarDatabaseObject,
+  inferGrammarKeyFromImport,
+  initChromeControls,
+  initMenuDropdowns,
+  initToolbarWheelScroll,
+  isDimensionMode,
+  isLayoutObjectEditing,
+  layerRecord,
+  leftDraw,
+  leftModify,
+  lineTypeDash,
+  loadCadTrackingSettings,
+  ltscaleStub,
+  makeSelectedByLayer,
+  mapImportCompositionToGenerator,
+  mapImportMotifToGenerator,
+  menuDefs,
+  namedColors,
+  normalizeBlockObject,
+  normalizeColor,
+  normalizePosterImportToDatabase,
+  normalizeStyleImportToDatabase,
+  normalizeUrl,
+  objectColor,
+  openHomeUrl,
+  openMenuPopup,
+  openUrl,
+  osnapLabels,
+  osnapSettingAllows,
+  osnapTypeMap,
+  pauseNonPosterLadStylePacks,
+  perpUnit,
+  placeTip,
+  posterLadWorkflowPanel,
+  posterPalettes,
+  preloadBuiltinStyleGrammarPacksV097,
+  promptOpenUrl,
+  propertyAdapter,
+  purgeUnusedBlocks,
+  rangeAvg,
+  registerBuiltinStyleGrammarV097,
+  reloadPage,
+  rememberOsnapTrack,
+  resetOsnapToYuanPreset,
+  resize,
+  resolveColor,
+  rightA,
+  rightB,
+  runMenuCommand,
+  safeBlockName,
+  saveCadTrackingSettings,
+  scheduleResize,
+  scr,
+  selectedBBox,
+  setCompactMode,
+  setCurrentColor,
+  setCurrentLineType,
+  setCurrentLineweight,
+  setDimPrecision,
+  setFillSelected,
+  setHomeUrl,
+  setSelectedColor,
+  setSelectedLineweight,
+  setTextAlign,
+  setTextFont,
+  setTextSize,
+  showTrackGuides,
+  snapGrid,
+  spaceLabel,
+  temporaryTrackingCanArm,
+  textAnchorOffset,
+  textStyleStub,
+  topCommandFor,
+  topGroups,
+  topTipFor,
+  undoOpenDrawVertex,
+  ungroupSelected,
+  updateCompactMode,
+  updateDimensionPreview,
+  wrd
+}
+from './004-02-grammar-shell-mode.js';
+export {
+  __ICAD_CMD_PASS,
+  __iCADCommandModules,
+  __iCADInputRouter,
+  createIntersectionMarks,
+  dxfEntityFromPairs,
+  dxfImportQaPanel,
+  dxfNum,
+  dxfPairs,
+  kernelCrossAudit,
+  kernelCrossQaPanel,
+  osnapQa,
+  polygonAcceptSideCount,
+  polygonHandleCommandInput,
+  polygonModeName,
+  polygonPreviewObject,
+  polygonSelectMode,
+  regularPolygon,
+  regularPolygonVertices,
+  selectAllVisible,
+  selectByLayerName,
+  selectByType,
+  selectInvert,
+  selectNone,
+  selectionQa,
+  splitLinesAtIntersections,
+  updateUCS,
+  v220Qa,
+  v230EntityIntersections,
+  v230LineLike,
+  v230PointKey,
+  v230PrimitiveSegments,
+  v230QaPanel,
+  v230ScopeIndices,
+  v230UniquePoints,
+  v2PlatformQa
+}
+from './004-03-dxf-command-kernel.js';
+export {
+  ICAD_ARRAY_LIMITS,
+  bitmapImage,
+  ensureSvgLayer,
+  grammarDbStatsForKey,
+  grammarRemove,
+  grammarSmokeClone,
+  grammarSmokePanel,
+  grammarSmokeReport,
+  icadArrayBBox,
+  icadArrayCommit,
+  icadArrayCount,
+  icadArrayCreate,
+  icadArrayEdit,
+  icadArrayEditCandidate,
+  icadArrayExplodeAt,
+  icadArrayHit,
+  icadArrayMaterialize,
+  icadArrayMemberKey,
+  icadArrayMembers,
+  icadArrayPathClosed,
+  icadArrayPathObject,
+  icadArrayPathSupported,
+  icadArraySetAssociativity,
+  icadArraySourceRecord,
+  icadArrayTransform,
+  imageDisplayRect,
+  imageRefIndexes,
+  importPosterGrammarDatabaseObject,
+  importSvgText,
+  parseSvgNum,
+  parseSvgStyle,
+  posterDbCompositionCycleNames,
+  posterDbCompositionKey,
+  posterDbCompositionMeta,
+  posterDbControls,
+  posterDbCountsLine,
+  posterDbCurrent,
+  posterDbMotifKey,
+  posterDbMotifMeta,
+  posterDbPaletteKey,
+  posterDbPaletteMeta,
+  posterDbPresetInfo,
+  posterDbUsageLines,
+  selectedImageIndexes,
+  svgApplyMatrix,
+  svgColorValue,
+  svgElementToObjects,
+  svgMatrixMultiply,
+  svgObjDefaults,
+  svgPoints
+}
+from './004-04-array-image-svg.js';
+export {
+  addPosterCompositionBranchExpansion,
+  addPosterMosaicBranch,
+  addPosterRhythmBandsBranch,
+  addPosterUrbanStructureBranch,
+  applyPosterDbControlsToObjects,
+  applyPosterDbGenerationLayer,
+  applyPosterPaletteToSelection,
+  applyStylePreset,
+  clearPosterGrammarObjects,
+  drawPosterGrammarGuides,
+  pgArc,
+  pgCapsule,
+  pgChamferBlock,
+  pgCircle,
+  pgEllipse,
+  pgFrame,
+  pgLine,
+  pgNestedCircles,
+  pgPoly,
+  pgQuarterCircle,
+  pgRect,
+  pgSemiCircle,
+  pgStairShape,
+  pgUnitPoly,
+  pgWaveLine,
+  posterApproxArea,
+  posterCompositionObjects,
+  posterCurationNames,
+  posterDbAccentCount,
+  posterDbBranchKind,
+  posterDbControlShift,
+  posterDrawUnit,
+  posterEnsureLayer,
+  posterLayoutObjects,
+  posterMotifNames,
+  posterObj,
+  posterObjects,
+  posterPaletteNames,
+  posterRand,
+  posterSafeRect,
+  posterVariantByArg,
+  posterVariantNames,
+  posterVariantStats,
+  productionLayoutNames,
+  productionStatsForLayout,
+  scaleClonePosterObj,
+  stylePresetNames
+}
+from './004-05-posterdb-controls.js';
+export {
+  archiveManifest,
+  galleryHtmlDocument,
+  layoutThumbnailMetadata,
+  packageIndexMarkdown,
+  packageIndexPayload,
+  packageIndexState,
+  posterCatalogRows,
+  posterReleaseCandidates,
+  posterReleaseState,
+  posterWorkflowQaReport,
+  printPackManifest,
+  releaseManifestRefinement
+}
+from './004-06-poster-production.js';
+export {
+  ICAD_TABLE_V01,
+  POSTER_RECIPE_SCHEMA_VERSION,
+  RECIPE_TYPE_ALIASES,
+  arcApproxPoints,
+  autoRectFromPline,
+  autosaveDraft,
+  cancelInquiryForSpaceTransition,
+  cancelViewportGripEdit,
+  checkAutosaveOnStartup,
+  cloneLayoutObject,
+  commitViewportGripEdit,
+  defaultViewport,
+  drawLayoutGrips,
+  drawLayoutObjects,
+  drawViewportSelectionGrips,
+  drawingBBox,
+  dxfCircleEnt,
+  dxfFooter,
+  dxfHeader,
+  dxfLineEnt,
+  dxfObj,
+  dxfPair,
+  dxfPointEnt,
+  dxfPolylineEnt,
+  dxfTextEnt,
+  ellipseApproxPoints,
+  flattenRecipeObjects,
+  gripInteractionConfig,
+  hitLayoutGrip,
+  hitModelGrip,
+  hitViewportFrame,
+  hitViewportGrip,
+  icadTableCreate,
+  icadTableGridLines,
+  importPosterRecipeObject,
+  isLayoutDrawingMode,
+  layerInfo,
+  layoutDimensionAtPoint,
+  layoutWrd,
+  normalizePosterRecipeData,
+  normalizeRecipeObject,
+  normalizeRecipePointValue,
+  paperDrawingObjectFromTemp,
+  recipeApplyContainerTransform,
+  recipeArcFromCenter,
+  recipeCanvasContext,
+  recipeColor,
+  recipeMergeStyle,
+  recipeNum,
+  recipeObjectToJson,
+  recipePoint,
+  recipePreflightObject,
+  recipeRepairPanel,
+  recipeSize,
+  recipeStableId,
+  recipeStyle,
+  recipeTransformPointRaw,
+  repairRecipeObject,
+  resetDefaultViewport,
+  rotatePt,
+  sameAutoStyle,
+  startAutosaveTimer,
+  svgObj,
+  updateViewportGripDrag,
+  validatePosterRecipe,
+  viewportAtPoint,
+  viewportGripPoints,
+  viewportScreenRect,
+  xlineClipToBox
+}
+from './004-07-file-recipe.js';
+export {
+  areaAtPoint,
+  cloneObjectTransformed,
+  colorToRgbValue,
+  drawExportPlotMarks,
+  drawGuideRect,
+  drawPaperArtboard,
+  drawPaperGrid,
+  getTitleFields,
+  grayFromColor,
+  isBadPoint,
+  layerObjectCounts,
+  makeViewport,
+  measureAtPoint,
+  paperExportSpec,
+  paperRasterCanvas,
+  parseRasterArgs,
+  pathForObj,
+  plotLineweight,
+  plotStrokeColor,
+  polygonArea,
+  polylineLength,
+  renderPaperLayoutForExport,
+  rgbHex,
+  titleFieldsInfo,
+  titleTextForField
+}
+from './004-08-viewport-layout.js';
+export {
+  __iCADDrawModules,
+  adjustLineEnd,
+  arcFromParams,
+  arcParamForPoint,
+  arcSegments,
+  arcSweepData,
+  blendAtPoint,
+  boundaryIndexes,
+  breakAtPickedPointOnLine,
+  breakAtPoint,
+  circleSegments,
+  cleanupPolyline,
+  clearSnapMagnet,
+  curveBoundaryIntersections,
+  divideAtPoint,
+  draftingArcMidpoint,
+  draftingArcPoint,
+  draftingCurveRelationRoots,
+  draftingEllipseArcAngleEligible,
+  draftingNormAngle,
+  draftingPolygonCentroid,
+  draftingReferencePoint,
+  draftingRegisterParallelSource,
+  draftingSamePoint,
+  draftingTangentPoints,
+  drawLayoutPlotPreview,
+  entityStyleFrom,
+  explodeSelectionOrHit,
+  joinSelectionOrHit,
+  lengthenAtPoint,
+  lineEndpointNearestIndex,
+  mirrorObj,
+  mirrorPoint,
+  nearestEndpoint,
+  nearestIntersectionWithBoundary,
+  normAng,
+  objPath,
+  offsetPolyline,
+  osnap,
+  pickedSegment,
+  pointOnCircleAngle,
+  polylineEndpointExtension,
+  rankSnapCandidates,
+  rectToPline,
+  removeSelfIntersectionSpikes,
+  reorderSelectedOneStep,
+  reorderSelectedToEdge,
+  resolveSnapMagnet,
+  reversePath,
+  segmentIntersectionsWithBoundaries,
+  snapCandidateContextPenalty,
+  snapCandidateId,
+  snapCandidateTier,
+  snapEntityNearPointer,
+  snapModeAllowed,
+  snapPriority,
+  trimArcAtPoint,
+  trimCircleAtPoint,
+  trimLineAtPoint,
+  trimPolylineAtPoint,
+  uniqueHits,
+  updateSelectPreview,
+  v05MapCurveArrays,
+  zoomToRect
+}
+from './004-09-render-input.js';
+export {
+  ICAD_V210_VERSION,
+  initCadStatusButtons,
+  v210Atomic,
+  v210CancelOriginal,
+  v210FinitePoint,
+  v210IntegrityReport,
+  v210ObjectValid,
+  v210PurgeInvalid,
+  v210QaPanel,
+  v210ResetCommandState,
+  v210Runtime,
+  v210WrapMutation,
+  v240AsPolyline,
+  v240BoundaryInfo,
+  v240BoundaryQa,
+  v240CatmullRom,
+  v240CreateCurveMarks,
+  v240CurveAudit,
+  v240CurveQa,
+  v240CurveSamples,
+  v240EllipseSamples,
+  v240Lerp,
+  v240NearestOnSegment,
+  v240ProjectSelected,
+  v240ProjectToObject,
+  v240Qa,
+  v240SplineSamples,
+  v240SplitCurves,
+  v250EntityFamily,
+  v250ModifyAudit,
+  v250ModifyCapability,
+  v250NormalizeObject,
+  v250PrepareModify,
+  v250PurgeAndNormalize,
+  v250Qa,
+  v250Scope
+}
+from './004-10-selection-modify-init.js';
+export const {
+  __iCADBaseCommand,
+  __iCADBaseDraw,
+  __iCADBaseSetMode,
+  __iCADClassicBuildTop,
+  __iCADCommandSnapshot,
+  __iCADCommandToken,
+  __iCADCommandTooltip,
+  __iCADCurrentTopRenderer,
+  __iCADDispatchCommand,
+  __iCADDispatchDraw,
+  __iCADDispatchMode,
+  __iCADDrawSnapshot,
+  __iCADHideTooltip,
+  __iCADMenuEl,
+  __iCADModeSnapshot,
+  __iCADRegisterCommandModule,
+  __iCADRegisterDrawModule,
+  __iCADRegisterModeModule,
+  __iCADRegisterTopRenderer,
+  __iCADRunMenuLifecycle,
+  __iCADTooltipCommandFromElement,
+  __iCADTooltipText,
+  addPlotStamp,
+  addPosterMotif,
+  addPosterProductionLabels,
+  addTitleBlock,
+  addViewport,
+  angleOnArc,
+  applyActiveLayoutPaper,
+  applyPlotPreset,
+  applyPosterLadQuickStart,
+  arcData,
+  argsToRest,
+  autoDrawQaPanel,
+  autoGeometryOptimize,
+  autosavePayload,
+  batchExportReport,
+  boolFromArg,
+  bringForward,
+  bringFront,
+  circleCircleIntersections,
+  cleanPolylinePoints,
+  cleanSelectedPolylines,
+  clearAutosaveDraft,
+  clearLayoutObjects,
+  clearRecipeObjects,
+  cloneObj,
+  clonePaperState,
+  closeGaps,
+  compareVariantsPanel,
+  curatePosterSet,
+  currentViewport,
+  cycleViewport,
+  deleteActiveViewport,
+  dist,
+  downloadText,
+  draftingClearTransient,
+  draftingRegisterExtensionSource,
+  drawGhost,
+  drawLayoutSpace,
+  duplicateCurrentVariant,
+  duplicateKey,
+  endpointNear,
+  ensureDefaultViewport,
+  ensureObjectLayer,
+  ensureRecipeLayer,
+  exportActiveGrammarDatabase,
+  exportAllLayoutsPNG,
+  exportArchiveManifest,
+  exportFavoriteManifest,
+  exportGalleryHTML,
+  exportGrammarDatabaseSystem,
+  exportManifestJson,
+  exportNormalizedLastRecipe,
+  exportPackageIndex,
+  exportPaperJPG,
+  exportPaperPNG,
+  exportPosterBoardManifest,
+  exportPosterGrammarDatabase,
+  exportPosterRecipe,
+  exportPrintPackManifest,
+  exportSVG,
+  exportStylePresetManifest,
+  finalizePoster,
+  fitActiveViewportToModel,
+  fitSelectedToPaperSafe,
+  fitViewportFrameToSafe,
+  flattenDrawing,
+  geometryKernelQa,
+  geometryQaReport,
+  geometryQaStatus,
+  geometryRepair,
+  grammarCommand,
+  grammarDbQaPanel,
+  grammarHubPanel,
+  grammarInfoPanel,
+  grammarSelect,
+  grammarSmokeCommand,
+  gripQaStatus,
+  handleAutosaveCommand,
+  handleDimStyle,
+  handleLayerCommand,
+  handleLayoutCommand,
+  handlePaperJpgCommand,
+  handlePaperPngCommand,
+  handlePlotStyle,
+  handlePosterComposition,
+  handlePosterPalette,
+  handlePosterStyle,
+  handleStylePreset,
+  handleSvgOptions,
+  handleTextStyle,
+  handleTitleFields,
+  handleViewportCommand,
+  hit,
+  hitLayoutObject,
+  isZeroObject,
+  joinAllLines,
+  layerManagerPanel,
+  layerQaStatus,
+  layoutInfo,
+  layoutManagerInfo,
+  layoutObjectsInfo,
+  layoutScr,
+  lineCircleIntersections,
+  lineInt,
+  listImageReferences,
+  loadPosterLadImportV01,
+  log,
+  makeArchiveCover,
+  makeArchivePack,
+  makeContactSheet,
+  makeGallerySheet,
+  makePoster,
+  makePosterMatrixBoard,
+  makePosterSet,
+  makePrintPack,
+  makeProofSheet,
+  managerHubPanel,
+  modelGripQaStatus,
+  moveActiveViewport,
+  objSegments,
+  objectListPanel,
+  openDraftJSON,
+  overkillDuplicates,
+  paperDims,
+  paperInfo,
+  paramOnSegment,
+  pasteSvgImport,
+  pickVariant,
+  plotQaStatus,
+  plotStyleSummary,
+  pointSegDist,
+  posterBalanceQa,
+  posterCatalogPanel,
+  posterColorQa,
+  posterDatabasePanel,
+  posterDbBoard,
+  posterDbBranchQaPanel,
+  posterDbControlPanel,
+  posterDbGenerationQaPanel,
+  posterDbImportQaPanel,
+  posterDbRatioQaPanel,
+  posterDbSelectComposition,
+  posterDbSelectMotif,
+  posterDbSelectPalette,
+  posterDbSetBalance,
+  posterDbSetCaption,
+  posterDbSetIntensity,
+  posterDensityQa,
+  posterGrammarPanel,
+  posterMotifPanel,
+  posterMotifQa,
+  posterPalette,
+  posterPaletteRefine,
+  posterProductionManager,
+  posterQaStatus,
+  posterRefine,
+  posterReleaseManager,
+  posterRemix,
+  posterStats,
+  posterVariantManager,
+  posterWhitespaceQa,
+  posterWorkflowQaPanel,
+  preflightReport,
+  productionQaPanel,
+  productionStatus,
+  promptGrammarDbImport,
+  promptPosterDbImport,
+  propertyManagerPanel,
+  qaStatus,
+  rateVariant,
+  recipeInfoPanel,
+  recipeIssuesPanel,
+  recipeMapPanel,
+  recipeQaPanel,
+  recoverAutosaveDraft,
+  releaseCheck,
+  releaseQaPanel,
+  relinkSelectedImage,
+  resetPolygonCommandState,
+  rotatePoint,
+  safeCloneForSave,
+  sanitizeLayoutName,
+  saveCurrentStylePreset,
+  saveDraftJSON,
+  scalePoint,
+  selectByLayer,
+  selectRecipeSource,
+  selectViewport,
+  sendBack,
+  sendBackward,
+  setActiveViewportLock,
+  setActiveViewportScale,
+  setCropMarks,
+  setEditionLabel,
+  setGripMode,
+  setImageFit,
+  setImageFrame,
+  setImageOpacity,
+  setJoinTolerance,
+  setPaperBackground,
+  setPaperBleed,
+  setPaperGrid,
+  setPaperMargin,
+  setPaperOrientation,
+  setPlotPreview,
+  setPosterLock,
+  setPosterSeed,
+  setPosterSeriesName,
+  setRegistrationMarks,
+  setViewportFrame,
+  setViewportTiling,
+  sheetReportPanel,
+  sheetSetPanel,
+  showDeliveryRules,
+  showHelpPanel,
+  showQuickHelp,
+  showReleaseInfo,
+  shufflePoster,
+  simplifyObjectGeometry,
+  simplifyPolylines,
+  simplifyPts,
+  sizeActiveViewport,
+  snapMagnetConfig,
+  snapMagnetState,
+  startAutoDrawImport,
+  startPaperImageAttach,
+  startRecipeImport,
+  startRecipePreflight,
+  startRecipeRepair,
+  startSvgImport,
+  styledEntity,
+  svgEsc,
+  svgImportQaStatus,
+  svgVectorCleanup,
+  switchLayoutByName,
+  syncActiveLayoutPaper,
+  syncPosterDatabaseToGrammar,
+  titleTemplateManager,
+  toggle,
+  toggleLockSelected,
+  togglePosterGuide,
+  toggleSelectedImageLock,
+  toolbarPolishQaPanel,
+  toolbarUsabilityQaPanel,
+  updateSpaceTabs,
+  updateTitleBlockObjects,
+  v240EntityIntersections,
+  variatePoster,
+  vectorImportPanel,
+  viewportModelScr,
+  viewportModelWrd,
+  zoomExtents,
+  zoomPaper,
+  zoomPrevious
+} = C;
