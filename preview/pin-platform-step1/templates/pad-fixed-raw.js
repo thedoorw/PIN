@@ -81,7 +81,7 @@
             body.pad-stamp-type .leaf .foot {bottom:0;height:16px;min-height:0!important;line-height:16px;}
             body.pad-stamp-type .menu, body.pad-stamp-type .settings {z-index:12;}
             body.pad-stamp-type .nav {bottom:0;height:16px;font-size:14px;line-height:16px!important;}
-            body.pad-stamp-type .a4-scroll {top:calc(64px + var(--pad-grid-remainder,0px));bottom:16px;}
+            body.pad-stamp-type .a4-scroll {top:calc(64px + var(--pad-grid-remainder,0px));bottom:32px;}
             body.pad-stamp-type.guide .sheet:after {display:none;}
             body.pad-stamp-type.guide .a4-paper {outline:none;}
             body.pad-stamp-type.guide .leaf:after {content:"";position:absolute;inset:var(--pad-grid-remainder,0px) 0 0;z-index:6;pointer-events:none;background-image:linear-gradient(90deg,transparent calc(var(--pad-cell,16px) - 1px),#43789635 0),linear-gradient(transparent 15px,#43789635 15px);background-size:var(--pad-cell,16px) 16px;background-position:center top;}
