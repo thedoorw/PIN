@@ -471,6 +471,27 @@
     });
   }
 
+
+  // MAZE_FIELD: many axis-aligned line segments = path/wall system.
+  function inducePathField(shapes) {
+    const segs = shapes.filter(s => s.type === 'LINE_SEGMENT' ||
+      s.type === 'STROKE_PATH');
+    if (segs.length < 8) return [];
+    let horiz = 0, vert = 0;
+    for (const s of segs) {
+      const list = s.type === 'STROKE_PATH' ? s.parameters.segments
+        : [s.parameters];
+      for (const seg of list) {
+        if (Math.abs(seg.end.y - seg.start.y) <= 2) horiz++;
+        else if (Math.abs(seg.end.x - seg.start.x) <= 2) vert++;
+      }
+    }
+    if (horiz + vert < 8) return [];
+    return [{ kind: 'MAZE_FIELD', segmentCount: segs.length,
+      horizontal: horiz, vertical: vert,
+      palette: [...new Set(segs.map(s => s.fill))] }];
+  }
+
   function analyzeComposition(shapes) {
     const G = geometry();
     const layers = shapes.map((shape, index) => {
@@ -504,6 +525,17 @@
       a.occludedRatio = completedArea ? round(a.occludedArea / completedArea, 3) : 0;
       // Completion without an occluder is speculation: reject it.
       if (!a.evidence.length) { a.completed = null; a.completion = null; a.occludedRatio = 0; }
+    }
+    // Mutual occlusion claims (Basics: two facing semicircles each
+    // "complete" into the other) are design, not occlusion: reject both.
+    for (const a of layers) {
+      if (!a.completed) continue;
+      const mutual = a.evidence.some(e => {
+        const b = layers.find(l => l.id === e.occludedBy);
+        return b && b.completed &&
+          b.evidence.some(e2 => e2.occludedBy === a.id);
+      });
+      if (mutual) { a.completed = null; a.completion = null; a.occludedRatio = 0; a.evidence = []; }
     }
     // Front-to-back order: Kahn topological sort, strongest evidence first;
     // cycles broken by dropping the weakest remaining constraint.
@@ -561,11 +593,12 @@
       typeBlocks: induceTypeBlocks(shapes),
       massingFields: induceMassingField(shapes),
       glyphFields: induceGlyphField(shapes),
+      pathFields: inducePathField(shapes),
       recompositeAgreement: checked ? round(agree / checked, 4) : null
     };
   }
 
-  const api = { completeShape, induceConcentric, induceStripeField, induceGrid, induceArray, induceBandField, induceScatterField, induceTypeBlocks, induceMassingField, induceGlyphField, analyzeComposition, overlapArea };
+  const api = { completeShape, induceConcentric, induceStripeField, induceGrid, induceArray, induceBandField, induceScatterField, induceTypeBlocks, induceMassingField, induceGlyphField, inducePathField, analyzeComposition, overlapArea };
   global.RECComposition = api;
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
 })(typeof window !== 'undefined' ? window : globalThis);

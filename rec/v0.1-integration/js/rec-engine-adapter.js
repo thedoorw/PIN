@@ -82,6 +82,19 @@
       state.topology = { status: 'UNAVAILABLE' };
     }
 
+    // AI occlusion reasoning: hypotheses for FREEFORM, adjudicated,
+    // decisions written back to decisionTrace (rule log).
+    if (global.RECAIOcclusion) {
+      const decisions = global.RECAIOcclusion.adjudicateOcclusion(shapes, options.aiMode || 'balanced');
+      state.aiOcclusion = { mode: options.aiMode || 'balanced', decisions,
+        accepted: decisions.filter(d => d.accepted).length };
+      state.decisionTrace = state.decisionTrace || [];
+      for (const d of decisions) state.decisionTrace.push(
+        { targetId: d.shapeId, claim: d.hypothesis,
+          reason: d.rule, visibleIou: d.visibleIou,
+          evidenceState: d.accepted ? 'ai-adjudicated' : 'rejected' });
+    }
+
     // Grammar view: generator induction
     if (composition) {
       state.grammar = {
@@ -94,7 +107,8 @@
           scatterFields: composition.scatterFields || [],
           typeBlocks: composition.typeBlocks || [],
           massingFields: composition.massingFields || [],
-          glyphFields: composition.glyphFields || []
+          glyphFields: composition.glyphFields || [],
+          pathFields: composition.pathFields || []
         },
         symmetryAndRepeats: detectSymmetryAndRepeats(shapes),
         corners: detectCorners(shapes),

@@ -243,6 +243,19 @@
         const u = dx * c - dy * s, v = dx * s + dy * c;
         return (u / p.radiusX) ** 2 + (v / p.radiusY) ** 2 <= 1;
       }
+      case 'ELLIPSE_BAND': {
+        const dx = x - p.center.x, dy = y - p.center.y;
+        if ((dx / p.radiusX) ** 2 + (dy / p.radiusY) ** 2 > 1) return false;
+        const ix = x - p.innerCenter.x, iy = y - p.innerCenter.y;
+        return (ix / p.innerRadiusX) ** 2 + (iy / p.innerRadiusY) ** 2 > 1;
+      }
+      case 'ELLIPSE_BAND': return `<path fill-rule="evenodd" d="M${f(p.center.x - p.radiusX)} ${f(p.center.y)} a${f(p.radiusX)} ${f(p.radiusY)} 0 1 0 ${f(2 * p.radiusX)} 0 a${f(p.radiusX)} ${f(p.radiusY)} 0 1 0 ${f(-2 * p.radiusX)} 0 M${f(p.innerCenter.x - p.innerRadiusX)} ${f(p.innerCenter.y)} a${f(p.innerRadiusX)} ${f(p.innerRadiusY)} 0 1 0 ${f(2 * p.innerRadiusX)} 0 a${f(p.innerRadiusX)} ${f(p.innerRadiusY)} 0 1 0 ${f(-2 * p.innerRadiusX)} 0" fill="${fill}"/>`;
+      case 'ELLIPSE_SECTOR': {
+        const dx = x - p.center.x, dy = y - p.center.y;
+        if ((dx / p.radiusX) ** 2 + (dy / p.radiusY) ** 2 > 1) return false;
+        const deg = Math.atan2(dy / p.radiusY, dx / p.radiusX) * 180 / Math.PI;
+        return angleInSpan(deg, p.startAngleDeg, p.spanDeg);
+      }
       case 'RECTANGLE': {
         const a = (p.angleDeg || 0) * Math.PI / 180, c = Math.cos(-a), s = Math.sin(-a);
         const dx = x - p.center.x, dy = y - p.center.y;
@@ -261,6 +274,8 @@
         return Math.hypot(Math.max(ex, 0), Math.max(ey, 0)) <= r;
       }
       case 'ARC_BAND': case 'ARC_SECTOR': {
+        if (p.clip && (x < p.clip.minX || x > p.clip.maxX ||
+            y < p.clip.minY || y > p.clip.maxY)) return false;
         const r = Math.hypot(x - p.center.x, y - p.center.y);
         if (r > p.outerRadius || r < (p.innerRadius || 0)) return false;
         const deg = Math.atan2(y - p.center.y, x - p.center.x) * 180 / Math.PI;
@@ -627,10 +642,23 @@
       Math.max(1, bbox.width * bbox.height);
     if (outerPoints.length > 8 && outerFill > 0.72 && outerFill < 0.995 &&
         Math.max(bbox.width, bbox.height) / Math.max(1, Math.min(bbox.width, bbox.height)) < 3) {
-      for (const f of [0.06, 0.1, 0.14, 0.18, 0.22, 0.26, 0.3, 0.34, 0.38, 0.42, 0.46, 0.5]) {
+      for (let f = 0.04; f <= 0.501; f += 0.02) {
         add('ROUNDED_RECTANGLE', { center: { x: bbox.cx, y: bbox.cy },
           width: bbox.width, height: bbox.height,
           radius: Math.min(bbox.width, bbox.height) * f });
+      }
+      // Arch variants (Tony Sjöman / Evan Hecox doorways): semicircle
+      // cap on one side, square corners on the other, via cornerRadii.
+      const hw = bbox.width / 2, hh = bbox.height / 2;
+      for (const [kind, radii] of [
+        ['ARCH_TOP', { tl: hw, tr: hw, br: 0, bl: 0 }],
+        ['ARCH_BOTTOM', { tl: 0, tr: 0, br: hw, bl: hw }],
+        ['ARCH_LEFT', { tl: hh, tr: 0, br: 0, bl: hh }],
+        ['ARCH_RIGHT', { tl: 0, tr: hh, br: hh, bl: 0 }]
+      ]) {
+        add('ROUNDED_RECTANGLE', { center: { x: bbox.cx, y: bbox.cy },
+          width: bbox.width, height: bbox.height,
+          radius: Math.max(...Object.values(radii)), cornerRadii: radii, kind });
       }
       // Per-corner radii fitted from corner arc points (United field:
       // tl/br ~96, tr/bl ~76; uniform radius caps IoU at 0.968).
@@ -645,7 +673,7 @@
         if (pts.length < 3) return null;
         let best = null;
         const rMax = Math.min(bbox.width, bbox.height) / 2;
-        for (let r = 4; r <= rMax; r += 2) {
+        for (let r = 3; r <= rMax; r += 1) {
           const cx = sx < 0 ? bbox.minX + r : bbox.maxX - r;
           const cy = sy < 0 ? bbox.minY + r : bbox.maxY - r;
           const err = pts.reduce((a, q) =>
@@ -661,7 +689,7 @@
           Object.entries(corners).map(([k, v]) => [k, v.r]));
         const spread = Math.max(...Object.values(radii)) -
                        Math.min(...Object.values(radii));
-        if (spread >= 12) {
+        if (spread >= 4) {
           add('ROUNDED_RECTANGLE', { center: { x: bbox.cx, y: bbox.cy },
             width: bbox.width, height: bbox.height,
             radius: Math.max(...Object.values(radii)), cornerRadii: radii });
@@ -716,7 +744,7 @@
       if (!refit) break;
       fit = refit;
     }
-    if (fit && fit.radius < diag * 4) {
+    if (fit && fit.radius < diag * 12) {
       const radii = points.map(p => Math.hypot(p.x - fit.center.x, p.y - fit.center.y)).sort((a, b) => a - b);
       const rOuter = percentile(radii, 0.97);
       const outerPts = points.filter(p => Math.hypot(p.x - fit.center.x, p.y - fit.center.y) > rOuter * 0.82);
@@ -1201,6 +1229,18 @@
       }
       case 'RING': return `<path d="${ringPath(p)}" fill="${fill}" fill-rule="evenodd"/>`;
       case 'ARC_BAND': case 'ARC_SECTOR': return `<path d="${arcPath(p)}" fill="${fill}"/>`;
+      case 'ELLIPSE_BAND': {
+        const dx = x - p.center.x, dy = y - p.center.y;
+        if ((dx / p.radiusX) ** 2 + (dy / p.radiusY) ** 2 > 1) return false;
+        const ix = x - p.innerCenter.x, iy = y - p.innerCenter.y;
+        return (ix / p.innerRadiusX) ** 2 + (iy / p.innerRadiusY) ** 2 > 1;
+      }
+      case 'ELLIPSE_SECTOR': {
+        const pt = deg => { const a = deg * Math.PI / 180;
+          return `${f(p.center.x + p.radiusX * Math.cos(a))} ${f(p.center.y + p.radiusY * Math.sin(a))}`; };
+        const large = p.spanDeg > 180 ? 1 : 0;
+        return `<path d="M${f(p.center.x)} ${f(p.center.y)} L${pt(p.startAngleDeg)} A${f(p.radiusX)} ${f(p.radiusY)} 0 ${large} 1 ${pt(p.startAngleDeg + p.spanDeg)} Z" fill="${fill}"/>`;
+      }
       case 'LINE_SEGMENT': return `<line x1="${f(p.start.x)}" y1="${f(p.start.y)}" x2="${f(p.end.x)}" y2="${f(p.end.y)}" stroke="${fill}" stroke-width="${f(p.width)}"/>`;
       case 'STROKE_PATH': return p.segments.map(seg =>
         `<line x1="${f(seg.start.x)}" y1="${f(seg.start.y)}" x2="${f(seg.end.x)}" y2="${f(seg.end.y)}" stroke="${fill}" stroke-width="${f(seg.width || p.width)}" stroke-linecap="round"/>`).join('');

@@ -79,9 +79,8 @@ def extract(path, size=500, colors=8, min_area=120, merge_dist=42):
     # speckles inside flat fields without shifting strong boundaries.
     mask_mode = os.environ.get('REC_TEXTURE_MASK')
     if mask_mode == 'auto':
-        # Calibrated on Tony/Evan crops + PosterLad weak set: label
-        # majority helps mid-residual texture and fine-line art,
-        # hurts clean flat color and heavy collage.
+        # Residual gate only; final decision in __main__ dual-run
+        # contour-ratio check (mask must not collapse contours).
         resid = float(np.abs(np.array(im, float) -
             np.array(im.filter(ImageFilter.MedianFilter(3)), float)).mean())
         mask_mode = '2' if (0.4 < resid < 2.0 or resid > 8) else '0'
@@ -97,12 +96,13 @@ def extract(path, size=500, colors=8, min_area=120, merge_dist=42):
         if mask.sum() < min_area:
             continue
         labels, n = ndimage.label(mask)
+        areas = np.bincount(labels.ravel(), minlength=n + 1)
         hexcolor = '#%02x%02x%02x' % tuple(palette[ci * 3:ci * 3 + 3])
         for li in range(1, n + 1):
-            comp = labels == li
-            area = int(comp.sum())
+            area = int(areas[li])
             if area < min_area:
                 continue
+            comp = labels == li
             pts = trace_boundary(comp)
             if len(pts) < 4:
                 continue
@@ -121,12 +121,11 @@ def extract(path, size=500, colors=8, min_area=120, merge_dist=42):
             edge = set(np.unique(np.concatenate([
                 bg_labels[0, :], bg_labels[-1, :],
                 bg_labels[:, 0], bg_labels[:, -1]])))
+            hole_areas = np.bincount(bg_labels.ravel(), minlength=bn + 1)
             for bi in range(1, bn + 1):
-                if bi in edge:
+                if bi in edge or hole_areas[bi] < 80:
                     continue
                 hole = bg_labels == bi
-                if hole.sum() < 80:
-                    continue
                 hpts = trace_boundary(hole)
                 if len(hpts) < 4:
                     continue
@@ -143,9 +142,23 @@ def extract(path, size=500, colors=8, min_area=120, merge_dist=42):
     contours.sort(key=lambda c: -c['area'])
     return {'width': im.width, 'height': im.height, 'contours': contours}
 
-if __name__ == '__main__':
-    result = extract(sys.argv[1])
-    # adaptive: contour explosion (gradient/many colors) -> stronger merge
+def run(path):
+    result = extract(path)
     if len(result['contours']) > 80:
-        result = extract(sys.argv[1], merge_dist=90)
+        result = extract(path, merge_dist=90)
+    return result
+
+if __name__ == '__main__':
+    if os.environ.get('REC_TEXTURE_MASK') == 'auto':
+        # Dual-run selection: label-majority mask helps texture /
+        # fine-line art but collapses contours on Reflections/Waves/
+        # Spots (ratio <0.85). Accept mask only in ratio 0.85-1.6.
+        os.environ['REC_TEXTURE_MASK'] = '0'
+        base = run(sys.argv[1])
+        os.environ['REC_TEXTURE_MASK'] = 'auto'
+        masked = run(sys.argv[1])
+        ratio = len(masked['contours']) / max(1, len(base['contours']))
+        result = masked if 0.85 <= ratio <= 1.6 else base
+    else:
+        result = run(sys.argv[1])
     print(json.dumps(result))

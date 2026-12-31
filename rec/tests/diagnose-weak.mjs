@@ -5,6 +5,7 @@ const base='/home/hatch/workspace/REC/v0.1-integration/js/';
 globalThis.RECGeometry=req(base+'rec-current-geometry.js');
 globalThis.RECLayerComponents=req(base+'rec-current-layer.js');
 globalThis.RECComposition=req(base+'rec-current-composition.js');
+globalThis.RECAIOcclusion=req(base+'rec-ai-occlusion.js');
 const Adapter=req(base+'rec-engine-adapter.js');
 const State=req(base+'analysis-state.js');
 const dir='/home/hatch/workspace/REC/v0.1-integration/regression-data/posterlad-75/';
