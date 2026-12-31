@@ -14,14 +14,31 @@ font:400 13px/24px Arial,"Noto Sans TC","Microsoft JhengHei",sans-serif;
 background-image:linear-gradient(var(--guide) 1px,transparent 1px),
 linear-gradient(90deg,var(--guide) 1px,transparent 1px);
 background-size:var(--u) var(--u)}
-header{height:56px;position:sticky;top:0;z-index:5;display:flex;align-items:flex-start;
-justify-content:space-between;padding:8px 16px 0;border-bottom:1px solid var(--line);
+header{height:56px;position:sticky;top:0;z-index:5;display:grid;
+grid-template-columns:1fr auto 1fr;align-items:start;padding:8px 16px 0;border-bottom:1px solid var(--line);
 background:var(--paper);
 background-image:linear-gradient(var(--guide) 1px,transparent 1px),
 linear-gradient(90deg,var(--guide) 1px,transparent 1px);background-size:var(--u) var(--u)}
 .frame{font:400 20px/24px Arial,sans-serif;letter-spacing:.02em}
 .frame small{display:block;color:var(--muted);font:400 10px/14px Arial,"Noto Sans TC",sans-serif;letter-spacing:.06em}
-.frame.r{text-align:right}
+.frame.r{text-align:right;justify-self:end}
+button.frame{background:transparent;border:0;padding:0;cursor:pointer;color:inherit;text-align:left}
+button.frame.r{text-align:right}
+button.frame:hover{text-decoration:underline;text-underline-offset:4px}
+button.squares{background:transparent;border:0;padding:0;cursor:pointer}
+.menu{position:fixed;z-index:12;top:64px;width:216px;padding:12px 16px;background:var(--paper);
+border:1px solid #aeb5ac;box-shadow:0 6px 18px rgba(36,43,39,.08);
+font:400 13px/24px Arial,"Noto Sans TC",sans-serif}
+.menu[hidden]{display:none}
+.menu.l{left:16px}.menu.c{left:50%;transform:translateX(-50%)}.menu.r{right:16px}
+.menu button{display:block;width:100%;text-align:left;background:transparent;border:0;
+padding:4px 0;cursor:pointer;color:inherit;font:inherit;white-space:nowrap}
+.menu button:hover{text-decoration:underline;text-underline-offset:4px}
+.menu button[aria-pressed="true"]{text-decoration:underline;text-underline-offset:4px}
+.menu .mh{color:var(--muted);font-size:10px;letter-spacing:.06em;line-height:14px;margin-bottom:4px}
+body.no-grid,body.no-grid header,body.no-grid footer{background-image:none}
+body.dark{--paper:#202824;--ink:#eef2ee;--muted:#9aa79e;--line:rgba(238,242,238,.25);
+--guide:rgba(160,190,210,.16);--cardline:#5a665e}
 .squares{width:24px;height:24px;margin-top:4px;display:grid;
 grid-template-columns:repeat(2,1fr);grid-template-rows:repeat(2,1fr);gap:4px}
 .squares i{border:1px solid var(--ink);display:block}
@@ -34,39 +51,48 @@ main{width:min(1296px,100%);margin:0 auto;padding:16px}
 .cap .t{font-size:13px;line-height:24px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .cap .t b{font-weight:400;letter-spacing:.04em}
 .cap .m{font-size:11px;line-height:16px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-footer{height:32px;position:sticky;bottom:0;z-index:5;display:flex;align-items:center;
-justify-content:space-between;padding:0 16px;border-top:1px solid var(--line);
+footer{height:32px;position:sticky;bottom:0;z-index:5;display:grid;
+grid-template-columns:1fr auto 1fr;align-items:center;padding:0 16px;border-top:1px solid var(--line);
 background:var(--paper);font:400 11px/16px Arial,"Noto Sans TC",sans-serif;color:var(--muted);
 background-image:linear-gradient(var(--guide) 1px,transparent 1px),
 linear-gradient(90deg,var(--guide) 1px,transparent 1px);background-size:var(--u) var(--u)}
-footer .c{color:var(--ink)}
-.toolbar{height:32px;display:flex;align-items:center;gap:16px;margin-bottom:16px}
-.toolbar button{font:400 11px/16px Arial,"Noto Sans TC",sans-serif;color:var(--ink);
-background:transparent;border:1px solid var(--cardline);padding:3px 12px;cursor:pointer}
-.toolbar button:hover{border-color:var(--ink)}
-.toolbar .hint{font-size:11px;color:var(--muted)}
+footer .c{color:var(--ink);display:flex;gap:16px}
+footer .r{text-align:right}
+footer button{background:transparent;border:0;padding:0;cursor:pointer;color:inherit;font:inherit}
+footer button:hover{text-decoration:underline;text-underline-offset:3px}
 body.drag{outline:2px dashed var(--ink);outline-offset:-8px}
 @media(max-width:900px){.grid{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:520px){.grid{grid-template-columns:1fr}.frame.r{display:none}}
 </style></head><body>
 <header>
-  <div class="frame">REC<small>PAD FRAME / 八視圖分析</small></div>
-  <div class="squares" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
-  <div class="frame r">ANALYZE<small id="srcname">PL-050 / Basics</small></div>
+  <button class="frame" id="btn-left" type="button" aria-haspopup="true" aria-expanded="false">REC<small>PAD FRAME / 八視圖分析</small></button>
+  <button class="squares" id="btn-center" type="button" aria-label="設定選單" aria-haspopup="true" aria-expanded="false"><i></i><i></i><i></i><i></i></button>
+  <button class="frame r" id="btn-right" type="button" aria-haspopup="true" aria-expanded="false">ANALYZE<small id="srcname">PL-050 / Basics</small></button>
 </header>
-<main>
-<div class="toolbar">
+<main><div class="grid" id="grid"></div></main>
+<nav class="menu l" id="menu-left" hidden>
+  <div class="mh">REC</div>
   <button id="pick" type="button">選圖分析</button>
   <button id="sample" type="button">PL-050 範例</button>
   <button id="download" type="button">下載分析 JSON</button>
-  <span class="hint">或拖放／貼上影像，八視圖即時更新</span>
-  <input id="file" type="file" accept="image/*" hidden>
-</div>
-<div class="grid" id="grid"></div></main>
+</nav>
+<nav class="menu c" id="menu-center" hidden>
+  <div class="mh">設定</div>
+  <button id="opt-grid" type="button" aria-pressed="true">網格</button>
+  <button id="opt-dark" type="button" aria-pressed="false">墨面</button>
+</nav>
+<nav class="menu r" id="menu-right" hidden>
+  <div class="mh">ANALYZE / 色數</div>
+  <button class="opt-colors" type="button" data-colors="8" aria-pressed="true">8 色</button>
+  <button class="opt-colors" type="button" data-colors="12" aria-pressed="false">12 色</button>
+  <button class="opt-colors" type="button" data-colors="16" aria-pressed="false">16 色</button>
+  <button id="reanalyze" type="button">重新分析</button>
+</nav>
+<input id="file" type="file" accept="image/*" hidden>
 <footer>
   <span id="status">—</span>
-  <span class="c">01 — 08</span>
-  <span id="footmetric">—</span>
+  <span class="c"><button id="page1" type="button">01 — 04</button><button id="page2" type="button">05 — 08</button></span>
+  <span class="r" id="footmetric">—</span>
 </footer>
 <pre id="measure" hidden></pre>
 <script src="../v0.1-integration/js/analysis-state.js"></script>
@@ -98,6 +124,7 @@ const statusEl=document.getElementById('status');
 const srcNameEl=document.getElementById('srcname');
 const footEl=document.getElementById('footmetric');
 let st=null,contours=[],shapes=[],ordered=[],comps=[],sourceCanvas=null,currentName='PL-050 / Basics';
+let maxColors=8,lastImageData=null,lastName=null;
 
 function shapePath(ctx,s){
   const p=s.parameters||{};ctx.beginPath();
@@ -234,7 +261,7 @@ function contoursFromSegmentation(seg, cap=300){
 
 function analyzeImageData(imageData,name){
   let seg=ReaderSegmentation.segmentCrop(imageData,
-    {maxColors:8,minAreaRatio:.00008,simplifyTolerance:.6,minComponentArea:4});
+    {maxColors,minAreaRatio:.00008,simplifyTolerance:.6,minComponentArea:4});
   if(seg.profile.type==='line-art'){
     seg=ReaderSegmentation.segmentLineArt(imageData,
       {backgroundColor:seg.background.color,maxInkColors:4,backgroundDistance:11,
@@ -260,14 +287,15 @@ async function handleFile(file){
     sourceCanvas=c;
     // yield so status paints before the synchronous engine run
     await new Promise(r=>setTimeout(r,30));
-    analyzeImageData(ctx.getImageData(0,0,500,500),file.name);
+    lastImageData=ctx.getImageData(0,0,500,500);lastName=file.name;
+    analyzeImageData(lastImageData,lastName);
   }catch(err){
     statusEl.textContent='失敗：'+err.message;
   }
 }
 
 function loadSample(){
-  sourceCanvas=null;
+  sourceCanvas=null;lastImageData=null;lastName=null;
   const list=DATA.contours.filter(c=>c.area<200000).map((c,i)=>({id:'c'+i,...c}));
   runAnalysis('PL-050 / Basics',list,'PL-050 · 9 contours · 原圖未嵌入');
 }
@@ -292,13 +320,58 @@ addEventListener('drop',e=>{e.preventDefault();document.body.classList.remove('d
   handleFile(e.dataTransfer.files[0]);});
 addEventListener('paste',e=>{const f=[...(e.clipboardData?.files||[])][0];if(f)handleFile(f);});
 
+// --- nav menus (real controls, PAD style) ---
+const menus=[['btn-left','menu-left'],['btn-center','menu-center'],['btn-right','menu-right']]
+  .map(([b,m])=>({btn:document.getElementById(b),menu:document.getElementById(m)}));
+function closeMenus(){for(const {btn,menu} of menus){menu.hidden=true;btn.setAttribute('aria-expanded','false');}}
+for(const {btn,menu} of menus){
+  btn.addEventListener('click',e=>{e.stopPropagation();
+    const open=menu.hidden;closeMenus();
+    if(open){menu.hidden=false;btn.setAttribute('aria-expanded','true');}});
+  menu.addEventListener('click',e=>e.stopPropagation());
+}
+addEventListener('click',closeMenus);
+addEventListener('keydown',e=>{if(e.key==='Escape')closeMenus();});
+const gridBtn=document.getElementById('opt-grid');
+function setGrid(on){document.body.classList.toggle('no-grid',!on);
+  gridBtn.setAttribute('aria-pressed',String(on));
+  try{localStorage.setItem('rec-grid',on?'1':'0');}catch(e){}}
+gridBtn.addEventListener('click',()=>setGrid(document.body.classList.contains('no-grid')));
+try{if(localStorage.getItem('rec-grid')==='0')setGrid(false);}catch(e){}
+const darkBtn=document.getElementById('opt-dark');
+darkBtn.addEventListener('click',()=>{
+  const on=document.body.classList.toggle('dark');
+  darkBtn.setAttribute('aria-pressed',String(on));});
+for(const b of document.querySelectorAll('.opt-colors')){
+  b.addEventListener('click',()=>{
+    maxColors=+b.dataset.colors;
+    for(const x of document.querySelectorAll('.opt-colors'))
+      x.setAttribute('aria-pressed',String(x===b));
+    closeMenus();
+    if(lastImageData)analyzeImageData(lastImageData,lastName);
+    else statusEl.textContent=`色數 ${maxColors}（選圖後生效）`;
+  });
+}
+document.getElementById('reanalyze').addEventListener('click',()=>{
+  closeMenus();
+  if(lastImageData)analyzeImageData(lastImageData,lastName);
+  else loadSample();
+});
+document.getElementById('page1').addEventListener('click',()=>scrollTo({top:0,behavior:'smooth'}));
+document.getElementById('page2').addEventListener('click',()=>{
+  const cardsEl=document.querySelectorAll('.card');
+  if(cardsEl[4])scrollTo({top:cardsEl[4].offsetTop-72,behavior:'smooth'});});
+for(const id of ['pick','sample','download'])
+  document.getElementById(id).addEventListener('click',closeMenus);
+
 loadSample();
 // self-measurement for verification (not displayed)
 requestAnimationFrame(()=>{
   const r=el=>{const b=el.getBoundingClientRect();
     return{x:+b.x.toFixed(1),y:+b.y.toFixed(1),w:+b.width.toFixed(1),h:+b.height.toFixed(1)};};
   const m={viewport:[innerWidth,innerHeight],header:r(document.querySelector('header')),
-    footer:r(document.querySelector('footer')),toolbar:r(document.querySelector('.toolbar')),
+    footer:r(document.querySelector('footer')),squares:r(document.querySelector('.squares')),
+    squaresCenterOffset:+(document.querySelector('.squares').getBoundingClientRect().x+12-innerWidth/2).toFixed(2),
     cards:[...document.querySelectorAll('.card')].map(r),
     scrollH:document.documentElement.scrollHeight,
     overflowX:document.documentElement.scrollWidth>innerWidth};

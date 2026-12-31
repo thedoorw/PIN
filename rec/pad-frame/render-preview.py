@@ -36,7 +36,7 @@ for i in range(4):
 t = 'ANALYZE'; d.text((W - 16 - d.textlength(t, font=F(20)), 8), t, font=F(20), fill=INK)
 t = 'PL-050 / Basics'; d.text((W - 16 - d.textlength(t, font=F(10)), 34), t, font=F(10), fill=MUTED)
 d.text((16, H - 24), 'PL-050 / Basics · 9 contours', font=F(11, True), fill=MUTED)
-t = '01 — 08'; d.text(((W - d.textlength(t, font=F(11))) / 2, H - 24), t, font=F(11), fill=INK)
+t = '01 — 04    05 — 08'; d.text(((W - d.textlength(t, font=F(11))) / 2, H - 24), t, font=F(11), fill=INK)
 t = S['foot']; d.text((W - 16 - d.textlength(t, font=F(11)), H - 24), t, font=F(11), fill=MUTED)
 
 shapes, contours, comps = S['shapes'], S['contours'], S['components']
@@ -103,18 +103,10 @@ def dashed_rect(b, sc, ox, oy, color, label=None):
     if label: d.text((x0 + 3, max(oy + 2, y0 + 2)), label, font=F(10), fill=color)
     return x0, y0, x1, y1
 
-# toolbar 32px at y=72 (header 56 + main pad 16), buttons + hint
-bx = 88
-for label in ('選圖分析', 'PL-050 範例', '下載分析 JSON'):
-    w = d.textlength(label, font=F(11, True)) + 24
-    d.rectangle([bx, 72, bx + w, 72 + 23], outline=CARDLINE)
-    d.text((bx + 12, 76), label, font=F(11, True), fill=INK)
-    bx += w + 16
-d.text((bx, 76), '或拖放／貼上影像，八視圖即時更新', font=F(11, True), fill=MUTED)
 VIEWS = S['views']  # [title, meta] x8, same strings the page sets
 for vi, (title, meta) in enumerate(VIEWS):
     cx = 88 + (vi % 4) * 320
-    cy = 120 + (vi // 4) * 368
+    cy = 72 + (vi // 4) * 368
     d.rectangle([cx, cy, cx + 304, cy + 304], fill=(255, 255, 255), outline=CARDLINE)
     sc, ox, oy = 304 / 500, cx, cy
     key = ['source', 'boundary', 'primitive', 'topology', 'grammar', 'fill', 'runtime', 'difference'][vi]
