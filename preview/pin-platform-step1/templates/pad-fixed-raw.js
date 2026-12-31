@@ -78,9 +78,9 @@
             body.pad-stamp-type {background:linear-gradient(90deg,var(--left) 50%,var(--right) 50%);}
             body.pad-stamp-type.single[data-side=L] {background:var(--left);}
             body.pad-stamp-type.single[data-side=R] {background:var(--right);}
-            body.pad-stamp-type .leaf .foot {bottom:0;height:16px;line-height:16px;}
+            body.pad-stamp-type .leaf .foot {bottom:0;height:16px;min-height:0!important;line-height:16px;}
             body.pad-stamp-type .menu, body.pad-stamp-type .settings {z-index:12;}
-            body.pad-stamp-type .nav {bottom:0;height:16px;font:400 14px/16px Arial,sans-serif;}
+            body.pad-stamp-type .nav {bottom:0;height:16px;font-size:14px;line-height:16px!important;}
             body.pad-stamp-type .a4-scroll {top:calc(64px + var(--pad-grid-remainder,0px));bottom:16px;}
             body.pad-stamp-type.guide .sheet:after {display:none;}
             body.pad-stamp-type.guide .a4-paper {outline:none;}
