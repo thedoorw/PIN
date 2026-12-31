@@ -71,16 +71,17 @@
           gridStyle = document.createElement("style");
           gridStyle.id = "pad-full-grid-study";
           gridStyle.textContent = `
-            body.pad-stamp-type main {height:calc(100dvh - var(--pad-grid-remainder,0px));}
-            body.pad-stamp-type .pad-topbar-mask {height:48px;}
-            body.pad-stamp-type .frame.l, body.pad-stamp-type .frame.r {top:8px;}
-            body.pad-stamp-type .frame.grid {top:12px;}
+            body.pad-stamp-type main {height:100dvh;}
+            body.pad-stamp-type .pad-topbar-mask {height:calc(48px + var(--pad-grid-remainder,0px));}
+            body.pad-stamp-type .frame.l, body.pad-stamp-type .frame.r {top:calc(8px + var(--pad-grid-remainder,0px));}
+            body.pad-stamp-type .frame.grid {top:calc(8px + var(--pad-grid-remainder,0px));}
             body.pad-stamp-type {background:linear-gradient(90deg,var(--left) 50%,var(--right) 50%);}
             body.pad-stamp-type.single[data-side=L] {background:var(--left);}
             body.pad-stamp-type.single[data-side=R] {background:var(--right);}
-            body.pad-stamp-type .leaf .foot {bottom:4px;}
+            body.pad-stamp-type .leaf .foot {bottom:0;height:16px;line-height:16px;}
             body.pad-stamp-type .menu, body.pad-stamp-type .settings {z-index:12;}
-            body.pad-stamp-type .a4-scroll {top:64px;bottom:32px;}
+            body.pad-stamp-type .nav {bottom:0;height:16px;font:400 14px/16px Arial,sans-serif;}
+            body.pad-stamp-type .a4-scroll {top:calc(64px + var(--pad-grid-remainder,0px));bottom:16px;}
             body.pad-stamp-type.guide .sheet:after {display:none;}
             body.pad-stamp-type.guide .a4-paper {outline:none;}
             body.pad-stamp-type.guide .leaf:after {content:"";position:absolute;inset:var(--pad-grid-remainder,0px) 0 0;z-index:6;pointer-events:none;background-image:linear-gradient(90deg,transparent calc(var(--pad-cell,16px) - 1px),#43789635 0),linear-gradient(transparent 15px,#43789635 15px);background-size:var(--pad-cell,16px) 16px;background-position:center top;}
