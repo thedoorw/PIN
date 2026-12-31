@@ -1,0 +1,4745 @@
+{
+  "dataset_id": "FORM-BIBLE-366-ICON-TABLE-v0.1",
+  "status": "collection_in_progress",
+  "created_date": "2026-12-31",
+  "source": {
+    "term_dictionary_repo": "thedoorw/PIN",
+    "term_dictionary_ref": "752b90ade49273cb0a393dec464169798102f1b8",
+    "term_dictionary_path": "preview/spec-gallagher/connect/bible366-terms.json",
+    "terms_status": "draft_not_approved",
+    "icon_source": "Rudolf Koch, Christian Symbols; 118 webpage title entries transcribed; source page states published collection has 158 images, but original image files are not downloaded here.",
+    "source_page": "https://rome.catholic-resources.org/Art/Koch-ChristianSymbols.htm"
+  },
+  "notes": [
+    "詞彙沿用 BIBLE 366 修訂版順序與主經文定位。",
+    "ICON 尚未配對代表未完成收集／核對，不代表該詞沒有可用圖騰。",
+    "圖騰原題保留來源英文；尚未為其指定繁中標籤、經文或心靈意涵。",
+    "不進行圖形變形或構圖設計；每筆都保留來源與素材下載狀態。"
+  ],
+  "terms": [
+    {
+      "term_id": "D021",
+      "order": 1,
+      "word_zh": "創造",
+      "word_en": "Creation",
+      "category": "01｜神性",
+      "scripture_reference": "創世記 1:1",
+      "icon_ids": [],
+      "icon_status": "unmatched"
+    },
+    {
+      "term_id": "D352",
+      "order": 2,
+      "word_zh": "生機",
+      "word_en": "Vitality",
+      "category": "08｜生活、人際與生活智慧（替換稿）",
+      "scripture_reference": "創世記 1:20",
+      "icon_ids": [],
+      "icon_status": "unmatched"
+    },
+    {
+      "term_id": "D327",
+      "order": 3,
+      "word_zh": "互助",
+      "word_en": "Mutual aid",
+      "category": "08｜生活、人際與生活智慧（替換稿）",
+      "scripture_reference": "創世記 2:18",
+      "icon_ids": [],
+      "icon_status": "unmatched"
+    },
+    {
+      "term_id": "D257",
+      "order": 4,
+      "word_zh": "憤怒",
+      "word_en": "Anger",
+      "category": "06｜情感與經歷",
+      "scripture_reference": "創世記 4:6",
+      "icon_ids": [],
+      "icon_status": "unmatched"
+    },
+    {
+      "term_id": "D250",
+      "order": 5,
+      "word_zh": "漂泊",
+      "word_en": "Wandering",
+      "category": "06｜情感與經歷",
+      "scripture_reference": "創世記 4:12",
+      "icon_ids": [],
+      "icon_status": "unmatched"
+    },
+    {
+      "term_id": "D004",
+      "order": 6,
+      "word_zh": "全能",
+      "word_en": "Omnipotence",
+      "category": "01｜神性",
+      "scripture_reference": "創世記 17:1",
+      "icon_ids": [],
+      "icon_status": "unmatched"
+    },
+    {
+      "term_id": "D130",
+      "order": 7,
+      "word_zh": "篤定",
+      "word_en": "Conviction",
+      "category": "03｜品格",
+      "scripture_reference": "創世記 17:19",
+      "icon_ids": [],
+      "icon_status": "unmatched"
+    },
+    {
+      "term_id": "D337",
+      "order": 8,
+      "word_zh": "時機",
+      "word_en": "Timing",
+      "category": "08｜生活、人際與生活智慧（替換稿）",
+      "scripture_reference": "創世記 18:14",
+      "icon_ids": [],
+      "icon_status": "unmatched"
+    },
+    {
+      "term_id": "D324",
+      "order": 9,
+      "word_zh": "同行",
+      "word_en": "Walking together",
+      "category": "08｜生活、人際與生活智慧（替換稿）",
+      "scripture_reference": "創世記 24:40",
+      "icon_ids": [],
+      "icon_status": "unmatched"
+    },
+    {
+      "term_id": "D355",
+      "order": 10,
+      "word_zh": "旅程",
+      "word_en": "Journey",
+      "category": "08｜生活、人際與生活智慧（替換稿）",
+      "scripture_reference": "創世記 24:40",
+      "icon_ids": [],
+      "icon_status": "unmatched"
+    },
+    {
+      "term_id": "D342",
+      "order": 11,
+      "word_zh": "深思",
+      "word_en": "Reflection",
+      "category": "08｜生活、人際與生活智慧（替換稿）",
+      "scripture_reference": "創世記 24:63",
+      "icon_ids": [],
+      "icon_status": "unmatched"
+    },
+    {
+      "term_id": "D158",
+      "order": 12,
+      "word_zh": "分享",
+      "word_en": "Sharing",
+      "category": "04｜使命",
+      "scripture_reference": "創世記 25:6",
+      "icon_ids": [],
+      "icon_status": "unmatched"
+    },
+    {
+      "term_id": "D171",
+      "order": 13,
+      "word_zh": "誕生",
+      "word_en": "Birth",
+      "category": "05｜生命",
+      "scripture_reference": "創世記 25:26",
+      "icon_ids": [],
+      "icon_status": "unmatched"
+    },
+    {
+      "term_id": "D172",
+      "order": 14,
+      "word_zh": "成長",
+      "word_en": "Growth",
+      "category": "05｜生命",
+      "scripture_reference": "創世記 25:27",
+      "icon_ids": [],
+      "icon_status": "unmatched"
+    },
+    {
+      "term_id": "D141",
+      "order": 15,
+      "word_zh": "耕耘",
+      "word_en": "Cultivation",
+      "category": "04｜使命",
+      "scripture_reference": "創世記 26:12",
+      "icon_ids": [],
+      "icon_status": "unmatched"
+    },
+    {
+      "term_id": "D162",
+      "order": 16,
+      "word_zh": "夢想",
+      "word_en": "Dream",
+      "category": "04｜使命",
+      "scripture_reference": "創世記 28:12",
+      "icon_ids": [],
+      "icon_status": "unmatched"
+    },
+    {
+      "term_id": "D023",
+      "order": 17,
+      "word_zh": "同在",
+      "word_en": "Presence",
+      "category": "01｜神性",
+      "scripture_reference": "創世記 28:15",
+      "icon_ids": [],
+      "icon_status": "unmatched"
+    },
+    {
+      "term_id": "D178",
+      "order": 18,
+      "word_zh": "覺醒",
+      "word_en": "Awakening",
+      "category": "05｜生命",
+      "scripture_reference": "創世記 28:16",
+      "icon_ids": [],
+      "icon_status": "unmatched"
+    },
+    {
+      "term_id": "D247",
+      "order": 19,
+      "word_zh": "重逢",
+      "word_en": "Reunion",
+      "category": "06｜情感與經歷",
+      "scripture_reference": "創世記 33:4",
+      "icon_ids": [],
+      "icon_status": "unmatched"
+    },
+    {
+      "term_id": "D221",
+      "order": 20,
+      "word_zh": "哀傷",
+      "word_en": "Grief",
+      "category": "06｜情感與經歷",
+      "scripture_reference": "創世記 37:34",
+      "icon_ids": [],
+      "icon_status": "unmatched"
+    },
+    {
+      "term_id": "D351",
+      "order": 21,
+      "word_zh": "滋養",
+      "word_en": "Nourishment",
+      "category": "08｜生活、人際與生活智慧（替換稿）",
+      "scripture_reference": "創世記 48:15",
+      "icon_ids": [],
+      "icon_status": "unmatched"
+    },
+    {
+      "term_id": "D156",
+      "order": 22,
+      "word_zh": "探訪",
+      "word_en": "Visitation",
+      "category": "04｜使命",
+      "scripture_reference": "創世記 50:24",
+      "icon_ids": [],
+      "icon_status": "unmatched"
+    },
+    {
+      "term_id": "D256",
+      "order": 23,
+      "word_zh": "嘆息",
+      "word_en": "Sigh",
+      "category": "06｜情感與經歷",
+      "scripture_reference": "出埃及記 2:23",
+      "icon_ids": [],
+      "icon_status": "unmatched"
+    },
+    {
+      "term_id": "D039",
+      "order": 24,
+      "word_zh": "救贖",
+      "word_en": "Redemption",
+      "category": "01｜神性",
+      "scripture_reference": "出埃及記 6:6",
+      "icon_ids": [],
+      "icon_status": "unmatched"
+    },
+    {
+      "term_id": "D238",
+      "order": 25,
+      "word_zh": "沉默",
+      "word_en": "Silence",
+      "category": "06｜情感與經歷",
+      "scripture_reference": "出埃及記 14:14",
+      "icon_ids": [],
+      "icon_status": "unmatched"
+    },
+    {
+      "term_id": "D029",
+      "order": 26,
+      "word_zh": "拯救",
+      "word_en": "Deliverance",
+      "category": "01｜神性",
+      "scripture_reference": "出埃及記 15:2",
+      "icon_ids": [],
+      "icon_status": "unmatched"
+    },
+    {
+      "term_id": "D028",
+      "order": 27,
+      "word_zh": "醫治",
+      "word_en": "Healing",
+      "category": "01｜神性",
+      "scripture_reference": "出埃及記 15:26",
+      "icon_ids": [],
+      "icon_status": "unmatched"
+    },
+    {
+      "term_id": "D335",
+      "order": 28,
+      "word_zh": "界線",
+      "word_en": "Boundaries",
+      "category": "08｜生活、人際與生活智慧（替換稿）",
+      "scripture_reference": "出埃及記 19:12",
+      "icon_ids": [],
+      "icon_status": "unmatched"
+    },
+    {
+      "term_id": "D232",
+      "order": 29,
+      "word_zh": "震撼",
+      "word_en": "Awe",
+      "category": "06｜情感與經歷",
+      "scripture_reference": "出埃及記 19:18",
+      "icon_ids": [],
+      "icon_status": "unmatched"
+    },
+    {
+      "term_id": "D219",
+      "order": 30,
+      "word_zh": "歇息",
+      "word_en": "Repose",
+      "category": "05｜生命",
+      "scripture_reference": "出埃及記 23:12",
+      "icon_ids": [],
+      "icon_status": "unmatched"
+    },
+    {
+      "term_id": "D077",
+      "order": 31,
+      "word_zh": "團聚",
+      "word_en": "Togetherness",
+      "category": "02｜應許",
+      "scripture_reference": "出埃及記 29:42",
+      "icon_ids": [],
+      "icon_status": "unmatched"
+    },
+    {
+      "term_id": "D008",
+      "order": 32,
+      "word_zh": "慈愛",
+      "word_en": "Lovingkindness",
+      "category": "01｜神性",
+      "scripture_reference": "出埃及記 34:6",
+      "icon_ids": [],
+      "icon_status": "unmatched"
+    },
+    {
+      "term_id": "D010",
+      "order": 33,
+      "word_zh": "憐憫",
+      "word_en": "Mercy",
+      "category": "01｜神性",
+      "scripture_reference": "出埃及記 34:6",
+      "icon_ids": [],
+      "icon_status": "unmatched"
+    },
+    {
+      "term_id": "D011",
+      "order": 34,
+      "word_zh": "恩典",
+      "word_en": "Grace",
+      "category": "01｜神性",
+      "scripture_reference": "出埃及記 34:6",
+      "icon_ids": [],
+      "icon_status": "unmatched"
+    },
+    {
+      "term_id": "D364",
+      "order": 35,
+      "word_zh": "不輕易發怒",
+      "word_en": "Slow to anger",
+      "category": "08｜生活、人際與生活智慧（替換稿）",
+      "scripture_reference": "出埃及記 34:6",
+      "icon_ids": [],
+      "icon_status": "unmatched"
+    },
+    {
+      "term_id": "D088",
+      "order": 36,
+      "word_zh": "慷慨",
+      "word_en": "Generosity",
+      "category": "03｜品格",
+      "scripture_reference": "出埃及記 35:5",
+      "icon_ids": [],
+      "icon_status": "unmatched"
+    },
+    {
+      "term_id": "D344",
+      "order": 37,
+      "word_zh": "技藝",
+      "word_en": "Craftsmanship",
+      "category": "08｜生活、人際與生活智慧（替換稿）",
+      "scripture_reference": "出埃及記 35:32",
+      "icon_ids": [],
+      "icon_status": "unmatched"
+    },
+    {
+      "term_id": "D345",
+      "order": 38,
+      "word_zh": "創意",
+      "word_en": "Ingenuity",
+      "category": "08｜生活、人際與生活智慧（替換稿）",
+      "scripture_reference": "出埃及記 35:32",
+      "icon_ids": [],
+      "icon_status": "unmatched"
+    },
+    {
+      "term_id": "D001",
+      "order": 39,
+      "word_zh": "聖潔",
+      "word_en": "Holiness",
+      "category": "01｜神性",
+      "scripture_reference": "利未記 19:2",
+      "icon_ids": [],
+      "icon_status": "unmatched"
+    },
+    {
+      "term_id": "D142",
+      "order": 40,
+      "word_zh": "修剪",
+      "word_en": "Pruning",
+      "category": "04｜使命",
+      "scripture_reference": "利未記 25:3",
+      "icon_ids": [],
+      "icon_status": "unmatched"
+    },
+    {
+      "term_id": "D036",
+      "order": 41,
+      "word_zh": "祝福",
+      "word_en": "Blessing",
+      "category": "01｜神性",
+      "scripture_reference": "民數記 6:24",
+      "icon_ids": [],
+      "icon_status": "unmatched"
+    },
+    {
+      "term_id": "D112",
+      "order": 42,
+      "word_zh": "專一",
+      "word_en": "Devotion",
+      "category": "03｜品格",
+      "scripture_reference": "民數記 14:24",
+      "icon_ids": [],
+      "icon_status": "unmatched"
+    },
+    {
+      "term_id": "D341",
+      "order": 43,
+      "word_zh": "專注",
+      "word_en": "Focus",
+      "category": "08｜生活、人際與生活智慧（替換稿）",
+      "scripture_reference": "申命記 1:36",
+      "icon_ids": [],
+      "icon_status": "unmatched"
+    },
+    {
+      "term_id": "D160",
+      "order": 44,
+      "word_zh": "傳承",
+      "word_en": "Legacy",
+      "category": "04｜使命",
+      "scripture_reference": "申命記 4:9",
+      "icon_ids": [],
+      "icon_status": "unmatched"
+    },
+    {
+      "term_id": "D211",
+      "order": 45,
+      "word_zh": "探索",
+      "word_en": "Exploration",
+      "category": "05｜生命",
+      "scripture_reference": "申命記 4:29",
+      "icon_ids": [],
+      "icon_status": "unmatched"
+    },
+    {
+      "term_id": "D034",
+      "order": 46,
+      "word_zh": "揀選",
+      "word_en": "Election",
+      "category": "01｜神性",
+      "scripture_reference": "申命記 7:6",
+      "icon_ids": [],
+      "icon_status": "unmatched"
+    },
+    {
+      "term_id": "D009",
+      "order": 47,
+      "word_zh": "信實",
+      "word_en": "Faithfulness",
+      "category": "01｜神性",
+      "scripture_reference": "申命記 7:9",
+      "icon_ids": [],
+      "icon_status": "unmatched"
+    },
+    {
+      "term_id": "D116",
+      "order": 48,
+      "word_zh": "守約",
+      "word_en": "Covenant keeping",
+      "category": "03｜品格",
+      "scripture_reference": "申命記 7:9",
+      "icon_ids": [],
+      "icon_status": "unmatched"
+    },
+    {
+      "term_id": "D024",
+      "order": 49,
+      "word_zh": "眷顧",
+      "word_en": "Providential care",
+      "category": "01｜神性",
+      "scripture_reference": "申命記 11:12",
+      "icon_ids": [],
+      "icon_status": "unmatched"
+    },
+    {
+      "term_id": "D354",
+      "order": 50,
+      "word_zh": "家園",
+      "word_en": "Home",
+      "category": "08｜生活、人際與生活智慧（替換稿）",
+      "scripture_reference": "申命記 12:5",
+      "icon_ids": [],
+      "icon_status": "unmatched"
+    },
+    {
+      "term_id": "D339",
+      "order": 51,
+      "word_zh": "歡樂",
+      "word_en": "Rejoicing",
+      "category": "08｜生活、人際與生活智慧（替換稿）",
+      "scripture_reference": "申命記 12:7",
+      "icon_ids": [],
+      "icon_status": "unmatched"
+    },
+    {
+      "term_id": "D210",
+      "order": 52,
+      "word_zh": "美名",
+      "word_en": "Good name",
+      "category": "05｜生命",
+      "scripture_reference": "申命記 26:19",
+      "icon_ids": [],
+      "icon_status": "unmatched"
+    },
+    {
+      "term_id": "D246",
+      "order": 53,
+      "word_zh": "轉機",
+      "word_en": "Turning point",
+      "category": "06｜情感與經歷",
+      "scripture_reference": "申命記 30:3",
+      "icon_ids": [],
+      "icon_status": "unmatched"
+    },
+    {
+      "term_id": "D182",
+      "order": 54,
+      "word_zh": "選擇",
+      "word_en": "Choice",
+      "category": "05｜生命",
+      "scripture_reference": "申命記 30:19",
+      "icon_ids": [],
+      "icon_status": "unmatched"
+    },
+    {
+      "term_id": "D244",
+      "order": 55,
+      "word_zh": "振作",
+      "word_en": "Resolve",
+      "category": "06｜情感與經歷",
+      "scripture_reference": "申命記 31:6",
+      "icon_ids": [],
+      "icon_status": "unmatched"
+    },
+    {
+      "term_id": "D323",
+      "order": 56,
+      "word_zh": "傾聽",
+      "word_en": "Listening",
+      "category": "08｜生活、人際與生活智慧（替換稿）",
+      "scripture_reference": "申命記 32:1",
+      "icon_ids": [],
+      "icon_status": "unmatched"
+    },
+    {
+      "term_id": "D007",
+      "order": 57,
+      "word_zh": "公義",
+      "word_en": "Righteousness",
+      "category": "01｜神性",
+      "scripture_reference": "申命記 32:4",
+      "icon_ids": [],
+      "icon_status": "unmatched"
+    },
+    {
+      "term_id": "D017",
+      "order": 58,
+      "word_zh": "完全",
+      "word_en": "Perfection",
+      "category": "01｜神性",
+      "scripture_reference": "申命記 32:4",
+      "icon_ids": [],
+      "icon_status": "unmatched"
+    },
+    {
+      "term_id": "D067",
+      "order": 59,
+      "word_zh": "甘露",
+      "word_en": "Dew",
+      "category": "02｜應許",
+      "scripture_reference": "申命記 33:13",
+      "icon_ids": [],
+      "icon_status": "unmatched"
+    },
+    {
+      "term_id": "D234",
+      "order": 60,
+      "word_zh": "歡慶",
+      "word_en": "Celebration",
+      "category": "06｜情感與經歷",
+      "scripture_reference": "申命記 33:18",
+      "icon_ids": [],
+      "icon_status": "unmatched"
+    },
+    {
+      "term_id": "D239",
+      "order": 61,
+      "word_zh": "寧靜",
+      "word_en": "Stillness",
+      "category": "06｜情感與經歷",
+      "scripture_reference": "約書亞記 23:1",
+      "icon_ids": [],
+      "icon_status": "unmatched"
+    },
+    {
+      "term_id": "D092",
+      "order": 62,
+      "word_zh": "真誠",
+      "word_en": "Sincerity",
+      "category": "03｜品格",
+      "scripture_reference": "約書亞記 24:14",
+      "icon_ids": [],
+      "icon_status": "unmatched"
+    },
+    {
+      "term_id": "D325",
+      "order": 63,
+      "word_zh": "尊重",
+      "word_en": "Respect",
+      "category": "08｜生活、人際與生活智慧（替換稿）",
+      "scripture_reference": "撒母耳記上 2:30",
+      "icon_ids": [],
+      "icon_status": "unmatched"
+    },
+    {
+      "term_id": "D140",
+      "order": 64,
+      "word_zh": "收割",
+      "word_en": "Harvest",
+      "category": "04｜使命",
+      "scripture_reference": "撒母耳記上 6:13",
+      "icon_ids": [],
+      "icon_status": "unmatched"
+    },
+    {
+      "term_id": "D199",
+      "order": 65,
+      "word_zh": "禁食",
+      "word_en": "Fasting",
+      "category": "05｜生命",
+      "scripture_reference": "撒母耳記上 7:6",
+      "icon_ids": [],
+      "icon_status": "unmatched"
+    },
+    {
+      "term_id": "D255",
+      "order": 66,
+      "word_zh": "呼求",
+      "word_en": "Cry",
+      "category": "06｜情感與經歷",
+      "scripture_reference": "撒母耳記上 7:8",
+      "icon_ids": [],
+      "icon_status": "unmatched"
+    },
+    {
+      "term_id": "D242",
+      "order": 67,
+      "word_zh": "感動",
+      "word_en": "Inspiration",
+      "category": "06｜情感與經歷",
+      "scripture_reference": "撒母耳記上 10:6",
+      "icon_ids": [],
+      "icon_status": "unmatched"
+    },
+    {
+      "term_id": "D193",
+      "order": 68,
+      "word_zh": "親近",
+      "word_en": "Nearness",
+      "category": "05｜生命",
+      "scripture_reference": "撒母耳記上 14:36",
+      "icon_ids": [],
+      "icon_status": "unmatched"
+    },
+    {
+      "term_id": "D085",
+      "order": 69,
+      "word_zh": "勇敢",
+      "word_en": "Courage",
+      "category": "03｜品格",
+      "scripture_reference": "撒母耳記上 16:18",
+      "icon_ids": [],
+      "icon_status": "unmatched"
+    },
+    {
+      "term_id": "D187",
+      "order": 70,
+      "word_zh": "依靠",
+      "word_en": "Reliance",
+      "category": "05｜生命",
+      "scripture_reference": "撒母耳記上 23:16",
+      "icon_ids": [],
+      "icon_status": "unmatched"
+    },
+    {
+      "term_id": "D050",
+      "order": 71,
+      "word_zh": "保障",
+      "word_en": "Security",
+      "category": "02｜應許",
+      "scripture_reference": "撒母耳記上 25:16",
+      "icon_ids": [],
+      "icon_status": "unmatched"
+    },
+    {
+      "term_id": "D228",
+      "order": 72,
+      "word_zh": "失落",
+      "word_en": "Loss",
+      "category": "06｜情感與經歷",
+      "scripture_reference": "撒母耳記上 30:19",
+      "icon_ids": [],
+      "icon_status": "unmatched"
+    },
+    {
+      "term_id": "D146",
+      "order": 73,
+      "word_zh": "跟隨",
+      "word_en": "Following",
+      "category": "04｜使命",
+      "scripture_reference": "列王紀上 1:40",
+      "icon_ids": [],
+      "icon_status": "unmatched"
+    },
+    {
+      "term_id": "D202",
+      "order": 74,
+      "word_zh": "立約",
+      "word_en": "Covenant",
+      "category": "05｜生命",
+      "scripture_reference": "列王紀上 5:12",
+      "icon_ids": [],
+      "icon_status": "unmatched"
+    },
+    {
+      "term_id": "D052",
+      "order": 75,
+      "word_zh": "產業",
+      "word_en": "Inheritance",
+      "category": "02｜應許",
+      "scripture_reference": "列王紀上 8:53",
+      "icon_ids": [],
+      "icon_status": "unmatched"
+    },
+    {
+      "term_id": "D329",
+      "order": 76,
+      "word_zh": "修復",
+      "word_en": "Mending",
+      "category": "08｜生活、人際與生活智慧（替換稿）",
+      "scripture_reference": "列王紀上 11:27",
+      "icon_ids": [],
+      "icon_status": "unmatched"
+    },
+    {
+      "term_id": "D128",
+      "order": 77,
+      "word_zh": "熱忱",
+      "word_en": "Zeal",
+      "category": "03｜品格",
+      "scripture_reference": "列王紀上 19:10",
+      "icon_ids": [],
+      "icon_status": "unmatched"
+    },
+    {
+      "term_id": "D147",
+      "order": 78,
+      "word_zh": "門徒",
+      "word_en": "Discipleship",
+      "category": "04｜使命",
+      "scripture_reference": "列王紀下 2:3",
+      "icon_ids": [],
+      "icon_status": "unmatched"
+    },
+    {
+      "term_id": "D143",
+      "order": 79,
+      "word_zh": "守望",
+      "word_en": "Vigilance",
+      "category": "04｜使命",
+      "scripture_reference": "列王紀下 9:17",
+      "icon_ids": [],
+      "icon_status": "unmatched"
+    },
+    {
+      "term_id": "D076",
+      "order": 80,
+      "word_zh": "安居",
+      "word_en": "Dwelling",
+      "category": "02｜應許",
+      "scripture_reference": "列王紀下 13:5",
+      "icon_ids": [],
+      "icon_status": "unmatched"
+    },
+    {
+      "term_id": "D334",
+      "order": 81,
+      "word_zh": "應允",
+      "word_en": "Consent",
+      "category": "08｜生活、人際與生活智慧（替換稿）",
+      "scripture_reference": "歷代志上 4:10",
+      "icon_ids": [],
+      "icon_status": "unmatched"
+    },
+    {
+      "term_id": "D138",
+      "order": 82,
+      "word_zh": "建造",
+      "word_en": "Building",
+      "category": "04｜使命",
+      "scripture_reference": "歷代志上 14:1",
+      "icon_ids": [],
+      "icon_status": "unmatched"
+    },
+    {
+      "term_id": "D217",
+      "order": 83,
+      "word_zh": "預備",
+      "word_en": "Preparation",
+      "category": "05｜生命",
+      "scripture_reference": "歷代志上 15:1",
+      "icon_ids": [],
+      "icon_status": "unmatched"
+    },
+    {
+      "term_id": "D198",
+      "order": 84,
+      "word_zh": "讚美",
+      "word_en": "Praise",
+      "category": "05｜生命",
+      "scripture_reference": "歷代志上 16:4",
+      "icon_ids": [],
+      "icon_status": "unmatched"
+    },
+    {
+      "term_id": "D180",
+      "order": 85,
+      "word_zh": "尋求",
+      "word_en": "Seeking",
+      "category": "05｜生命",
+      "scripture_reference": "歷代志上 16:11",
+      "icon_ids": [],
+      "icon_status": "unmatched"
+    },
+    {
+      "term_id": "D201",
+      "order": 86,
+      "word_zh": "記念",
+      "word_en": "Remembrance",
+      "category": "05｜生命",
+      "scripture_reference": "歷代志上 16:12",
+      "icon_ids": [],
+      "icon_status": "unmatched"
+    },
+    {
+      "term_id": "D097",
+      "order": 87,
+      "word_zh": "敬畏",
+      "word_en": "Reverence",
+      "category": "03｜品格",
+      "scripture_reference": "歷代志上 16:25",
+      "icon_ids": [],
+      "icon_status": "unmatched"
+    },
+    {
+      "term_id": "D197",
+      "order": 88,
+      "word_zh": "敬拜",
+      "word_en": "Worship",
+      "category": "05｜生命",
+      "scripture_reference": "歷代志上 16:29",
+      "icon_ids": [],
+      "icon_status": "unmatched"
+    },
+    {
+      "term_id": "D064",
+      "order": 89,
+      "word_zh": "堅立",
+      "word_en": "Establishment",
+      "category": "02｜應許",
+      "scripture_reference": "歷代志上 17:14",
+      "icon_ids": [],
+      "icon_status": "unmatched"
+    },
+    {
+      "term_id": "D145",
+      "order": 90,
+      "word_zh": "差遣",
+      "word_en": "Sending",
+      "category": "04｜使命",
+      "scripture_reference": "歷代志上 19:2",
+      "icon_ids": [],
+      "icon_status": "unmatched"
+    },
+    {
+      "term_id": "D196",
+      "order": 91,
+      "word_zh": "禱告",
+      "word_en": "Prayer",
+      "category": "05｜生命",
+      "scripture_reference": "歷代志上 21:8",
+      "icon_ids": [],
+      "icon_status": "unmatched"
+    },
+    {
+      "term_id": "D042",
+      "order": 92,
+      "word_zh": "平安",
+      "word_en": "Peace",
+      "category": "02｜應許",
+      "scripture_reference": "歷代志上 22:9",
+      "icon_ids": [],
+      "icon_status": "unmatched"
+    },
+    {
+      "term_id": "D203",
+      "order": 93,
+      "word_zh": "分別為聖",
+      "word_en": "Consecration",
+      "category": "05｜生命",
+      "scripture_reference": "歷代志上 26:27",
+      "icon_ids": [],
+      "icon_status": "unmatched"
+    },
+    {
+      "term_id": "D031",
+      "order": 94,
+      "word_zh": "鑒察",
+      "word_en": "Examination",
+      "category": "01｜神性",
+      "scripture_reference": "歷代志上 28:9",
+      "icon_ids": [],
+      "icon_status": "unmatched"
+    },
+    {
+      "term_id": "D002",
+      "order": 95,
+      "word_zh": "榮耀",
+      "word_en": "Glory",
+      "category": "01｜神性",
+      "scripture_reference": "歷代志上 29:11",
+      "icon_ids": [],
+      "icon_status": "unmatched"
+    },
+    {
+      "term_id": "D015",
+      "order": 96,
+      "word_zh": "威嚴",
+      "word_en": "Majesty",
+      "category": "01｜神性",
+      "scripture_reference": "歷代志上 29:11",
+      "icon_ids": [],
+      "icon_status": "unmatched"
+    },
+    {
+      "term_id": "D144",
+      "order": 97,
+      "word_zh": "奉獻",
+      "word_en": "Offering",
+      "category": "04｜使命",
+      "scripture_reference": "歷代志上 29:14",
+      "icon_ids": [],
+      "icon_status": "unmatched"
+    },
+    {
+      "term_id": "D251",
+      "order": 98,
+      "word_zh": "寄居",
+      "word_en": "Sojourning",
+      "category": "06｜情感與經歷",
+      "scripture_reference": "歷代志上 29:15",
+      "icon_ids": [],
+      "icon_status": "unmatched"
+    },
+    {
+      "term_id": "D087",
+      "order": 99,
+      "word_zh": "正直",
+      "word_en": "Integrity",
+      "category": "03｜品格",
+      "scripture_reference": "歷代志上 29:17",
+      "icon_ids": [],
+      "icon_status": "unmatched"
+    },
+    {
+      "term_id": "D094",
+      "order": 100,
+      "word_zh": "順服",
+      "word_en": "Obedience",
+      "category": "03｜品格",
+      "scripture_reference": "歷代志上 29:24",
+      "icon_ids": [],
+      "icon_status": "unmatched"
+    },
+    {
+      "term_id": "D152",
+      "order": 101,
+      "word_zh": "同工",
+      "word_en": "Partnership",
+      "category": "04｜使命",
+      "scripture_reference": "歷代志下 2:8",
+      "icon_ids": [],
+      "icon_status": "unmatched"
+    },
+    {
+      "term_id": "D044",
+      "order": 102,
+      "word_zh": "安息",
+      "word_en": "Rest",
+      "category": "02｜應許",
+      "scripture_reference": "歷代志下 6:41",
+      "icon_ids": [],
+      "icon_status": "unmatched"
+    },
+    {
+      "term_id": "D224",
+      "order": 103,
+      "word_zh": "恐懼",
+      "word_en": "Fear",
+      "category": "06｜情感與經歷",
+      "scripture_reference": "歷代志下 20:15",
+      "icon_ids": [],
+      "icon_status": "unmatched"
+    },
+    {
+      "term_id": "D184",
+      "order": 104,
+      "word_zh": "轉向",
+      "word_en": "Turning",
+      "category": "05｜生命",
+      "scripture_reference": "歷代志下 30:6",
+      "icon_ids": [],
+      "icon_status": "unmatched"
+    },
+    {
+      "term_id": "D078",
+      "order": 105,
+      "word_zh": "歸回",
+      "word_en": "Return",
+      "category": "02｜應許",
+      "scripture_reference": "歷代志下 30:9",
+      "icon_ids": [],
+      "icon_status": "unmatched"
+    },
+    {
+      "term_id": "D124",
+      "order": 106,
+      "word_zh": "無懼",
+      "word_en": "Fearlessness",
+      "category": "03｜品格",
+      "scripture_reference": "歷代志下 32:8",
+      "icon_ids": [],
+      "icon_status": "unmatched"
+    },
+    {
+      "term_id": "D057",
+      "order": 107,
+      "word_zh": "復興",
+      "word_en": "Revival",
+      "category": "02｜應許",
+      "scripture_reference": "以斯拉記 9:9",
+      "icon_ids": [],
+      "icon_status": "unmatched"
+    },
+    {
+      "term_id": "D058",
+      "order": 108,
+      "word_zh": "恢復",
+      "word_en": "Restoration",
+      "category": "02｜應許",
+      "scripture_reference": "以斯拉記 9:9",
+      "icon_ids": [],
+      "icon_status": "unmatched"
+    },
+    {
+      "term_id": "D209",
+      "order": 109,
+      "word_zh": "重建",
+      "word_en": "Rebuilding",
+      "category": "05｜生命",
+      "scripture_reference": "以斯拉記 9:9",
+      "icon_ids": [],
+      "icon_status": "unmatched"
+    },
+    {
+      "term_id": "D236",
+      "order": 110,
+      "word_zh": "甘甜",
+      "word_en": "Sweetness",
+      "category": "06｜情感與經歷",
+      "scripture_reference": "尼希米記 8:10",
+      "icon_ids": [],
+      "icon_status": "unmatched"
+    },
+    {
+      "term_id": "D175",
+      "order": 111,
+      "word_zh": "萌芽",
+      "word_en": "Germination",
+      "category": "05｜生命",
+      "scripture_reference": "約伯記 14:7",
+      "icon_ids": [],
+      "icon_status": "unmatched"
+    },
+    {
+      "term_id": "D321",
+      "order": 112,
+      "word_zh": "珍惜",
+      "word_en": "Cherish",
+      "category": "08｜生活、人際與生活智慧（替換稿）",
+      "scripture_reference": "約伯記 23:12",
+      "icon_ids": [],
+      "icon_status": "unmatched"
+    },
+    {
+      "term_id": "D359",
+      "order": 113,
+      "word_zh": "深度",
+      "word_en": "Depth",
+      "category": "08｜生活、人際與生活智慧（替換稿）",
+      "scripture_reference": "約伯記 38:16",
+      "icon_ids": [],
+      "icon_status": "unmatched"
+    },
+    {
+      "term_id": "D363",
+      "order": 114,
+      "word_zh": "溫暖",
+      "word_en": "Warmth",
+      "category": "08｜生活、人際與生活智慧（替換稿）",
+      "scripture_reference": "約伯記 39:14",
+      "icon_ids": [],
+      "icon_status": "unmatched"
+    },
+    {
+      "term_id": "D114",
+      "order": 115,
+      "word_zh": "沉著",
+      "word_en": "Composure",
+      "category": "03｜品格",
+      "scripture_reference": "約伯記 39:22",
+      "icon_ids": [],
+      "icon_status": "unmatched"
+    },
+    {
+      "term_id": "D266",
+      "order": 116,
+      "word_zh": "蒙福",
+      "word_en": "Blessedness",
+      "category": null,
+      "scripture_reference": "詩篇 1:1",
+      "icon_ids": [],
+      "icon_status": "unmatched"
+    },
+    {
+      "term_id": "D360",
+      "order": 117,
+      "word_zh": "寬廣",
+      "word_en": "Spaciousness",
+      "category": "08｜生活、人際與生活智慧（替換稿）",
+      "scripture_reference": "詩篇 4:1",
+      "icon_ids": [],
+      "icon_status": "unmatched"
+    },
+    {
+      "term_id": "D274",
+      "order": 118,
+      "word_zh": "心中歡喜",
+      "word_en": "Gladness of heart",
+      "category": null,
+      "scripture_reference": "詩篇 4:7",
+      "icon_ids": [],
+      "icon_status": "unmatched"
+    },
+    {
+      "term_id": "D279",
+      "order": 119,
+      "word_zh": "安然躺臥",
+      "word_en": "Peaceful sleep",
+      "category": null,
+      "scripture_reference": "詩篇 4:8",
+      "icon_ids": [],
+      "icon_status": "unmatched"
+    },
+    {
+      "term_id": "D292",
+      "order": 120,
+      "word_zh": "不動搖",
+      "word_en": "Unshaken",
+      "category": null,
+      "scripture_reference": "詩篇 16:8",
+      "icon_ids": [],
+      "icon_status": "unmatched"
+    },
+    {
+      "term_id": "D356",
+      "order": 121,
+      "word_zh": "足跡",
+      "word_en": "Footsteps",
+      "category": "08｜生活、人際與生活智慧（替換稿）",
+      "scripture_reference": "詩篇 17:5",
+      "icon_ids": [],
+      "icon_status": "unmatched"
+    },
+    {
+      "term_id": "D346",
+      "order": 122,
+      "word_zh": "計畫",
+      "word_en": "Planning",
+      "category": "08｜生活、人際與生活智慧（替換稿）",
+      "scripture_reference": "詩篇 20:4",
+      "icon_ids": [],
+      "icon_status": "unmatched"
+    },
+    {
+      "term_id": "D245",
+      "order": 123,
+      "word_zh": "甦醒",
+      "word_en": "Revitalization",
+      "category": "06｜情感與經歷",
+      "scripture_reference": "詩篇 23:3",
+      "icon_ids": [],
+      "icon_status": "unmatched"
+    },
+    {
+      "term_id": "D298",
+      "order": 124,
+      "word_zh": "心靈甦醒",
+      "word_en": "Soul restoration",
+      "category": null,
+      "scripture_reference": "詩篇 23:3",
+      "icon_ids": [],
+      "icon_status": "unmatched"
+    },
+    {
+      "term_id": "D019",
+      "order": 125,
+      "word_zh": "真理",
+      "word_en": "Truth",
+      "category": "01｜神性",
+      "scripture_reference": "詩篇 25:5",
+      "icon_ids": [],
+      "icon_status": "unmatched"
+    },
+    {
+      "term_id": "D358",
+      "order": 126,
+      "word_zh": "仰望",
+      "word_en": "Looking to God",
+      "category": "08｜生活、人際與生活智慧（替換稿）",
+      "scripture_reference": "詩篇 25:15",
+      "icon_ids": [],
+      "icon_status": "unmatched"
+    },
+    {
+      "term_id": "D208",
+      "order": 127,
+      "word_zh": "破碎",
+      "word_en": "Brokenness",
+      "category": "05｜生命",
+      "scripture_reference": "詩篇 31:12",
+      "icon_ids": [],
+      "icon_status": "unmatched"
+    },
+    {
+      "term_id": "D027",
+      "order": 128,
+      "word_zh": "引導",
+      "word_en": "Guidance",
+      "category": "01｜神性",
+      "scripture_reference": "詩篇 32:8",
+      "icon_ids": [],
+      "icon_status": "unmatched"
+    },
+    {
+      "term_id": "D275",
+      "order": 129,
+      "word_zh": "得救拔",
+      "word_en": "Rescued",
+      "category": null,
+      "scripture_reference": "詩篇 34:17",
+      "icon_ids": [],
+      "icon_status": "unmatched"
+    },
+    {
+      "term_id": "D318",
+      "order": 130,
+      "word_zh": "有新歌",
+      "word_en": "New song",
+      "category": null,
+      "scripture_reference": "詩篇 40:3",
+      "icon_ids": [],
+      "icon_status": "unmatched"
+    },
+    {
+      "term_id": "D350",
+      "order": 131,
+      "word_zh": "芬芳",
+      "word_en": "Fragrance",
+      "category": "08｜生活、人際與生活智慧（替換稿）",
+      "scripture_reference": "詩篇 45:8",
+      "icon_ids": [],
+      "icon_status": "unmatched"
+    },
+    {
+      "term_id": "D263",
+      "order": 132,
+      "word_zh": "得釋懷",
+      "word_en": "Relief",
+      "category": null,
+      "scripture_reference": "詩篇 55:22",
+      "icon_ids": [],
+      "icon_status": "unmatched"
+    },
+    {
+      "term_id": "D237",
+      "order": 133,
+      "word_zh": "苦澀",
+      "word_en": "Bitterness",
+      "category": "06｜情感與經歷",
+      "scripture_reference": "詩篇 64:3",
+      "icon_ids": [],
+      "icon_status": "unmatched"
+    },
+    {
+      "term_id": "D223",
+      "order": 134,
+      "word_zh": "孤獨",
+      "word_en": "Solitude",
+      "category": "06｜情感與經歷",
+      "scripture_reference": "詩篇 68:6",
+      "icon_ids": [],
+      "icon_status": "unmatched"
+    },
+    {
+      "term_id": "D297",
+      "order": 135,
+      "word_zh": "有歸宿",
+      "word_en": "At home",
+      "category": null,
+      "scripture_reference": "詩篇 68:6",
+      "icon_ids": [],
+      "icon_status": "unmatched"
+    },
+    {
+      "term_id": "D108",
+      "order": 136,
+      "word_zh": "自省",
+      "word_en": "Introspection",
+      "category": "03｜品格",
+      "scripture_reference": "詩篇 77:6",
+      "icon_ids": [],
+      "icon_status": "unmatched"
+    },
+    {
+      "term_id": "D013",
+      "order": 137,
+      "word_zh": "良善",
+      "word_en": "Goodness",
+      "category": "01｜神性",
+      "scripture_reference": "詩篇 86:5",
+      "icon_ids": [],
+      "icon_status": "unmatched"
+    },
+    {
+      "term_id": "D003",
+      "order": 138,
+      "word_zh": "永恆",
+      "word_en": "Eternity",
+      "category": "01｜神性",
+      "scripture_reference": "詩篇 90:2",
+      "icon_ids": [],
+      "icon_status": "unmatched"
+    },
+    {
+      "term_id": "D309",
+      "order": 139,
+      "word_zh": "得庇護",
+      "word_en": "Shelter",
+      "category": null,
+      "scripture_reference": "詩篇 91:4",
+      "icon_ids": [],
+      "icon_status": "unmatched"
+    },
+    {
+      "term_id": "D016",
+      "order": 140,
+      "word_zh": "尊貴",
+      "word_en": "Honor",
+      "category": "01｜神性",
+      "scripture_reference": "詩篇 96:6",
+      "icon_ids": [],
+      "icon_status": "unmatched"
+    },
+    {
+      "term_id": "D030",
+      "order": 141,
+      "word_zh": "審判",
+      "word_en": "Judgment",
+      "category": "01｜神性",
+      "scripture_reference": "詩篇 96:13",
+      "icon_ids": [],
+      "icon_status": "unmatched"
+    },
+    {
+      "term_id": "D018",
+      "order": 142,
+      "word_zh": "不變",
+      "word_en": "Immutability",
+      "category": "01｜神性",
+      "scripture_reference": "詩篇 102:27",
+      "icon_ids": [],
+      "icon_status": "unmatched"
+    },
+    {
+      "term_id": "D033",
+      "order": 143,
+      "word_zh": "赦免",
+      "word_en": "Forgiveness",
+      "category": "01｜神性",
+      "scripture_reference": "詩篇 103:3",
+      "icon_ids": [],
+      "icon_status": "unmatched"
+    },
+    {
+      "term_id": "D320",
+      "order": 144,
+      "word_zh": "得憐惜",
+      "word_en": "Compassion received",
+      "category": null,
+      "scripture_reference": "詩篇 103:13",
+      "icon_ids": [],
+      "icon_status": "unmatched"
+    },
+    {
+      "term_id": "D014",
+      "order": 145,
+      "word_zh": "主權",
+      "word_en": "Sovereignty",
+      "category": "01｜神性",
+      "scripture_reference": "詩篇 103:19",
+      "icon_ids": [],
+      "icon_status": "unmatched"
+    },
+    {
+      "term_id": "D194",
+      "order": 146,
+      "word_zh": "渴慕",
+      "word_en": "Longing",
+      "category": "05｜生命",
+      "scripture_reference": "詩篇 107:9",
+      "icon_ids": [],
+      "icon_status": "unmatched"
+    },
+    {
+      "term_id": "D278",
+      "order": 147,
+      "word_zh": "心被堅固",
+      "word_en": "Established heart",
+      "category": null,
+      "scripture_reference": "詩篇 112:7",
+      "icon_ids": [],
+      "icon_status": "unmatched"
+    },
+    {
+      "term_id": "D195",
+      "order": 148,
+      "word_zh": "默想",
+      "word_en": "Meditation",
+      "category": "05｜生命",
+      "scripture_reference": "詩篇 119:15",
+      "icon_ids": [],
+      "icon_status": "unmatched"
+    },
+    {
+      "term_id": "D294",
+      "order": 149,
+      "word_zh": "得幫助",
+      "word_en": "Help received",
+      "category": null,
+      "scripture_reference": "詩篇 121:2",
+      "icon_ids": [],
+      "icon_status": "unmatched"
+    },
+    {
+      "term_id": "D026",
+      "order": 150,
+      "word_zh": "保守",
+      "word_en": "Preservation",
+      "category": "01｜神性",
+      "scripture_reference": "詩篇 121:7",
+      "icon_ids": [],
+      "icon_status": "unmatched"
+    },
+    {
+      "term_id": "D006",
+      "order": 151,
+      "word_zh": "無所不在",
+      "word_en": "Omnipresence",
+      "category": "01｜神性",
+      "scripture_reference": "詩篇 139:7",
+      "icon_ids": [],
+      "icon_status": "unmatched"
+    },
+    {
+      "term_id": "D310",
+      "order": 152,
+      "word_zh": "被扶起",
+      "word_en": "Lifted up",
+      "category": null,
+      "scripture_reference": "詩篇 145:14",
+      "icon_ids": [],
+      "icon_status": "unmatched"
+    },
+    {
+      "term_id": "D012",
+      "order": 153,
+      "word_zh": "智慧",
+      "word_en": "Wisdom",
+      "category": "01｜神性",
+      "scripture_reference": "箴言 2:6",
+      "icon_ids": [],
+      "icon_status": "unmatched"
+    },
+    {
+      "term_id": "D069",
+      "order": 154,
+      "word_zh": "生命樹",
+      "word_en": "Tree of life",
+      "category": "02｜應許",
+      "scripture_reference": "箴言 3:18",
+      "icon_ids": [],
+      "icon_status": "unmatched"
+    },
+    {
+      "term_id": "D332",
+      "order": 155,
+      "word_zh": "守密",
+      "word_en": "Confidentiality",
+      "category": "08｜生活、人際與生活智慧（替換稿）",
+      "scripture_reference": "箴言 11:13",
+      "icon_ids": [],
+      "icon_status": "unmatched"
+    },
+    {
+      "term_id": "D102",
+      "order": 156,
+      "word_zh": "仁慈",
+      "word_en": "Kindness",
+      "category": "03｜品格",
+      "scripture_reference": "箴言 11:17",
+      "icon_ids": [],
+      "icon_status": "unmatched"
+    },
+    {
+      "term_id": "D157",
+      "order": 157,
+      "word_zh": "施予",
+      "word_en": "Giving",
+      "category": "04｜使命",
+      "scripture_reference": "箴言 11:25",
+      "icon_ids": [],
+      "icon_status": "unmatched"
+    },
+    {
+      "term_id": "D089",
+      "order": 158,
+      "word_zh": "勤勉",
+      "word_en": "Diligence",
+      "category": "03｜品格",
+      "scripture_reference": "箴言 13:11",
+      "icon_ids": [],
+      "icon_status": "unmatched"
+    },
+    {
+      "term_id": "D111",
+      "order": 159,
+      "word_zh": "柔和",
+      "word_en": "Meekness",
+      "category": "03｜品格",
+      "scripture_reference": "箴言 15:1",
+      "icon_ids": [],
+      "icon_status": "unmatched"
+    },
+    {
+      "term_id": "D338",
+      "order": 160,
+      "word_zh": "衡量",
+      "word_en": "Measurement",
+      "category": "08｜生活、人際與生活智慧（替換稿）",
+      "scripture_reference": "箴言 16:2",
+      "icon_ids": [],
+      "icon_status": "unmatched"
+    },
+    {
+      "term_id": "D326",
+      "order": 161,
+      "word_zh": "友誼",
+      "word_en": "Friendship",
+      "category": "08｜生活、人際與生活智慧（替換稿）",
+      "scripture_reference": "箴言 17:17",
+      "icon_ids": [],
+      "icon_status": "unmatched"
+    },
+    {
+      "term_id": "D343",
+      "order": 162,
+      "word_zh": "求知",
+      "word_en": "Knowledge",
+      "category": "08｜生活、人際與生活智慧（替換稿）",
+      "scripture_reference": "箴言 18:15",
+      "icon_ids": [],
+      "icon_status": "unmatched"
+    },
+    {
+      "term_id": "D127",
+      "order": 163,
+      "word_zh": "寬恕",
+      "word_en": "Pardon",
+      "category": "03｜品格",
+      "scripture_reference": "箴言 19:11",
+      "icon_ids": [],
+      "icon_status": "unmatched"
+    },
+    {
+      "term_id": "D290",
+      "order": 164,
+      "word_zh": "有將來",
+      "word_en": "A future",
+      "category": null,
+      "scripture_reference": "箴言 23:18",
+      "icon_ids": [],
+      "icon_status": "unmatched"
+    },
+    {
+      "term_id": "D333",
+      "order": 165,
+      "word_zh": "忠告",
+      "word_en": "Counsel",
+      "category": "08｜生活、人際與生活智慧（替換稿）",
+      "scripture_reference": "箴言 27:9",
+      "icon_ids": [],
+      "icon_status": "unmatched"
+    },
+    {
+      "term_id": "D218",
+      "order": 166,
+      "word_zh": "盡力",
+      "word_en": "Endeavor",
+      "category": "05｜生命",
+      "scripture_reference": "傳道書 9:10",
+      "icon_ids": [],
+      "icon_status": "unmatched"
+    },
+    {
+      "term_id": "D348",
+      "order": 167,
+      "word_zh": "優美",
+      "word_en": "Elegance",
+      "category": "08｜生活、人際與生活智慧（替換稿）",
+      "scripture_reference": "雅歌 1:10",
+      "icon_ids": [],
+      "icon_status": "unmatched"
+    },
+    {
+      "term_id": "D173",
+      "order": 168,
+      "word_zh": "成熟",
+      "word_en": "Maturity",
+      "category": "05｜生命",
+      "scripture_reference": "雅歌 2:13",
+      "icon_ids": [],
+      "icon_status": "unmatched"
+    },
+    {
+      "term_id": "D367",
+      "order": 169,
+      "word_zh": "秀美",
+      "word_en": "Loveliness",
+      "category": "08｜生活、人際與生活智慧",
+      "scripture_reference": "雅歌 2:14",
+      "icon_ids": [],
+      "icon_status": "unmatched"
+    },
+    {
+      "term_id": "D222",
+      "order": 170,
+      "word_zh": "眼淚",
+      "word_en": "Tears",
+      "category": "06｜情感與經歷",
+      "scripture_reference": "以賽亞書 25:8",
+      "icon_ids": [],
+      "icon_status": "unmatched"
+    },
+    {
+      "term_id": "D080",
+      "order": 171,
+      "word_zh": "榮冠",
+      "word_en": "Diadem",
+      "category": "02｜應許",
+      "scripture_reference": "以賽亞書 28:5",
+      "icon_ids": [],
+      "icon_status": "unmatched"
+    },
+    {
+      "term_id": "D227",
+      "order": 172,
+      "word_zh": "困惑",
+      "word_en": "Confusion",
+      "category": "06｜情感與經歷",
+      "scripture_reference": "以賽亞書 29:24",
+      "icon_ids": [],
+      "icon_status": "unmatched"
+    },
+    {
+      "term_id": "D315",
+      "order": 173,
+      "word_zh": "有平靜",
+      "word_en": "Quietness",
+      "category": null,
+      "scripture_reference": "以賽亞書 30:15",
+      "icon_ids": [],
+      "icon_status": "unmatched"
+    },
+    {
+      "term_id": "D288",
+      "order": 174,
+      "word_zh": "安穩",
+      "word_en": "Quiet security",
+      "category": null,
+      "scripture_reference": "以賽亞書 32:18",
+      "icon_ids": [],
+      "icon_status": "unmatched"
+    },
+    {
+      "term_id": "D235",
+      "order": 175,
+      "word_zh": "雀躍",
+      "word_en": "Exultation",
+      "category": "06｜情感與經歷",
+      "scripture_reference": "以賽亞書 35:6",
+      "icon_ids": [],
+      "icon_status": "unmatched"
+    },
+    {
+      "term_id": "D349",
+      "order": 176,
+      "word_zh": "歌唱",
+      "word_en": "Singing",
+      "category": "08｜生活、人際與生活智慧（替換稿）",
+      "scripture_reference": "以賽亞書 35:6",
+      "icon_ids": [],
+      "icon_status": "unmatched"
+    },
+    {
+      "term_id": "D226",
+      "order": 177,
+      "word_zh": "疲乏",
+      "word_en": "Weariness",
+      "category": "06｜情感與經歷",
+      "scripture_reference": "以賽亞書 40:29",
+      "icon_ids": [],
+      "icon_status": "unmatched"
+    },
+    {
+      "term_id": "D303",
+      "order": 178,
+      "word_zh": "重新得力",
+      "word_en": "Renewed strength",
+      "category": null,
+      "scripture_reference": "以賽亞書 40:31",
+      "icon_ids": [],
+      "icon_status": "unmatched"
+    },
+    {
+      "term_id": "D154",
+      "order": 179,
+      "word_zh": "扶持",
+      "word_en": "Support",
+      "category": "04｜使命",
+      "scripture_reference": "以賽亞書 41:10",
+      "icon_ids": [],
+      "icon_status": "unmatched"
+    },
+    {
+      "term_id": "D301",
+      "order": 180,
+      "word_zh": "被珍視",
+      "word_en": "Preciousness",
+      "category": null,
+      "scripture_reference": "以賽亞書 43:4",
+      "icon_ids": [],
+      "icon_status": "unmatched"
+    },
+    {
+      "term_id": "D168",
+      "order": 181,
+      "word_zh": "開拓",
+      "word_en": "Pioneering",
+      "category": "04｜使命",
+      "scripture_reference": "以賽亞書 43:16",
+      "icon_ids": [],
+      "icon_status": "unmatched"
+    },
+    {
+      "term_id": "D212",
+      "order": 182,
+      "word_zh": "發現",
+      "word_en": "Discovery",
+      "category": "05｜生命",
+      "scripture_reference": "以賽亞書 43:19",
+      "icon_ids": [],
+      "icon_status": "unmatched"
+    },
+    {
+      "term_id": "D313",
+      "order": 183,
+      "word_zh": "有新路",
+      "word_en": "New way",
+      "category": null,
+      "scripture_reference": "以賽亞書 43:19",
+      "icon_ids": [],
+      "icon_status": "unmatched"
+    },
+    {
+      "term_id": "D207",
+      "order": 184,
+      "word_zh": "塑造",
+      "word_en": "Formation",
+      "category": "05｜生命",
+      "scripture_reference": "以賽亞書 44:2",
+      "icon_ids": [],
+      "icon_status": "unmatched"
+    },
+    {
+      "term_id": "D302",
+      "order": 185,
+      "word_zh": "得扶助",
+      "word_en": "Sustained",
+      "category": null,
+      "scripture_reference": "以賽亞書 46:4",
+      "icon_ids": [],
+      "icon_status": "unmatched"
+    },
+    {
+      "term_id": "D295",
+      "order": 186,
+      "word_zh": "蒙記念",
+      "word_en": "Remembered",
+      "category": null,
+      "scripture_reference": "以賽亞書 49:15",
+      "icon_ids": [],
+      "icon_status": "unmatched"
+    },
+    {
+      "term_id": "D270",
+      "order": 187,
+      "word_zh": "不忘記",
+      "word_en": "Unforgotten",
+      "category": null,
+      "scripture_reference": "以賽亞書 49:16",
+      "icon_ids": [],
+      "icon_status": "unmatched"
+    },
+    {
+      "term_id": "D110",
+      "order": 188,
+      "word_zh": "受教",
+      "word_en": "Teachability",
+      "category": "03｜品格",
+      "scripture_reference": "以賽亞書 50:4",
+      "icon_ids": [],
+      "icon_status": "unmatched"
+    },
+    {
+      "term_id": "D272",
+      "order": 189,
+      "word_zh": "得醫治",
+      "word_en": "Made whole",
+      "category": null,
+      "scripture_reference": "以賽亞書 53:5",
+      "icon_ids": [],
+      "icon_status": "unmatched"
+    },
+    {
+      "term_id": "D126",
+      "order": 190,
+      "word_zh": "可靠",
+      "word_en": "Dependability",
+      "category": "03｜品格",
+      "scripture_reference": "以賽亞書 55:3",
+      "icon_ids": [],
+      "icon_status": "unmatched"
+    },
+    {
+      "term_id": "D169",
+      "order": 191,
+      "word_zh": "照耀",
+      "word_en": "Shining",
+      "category": "04｜使命",
+      "scripture_reference": "以賽亞書 60:1",
+      "icon_ids": [],
+      "icon_status": "unmatched"
+    },
+    {
+      "term_id": "D035",
+      "order": 192,
+      "word_zh": "膏抹",
+      "word_en": "Anointing",
+      "category": "01｜神性",
+      "scripture_reference": "以賽亞書 61:1",
+      "icon_ids": [],
+      "icon_status": "unmatched"
+    },
+    {
+      "term_id": "D280",
+      "order": 193,
+      "word_zh": "喜樂油",
+      "word_en": "Oil of joy",
+      "category": null,
+      "scripture_reference": "以賽亞書 61:3",
+      "icon_ids": [],
+      "icon_status": "unmatched"
+    },
+    {
+      "term_id": "D296",
+      "order": 194,
+      "word_zh": "得榮美",
+      "word_en": "Beauty restored",
+      "category": null,
+      "scripture_reference": "以賽亞書 61:3",
+      "icon_ids": [],
+      "icon_status": "unmatched"
+    },
+    {
+      "term_id": "D271",
+      "order": 195,
+      "word_zh": "得安撫",
+      "word_en": "Consolation",
+      "category": null,
+      "scripture_reference": "以賽亞書 66:13",
+      "icon_ids": [],
+      "icon_status": "unmatched"
+    },
+    {
+      "term_id": "D353",
+      "order": 196,
+      "word_zh": "季節",
+      "word_en": "Seasons",
+      "category": "08｜生活、人際與生活智慧（替換稿）",
+      "scripture_reference": "耶利米書 8:7",
+      "icon_ids": [],
+      "icon_status": "unmatched"
+    },
+    {
+      "term_id": "D174",
+      "order": 197,
+      "word_zh": "扎根",
+      "word_en": "Rootedness",
+      "category": "05｜生命",
+      "scripture_reference": "耶利米書 17:8",
+      "icon_ids": [],
+      "icon_status": "unmatched"
+    },
+    {
+      "term_id": "D293",
+      "order": 198,
+      "word_zh": "有指望",
+      "word_en": "Expectation of good",
+      "category": null,
+      "scripture_reference": "耶利米書 29:11",
+      "icon_ids": [],
+      "icon_status": "unmatched"
+    },
+    {
+      "term_id": "D189",
+      "order": 199,
+      "word_zh": "合一",
+      "word_en": "Unity",
+      "category": "05｜生命",
+      "scripture_reference": "以西結書 11:19",
+      "icon_ids": [],
+      "icon_status": "unmatched"
+    },
+    {
+      "term_id": "D306",
+      "order": 200,
+      "word_zh": "得安居",
+      "word_en": "Safe dwelling",
+      "category": null,
+      "scripture_reference": "以西結書 34:28",
+      "icon_ids": [],
+      "icon_status": "unmatched"
+    },
+    {
+      "term_id": "D113",
+      "order": 201,
+      "word_zh": "持守",
+      "word_en": "Holding fast",
+      "category": "03｜品格",
+      "scripture_reference": "但以理書 1:8",
+      "icon_ids": [],
+      "icon_status": "unmatched"
+    },
+    {
+      "term_id": "D183",
+      "order": 202,
+      "word_zh": "決志",
+      "word_en": "Resolution",
+      "category": "05｜生命",
+      "scripture_reference": "但以理書 1:8",
+      "icon_ids": [],
+      "icon_status": "unmatched"
+    },
+    {
+      "term_id": "D135",
+      "order": 203,
+      "word_zh": "宣揚",
+      "word_en": "Proclamation",
+      "category": "04｜使命",
+      "scripture_reference": "但以理書 4:2",
+      "icon_ids": [],
+      "icon_status": "unmatched"
+    },
+    {
+      "term_id": "D098",
+      "order": 204,
+      "word_zh": "信靠",
+      "word_en": "Trust",
+      "category": "03｜品格",
+      "scripture_reference": "但以理書 6:23",
+      "icon_ids": [],
+      "icon_status": "unmatched"
+    },
+    {
+      "term_id": "D176",
+      "order": 205,
+      "word_zh": "開花",
+      "word_en": "Blossoming",
+      "category": "05｜生命",
+      "scripture_reference": "何西阿書 14:7",
+      "icon_ids": [],
+      "icon_status": "unmatched"
+    },
+    {
+      "term_id": "D103",
+      "order": 206,
+      "word_zh": "公平",
+      "word_en": "Fairness",
+      "category": "03｜品格",
+      "scripture_reference": "阿摩司書 5:24",
+      "icon_ids": [],
+      "icon_status": "unmatched"
+    },
+    {
+      "term_id": "D139",
+      "order": 207,
+      "word_zh": "撒種",
+      "word_en": "Sowing",
+      "category": "04｜使命",
+      "scripture_reference": "阿摩司書 9:13",
+      "icon_ids": [],
+      "icon_status": "unmatched"
+    },
+    {
+      "term_id": "D267",
+      "order": 208,
+      "word_zh": "重新站立",
+      "word_en": "Rising again",
+      "category": null,
+      "scripture_reference": "彌迦書 7:8",
+      "icon_ids": [],
+      "icon_status": "unmatched"
+    },
+    {
+      "term_id": "D220",
+      "order": 209,
+      "word_zh": "完成",
+      "word_en": "Completion",
+      "category": "05｜生命",
+      "scripture_reference": "撒迦利亞書 4:9",
+      "icon_ids": [],
+      "icon_status": "unmatched"
+    },
+    {
+      "term_id": "D206",
+      "order": 210,
+      "word_zh": "熬煉",
+      "word_en": "Refinement",
+      "category": "05｜生命",
+      "scripture_reference": "瑪拉基書 3:3",
+      "icon_ids": [],
+      "icon_status": "unmatched"
+    },
+    {
+      "term_id": "D240",
+      "order": 211,
+      "word_zh": "渴望",
+      "word_en": "Desire",
+      "category": "06｜情感與經歷",
+      "scripture_reference": "馬太福音 5:6",
+      "icon_ids": [],
+      "icon_status": "unmatched"
+    },
+    {
+      "term_id": "D241",
+      "order": 212,
+      "word_zh": "飢渴",
+      "word_en": "Hunger and thirst",
+      "category": "06｜情感與經歷",
+      "scripture_reference": "馬太福音 5:6",
+      "icon_ids": [],
+      "icon_status": "unmatched"
+    },
+    {
+      "term_id": "D300",
+      "order": 213,
+      "word_zh": "得飽足",
+      "word_en": "Filled",
+      "category": null,
+      "scripture_reference": "馬太福音 5:6",
+      "icon_ids": [],
+      "icon_status": "unmatched"
+    },
+    {
+      "term_id": "D159",
+      "order": 214,
+      "word_zh": "勸和",
+      "word_en": "Peacemaking",
+      "category": "04｜使命",
+      "scripture_reference": "馬太福音 5:9",
+      "icon_ids": [],
+      "icon_status": "unmatched"
+    },
+    {
+      "term_id": "D249",
+      "order": 215,
+      "word_zh": "流離",
+      "word_en": "Displacement",
+      "category": "06｜情感與經歷",
+      "scripture_reference": "馬太福音 9:36",
+      "icon_ids": [],
+      "icon_status": "unmatched"
+    },
+    {
+      "term_id": "D265",
+      "order": 216,
+      "word_zh": "得安歇",
+      "word_en": "Refreshment",
+      "category": null,
+      "scripture_reference": "馬太福音 11:28",
+      "icon_ids": [],
+      "icon_status": "unmatched"
+    },
+    {
+      "term_id": "D362",
+      "order": 217,
+      "word_zh": "輕盈",
+      "word_en": "Lightness",
+      "category": "08｜生活、人際與生活智慧（替換稿）",
+      "scripture_reference": "馬太福音 11:30",
+      "icon_ids": [],
+      "icon_status": "unmatched"
+    },
+    {
+      "term_id": "D150",
+      "order": 218,
+      "word_zh": "才幹",
+      "word_en": "Talent",
+      "category": "04｜使命",
+      "scripture_reference": "馬太福音 25:15",
+      "icon_ids": [],
+      "icon_status": "unmatched"
+    },
+    {
+      "term_id": "D312",
+      "order": 219,
+      "word_zh": "蒙恩",
+      "word_en": "Favored",
+      "category": null,
+      "scripture_reference": "路加福音 1:30",
+      "icon_ids": [],
+      "icon_status": "unmatched"
+    },
+    {
+      "term_id": "D105",
+      "order": 220,
+      "word_zh": "捨己",
+      "word_en": "Self-denial",
+      "category": "03｜品格",
+      "scripture_reference": "路加福音 9:23",
+      "icon_ids": [],
+      "icon_status": "unmatched"
+    },
+    {
+      "term_id": "D264",
+      "order": 221,
+      "word_zh": "被尋回",
+      "word_en": "Found again",
+      "category": null,
+      "scripture_reference": "路加福音 15:6",
+      "icon_ids": [],
+      "icon_status": "unmatched"
+    },
+    {
+      "term_id": "D319",
+      "order": 222,
+      "word_zh": "被擁抱",
+      "word_en": "Embraced",
+      "category": null,
+      "scripture_reference": "路加福音 15:20",
+      "icon_ids": [],
+      "icon_status": "unmatched"
+    },
+    {
+      "term_id": "D037",
+      "order": 223,
+      "word_zh": "神蹟",
+      "word_en": "Miracle",
+      "category": "01｜神性",
+      "scripture_reference": "約翰福音 2:11",
+      "icon_ids": [],
+      "icon_status": "unmatched"
+    },
+    {
+      "term_id": "D068",
+      "order": 224,
+      "word_zh": "活水",
+      "word_en": "Living water",
+      "category": "02｜應許",
+      "scripture_reference": "約翰福音 4:10",
+      "icon_ids": [],
+      "icon_status": "unmatched"
+    },
+    {
+      "term_id": "D277",
+      "order": 225,
+      "word_zh": "得自由",
+      "word_en": "Set free",
+      "category": null,
+      "scripture_reference": "約翰福音 8:36",
+      "icon_ids": [],
+      "icon_status": "unmatched"
+    },
+    {
+      "term_id": "D062",
+      "order": 226,
+      "word_zh": "開門",
+      "word_en": "Open door",
+      "category": "02｜應許",
+      "scripture_reference": "約翰福音 10:3",
+      "icon_ids": [],
+      "icon_status": "unmatched"
+    },
+    {
+      "term_id": "D284",
+      "order": 227,
+      "word_zh": "不孤單",
+      "word_en": "Not alone",
+      "category": null,
+      "scripture_reference": "約翰福音 16:32",
+      "icon_ids": [],
+      "icon_status": "unmatched"
+    },
+    {
+      "term_id": "D273",
+      "order": 228,
+      "word_zh": "有勇氣",
+      "word_en": "Take heart",
+      "category": null,
+      "scripture_reference": "約翰福音 16:33",
+      "icon_ids": [],
+      "icon_status": "unmatched"
+    },
+    {
+      "term_id": "D161",
+      "order": 229,
+      "word_zh": "異象",
+      "word_en": "Vision",
+      "category": "04｜使命",
+      "scripture_reference": "使徒行傳 2:17",
+      "icon_ids": [],
+      "icon_status": "unmatched"
+    },
+    {
+      "term_id": "D357",
+      "order": 230,
+      "word_zh": "遠方",
+      "word_en": "Distance",
+      "category": "08｜生活、人際與生活智慧（替換稿）",
+      "scripture_reference": "使徒行傳 2:39",
+      "icon_ids": [],
+      "icon_status": "unmatched"
+    },
+    {
+      "term_id": "D109",
+      "order": 231,
+      "word_zh": "悔改",
+      "word_en": "Repentance",
+      "category": "03｜品格",
+      "scripture_reference": "使徒行傳 3:19",
+      "icon_ids": [],
+      "icon_status": "unmatched"
+    },
+    {
+      "term_id": "D233",
+      "order": 232,
+      "word_zh": "驚奇",
+      "word_en": "Wonder",
+      "category": "06｜情感與經歷",
+      "scripture_reference": "使徒行傳 12:16",
+      "icon_ids": [],
+      "icon_status": "unmatched"
+    },
+    {
+      "term_id": "D066",
+      "order": 233,
+      "word_zh": "飽足",
+      "word_en": "Satisfaction",
+      "category": "02｜應許",
+      "scripture_reference": "使徒行傳 14:17",
+      "icon_ids": [],
+      "icon_status": "unmatched"
+    },
+    {
+      "term_id": "D253",
+      "order": 234,
+      "word_zh": "重擔",
+      "word_en": "Burden",
+      "category": "06｜情感與經歷",
+      "scripture_reference": "使徒行傳 15:28",
+      "icon_ids": [],
+      "icon_status": "unmatched"
+    },
+    {
+      "term_id": "D119",
+      "order": 235,
+      "word_zh": "好客",
+      "word_en": "Hospitality",
+      "category": "03｜品格",
+      "scripture_reference": "使徒行傳 28:7",
+      "icon_ids": [],
+      "icon_status": "unmatched"
+    },
+    {
+      "term_id": "D131",
+      "order": 236,
+      "word_zh": "呼召",
+      "word_en": "Calling",
+      "category": "04｜使命",
+      "scripture_reference": "羅馬書 1:6",
+      "icon_ids": [],
+      "icon_status": "unmatched"
+    },
+    {
+      "term_id": "D268",
+      "order": 237,
+      "word_zh": "蒙愛",
+      "word_en": "Belovedness",
+      "category": null,
+      "scripture_reference": "羅馬書 1:7",
+      "icon_ids": [],
+      "icon_status": "unmatched"
+    },
+    {
+      "term_id": "D099",
+      "order": 238,
+      "word_zh": "堅忍",
+      "word_en": "Perseverance",
+      "category": "03｜品格",
+      "scripture_reference": "羅馬書 5:4",
+      "icon_ids": [],
+      "icon_status": "unmatched"
+    },
+    {
+      "term_id": "D055",
+      "order": 239,
+      "word_zh": "新生",
+      "word_en": "New life",
+      "category": "02｜應許",
+      "scripture_reference": "羅馬書 6:4",
+      "icon_ids": [],
+      "icon_status": "unmatched"
+    },
+    {
+      "term_id": "D259",
+      "order": 240,
+      "word_zh": "掙扎",
+      "word_en": "Struggle",
+      "category": "06｜情感與經歷",
+      "scripture_reference": "羅馬書 7:23",
+      "icon_ids": [],
+      "icon_status": "unmatched"
+    },
+    {
+      "term_id": "D269",
+      "order": 241,
+      "word_zh": "有益處",
+      "word_en": "Working for good",
+      "category": null,
+      "scripture_reference": "羅馬書 8:28",
+      "icon_ids": [],
+      "icon_status": "unmatched"
+    },
+    {
+      "term_id": "D285",
+      "order": 242,
+      "word_zh": "不隔絕",
+      "word_en": "Inseparable love",
+      "category": null,
+      "scripture_reference": "羅馬書 8:39",
+      "icon_ids": [],
+      "icon_status": "unmatched"
+    },
+    {
+      "term_id": "D177",
+      "order": 243,
+      "word_zh": "蛻變",
+      "word_en": "Transformation",
+      "category": "05｜生命",
+      "scripture_reference": "羅馬書 12:2",
+      "icon_ids": [],
+      "icon_status": "unmatched"
+    },
+    {
+      "term_id": "D286",
+      "order": 244,
+      "word_zh": "心意更新",
+      "word_en": "Renewed mind",
+      "category": null,
+      "scripture_reference": "羅馬書 12:2",
+      "icon_ids": [],
+      "icon_status": "unmatched"
+    },
+    {
+      "term_id": "D322",
+      "order": 245,
+      "word_zh": "接納",
+      "word_en": "Acceptance",
+      "category": "08｜生活、人際與生活智慧（替換稿）",
+      "scripture_reference": "羅馬書 15:7",
+      "icon_ids": [],
+      "icon_status": "unmatched"
+    },
+    {
+      "term_id": "D181",
+      "order": 246,
+      "word_zh": "等候",
+      "word_en": "Waiting",
+      "category": "05｜生命",
+      "scripture_reference": "哥林多前書 1:7",
+      "icon_ids": [],
+      "icon_status": "unmatched"
+    },
+    {
+      "term_id": "D213",
+      "order": 247,
+      "word_zh": "領受",
+      "word_en": "Receiving",
+      "category": "05｜生命",
+      "scripture_reference": "哥林多前書 2:12",
+      "icon_ids": [],
+      "icon_status": "unmatched"
+    },
+    {
+      "term_id": "D075",
+      "order": 248,
+      "word_zh": "賞賜",
+      "word_en": "Reward",
+      "category": "02｜應許",
+      "scripture_reference": "哥林多前書 3:8",
+      "icon_ids": [],
+      "icon_status": "unmatched"
+    },
+    {
+      "term_id": "D090",
+      "order": 249,
+      "word_zh": "謹慎",
+      "word_en": "Prudence",
+      "category": "03｜品格",
+      "scripture_reference": "哥林多前書 3:10",
+      "icon_ids": [],
+      "icon_status": "unmatched"
+    },
+    {
+      "term_id": "D093",
+      "order": 250,
+      "word_zh": "忠心",
+      "word_en": "Loyalty",
+      "category": "03｜品格",
+      "scripture_reference": "哥林多前書 4:2",
+      "icon_ids": [],
+      "icon_status": "unmatched"
+    },
+    {
+      "term_id": "D231",
+      "order": 251,
+      "word_zh": "羞愧",
+      "word_en": "Shame",
+      "category": "06｜情感與經歷",
+      "scripture_reference": "哥林多前書 4:14",
+      "icon_ids": [],
+      "icon_status": "unmatched"
+    },
+    {
+      "term_id": "D072",
+      "order": 252,
+      "word_zh": "神的國",
+      "word_en": "Kingdom of God",
+      "category": "02｜應許",
+      "scripture_reference": "哥林多前書 4:20",
+      "icon_ids": [],
+      "icon_status": "unmatched"
+    },
+    {
+      "term_id": "D149",
+      "order": 253,
+      "word_zh": "恩賜",
+      "word_en": "Spiritual gifts",
+      "category": "04｜使命",
+      "scripture_reference": "哥林多前書 7:7",
+      "icon_ids": [],
+      "icon_status": "unmatched"
+    },
+    {
+      "term_id": "D056",
+      "order": 254,
+      "word_zh": "和好",
+      "word_en": "Reconciliation",
+      "category": "02｜應許",
+      "scripture_reference": "哥林多前書 7:11",
+      "icon_ids": [],
+      "icon_status": "unmatched"
+    },
+    {
+      "term_id": "D045",
+      "order": 255,
+      "word_zh": "自由",
+      "word_en": "Freedom",
+      "category": "02｜應許",
+      "scripture_reference": "哥林多前書 7:22",
+      "icon_ids": [],
+      "icon_status": "unmatched"
+    },
+    {
+      "term_id": "D060",
+      "order": 256,
+      "word_zh": "釋放",
+      "word_en": "Release",
+      "category": "02｜應許",
+      "scripture_reference": "哥林多前書 7:22",
+      "icon_ids": [],
+      "icon_status": "unmatched"
+    },
+    {
+      "term_id": "D133",
+      "order": 257,
+      "word_zh": "服事",
+      "word_en": "Service",
+      "category": "04｜使命",
+      "scripture_reference": "哥林多前書 7:35",
+      "icon_ids": [],
+      "icon_status": "unmatched"
+    },
+    {
+      "term_id": "D084",
+      "order": 258,
+      "word_zh": "節制",
+      "word_en": "Self-control",
+      "category": "03｜品格",
+      "scripture_reference": "哥林多前書 9:25",
+      "icon_ids": [],
+      "icon_status": "unmatched"
+    },
+    {
+      "term_id": "D163",
+      "order": 259,
+      "word_zh": "定向",
+      "word_en": "Direction",
+      "category": "04｜使命",
+      "scripture_reference": "哥林多前書 9:26",
+      "icon_ids": [],
+      "icon_status": "unmatched"
+    },
+    {
+      "term_id": "D164",
+      "order": 260,
+      "word_zh": "奔跑",
+      "word_en": "Running",
+      "category": "04｜使命",
+      "scripture_reference": "哥林多前書 9:26",
+      "icon_ids": [],
+      "icon_status": "unmatched"
+    },
+    {
+      "term_id": "D125",
+      "order": 261,
+      "word_zh": "克己",
+      "word_en": "Self-restraint",
+      "category": "03｜品格",
+      "scripture_reference": "哥林多前書 9:27",
+      "icon_ids": [],
+      "icon_status": "unmatched"
+    },
+    {
+      "term_id": "D061",
+      "order": 262,
+      "word_zh": "出路",
+      "word_en": "Way out",
+      "category": "02｜應許",
+      "scripture_reference": "哥林多前書 10:13",
+      "icon_ids": [],
+      "icon_status": "unmatched"
+    },
+    {
+      "term_id": "D214",
+      "order": 263,
+      "word_zh": "明白",
+      "word_en": "Understanding",
+      "category": "05｜生命",
+      "scripture_reference": "哥林多前書 10:15",
+      "icon_ids": [],
+      "icon_status": "unmatched"
+    },
+    {
+      "term_id": "D104",
+      "order": 264,
+      "word_zh": "無私",
+      "word_en": "Selflessness",
+      "category": "03｜品格",
+      "scripture_reference": "哥林多前書 10:33",
+      "icon_ids": [],
+      "icon_status": "unmatched"
+    },
+    {
+      "term_id": "D107",
+      "order": 265,
+      "word_zh": "分辨",
+      "word_en": "Discernment",
+      "category": "03｜品格",
+      "scripture_reference": "哥林多前書 11:31",
+      "icon_ids": [],
+      "icon_status": "unmatched"
+    },
+    {
+      "term_id": "D083",
+      "order": 266,
+      "word_zh": "忍耐",
+      "word_en": "Patience",
+      "category": "03｜品格",
+      "scripture_reference": "哥林多前書 13:4",
+      "icon_ids": [],
+      "icon_status": "unmatched"
+    },
+    {
+      "term_id": "D258",
+      "order": 267,
+      "word_zh": "嫉妒",
+      "word_en": "Jealousy",
+      "category": "06｜情感與經歷",
+      "scripture_reference": "哥林多前書 13:4",
+      "icon_ids": [],
+      "icon_status": "unmatched"
+    },
+    {
+      "term_id": "D048",
+      "order": 268,
+      "word_zh": "安慰",
+      "word_en": "Comfort",
+      "category": "02｜應許",
+      "scripture_reference": "哥林多前書 14:3",
+      "icon_ids": [],
+      "icon_status": "unmatched"
+    },
+    {
+      "term_id": "D153",
+      "order": 269,
+      "word_zh": "勸勉",
+      "word_en": "Exhortation",
+      "category": "04｜使命",
+      "scripture_reference": "哥林多前書 14:3",
+      "icon_ids": [],
+      "icon_status": "unmatched"
+    },
+    {
+      "term_id": "D136",
+      "order": 270,
+      "word_zh": "教導",
+      "word_en": "Teaching",
+      "category": "04｜使命",
+      "scripture_reference": "哥林多前書 14:19",
+      "icon_ids": [],
+      "icon_status": "unmatched"
+    },
+    {
+      "term_id": "D336",
+      "order": 271,
+      "word_zh": "次序",
+      "word_en": "Order",
+      "category": "08｜生活、人際與生活智慧（替換稿）",
+      "scripture_reference": "哥林多前書 14:40",
+      "icon_ids": [],
+      "icon_status": "unmatched"
+    },
+    {
+      "term_id": "D347",
+      "order": 272,
+      "word_zh": "合宜",
+      "word_en": "Appropriateness",
+      "category": "08｜生活、人際與生活智慧（替換稿）",
+      "scripture_reference": "哥林多前書 14:40",
+      "icon_ids": [],
+      "icon_status": "unmatched"
+    },
+    {
+      "term_id": "D040",
+      "order": 273,
+      "word_zh": "復活",
+      "word_en": "Resurrection",
+      "category": "01｜神性",
+      "scripture_reference": "哥林多前書 15:20",
+      "icon_ids": [],
+      "icon_status": "unmatched"
+    },
+    {
+      "term_id": "D047",
+      "order": 274,
+      "word_zh": "得勝",
+      "word_en": "Victory",
+      "category": "02｜應許",
+      "scripture_reference": "哥林多前書 15:57",
+      "icon_ids": [],
+      "icon_status": "unmatched"
+    },
+    {
+      "term_id": "D065",
+      "order": 275,
+      "word_zh": "堅固",
+      "word_en": "Fortification",
+      "category": "02｜應許",
+      "scripture_reference": "哥林多前書 15:58",
+      "icon_ids": [],
+      "icon_status": "unmatched"
+    },
+    {
+      "term_id": "D151",
+      "order": 276,
+      "word_zh": "勞苦",
+      "word_en": "Labor",
+      "category": "04｜使命",
+      "scripture_reference": "哥林多前書 15:58",
+      "icon_ids": [],
+      "icon_status": "unmatched"
+    },
+    {
+      "term_id": "D106",
+      "order": 277,
+      "word_zh": "警醒",
+      "word_en": "Watchfulness",
+      "category": "03｜品格",
+      "scripture_reference": "哥林多前書 16:13",
+      "icon_ids": [],
+      "icon_status": "unmatched"
+    },
+    {
+      "term_id": "D305",
+      "order": 278,
+      "word_zh": "得寬慰",
+      "word_en": "Solace",
+      "category": null,
+      "scripture_reference": "哥林多後書 1:4",
+      "icon_ids": [],
+      "icon_status": "unmatched"
+    },
+    {
+      "term_id": "D308",
+      "order": 279,
+      "word_zh": "同受安慰",
+      "word_en": "Shared comfort",
+      "category": null,
+      "scripture_reference": "哥林多後書 1:7",
+      "icon_ids": [],
+      "icon_status": "unmatched"
+    },
+    {
+      "term_id": "D100",
+      "order": 280,
+      "word_zh": "寬容",
+      "word_en": "Tolerance",
+      "category": "03｜品格",
+      "scripture_reference": "哥林多後書 1:23",
+      "icon_ids": [],
+      "icon_status": "unmatched"
+    },
+    {
+      "term_id": "D261",
+      "order": 281,
+      "word_zh": "心中有光",
+      "word_en": "Inner illumination",
+      "category": null,
+      "scripture_reference": "哥林多後書 4:6",
+      "icon_ids": [],
+      "icon_status": "unmatched"
+    },
+    {
+      "term_id": "D304",
+      "order": 282,
+      "word_zh": "不被困住",
+      "word_en": "Not crushed",
+      "category": null,
+      "scripture_reference": "哥林多後書 4:8",
+      "icon_ids": [],
+      "icon_status": "unmatched"
+    },
+    {
+      "term_id": "D314",
+      "order": 283,
+      "word_zh": "不失望",
+      "word_en": "Not despairing",
+      "category": null,
+      "scripture_reference": "哥林多後書 4:8",
+      "icon_ids": [],
+      "icon_status": "unmatched"
+    },
+    {
+      "term_id": "D299",
+      "order": 284,
+      "word_zh": "不被丟棄",
+      "word_en": "Not abandoned",
+      "category": null,
+      "scripture_reference": "哥林多後書 4:9",
+      "icon_ids": [],
+      "icon_status": "unmatched"
+    },
+    {
+      "term_id": "D281",
+      "order": 285,
+      "word_zh": "不灰心",
+      "word_en": "Undiscouraged",
+      "category": null,
+      "scripture_reference": "哥林多後書 4:16",
+      "icon_ids": [],
+      "icon_status": "unmatched"
+    },
+    {
+      "term_id": "D282",
+      "order": 286,
+      "word_zh": "日日更新",
+      "word_en": "Daily renewal",
+      "category": null,
+      "scripture_reference": "哥林多後書 4:16",
+      "icon_ids": [],
+      "icon_status": "unmatched"
+    },
+    {
+      "term_id": "D243",
+      "order": 287,
+      "word_zh": "激勵",
+      "word_en": "Motivation",
+      "category": "06｜情感與經歷",
+      "scripture_reference": "哥林多後書 5:14",
+      "icon_ids": [],
+      "icon_status": "unmatched"
+    },
+    {
+      "term_id": "D361",
+      "order": 288,
+      "word_zh": "清新",
+      "word_en": "Freshness",
+      "category": "08｜生活、人際與生活智慧（替換稿）",
+      "scripture_reference": "哥林多後書 5:17",
+      "icon_ids": [],
+      "icon_status": "unmatched"
+    },
+    {
+      "term_id": "D117",
+      "order": 289,
+      "word_zh": "廉潔",
+      "word_en": "Incorruptibility",
+      "category": "03｜品格",
+      "scripture_reference": "哥林多後書 6:6",
+      "icon_ids": [],
+      "icon_status": "unmatched"
+    },
+    {
+      "term_id": "D115",
+      "order": 290,
+      "word_zh": "寬宏",
+      "word_en": "Magnanimity",
+      "category": "03｜品格",
+      "scripture_reference": "哥林多後書 6:11",
+      "icon_ids": [],
+      "icon_status": "unmatched"
+    },
+    {
+      "term_id": "D230",
+      "order": 291,
+      "word_zh": "懊悔",
+      "word_en": "Remorse",
+      "category": "06｜情感與經歷",
+      "scripture_reference": "哥林多後書 7:9",
+      "icon_ids": [],
+      "icon_status": "unmatched"
+    },
+    {
+      "term_id": "D165",
+      "order": 292,
+      "word_zh": "爭戰",
+      "word_en": "Warfare",
+      "category": "04｜使命",
+      "scripture_reference": "哥林多後書 10:4",
+      "icon_ids": [],
+      "icon_status": "unmatched"
+    },
+    {
+      "term_id": "D122",
+      "order": 293,
+      "word_zh": "純樸",
+      "word_en": "Simplicity",
+      "category": "03｜品格",
+      "scripture_reference": "哥林多後書 11:3",
+      "icon_ids": [],
+      "icon_status": "unmatched"
+    },
+    {
+      "term_id": "D079",
+      "order": 294,
+      "word_zh": "補足",
+      "word_en": "Supplying a lack",
+      "category": "02｜應許",
+      "scripture_reference": "哥林多後書 11:9",
+      "icon_ids": [],
+      "icon_status": "unmatched"
+    },
+    {
+      "term_id": "D022",
+      "order": 295,
+      "word_zh": "啟示",
+      "word_en": "Revelation",
+      "category": "01｜神性",
+      "scripture_reference": "加拉太書 1:12",
+      "icon_ids": [],
+      "icon_status": "unmatched"
+    },
+    {
+      "term_id": "D340",
+      "order": 296,
+      "word_zh": "適度",
+      "word_en": "Moderation",
+      "category": "08｜生活、人際與生活智慧（替換稿）",
+      "scripture_reference": "加拉太書 5:23",
+      "icon_ids": [],
+      "icon_status": "unmatched"
+    },
+    {
+      "term_id": "D328",
+      "order": 297,
+      "word_zh": "承擔",
+      "word_en": "Responsibility",
+      "category": "08｜生活、人際與生活智慧（替換稿）",
+      "scripture_reference": "加拉太書 6:2",
+      "icon_ids": [],
+      "icon_status": "unmatched"
+    },
+    {
+      "term_id": "D074",
+      "order": 298,
+      "word_zh": "印記",
+      "word_en": "Seal",
+      "category": "02｜應許",
+      "scripture_reference": "以弗所書 1:13",
+      "icon_ids": [],
+      "icon_status": "unmatched"
+    },
+    {
+      "term_id": "D276",
+      "order": 299,
+      "word_zh": "得親近",
+      "word_en": "Drawn near",
+      "category": null,
+      "scripture_reference": "以弗所書 2:13",
+      "icon_ids": [],
+      "icon_status": "unmatched"
+    },
+    {
+      "term_id": "D330",
+      "order": 300,
+      "word_zh": "歸屬",
+      "word_en": "Belonging",
+      "category": "08｜生活、人際與生活智慧（替換稿）",
+      "scripture_reference": "以弗所書 2:19",
+      "icon_ids": [],
+      "icon_status": "unmatched"
+    },
+    {
+      "term_id": "D262",
+      "order": 301,
+      "word_zh": "心裡剛強",
+      "word_en": "Inner strength",
+      "category": null,
+      "scripture_reference": "以弗所書 3:16",
+      "icon_ids": [],
+      "icon_status": "unmatched"
+    },
+    {
+      "term_id": "D188",
+      "order": 302,
+      "word_zh": "連結",
+      "word_en": "Connection",
+      "category": "05｜生命",
+      "scripture_reference": "以弗所書 4:3",
+      "icon_ids": [],
+      "icon_status": "unmatched"
+    },
+    {
+      "term_id": "D166",
+      "order": 303,
+      "word_zh": "裝備",
+      "word_en": "Equipping",
+      "category": "04｜使命",
+      "scripture_reference": "以弗所書 4:12",
+      "icon_ids": [],
+      "icon_status": "unmatched"
+    },
+    {
+      "term_id": "D121",
+      "order": 304,
+      "word_zh": "謙讓",
+      "word_en": "Deference",
+      "category": "03｜品格",
+      "scripture_reference": "腓立比書 4:5",
+      "icon_ids": [],
+      "icon_status": "unmatched"
+    },
+    {
+      "term_id": "D287",
+      "order": 305,
+      "word_zh": "心被保守",
+      "word_en": "Guarded heart",
+      "category": null,
+      "scripture_reference": "腓立比書 4:7",
+      "icon_ids": [],
+      "icon_status": "unmatched"
+    },
+    {
+      "term_id": "D283",
+      "order": 306,
+      "word_zh": "得堅強",
+      "word_en": "Strengthened",
+      "category": null,
+      "scripture_reference": "腓立比書 4:13",
+      "icon_ids": [],
+      "icon_status": "unmatched"
+    },
+    {
+      "term_id": "D025",
+      "order": 307,
+      "word_zh": "供應",
+      "word_en": "Provision",
+      "category": "01｜神性",
+      "scripture_reference": "腓立比書 4:19",
+      "icon_ids": [],
+      "icon_status": "unmatched"
+    },
+    {
+      "term_id": "D229",
+      "order": 308,
+      "word_zh": "思念",
+      "word_en": "Yearning",
+      "category": "06｜情感與經歷",
+      "scripture_reference": "歌羅西書 3:2",
+      "icon_ids": [],
+      "icon_status": "unmatched"
+    },
+    {
+      "term_id": "D095",
+      "order": 309,
+      "word_zh": "感恩",
+      "word_en": "Gratitude",
+      "category": "03｜品格",
+      "scripture_reference": "歌羅西書 4:2",
+      "icon_ids": [],
+      "icon_status": "unmatched"
+    },
+    {
+      "term_id": "D248",
+      "order": 310,
+      "word_zh": "離別",
+      "word_en": "Farewell",
+      "category": "06｜情感與經歷",
+      "scripture_reference": "帖撒羅尼迦前書 2:17",
+      "icon_ids": [],
+      "icon_status": "unmatched"
+    },
+    {
+      "term_id": "D252",
+      "order": 311,
+      "word_zh": "患難",
+      "word_en": "Tribulation",
+      "category": "06｜情感與經歷",
+      "scripture_reference": "帖撒羅尼迦前書 3:3",
+      "icon_ids": [],
+      "icon_status": "unmatched"
+    },
+    {
+      "term_id": "D120",
+      "order": 312,
+      "word_zh": "和睦",
+      "word_en": "Harmony",
+      "category": "03｜品格",
+      "scripture_reference": "帖撒羅尼迦前書 5:13",
+      "icon_ids": [],
+      "icon_status": "unmatched"
+    },
+    {
+      "term_id": "D091",
+      "order": 313,
+      "word_zh": "清潔",
+      "word_en": "Purity",
+      "category": "03｜品格",
+      "scripture_reference": "提摩太前書 1:5",
+      "icon_ids": [],
+      "icon_status": "unmatched"
+    },
+    {
+      "term_id": "D046",
+      "order": 314,
+      "word_zh": "豐盛",
+      "word_en": "Abundance",
+      "category": "02｜應許",
+      "scripture_reference": "提摩太前書 1:14",
+      "icon_ids": [],
+      "icon_status": "unmatched"
+    },
+    {
+      "term_id": "D038",
+      "order": 315,
+      "word_zh": "代求",
+      "word_en": "Intercession",
+      "category": "01｜神性",
+      "scripture_reference": "提摩太前書 2:1",
+      "icon_ids": [],
+      "icon_status": "unmatched"
+    },
+    {
+      "term_id": "D216",
+      "order": 316,
+      "word_zh": "操練",
+      "word_en": "Practice",
+      "category": "05｜生命",
+      "scripture_reference": "提摩太前書 4:7",
+      "icon_ids": [],
+      "icon_status": "unmatched"
+    },
+    {
+      "term_id": "D155",
+      "order": 317,
+      "word_zh": "接待",
+      "word_en": "Reception",
+      "category": "04｜使命",
+      "scripture_reference": "提摩太前書 5:10",
+      "icon_ids": [],
+      "icon_status": "unmatched"
+    },
+    {
+      "term_id": "D096",
+      "order": 318,
+      "word_zh": "知足",
+      "word_en": "Contentment",
+      "category": "03｜品格",
+      "scripture_reference": "提摩太前書 6:6",
+      "icon_ids": [],
+      "icon_status": "unmatched"
+    },
+    {
+      "term_id": "D132",
+      "order": 319,
+      "word_zh": "託付",
+      "word_en": "Commission",
+      "category": "04｜使命",
+      "scripture_reference": "提摩太前書 6:20",
+      "icon_ids": [],
+      "icon_status": "unmatched"
+    },
+    {
+      "term_id": "D123",
+      "order": 320,
+      "word_zh": "無偽",
+      "word_en": "Authenticity",
+      "category": "03｜品格",
+      "scripture_reference": "提摩太後書 1:5",
+      "icon_ids": [],
+      "icon_status": "unmatched"
+    },
+    {
+      "term_id": "D254",
+      "order": 321,
+      "word_zh": "捆綁",
+      "word_en": "Bondage",
+      "category": "06｜情感與經歷",
+      "scripture_reference": "提摩太後書 2:9",
+      "icon_ids": [],
+      "icon_status": "unmatched"
+    },
+    {
+      "term_id": "D215",
+      "order": 322,
+      "word_zh": "學習",
+      "word_en": "Learning",
+      "category": "05｜生命",
+      "scripture_reference": "提摩太後書 3:14",
+      "icon_ids": [],
+      "icon_status": "unmatched"
+    },
+    {
+      "term_id": "D118",
+      "order": 323,
+      "word_zh": "端莊",
+      "word_en": "Dignity",
+      "category": "03｜品格",
+      "scripture_reference": "提多書 2:2",
+      "icon_ids": [],
+      "icon_status": "unmatched"
+    },
+    {
+      "term_id": "D101",
+      "order": 324,
+      "word_zh": "體恤",
+      "word_en": "Sympathy",
+      "category": "03｜品格",
+      "scripture_reference": "希伯來書 4:15",
+      "icon_ids": [],
+      "icon_status": "unmatched"
+    },
+    {
+      "term_id": "D289",
+      "order": 325,
+      "word_zh": "及時幫助",
+      "word_en": "Timely help",
+      "category": null,
+      "scripture_reference": "希伯來書 4:16",
+      "icon_ids": [],
+      "icon_status": "unmatched"
+    },
+    {
+      "term_id": "D317",
+      "order": 326,
+      "word_zh": "得恩惠",
+      "word_en": "Favor received",
+      "category": null,
+      "scripture_reference": "希伯來書 4:16",
+      "icon_ids": [],
+      "icon_status": "unmatched"
+    },
+    {
+      "term_id": "D051",
+      "order": 327,
+      "word_zh": "避難所",
+      "word_en": "Refuge",
+      "category": "02｜應許",
+      "scripture_reference": "希伯來書 6:18",
+      "icon_ids": [],
+      "icon_status": "unmatched"
+    },
+    {
+      "term_id": "D331",
+      "order": 328,
+      "word_zh": "勉勵",
+      "word_en": "Encouragement",
+      "category": "08｜生活、人際與生活智慧（替換稿）",
+      "scripture_reference": "希伯來書 6:18",
+      "icon_ids": [],
+      "icon_status": "unmatched"
+    },
+    {
+      "term_id": "D073",
+      "order": 329,
+      "word_zh": "新約",
+      "word_en": "New covenant",
+      "category": "02｜應許",
+      "scripture_reference": "希伯來書 8:8",
+      "icon_ids": [],
+      "icon_status": "unmatched"
+    },
+    {
+      "term_id": "D311",
+      "order": 330,
+      "word_zh": "有把握",
+      "word_en": "Assurance",
+      "category": null,
+      "scripture_reference": "希伯來書 10:22",
+      "icon_ids": [],
+      "icon_status": "unmatched"
+    },
+    {
+      "term_id": "D167",
+      "order": 331,
+      "word_zh": "相顧",
+      "word_en": "Mutual care",
+      "category": "04｜使命",
+      "scripture_reference": "希伯來書 10:24",
+      "icon_ids": [],
+      "icon_status": "unmatched"
+    },
+    {
+      "term_id": "D192",
+      "order": 332,
+      "word_zh": "陪伴",
+      "word_en": "Companionship",
+      "category": "05｜生命",
+      "scripture_reference": "希伯來書 10:33",
+      "icon_ids": [],
+      "icon_status": "unmatched"
+    },
+    {
+      "term_id": "D185",
+      "order": 333,
+      "word_zh": "放下",
+      "word_en": "Letting go",
+      "category": "05｜生命",
+      "scripture_reference": "希伯來書 12:1",
+      "icon_ids": [],
+      "icon_status": "unmatched"
+    },
+    {
+      "term_id": "D032",
+      "order": 334,
+      "word_zh": "管教",
+      "word_en": "Discipline",
+      "category": "01｜神性",
+      "scripture_reference": "希伯來書 12:6",
+      "icon_ids": [],
+      "icon_status": "unmatched"
+    },
+    {
+      "term_id": "D291",
+      "order": 335,
+      "word_zh": "不離棄",
+      "word_en": "Never forsaken",
+      "category": null,
+      "scripture_reference": "希伯來書 13:5",
+      "icon_ids": [],
+      "icon_status": "unmatched"
+    },
+    {
+      "term_id": "D205",
+      "order": 336,
+      "word_zh": "試煉",
+      "word_en": "Trial",
+      "category": "05｜生命",
+      "scripture_reference": "雅各書 1:2",
+      "icon_ids": [],
+      "icon_status": "unmatched"
+    },
+    {
+      "term_id": "D200",
+      "order": 337,
+      "word_zh": "認罪",
+      "word_en": "Confession",
+      "category": "05｜生命",
+      "scripture_reference": "雅各書 5:16",
+      "icon_ids": [],
+      "icon_status": "unmatched"
+    },
+    {
+      "term_id": "D041",
+      "order": 338,
+      "word_zh": "盼望",
+      "word_en": "Hope",
+      "category": "02｜應許",
+      "scripture_reference": "彼得前書 1:3",
+      "icon_ids": [],
+      "icon_status": "unmatched"
+    },
+    {
+      "term_id": "D179",
+      "order": 339,
+      "word_zh": "重生",
+      "word_en": "Regeneration",
+      "category": "05｜生命",
+      "scripture_reference": "彼得前書 1:3",
+      "icon_ids": [],
+      "icon_status": "unmatched"
+    },
+    {
+      "term_id": "D043",
+      "order": 340,
+      "word_zh": "喜樂",
+      "word_en": "Joy",
+      "category": "02｜應許",
+      "scripture_reference": "彼得前書 1:8",
+      "icon_ids": [],
+      "icon_status": "unmatched"
+    },
+    {
+      "term_id": "D260",
+      "order": 341,
+      "word_zh": "期待",
+      "word_en": "Expectation",
+      "category": "06｜情感與經歷",
+      "scripture_reference": "彼得前書 1:13",
+      "icon_ids": [],
+      "icon_status": "unmatched"
+    },
+    {
+      "term_id": "D204",
+      "order": 342,
+      "word_zh": "潔淨",
+      "word_en": "Cleansing",
+      "category": "05｜生命",
+      "scripture_reference": "彼得前書 1:22",
+      "icon_ids": [],
+      "icon_status": "unmatched"
+    },
+    {
+      "term_id": "D186",
+      "order": 343,
+      "word_zh": "交託",
+      "word_en": "Surrender",
+      "category": "05｜生命",
+      "scripture_reference": "彼得前書 2:23",
+      "icon_ids": [],
+      "icon_status": "unmatched"
+    },
+    {
+      "term_id": "D129",
+      "order": 344,
+      "word_zh": "貞潔",
+      "word_en": "Chastity",
+      "category": "03｜品格",
+      "scripture_reference": "彼得前書 3:2",
+      "icon_ids": [],
+      "icon_status": "unmatched"
+    },
+    {
+      "term_id": "D082",
+      "order": 345,
+      "word_zh": "溫柔",
+      "word_en": "Gentleness",
+      "category": "03｜品格",
+      "scripture_reference": "彼得前書 3:4",
+      "icon_ids": [],
+      "icon_status": "unmatched"
+    },
+    {
+      "term_id": "D081",
+      "order": 346,
+      "word_zh": "謙卑",
+      "word_en": "Humility",
+      "category": "03｜品格",
+      "scripture_reference": "彼得前書 3:8",
+      "icon_ids": [],
+      "icon_status": "unmatched"
+    },
+    {
+      "term_id": "D148",
+      "order": 347,
+      "word_zh": "管家",
+      "word_en": "Stewardship",
+      "category": "04｜使命",
+      "scripture_reference": "彼得前書 4:10",
+      "icon_ids": [],
+      "icon_status": "unmatched"
+    },
+    {
+      "term_id": "D137",
+      "order": 348,
+      "word_zh": "牧養",
+      "word_en": "Shepherding",
+      "category": "04｜使命",
+      "scripture_reference": "彼得前書 5:2",
+      "icon_ids": [],
+      "icon_status": "unmatched"
+    },
+    {
+      "term_id": "D053",
+      "order": 349,
+      "word_zh": "冠冕",
+      "word_en": "Crown",
+      "category": "02｜應許",
+      "scripture_reference": "彼得前書 5:4",
+      "icon_ids": [],
+      "icon_status": "unmatched"
+    },
+    {
+      "term_id": "D225",
+      "order": 350,
+      "word_zh": "憂慮",
+      "word_en": "Anxiety",
+      "category": "06｜情感與經歷",
+      "scripture_reference": "彼得前書 5:7",
+      "icon_ids": [],
+      "icon_status": "unmatched"
+    },
+    {
+      "term_id": "D307",
+      "order": 351,
+      "word_zh": "卸下憂慮",
+      "word_en": "Casting cares",
+      "category": null,
+      "scripture_reference": "彼得前書 5:7",
+      "icon_ids": [],
+      "icon_status": "unmatched"
+    },
+    {
+      "term_id": "D049",
+      "order": 352,
+      "word_zh": "力量",
+      "word_en": "Strength",
+      "category": "02｜應許",
+      "scripture_reference": "彼得前書 5:10",
+      "icon_ids": [],
+      "icon_status": "unmatched"
+    },
+    {
+      "term_id": "D063",
+      "order": 353,
+      "word_zh": "成全",
+      "word_en": "Fulfillment",
+      "category": "02｜應許",
+      "scripture_reference": "彼得前書 5:10",
+      "icon_ids": [],
+      "icon_status": "unmatched"
+    },
+    {
+      "term_id": "D170",
+      "order": 354,
+      "word_zh": "結果",
+      "word_en": "Fruitfulness",
+      "category": "04｜使命",
+      "scripture_reference": "彼得後書 1:8",
+      "icon_ids": [],
+      "icon_status": "unmatched"
+    },
+    {
+      "term_id": "D134",
+      "order": 355,
+      "word_zh": "見證",
+      "word_en": "Testimony",
+      "category": "04｜使命",
+      "scripture_reference": "約翰一書 1:2",
+      "icon_ids": [],
+      "icon_status": "unmatched"
+    },
+    {
+      "term_id": "D191",
+      "order": 356,
+      "word_zh": "相交",
+      "word_en": "Fellowship",
+      "category": "05｜生命",
+      "scripture_reference": "約翰一書 1:3",
+      "icon_ids": [],
+      "icon_status": "unmatched"
+    },
+    {
+      "term_id": "D020",
+      "order": 357,
+      "word_zh": "光",
+      "word_en": "Light",
+      "category": "01｜神性",
+      "scripture_reference": "約翰一書 1:5",
+      "icon_ids": [],
+      "icon_status": "unmatched"
+    },
+    {
+      "term_id": "D086",
+      "order": 358,
+      "word_zh": "誠實",
+      "word_en": "Honesty",
+      "category": "03｜品格",
+      "scripture_reference": "約翰一書 3:18",
+      "icon_ids": [],
+      "icon_status": "unmatched"
+    },
+    {
+      "term_id": "D190",
+      "order": 359,
+      "word_zh": "相愛",
+      "word_en": "Mutual love",
+      "category": "05｜生命",
+      "scripture_reference": "約翰一書 3:18",
+      "icon_ids": [],
+      "icon_status": "unmatched"
+    },
+    {
+      "term_id": "D005",
+      "order": 360,
+      "word_zh": "全知",
+      "word_en": "Omniscience",
+      "category": "01｜神性",
+      "scripture_reference": "約翰一書 3:20",
+      "icon_ids": [],
+      "icon_status": "unmatched"
+    },
+    {
+      "term_id": "D054",
+      "order": 361,
+      "word_zh": "永生",
+      "word_en": "Eternal life",
+      "category": "02｜應許",
+      "scripture_reference": "約翰一書 5:11",
+      "icon_ids": [],
+      "icon_status": "unmatched"
+    },
+    {
+      "term_id": "D366",
+      "order": 362,
+      "word_zh": "初心",
+      "word_en": "First love",
+      "category": "08｜生活、人際與生活智慧（替換稿）",
+      "scripture_reference": "啟示錄 2:4",
+      "icon_ids": [],
+      "icon_status": "unmatched"
+    },
+    {
+      "term_id": "D071",
+      "order": 363,
+      "word_zh": "新天新地",
+      "word_en": "New creation",
+      "category": "02｜應許",
+      "scripture_reference": "啟示錄 21:1",
+      "icon_ids": [],
+      "icon_status": "unmatched"
+    },
+    {
+      "term_id": "D316",
+      "order": 364,
+      "word_zh": "不再哀哭",
+      "word_en": "End of mourning",
+      "category": null,
+      "scripture_reference": "啟示錄 21:4",
+      "icon_ids": [],
+      "icon_status": "unmatched"
+    },
+    {
+      "term_id": "D059",
+      "order": 365,
+      "word_zh": "更新",
+      "word_en": "Renewal",
+      "category": "02｜應許",
+      "scripture_reference": "啟示錄 21:5",
+      "icon_ids": [],
+      "icon_status": "unmatched"
+    },
+    {
+      "term_id": "D070",
+      "order": 366,
+      "word_zh": "晨星",
+      "word_en": "Morning star",
+      "category": "02｜應許",
+      "scripture_reference": "啟示錄 22:16",
+      "icon_ids": [],
+      "icon_status": "unmatched"
+    }
+  ],
+  "icon_sources": [
+    {
+      "id": "RK-001",
+      "source_order": 1,
+      "source_section": "Old Testament",
+      "original_title": "The Tetragrammaton (YHWH: The Divine Name)",
+      "source_page": "https://rome.catholic-resources.org/Art/Koch-ChristianSymbols.htm",
+      "asset_status": "not_downloaded",
+      "image_url": null
+    },
+    {
+      "id": "RK-002",
+      "source_order": 2,
+      "source_section": "Old Testament",
+      "original_title": "The Eye of God",
+      "source_page": "https://rome.catholic-resources.org/Art/Koch-ChristianSymbols.htm",
+      "asset_status": "not_downloaded",
+      "image_url": null
+    },
+    {
+      "id": "RK-003",
+      "source_order": 3,
+      "source_section": "Old Testament",
+      "original_title": "The Seven-Branched Candlestick",
+      "source_page": "https://rome.catholic-resources.org/Art/Koch-ChristianSymbols.htm",
+      "asset_status": "not_downloaded",
+      "image_url": null
+    },
+    {
+      "id": "RK-004",
+      "source_order": 4,
+      "source_section": "Old Testament",
+      "original_title": "The Tempter",
+      "source_page": "https://rome.catholic-resources.org/Art/Koch-ChristianSymbols.htm",
+      "asset_status": "not_downloaded",
+      "image_url": null
+    },
+    {
+      "id": "RK-005",
+      "source_order": 5,
+      "source_section": "Old Testament",
+      "original_title": "The Gain and Loss of Paradise",
+      "source_page": "https://rome.catholic-resources.org/Art/Koch-ChristianSymbols.htm",
+      "asset_status": "not_downloaded",
+      "image_url": null
+    },
+    {
+      "id": "RK-006",
+      "source_order": 6,
+      "source_section": "Old Testament",
+      "original_title": "Noah’s Ark",
+      "source_page": "https://rome.catholic-resources.org/Art/Koch-ChristianSymbols.htm",
+      "asset_status": "not_downloaded",
+      "image_url": null
+    },
+    {
+      "id": "RK-007",
+      "source_order": 7,
+      "source_section": "Old Testament",
+      "original_title": "The Tablets of the Law",
+      "source_page": "https://rome.catholic-resources.org/Art/Koch-ChristianSymbols.htm",
+      "asset_status": "not_downloaded",
+      "image_url": null
+    },
+    {
+      "id": "RK-008",
+      "source_order": 8,
+      "source_section": "Old Testament",
+      "original_title": "The Sacrifice of the Old Covenant",
+      "source_page": "https://rome.catholic-resources.org/Art/Koch-ChristianSymbols.htm",
+      "asset_status": "not_downloaded",
+      "image_url": null
+    },
+    {
+      "id": "RK-009",
+      "source_order": 9,
+      "source_section": "Old Testament",
+      "original_title": "The Pillars of Cloud and Fire",
+      "source_page": "https://rome.catholic-resources.org/Art/Koch-ChristianSymbols.htm",
+      "asset_status": "not_downloaded",
+      "image_url": null
+    },
+    {
+      "id": "RK-010",
+      "source_order": 10,
+      "source_section": "Old Testament",
+      "original_title": "The Raised Serpent (Num 21:6–9)",
+      "source_page": "https://rome.catholic-resources.org/Art/Koch-ChristianSymbols.htm",
+      "asset_status": "not_downloaded",
+      "image_url": null
+    },
+    {
+      "id": "RK-011",
+      "source_order": 11,
+      "source_section": "Old Testament",
+      "original_title": "The Burning Thornbush",
+      "source_page": "https://rome.catholic-resources.org/Art/Koch-ChristianSymbols.htm",
+      "asset_status": "not_downloaded",
+      "image_url": null
+    },
+    {
+      "id": "RK-012",
+      "source_order": 12,
+      "source_section": "Old Testament",
+      "original_title": "The Insignia of David",
+      "source_page": "https://rome.catholic-resources.org/Art/Koch-ChristianSymbols.htm",
+      "asset_status": "not_downloaded",
+      "image_url": null
+    },
+    {
+      "id": "RK-013",
+      "source_order": 13,
+      "source_section": "Old Testament",
+      "original_title": "As the Deer Longs for Water…",
+      "source_page": "https://rome.catholic-resources.org/Art/Koch-ChristianSymbols.htm",
+      "asset_status": "not_downloaded",
+      "image_url": null
+    },
+    {
+      "id": "RK-014",
+      "source_order": 14,
+      "source_section": "Old Testament",
+      "original_title": "The Lord is My Light",
+      "source_page": "https://rome.catholic-resources.org/Art/Koch-ChristianSymbols.htm",
+      "asset_status": "not_downloaded",
+      "image_url": null
+    },
+    {
+      "id": "RK-015",
+      "source_order": 15,
+      "source_section": "Old Testament",
+      "original_title": "The Seven Gifts of the Holy Spirit",
+      "source_page": "https://rome.catholic-resources.org/Art/Koch-ChristianSymbols.htm",
+      "asset_status": "not_downloaded",
+      "image_url": null
+    },
+    {
+      "id": "RK-016",
+      "source_order": 16,
+      "source_section": "New Testament",
+      "original_title": "The Church as a Temple",
+      "source_page": "https://rome.catholic-resources.org/Art/Koch-ChristianSymbols.htm",
+      "asset_status": "not_downloaded",
+      "image_url": null
+    },
+    {
+      "id": "RK-017",
+      "source_order": 17,
+      "source_section": "New Testament",
+      "original_title": "The Church as a Ship",
+      "source_page": "https://rome.catholic-resources.org/Art/Koch-ChristianSymbols.htm",
+      "asset_status": "not_downloaded",
+      "image_url": null
+    },
+    {
+      "id": "RK-018",
+      "source_order": 18,
+      "source_section": "New Testament",
+      "original_title": "The Divine Meal",
+      "source_page": "https://rome.catholic-resources.org/Art/Koch-ChristianSymbols.htm",
+      "asset_status": "not_downloaded",
+      "image_url": null
+    },
+    {
+      "id": "RK-019",
+      "source_order": 19,
+      "source_section": "New Testament",
+      "original_title": "Christ Treads the Winepress",
+      "source_page": "https://rome.catholic-resources.org/Art/Koch-ChristianSymbols.htm",
+      "asset_status": "not_downloaded",
+      "image_url": null
+    },
+    {
+      "id": "RK-020",
+      "source_order": 20,
+      "source_section": "New Testament",
+      "original_title": "The Word of God",
+      "source_page": "https://rome.catholic-resources.org/Art/Koch-ChristianSymbols.htm",
+      "asset_status": "not_downloaded",
+      "image_url": null
+    },
+    {
+      "id": "RK-021",
+      "source_order": 21,
+      "source_section": "New Testament",
+      "original_title": "Old and New Testaments",
+      "source_page": "https://rome.catholic-resources.org/Art/Koch-ChristianSymbols.htm",
+      "asset_status": "not_downloaded",
+      "image_url": null
+    },
+    {
+      "id": "RK-022",
+      "source_order": 22,
+      "source_section": "New Testament",
+      "original_title": "The Office of the Keys (John 20:23)",
+      "source_page": "https://rome.catholic-resources.org/Art/Koch-ChristianSymbols.htm",
+      "asset_status": "not_downloaded",
+      "image_url": null
+    },
+    {
+      "id": "RK-023",
+      "source_order": 23,
+      "source_section": "New Testament",
+      "original_title": "Two Columns from Milan",
+      "source_page": "https://rome.catholic-resources.org/Art/Koch-ChristianSymbols.htm",
+      "asset_status": "not_downloaded",
+      "image_url": null
+    },
+    {
+      "id": "RK-024",
+      "source_order": 24,
+      "source_section": "New Testament",
+      "original_title": "The Light Shines in Darkness",
+      "source_page": "https://rome.catholic-resources.org/Art/Koch-ChristianSymbols.htm",
+      "asset_status": "not_downloaded",
+      "image_url": null
+    },
+    {
+      "id": "RK-025",
+      "source_order": 25,
+      "source_section": "New Testament",
+      "original_title": "The Vine and the Branches",
+      "source_page": "https://rome.catholic-resources.org/Art/Koch-ChristianSymbols.htm",
+      "asset_status": "not_downloaded",
+      "image_url": null
+    },
+    {
+      "id": "RK-026",
+      "source_order": 26,
+      "source_section": "New Testament",
+      "original_title": "Alpha and Omega: The Gospel Book Enthroned",
+      "source_page": "https://rome.catholic-resources.org/Art/Koch-ChristianSymbols.htm",
+      "asset_status": "not_downloaded",
+      "image_url": null
+    },
+    {
+      "id": "RK-027",
+      "source_order": 27,
+      "source_section": "New Testament",
+      "original_title": "The Mercy Seat",
+      "source_page": "https://rome.catholic-resources.org/Art/Koch-ChristianSymbols.htm",
+      "asset_status": "not_downloaded",
+      "image_url": null
+    },
+    {
+      "id": "RK-028",
+      "source_order": 28,
+      "source_section": "New Testament",
+      "original_title": "The Crown of Thorns",
+      "source_page": "https://rome.catholic-resources.org/Art/Koch-ChristianSymbols.htm",
+      "asset_status": "not_downloaded",
+      "image_url": null
+    },
+    {
+      "id": "RK-029",
+      "source_order": 29,
+      "source_section": "New Testament",
+      "original_title": "The Epistles of St. Paul",
+      "source_page": "https://rome.catholic-resources.org/Art/Koch-ChristianSymbols.htm",
+      "asset_status": "not_downloaded",
+      "image_url": null
+    },
+    {
+      "id": "RK-030",
+      "source_order": 30,
+      "source_section": "New Testament",
+      "original_title": "The Cross in the Heart of the Rose",
+      "source_page": "https://rome.catholic-resources.org/Art/Koch-ChristianSymbols.htm",
+      "asset_status": "not_downloaded",
+      "image_url": null
+    },
+    {
+      "id": "RK-031",
+      "source_order": 31,
+      "source_section": "New Testament",
+      "original_title": "The Holy Trinity (1)",
+      "source_page": "https://rome.catholic-resources.org/Art/Koch-ChristianSymbols.htm",
+      "asset_status": "not_downloaded",
+      "image_url": null
+    },
+    {
+      "id": "RK-032",
+      "source_order": 32,
+      "source_section": "New Testament",
+      "original_title": "The Holy Trinity (2)",
+      "source_page": "https://rome.catholic-resources.org/Art/Koch-ChristianSymbols.htm",
+      "asset_status": "not_downloaded",
+      "image_url": null
+    },
+    {
+      "id": "RK-033",
+      "source_order": 33,
+      "source_section": "New Testament",
+      "original_title": "The Holy Trinity (3)",
+      "source_page": "https://rome.catholic-resources.org/Art/Koch-ChristianSymbols.htm",
+      "asset_status": "not_downloaded",
+      "image_url": null
+    },
+    {
+      "id": "RK-034",
+      "source_order": 34,
+      "source_section": "The Monogram",
+      "original_title": "Chi Rho (Monogram of Christ)",
+      "source_page": "https://rome.catholic-resources.org/Art/Koch-ChristianSymbols.htm",
+      "asset_status": "not_downloaded",
+      "image_url": null
+    },
+    {
+      "id": "RK-035",
+      "source_order": 35,
+      "source_section": "The Monogram",
+      "original_title": "Monogram from the Catacombs",
+      "source_page": "https://rome.catholic-resources.org/Art/Koch-ChristianSymbols.htm",
+      "asset_status": "not_downloaded",
+      "image_url": null
+    },
+    {
+      "id": "RK-036",
+      "source_order": 36,
+      "source_section": "The Monogram",
+      "original_title": "Monogram of Christ with I-C (Jesus Savior)",
+      "source_page": "https://rome.catholic-resources.org/Art/Koch-ChristianSymbols.htm",
+      "asset_status": "not_downloaded",
+      "image_url": null
+    },
+    {
+      "id": "RK-037",
+      "source_order": 37,
+      "source_section": "The Monogram",
+      "original_title": "Monogram of Christ",
+      "source_page": "https://rome.catholic-resources.org/Art/Koch-ChristianSymbols.htm",
+      "asset_status": "not_downloaded",
+      "image_url": null
+    },
+    {
+      "id": "RK-038",
+      "source_order": 38,
+      "source_section": "The Monogram",
+      "original_title": "Sun-Disk Monogram",
+      "source_page": "https://rome.catholic-resources.org/Art/Koch-ChristianSymbols.htm",
+      "asset_status": "not_downloaded",
+      "image_url": null
+    },
+    {
+      "id": "RK-039",
+      "source_order": 39,
+      "source_section": "The Monogram",
+      "original_title": "Monogram of Jesus (1)",
+      "source_page": "https://rome.catholic-resources.org/Art/Koch-ChristianSymbols.htm",
+      "asset_status": "not_downloaded",
+      "image_url": null
+    },
+    {
+      "id": "RK-040",
+      "source_order": 40,
+      "source_section": "The Monogram",
+      "original_title": "Monogram of Jesus (2)",
+      "source_page": "https://rome.catholic-resources.org/Art/Koch-ChristianSymbols.htm",
+      "asset_status": "not_downloaded",
+      "image_url": null
+    },
+    {
+      "id": "RK-041",
+      "source_order": 41,
+      "source_section": "The Monogram",
+      "original_title": "The Four Evangelists",
+      "source_page": "https://rome.catholic-resources.org/Art/Koch-ChristianSymbols.htm",
+      "asset_status": "not_downloaded",
+      "image_url": null
+    },
+    {
+      "id": "RK-042",
+      "source_order": 42,
+      "source_section": "The Monogram",
+      "original_title": "Jesus Christ Conquers",
+      "source_page": "https://rome.catholic-resources.org/Art/Koch-ChristianSymbols.htm",
+      "asset_status": "not_downloaded",
+      "image_url": null
+    },
+    {
+      "id": "RK-043",
+      "source_order": 43,
+      "source_section": "The Four Evangelists",
+      "original_title": "St. Matthew",
+      "source_page": "https://rome.catholic-resources.org/Art/Koch-ChristianSymbols.htm",
+      "asset_status": "not_downloaded",
+      "image_url": null
+    },
+    {
+      "id": "RK-044",
+      "source_order": 44,
+      "source_section": "The Four Evangelists",
+      "original_title": "St. Mark",
+      "source_page": "https://rome.catholic-resources.org/Art/Koch-ChristianSymbols.htm",
+      "asset_status": "not_downloaded",
+      "image_url": null
+    },
+    {
+      "id": "RK-045",
+      "source_order": 45,
+      "source_section": "The Four Evangelists",
+      "original_title": "St. Luke",
+      "source_page": "https://rome.catholic-resources.org/Art/Koch-ChristianSymbols.htm",
+      "asset_status": "not_downloaded",
+      "image_url": null
+    },
+    {
+      "id": "RK-046",
+      "source_order": 46,
+      "source_section": "The Four Evangelists",
+      "original_title": "St. John",
+      "source_page": "https://rome.catholic-resources.org/Art/Koch-ChristianSymbols.htm",
+      "asset_status": "not_downloaded",
+      "image_url": null
+    },
+    {
+      "id": "RK-047",
+      "source_order": 47,
+      "source_section": "Angels",
+      "original_title": "An Angel",
+      "source_page": "https://rome.catholic-resources.org/Art/Koch-ChristianSymbols.htm",
+      "asset_status": "not_downloaded",
+      "image_url": null
+    },
+    {
+      "id": "RK-048",
+      "source_order": 48,
+      "source_section": "Angels",
+      "original_title": "An Archangel",
+      "source_page": "https://rome.catholic-resources.org/Art/Koch-ChristianSymbols.htm",
+      "asset_status": "not_downloaded",
+      "image_url": null
+    },
+    {
+      "id": "RK-049",
+      "source_order": 49,
+      "source_section": "Angels",
+      "original_title": "Archangel Michael",
+      "source_page": "https://rome.catholic-resources.org/Art/Koch-ChristianSymbols.htm",
+      "asset_status": "not_downloaded",
+      "image_url": null
+    },
+    {
+      "id": "RK-050",
+      "source_order": 50,
+      "source_section": "Angels",
+      "original_title": "Archangel Gabriel",
+      "source_page": "https://rome.catholic-resources.org/Art/Koch-ChristianSymbols.htm",
+      "asset_status": "not_downloaded",
+      "image_url": null
+    },
+    {
+      "id": "RK-051",
+      "source_order": 51,
+      "source_section": "Angels",
+      "original_title": "Archangel Raphael",
+      "source_page": "https://rome.catholic-resources.org/Art/Koch-ChristianSymbols.htm",
+      "asset_status": "not_downloaded",
+      "image_url": null
+    },
+    {
+      "id": "RK-052",
+      "source_order": 52,
+      "source_section": "Angels",
+      "original_title": "A Cherub",
+      "source_page": "https://rome.catholic-resources.org/Art/Koch-ChristianSymbols.htm",
+      "asset_status": "not_downloaded",
+      "image_url": null
+    },
+    {
+      "id": "RK-053",
+      "source_order": 53,
+      "source_section": "The Life of Jesus",
+      "original_title": "The Nativity",
+      "source_page": "https://rome.catholic-resources.org/Art/Koch-ChristianSymbols.htm",
+      "asset_status": "not_downloaded",
+      "image_url": null
+    },
+    {
+      "id": "RK-054",
+      "source_order": 54,
+      "source_section": "The Life of Jesus",
+      "original_title": "The Baptism",
+      "source_page": "https://rome.catholic-resources.org/Art/Koch-ChristianSymbols.htm",
+      "asset_status": "not_downloaded",
+      "image_url": null
+    },
+    {
+      "id": "RK-055",
+      "source_order": 55,
+      "source_section": "The Life of Jesus",
+      "original_title": "The Temptation",
+      "source_page": "https://rome.catholic-resources.org/Art/Koch-ChristianSymbols.htm",
+      "asset_status": "not_downloaded",
+      "image_url": null
+    },
+    {
+      "id": "RK-056",
+      "source_order": 56,
+      "source_section": "The Life of Jesus",
+      "original_title": "The Wedding at Cana",
+      "source_page": "https://rome.catholic-resources.org/Art/Koch-ChristianSymbols.htm",
+      "asset_status": "not_downloaded",
+      "image_url": null
+    },
+    {
+      "id": "RK-057",
+      "source_order": 57,
+      "source_section": "The Life of Jesus",
+      "original_title": "Come Unto Me",
+      "source_page": "https://rome.catholic-resources.org/Art/Koch-ChristianSymbols.htm",
+      "asset_status": "not_downloaded",
+      "image_url": null
+    },
+    {
+      "id": "RK-058",
+      "source_order": 58,
+      "source_section": "The Life of Jesus",
+      "original_title": "Nine Beatitudes of the Sermon on the Mount",
+      "source_page": "https://rome.catholic-resources.org/Art/Koch-ChristianSymbols.htm",
+      "asset_status": "not_downloaded",
+      "image_url": null
+    },
+    {
+      "id": "RK-059",
+      "source_order": 59,
+      "source_section": "The Life of Jesus",
+      "original_title": "Bread/Stone, Fish/Serpent, Egg/Scorpion",
+      "source_page": "https://rome.catholic-resources.org/Art/Koch-ChristianSymbols.htm",
+      "asset_status": "not_downloaded",
+      "image_url": null
+    },
+    {
+      "id": "RK-060",
+      "source_order": 60,
+      "source_section": "The Life of Jesus",
+      "original_title": "The Feeding of the 5000",
+      "source_page": "https://rome.catholic-resources.org/Art/Koch-ChristianSymbols.htm",
+      "asset_status": "not_downloaded",
+      "image_url": null
+    },
+    {
+      "id": "RK-061",
+      "source_order": 61,
+      "source_section": "The Life of Jesus",
+      "original_title": "The Wise and Foolish Virgins",
+      "source_page": "https://rome.catholic-resources.org/Art/Koch-ChristianSymbols.htm",
+      "asset_status": "not_downloaded",
+      "image_url": null
+    },
+    {
+      "id": "RK-062",
+      "source_order": 62,
+      "source_section": "The Life of Jesus",
+      "original_title": "Jesus and the Seventy",
+      "source_page": "https://rome.catholic-resources.org/Art/Koch-ChristianSymbols.htm",
+      "asset_status": "not_downloaded",
+      "image_url": null
+    },
+    {
+      "id": "RK-063",
+      "source_order": 63,
+      "source_section": "The Life of Jesus",
+      "original_title": "The Last Supper",
+      "source_page": "https://rome.catholic-resources.org/Art/Koch-ChristianSymbols.htm",
+      "asset_status": "not_downloaded",
+      "image_url": null
+    },
+    {
+      "id": "RK-064",
+      "source_order": 64,
+      "source_section": "The Life of Jesus",
+      "original_title": "The Washing of the Feet",
+      "source_page": "https://rome.catholic-resources.org/Art/Koch-ChristianSymbols.htm",
+      "asset_status": "not_downloaded",
+      "image_url": null
+    },
+    {
+      "id": "RK-065",
+      "source_order": 65,
+      "source_section": "The Life of Jesus",
+      "original_title": "Jesus in Gethsemane",
+      "source_page": "https://rome.catholic-resources.org/Art/Koch-ChristianSymbols.htm",
+      "asset_status": "not_downloaded",
+      "image_url": null
+    },
+    {
+      "id": "RK-066",
+      "source_order": 66,
+      "source_section": "The Life of Jesus",
+      "original_title": "The Arrest",
+      "source_page": "https://rome.catholic-resources.org/Art/Koch-ChristianSymbols.htm",
+      "asset_status": "not_downloaded",
+      "image_url": null
+    },
+    {
+      "id": "RK-067",
+      "source_order": 67,
+      "source_section": "The Life of Jesus",
+      "original_title": "The Blood Money",
+      "source_page": "https://rome.catholic-resources.org/Art/Koch-ChristianSymbols.htm",
+      "asset_status": "not_downloaded",
+      "image_url": null
+    },
+    {
+      "id": "RK-068",
+      "source_order": 68,
+      "source_section": "The Life of Jesus",
+      "original_title": "The Flagellation",
+      "source_page": "https://rome.catholic-resources.org/Art/Koch-ChristianSymbols.htm",
+      "asset_status": "not_downloaded",
+      "image_url": null
+    },
+    {
+      "id": "RK-069",
+      "source_order": 69,
+      "source_section": "The Life of Jesus",
+      "original_title": "The Crucifixion",
+      "source_page": "https://rome.catholic-resources.org/Art/Koch-ChristianSymbols.htm",
+      "asset_status": "not_downloaded",
+      "image_url": null
+    },
+    {
+      "id": "RK-070",
+      "source_order": 70,
+      "source_section": "The Life of Jesus",
+      "original_title": "The Empty Cross",
+      "source_page": "https://rome.catholic-resources.org/Art/Koch-ChristianSymbols.htm",
+      "asset_status": "not_downloaded",
+      "image_url": null
+    },
+    {
+      "id": "RK-071",
+      "source_order": 71,
+      "source_section": "The Life of Jesus",
+      "original_title": "The Deposition",
+      "source_page": "https://rome.catholic-resources.org/Art/Koch-ChristianSymbols.htm",
+      "asset_status": "not_downloaded",
+      "image_url": null
+    },
+    {
+      "id": "RK-072",
+      "source_order": 72,
+      "source_section": "The Life of Jesus",
+      "original_title": "The Resurrection",
+      "source_page": "https://rome.catholic-resources.org/Art/Koch-ChristianSymbols.htm",
+      "asset_status": "not_downloaded",
+      "image_url": null
+    },
+    {
+      "id": "RK-073",
+      "source_order": 73,
+      "source_section": "The Life of Jesus",
+      "original_title": "The Ascension",
+      "source_page": "https://rome.catholic-resources.org/Art/Koch-ChristianSymbols.htm",
+      "asset_status": "not_downloaded",
+      "image_url": null
+    },
+    {
+      "id": "RK-074",
+      "source_order": 74,
+      "source_section": "The Life of Jesus",
+      "original_title": "The Exalted One",
+      "source_page": "https://rome.catholic-resources.org/Art/Koch-ChristianSymbols.htm",
+      "asset_status": "not_downloaded",
+      "image_url": null
+    },
+    {
+      "id": "RK-075",
+      "source_order": 75,
+      "source_section": "The Life of Jesus",
+      "original_title": "Sun and Moon Darken, Stars Fall, and the Sign of the Son of Man",
+      "source_page": "https://rome.catholic-resources.org/Art/Koch-ChristianSymbols.htm",
+      "asset_status": "not_downloaded",
+      "image_url": null
+    },
+    {
+      "id": "RK-076",
+      "source_order": 76,
+      "source_section": "The Life of Jesus",
+      "original_title": "The Blessed",
+      "source_page": "https://rome.catholic-resources.org/Art/Koch-ChristianSymbols.htm",
+      "asset_status": "not_downloaded",
+      "image_url": null
+    },
+    {
+      "id": "RK-077",
+      "source_order": 77,
+      "source_section": "The Cross",
+      "original_title": "Romanesque Consecration Cross",
+      "source_page": "https://rome.catholic-resources.org/Art/Koch-ChristianSymbols.htm",
+      "asset_status": "not_downloaded",
+      "image_url": null
+    },
+    {
+      "id": "RK-078",
+      "source_order": 78,
+      "source_section": "The Cross",
+      "original_title": "Carolingian Cross",
+      "source_page": "https://rome.catholic-resources.org/Art/Koch-ChristianSymbols.htm",
+      "asset_status": "not_downloaded",
+      "image_url": null
+    },
+    {
+      "id": "RK-079",
+      "source_order": 79,
+      "source_section": "The Cross",
+      "original_title": "Jesus Sends Forth the Twelve",
+      "source_page": "https://rome.catholic-resources.org/Art/Koch-ChristianSymbols.htm",
+      "asset_status": "not_downloaded",
+      "image_url": null
+    },
+    {
+      "id": "RK-080",
+      "source_order": 80,
+      "source_section": "The Cross",
+      "original_title": "Lord, Have Mercy",
+      "source_page": "https://rome.catholic-resources.org/Art/Koch-ChristianSymbols.htm",
+      "asset_status": "not_downloaded",
+      "image_url": null
+    },
+    {
+      "id": "RK-081",
+      "source_order": 81,
+      "source_section": "The Cross",
+      "original_title": "Jerusalem Cross",
+      "source_page": "https://rome.catholic-resources.org/Art/Koch-ChristianSymbols.htm",
+      "asset_status": "not_downloaded",
+      "image_url": null
+    },
+    {
+      "id": "RK-082",
+      "source_order": 82,
+      "source_section": "The Cross",
+      "original_title": "Cross from Quedlinburg",
+      "source_page": "https://rome.catholic-resources.org/Art/Koch-ChristianSymbols.htm",
+      "asset_status": "not_downloaded",
+      "image_url": null
+    },
+    {
+      "id": "RK-083",
+      "source_order": 83,
+      "source_section": "The Cross",
+      "original_title": "Cross from St. Ludger in Helmstedt",
+      "source_page": "https://rome.catholic-resources.org/Art/Koch-ChristianSymbols.htm",
+      "asset_status": "not_downloaded",
+      "image_url": null
+    },
+    {
+      "id": "RK-084",
+      "source_order": 84,
+      "source_section": "The Cross",
+      "original_title": "Rex-Lux-Dux-Pax (King-Light-Lord-Peace)",
+      "source_page": "https://rome.catholic-resources.org/Art/Koch-ChristianSymbols.htm",
+      "asset_status": "not_downloaded",
+      "image_url": null
+    },
+    {
+      "id": "RK-085",
+      "source_order": 85,
+      "source_section": "The Cross",
+      "original_title": "Tau Cross with Alpha and Omega",
+      "source_page": "https://rome.catholic-resources.org/Art/Koch-ChristianSymbols.htm",
+      "asset_status": "not_downloaded",
+      "image_url": null
+    },
+    {
+      "id": "RK-086",
+      "source_order": 86,
+      "source_section": "The Cross",
+      "original_title": "The Cross Vanquishes Death",
+      "source_page": "https://rome.catholic-resources.org/Art/Koch-ChristianSymbols.htm",
+      "asset_status": "not_downloaded",
+      "image_url": null
+    },
+    {
+      "id": "RK-087",
+      "source_order": 87,
+      "source_section": "The Cross",
+      "original_title": "From a Romanesque Bell: Christ and the Four Evangelists",
+      "source_page": "https://rome.catholic-resources.org/Art/Koch-ChristianSymbols.htm",
+      "asset_status": "not_downloaded",
+      "image_url": null
+    },
+    {
+      "id": "RK-088",
+      "source_order": 88,
+      "source_section": "The Cross",
+      "original_title": "Exalted Cross",
+      "source_page": "https://rome.catholic-resources.org/Art/Koch-ChristianSymbols.htm",
+      "asset_status": "not_downloaded",
+      "image_url": null
+    },
+    {
+      "id": "RK-089",
+      "source_order": 89,
+      "source_section": "The Cross",
+      "original_title": "Coptic Cross",
+      "source_page": "https://rome.catholic-resources.org/Art/Koch-ChristianSymbols.htm",
+      "asset_status": "not_downloaded",
+      "image_url": null
+    },
+    {
+      "id": "RK-090",
+      "source_order": 90,
+      "source_section": "The Cross",
+      "original_title": "The Lily Cross / Cross of Cleves",
+      "source_page": "https://rome.catholic-resources.org/Art/Koch-ChristianSymbols.htm",
+      "asset_status": "not_downloaded",
+      "image_url": null
+    },
+    {
+      "id": "RK-091",
+      "source_order": 91,
+      "source_section": "The Cross",
+      "original_title": "Cross with Key, Hammer, Crown, Sword",
+      "source_page": "https://rome.catholic-resources.org/Art/Koch-ChristianSymbols.htm",
+      "asset_status": "not_downloaded",
+      "image_url": null
+    },
+    {
+      "id": "RK-092",
+      "source_order": 92,
+      "source_section": "The Cross",
+      "original_title": "Christ’s Presence in His Supper",
+      "source_page": "https://rome.catholic-resources.org/Art/Koch-ChristianSymbols.htm",
+      "asset_status": "not_downloaded",
+      "image_url": null
+    },
+    {
+      "id": "RK-093",
+      "source_order": 93,
+      "source_section": "The Cross",
+      "original_title": "Ancient Christian Cruciform",
+      "source_page": "https://rome.catholic-resources.org/Art/Koch-ChristianSymbols.htm",
+      "asset_status": "not_downloaded",
+      "image_url": null
+    },
+    {
+      "id": "RK-094",
+      "source_order": 94,
+      "source_section": "The Cross",
+      "original_title": "The Empty Crosses on Golgotha",
+      "source_page": "https://rome.catholic-resources.org/Art/Koch-ChristianSymbols.htm",
+      "asset_status": "not_downloaded",
+      "image_url": null
+    },
+    {
+      "id": "RK-095",
+      "source_order": 95,
+      "source_section": "Animal Symbols in the New Testament",
+      "original_title": "Awake!",
+      "source_page": "https://rome.catholic-resources.org/Art/Koch-ChristianSymbols.htm",
+      "asset_status": "not_downloaded",
+      "image_url": null
+    },
+    {
+      "id": "RK-096",
+      "source_order": 96,
+      "source_section": "Animal Symbols in the New Testament",
+      "original_title": "The Pelican, a symbol of Christ’s sacrificial death",
+      "source_page": "https://rome.catholic-resources.org/Art/Koch-ChristianSymbols.htm",
+      "asset_status": "not_downloaded",
+      "image_url": null
+    },
+    {
+      "id": "RK-097",
+      "source_order": 97,
+      "source_section": "Animal Symbols in the New Testament",
+      "original_title": "The Power of Darkness, Vanquished by Jesus Christ",
+      "source_page": "https://rome.catholic-resources.org/Art/Koch-ChristianSymbols.htm",
+      "asset_status": "not_downloaded",
+      "image_url": null
+    },
+    {
+      "id": "RK-098",
+      "source_order": 98,
+      "source_section": "Animal Symbols in the New Testament",
+      "original_title": "The Lamb That Was Slain",
+      "source_page": "https://rome.catholic-resources.org/Art/Koch-ChristianSymbols.htm",
+      "asset_status": "not_downloaded",
+      "image_url": null
+    },
+    {
+      "id": "RK-099",
+      "source_order": 99,
+      "source_section": "Animal Symbols in the New Testament",
+      "original_title": "The Lamb of the Passion",
+      "source_page": "https://rome.catholic-resources.org/Art/Koch-ChristianSymbols.htm",
+      "asset_status": "not_downloaded",
+      "image_url": null
+    },
+    {
+      "id": "RK-100",
+      "source_order": 100,
+      "source_section": "Animal Symbols in the New Testament",
+      "original_title": "The Triumphant Lamb & Book with Seven Seals",
+      "source_page": "https://rome.catholic-resources.org/Art/Koch-ChristianSymbols.htm",
+      "asset_status": "not_downloaded",
+      "image_url": null
+    },
+    {
+      "id": "RK-101",
+      "source_order": 101,
+      "source_section": "Animal Symbols in the New Testament",
+      "original_title": "Jesus Is the Victor",
+      "source_page": "https://rome.catholic-resources.org/Art/Koch-ChristianSymbols.htm",
+      "asset_status": "not_downloaded",
+      "image_url": null
+    },
+    {
+      "id": "RK-102",
+      "source_order": 102,
+      "source_section": "Animal Symbols in the New Testament",
+      "original_title": "Greek ΙΧΘΥΣ (fish)",
+      "source_page": "https://rome.catholic-resources.org/Art/Koch-ChristianSymbols.htm",
+      "asset_status": "not_downloaded",
+      "image_url": null
+    },
+    {
+      "id": "RK-103",
+      "source_order": 103,
+      "source_section": "Animal Symbols in the New Testament",
+      "original_title": "The Fish (Christians who live in the waters of Baptism)",
+      "source_page": "https://rome.catholic-resources.org/Art/Koch-ChristianSymbols.htm",
+      "asset_status": "not_downloaded",
+      "image_url": null
+    },
+    {
+      "id": "RK-104",
+      "source_order": 104,
+      "source_section": "Animal Symbols in the New Testament",
+      "original_title": "The Fish (Jesus Christ, God’s Son, Savior)",
+      "source_page": "https://rome.catholic-resources.org/Art/Koch-ChristianSymbols.htm",
+      "asset_status": "not_downloaded",
+      "image_url": null
+    },
+    {
+      "id": "RK-105",
+      "source_order": 105,
+      "source_section": "Animal Symbols in the New Testament",
+      "original_title": "The Twelve Apostles",
+      "source_page": "https://rome.catholic-resources.org/Art/Koch-ChristianSymbols.htm",
+      "asset_status": "not_downloaded",
+      "image_url": null
+    },
+    {
+      "id": "RK-106",
+      "source_order": 106,
+      "source_section": "Animal Symbols in the New Testament",
+      "original_title": "The Valiant One Fights for Us",
+      "source_page": "https://rome.catholic-resources.org/Art/Koch-ChristianSymbols.htm",
+      "asset_status": "not_downloaded",
+      "image_url": null
+    },
+    {
+      "id": "RK-107",
+      "source_order": 107,
+      "source_section": "Animal Symbols in the New Testament",
+      "original_title": "The Butterfly, Symbol of the Resurrection of the Body",
+      "source_page": "https://rome.catholic-resources.org/Art/Koch-ChristianSymbols.htm",
+      "asset_status": "not_downloaded",
+      "image_url": null
+    },
+    {
+      "id": "RK-108",
+      "source_order": 108,
+      "source_section": "Animal Symbols in the New Testament",
+      "original_title": "The Phoenix Rising from the Ashes, Symbol of Christ’s Sacrificial Death",
+      "source_page": "https://rome.catholic-resources.org/Art/Koch-ChristianSymbols.htm",
+      "asset_status": "not_downloaded",
+      "image_url": null
+    },
+    {
+      "id": "RK-109",
+      "source_order": 109,
+      "source_section": "Animal Symbols in the New Testament",
+      "original_title": "The Dove, Symbol of the Holy Spirit",
+      "source_page": "https://rome.catholic-resources.org/Art/Koch-ChristianSymbols.htm",
+      "asset_status": "not_downloaded",
+      "image_url": null
+    },
+    {
+      "id": "RK-110",
+      "source_order": 110,
+      "source_section": "Animal Symbols in the New Testament",
+      "original_title": "The River of God, Full of Water",
+      "source_page": "https://rome.catholic-resources.org/Art/Koch-ChristianSymbols.htm",
+      "asset_status": "not_downloaded",
+      "image_url": null
+    },
+    {
+      "id": "RK-111",
+      "source_order": 111,
+      "source_section": "Animal Symbols in the New Testament",
+      "original_title": "The Slain Dragon",
+      "source_page": "https://rome.catholic-resources.org/Art/Koch-ChristianSymbols.htm",
+      "asset_status": "not_downloaded",
+      "image_url": null
+    },
+    {
+      "id": "RK-112",
+      "source_order": 112,
+      "source_section": "Animal Symbols in the New Testament",
+      "original_title": "The Heavenly Jerusalem",
+      "source_page": "https://rome.catholic-resources.org/Art/Koch-ChristianSymbols.htm",
+      "asset_status": "not_downloaded",
+      "image_url": null
+    },
+    {
+      "id": "RK-113",
+      "source_order": 113,
+      "source_section": "Graphic Images",
+      "original_title": "Jesus Christ, God’s Son, Savior",
+      "source_page": "https://rome.catholic-resources.org/Art/Koch-ChristianSymbols.htm",
+      "asset_status": "not_downloaded",
+      "image_url": null
+    },
+    {
+      "id": "RK-114",
+      "source_order": 114,
+      "source_section": "Graphic Images",
+      "original_title": "The Faith",
+      "source_page": "https://rome.catholic-resources.org/Art/Koch-ChristianSymbols.htm",
+      "asset_status": "not_downloaded",
+      "image_url": null
+    },
+    {
+      "id": "RK-115",
+      "source_order": 115,
+      "source_section": "Graphic Images",
+      "original_title": "Amate! = Love!",
+      "source_page": "https://rome.catholic-resources.org/Art/Koch-ChristianSymbols.htm",
+      "asset_status": "not_downloaded",
+      "image_url": null
+    },
+    {
+      "id": "RK-116",
+      "source_order": 116,
+      "source_section": "Graphic Images",
+      "original_title": "Endless Knot (German symbol of eternity)",
+      "source_page": "https://rome.catholic-resources.org/Art/Koch-ChristianSymbols.htm",
+      "asset_status": "not_downloaded",
+      "image_url": null
+    },
+    {
+      "id": "RK-117",
+      "source_order": 117,
+      "source_section": "Graphic Images",
+      "original_title": "The Three Heads (Das Dreihaupt) (a Symbol of Divine Power)",
+      "source_page": "https://rome.catholic-resources.org/Art/Koch-ChristianSymbols.htm",
+      "asset_status": "not_downloaded",
+      "image_url": null
+    },
+    {
+      "id": "RK-118",
+      "source_order": 118,
+      "source_section": "Graphic Images",
+      "original_title": "The Octagram, with four X’s (also a Monogram of Christ)",
+      "source_page": "https://rome.catholic-resources.org/Art/Koch-ChristianSymbols.htm",
+      "asset_status": "not_downloaded",
+      "image_url": null
+    }
+  ]
+}
