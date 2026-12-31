@@ -73,7 +73,7 @@
           gridStyle.textContent = `
             body.pad-stamp-type main {height:100dvh;}
             body.pad-stamp-type .pad-topbar-mask {height:calc(48px + var(--pad-grid-remainder,0px));}
-            body.pad-stamp-type .frame.l, body.pad-stamp-type .frame.r {top:calc(8px + var(--pad-grid-remainder,0px));}
+            body.pad-stamp-type .frame.l, body.pad-stamp-type .frame.r {top:16px;}
             body.pad-stamp-type .frame.grid {top:calc(8px + var(--pad-grid-remainder,0px));}
             body.pad-stamp-type {background:linear-gradient(90deg,var(--left) 50%,var(--right) 50%);}
             body.pad-stamp-type.single[data-side=L] {background:var(--left);}
