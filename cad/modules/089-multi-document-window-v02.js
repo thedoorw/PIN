@@ -1876,7 +1876,7 @@ import {
     if (close) close.disabled = !hasDocument;
     setDrawingControlAvailability(hasDocument);
     if (titleNode) titleNode.textContent = doc ? `${manager.displayName(doc)}${doc.dirty?' *':''} — ${baseTitle}` : baseTitle;
-    document.title = doc ? `CAD | ${manager.displayName(doc)}${doc.dirty?' *':''}` : 'CAD';
+    document.title = doc ? `ICAD | ${manager.displayName(doc)}${doc.dirty?' *':''}` : 'ICAD';
     if (menuPopup?.style.display === 'block') {
       if (document.querySelector('.menubar [data-menu-key="WINDOW"]')?.classList.contains('menu-active')) renderWindowMenu(manager, menuPopup);
       else applyMenuAvailability(manager, menuPopup)

@@ -34,7 +34,7 @@ import {
 
 (() => {
   'use strict';
-  const VERSION = 'CAD Keyboard Accessibility v0.1';
+  const VERSION = 'ICAD Keyboard Accessibility v0.1';
   const EDITABLE = 'input, textarea, select, [contenteditable]';
   const isEditable = t => !!(t instanceof Element && t.closest(EDITABLE));
   const consume = e => {

@@ -1,0 +1,44 @@
+/* ICAD Cool Slate B + 8px ladder (2027-01-01 user decision) */
+:root{
+  --icad-b-bg:#E8EDF3;--icad-b-panel:#D5DEE9;--icad-b-ink:#1E2A38;--icad-b-acc:#2F6FDE;
+  --icad-b-canvas:#F7FAFD;--icad-b-line:#B9C7D8;--icad-b-mut:#64758A;
+  --icad-ui-title-h:24px;--icad-ui-menu-h:32px;--icad-ui-top-toolbar-h:48px;
+  --icad-ui-command-h:48px;--icad-ui-status-h:32px;
+  --icad-title-h:24px;--icad-menu-h:32px;--icad-toolbar-shell-h:48px;--icad-command-h:48px;--icad-status-h:32px;
+  --text:var(--icad-b-ink);--blue:var(--icad-b-acc);
+  --icad-shell-bg:var(--icad-b-bg);--icad-shell-bg-low:var(--icad-b-panel);--icad-shell-seam:var(--icad-b-line);
+  --icon-main:var(--icad-b-ink);--icon-accent:var(--icad-b-acc);--icon-snap:#E8A100;
+}
+html,body{background:var(--icad-b-bg)!important;color:var(--icad-b-ink)!important}
+.app{grid-template-rows:24px 32px 48px minmax(0,1fr) 48px 32px!important}
+.titlebar{height:24px!important;background:var(--icad-b-panel)!important;border-bottom:1px solid var(--icad-b-line)!important;color:var(--icad-b-ink)!important}
+.menubar{height:32px!important;background:var(--icad-b-bg)!important;border-bottom:1px solid var(--icad-b-line)!important;color:var(--icad-b-ink)!important;align-items:center!important}
+.classicbar{height:48px!important;min-height:48px!important;max-height:48px!important;background:var(--icad-b-bg)!important;border-bottom:1px solid var(--icad-b-line)!important;align-items:center!important}
+.main{background:var(--icad-b-canvas)!important}
+.side{background:var(--icad-b-panel)!important}
+.left{border-right:1px solid var(--icad-b-line)!important}.right{border-left:1px solid var(--icad-b-line)!important}
+.canvasWrap{background:var(--icad-b-canvas)!important}
+.command{height:48px!important;background:#fff!important;color:var(--icad-b-ink)!important;border-top:1px solid var(--icad-b-line)!important}
+.status{height:32px!important;background:var(--icad-b-panel)!important;color:var(--icad-b-ink)!important;border-top:1px solid var(--icad-b-line)!important;align-items:center!important}
+button,.ico,.tool,.toggle,.layouttab{background:#fff!important;color:var(--icad-b-ink)!important;border-color:var(--icad-b-line)!important}
+button:hover,button.active,.toggle.active,.tool.active{background:var(--icad-b-panel)!important;border-color:var(--icad-b-acc)!important;color:var(--icad-b-acc)!important}
+select,input{background:#fff!important;color:var(--icad-b-ink)!important;border-color:var(--icad-b-line)!important}
+.doc-title,.coord{color:var(--icad-b-ink)!important}
+/* specificity pass: beat JS-injected polish styles */
+html body .app .classicbar,html body .app #topbar{background:var(--icad-b-bg)!important}
+html body .app .side,html body .app .side.left,html body .app .side.right{background:var(--icad-b-panel)!important}
+html body .app .main{background:var(--icad-b-canvas)!important}
+html body .app .canvasWrap,html body .app .icad-model-space{background:var(--icad-b-canvas)!important}
+html body .app .icad-document-empty-state,html body .app #ICAD_DOCUMENT_EMPTY_STATE{background:var(--icad-b-canvas)!important;color:var(--icad-b-ink)!important}
+html body .app .tool,html body .app .ico{background:#fff!important;color:var(--icad-b-ink)!important}
+html body .app .menubar span{color:var(--icad-b-ink)!important}
+html body .app .menubar span:hover{background:var(--icad-b-panel)!important;color:var(--icad-b-acc)!important}
+html body .app.compact-tools .main,html body .app.ultra-compact-tools .main{background:var(--icad-b-canvas)!important}
+html body .app .command{grid-template-rows:24px 24px!important;overflow:hidden!important}
+html body .app{background:var(--icad-b-bg)!important}
+html body .app .main{height:100%!important;min-height:0!important}
+html body .app .side,html body .app .canvasWrap{height:100%!important;min-height:0!important}
+html body .app .tool svg,html body .app .ico svg{filter:none!important}
+html body .app .status{overflow:hidden!important}
+html body .app,html body .app.compact-tools,html body .app.ultra-compact-tools{grid-template-rows:24px 32px 48px minmax(0,1fr) 48px 32px!important;height:100vh!important}
+html body .app .main{align-self:stretch!important}

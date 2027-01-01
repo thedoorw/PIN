@@ -1756,7 +1756,7 @@ import {
       return el
     };
     const body = ops.map(opSvg).join('');
-    return `<svg xmlns="http://www.w3.org/2000/svg" width="${fmtN(paperWidthMm)}mm" height="${fmtN(paperHeightMm)}mm" viewBox="0 0 ${fmtN(wPt)} ${fmtN(hPt)}" role="img" aria-label="${escXml(title || 'CAD Plot')}">` +
+    return `<svg xmlns="http://www.w3.org/2000/svg" width="${fmtN(paperWidthMm)}mm" height="${fmtN(paperHeightMm)}mm" viewBox="0 0 ${fmtN(wPt)} ${fmtN(hPt)}" role="img" aria-label="${escXml(title || 'ICAD Plot')}">` +
       (title ? `<title>${escXml(title)}</title>` : '') +
       (defs.length ? `<defs>${defs.join('')}</defs>` : '') +
       `<rect x="0" y="0" width="${fmtN(wPt)}" height="${fmtN(hPt)}" fill="#ffffff"/>${body}</svg>`
@@ -1979,7 +1979,7 @@ import {
      named CID font. */
   function opsToPdfBytes(ops, opts) {
     const {
-      paperWidthMm, paperHeightMm, copies = 1, title = 'CAD Plot'
+      paperWidthMm, paperHeightMm, copies = 1, title = 'ICAD Plot'
     } = opts;
     const W = paperWidthMm * PT_PER_MM, H = paperHeightMm * PT_PER_MM;
     const stats = {
@@ -2277,8 +2277,8 @@ import {
     const d = new Date(), pad = n => String(n).padStart(2, '0');
     const stamp = `D:${d.getFullYear()}${pad(d.getMonth() + 1)}${pad(d.getDate())}` +
       `${pad(d.getHours())}${pad(d.getMinutes())}${pad(d.getSeconds())}`;
-    objs[infoId - 1] = enc(`<< /Title ${titleObj} /Producer (CAD Plot vector) ` +
-      `/Creator (CAD) /CreationDate (${stamp}) >>`);
+    objs[infoId - 1] = enc(`<< /Title ${titleObj} /Producer (ICAD Plot vector) ` +
+      `/Creator (ICAD) /CreationDate (${stamp}) >>`);
     const chunks = [enc('%PDF-1.4\n%\xe2\xe3\xcf\xd3\n')];
     const offsets = [];
     let pos = chunks[0].length;
@@ -2301,7 +2301,7 @@ import {
   }
 
   function plotTitleFor(setup, plan) {
-    return 'CAD Plot - ' + setup.paperSize + ' ' + setup.orientation +
+    return 'ICAD Plot - ' + setup.paperSize + ' ' + setup.orientation +
       (plan.space === 'LAYOUT' ? ' - ' + (S.layouts?.current || 'Layout') : ' - Model')
   }
 
@@ -2384,7 +2384,7 @@ import {
         log('PLOT PDF: invalid plan · ' + (r.plan.invalidReason || r.plan.warnings.join('; ')));
         return r
       }
-      const filename = `CAD-Plot-${r.setup.paperSize}-${r.setup.orientation}.pdf`;
+      const filename = `ICAD-Plot-${r.setup.paperSize}-${r.setup.orientation}.pdf`;
       downloadBytes(r.bytes, filename, 'application/pdf');
       recordOutputInvariant(before, 'VECTOR_PDF_DOWNLOAD');
       log(`PLOT PDF: vector PDF downloaded · ${filename} · ${r.pages} page(s) · ` +
@@ -2413,7 +2413,7 @@ import {
         log('PLOT SVG: invalid plan · ' + (r.plan.invalidReason || r.plan.warnings.join('; ')));
         return r
       }
-      const filename = `CAD-Plot-${r.setup.paperSize}-${r.setup.orientation}.svg`;
+      const filename = `ICAD-Plot-${r.setup.paperSize}-${r.setup.orientation}.svg`;
       downloadBytes(new TextEncoder().encode(r.svg), filename, 'image/svg+xml');
       recordOutputInvariant(before, 'VECTOR_SVG_DOWNLOAD');
       log(`PLOT SVG: vector SVG downloaded · ${filename} · ${r.stats.textOps} text / ${r.stats.pathOps} path ops`);
@@ -2587,7 +2587,7 @@ import {
           '>': '&gt;',
           '"': '&quot;'
         }[c])),
-        plotTitle = 'CAD Plot - ' + r.setup.paperSize + ' ' + r.setup.orientation + (r.plan.space === 'LAYOUT' ? ' - ' + (S.layouts?.current || 'Layout') : ' - Model'),
+        plotTitle = 'ICAD Plot - ' + r.setup.paperSize + ' ' + r.setup.orientation + (r.plan.space === 'LAYOUT' ? ' - ' + (S.layouts?.current || 'Layout') : ' - Model'),
         pageImg = '<img src="' + url + '" alt="">',
         pages = Array.from({
           length: copies
